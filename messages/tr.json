@@ -1,0 +1,21 @@
+{
+  "Brand": {
+    "name": "Tresor",
+    "tagline": "Lüks tatlılar ve özel tasarım kutular"
+  },
+  "Metadata": {
+    "title": "Tresor — Lüks Tatlılar & Özel Tasarım Kutular",
+    "description": "Özel günleriniz için el yapımı lüks tatlılar ve size özel tasarlanan hediye kutuları."
+  },
+  "Nav": {
+    "collections": "Koleksiyonlar",
+    "boxes": "Özel Kutular",
+    "occasions": "Özel Günler",
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "cart": "Sepet"
+  },
+  "Home": {
+    "comingSoon": "Çok yakında"
+  }
+}

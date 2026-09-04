@@ -1,0 +1,21 @@
+{
+  "Brand": {
+    "name": "Tresor",
+    "tagline": "Luxury confections and bespoke gift boxes"
+  },
+  "Metadata": {
+    "title": "Tresor — Luxury Confections & Bespoke Boxes",
+    "description": "Handcrafted luxury confections and bespoke gift boxes designed for your special occasions."
+  },
+  "Nav": {
+    "collections": "Collections",
+    "boxes": "Bespoke Boxes",
+    "occasions": "Occasions",
+    "about": "About",
+    "contact": "Contact",
+    "cart": "Cart"
+  },
+  "Home": {
+    "comingSoon": "Coming soon"
+  }
+}
