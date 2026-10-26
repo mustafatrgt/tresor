@@ -378,6 +378,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
 }
 @media (min-width: 900px) {
  :root { --sticky-header-offset: 106px; }
+
  .container { width: min(100% - 100px, 1312px); }
  .section { padding-block: 90px; }
  .page-section { padding-block: 55px 90px; }
@@ -458,7 +459,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
 
 @media (max-width: 899px) { .builder { padding-bottom: 130px; } .builder-bottom { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding-bottom: max(18px, env(safe-area-inset-bottom)); } }
 
-.promo-ticker { position: relative; overflow: hidden; min-height: 33px; background: var(--color-bordo); color: var(--color-cream); border-bottom: 1px solid var(--hairline); }
+.promo-ticker { position: sticky; top: 65px; z-index: 29; flex-shrink: 0; overflow: hidden; min-height: 33px; background: var(--color-bordo); color: var(--color-cream); border-bottom: 1px solid var(--hairline); }
 .promo-track { display: flex; width: max-content; animation: promo-travel 50s linear infinite; }
 .promo-group { display: flex; flex-shrink: 0; min-width: 100vw; justify-content: space-around; }
 .promo-group > span { display: inline-flex; align-items: center; min-height: 32px; padding-inline: 24px; white-space: nowrap; font-size: 11px; letter-spacing: .08em; }
@@ -473,3 +474,5 @@ legend { font-size: 13px; margin-bottom: 18px; }
   .promo-group + .promo-group, .promo-group > span ~ span, .promo-star, .promo-toggle { display: none; }
   .promo-group > span { white-space: normal; text-align: center; padding: 8px 16px; font-size: 10px; }
 }
+
+@media (min-width: 900px) { .promo-ticker { top: 73px; } }
