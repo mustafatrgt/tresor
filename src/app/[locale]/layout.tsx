@@ -1,20 +1,23 @@
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
-import {Geist, Geist_Mono} from 'next/font/google';
+import {Cormorant_Garamond, Inter} from 'next/font/google';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
 import '../globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  // latin-ext, Türkçe karakterler (ğ ı ş ç ö ü) için gereklidir
-  subsets: ['latin', 'latin-ext']
+// latin-ext, Türkçe karakterler (ğ ı ş ç ö ü İ) için zorunludur
+const cormorant = Cormorant_Garamond({
+  variable: '--font-cormorant',
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic']
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin', 'latin-ext']
+const inter = Inter({
+  variable: '--font-inter',
+  subsets: ['latin', 'latin-ext'],
+  weight: ['300', '400', '500', '600']
 });
 
 // Tüm diller build sırasında statik üretilsin
@@ -50,7 +53,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

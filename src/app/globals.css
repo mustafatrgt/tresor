@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* --------------------------------------------------------------------------
+   Trésor tasarım tokenleri
+   Kaynak: docs/brand-brief.md ve Claude Design kanvasları
+   (Trésor Canvas.dc.html / Trésor Ambalaj.dc.html)
+   -------------------------------------------------------------------------- */
+@theme {
+  /* Marka çekirdeği — kabuk: header, footer, hero, kurumsal yüzeyler */
+  --color-bordo-deep: #2e1520;
+  --color-bordo: #5b2639;
+  --color-bordo-light: #7a3a52;
+
+  /* Altın — çizgi ve vurgu; dolu yüzey olarak kullanılmaz */
+  --color-gold: #c9a24a;
+  --color-gold-bright: #e4c376;
+  --color-gold-deep: #9a7431;
+
+  /* Nötr — içerik: katalog, konfigüratör */
+  --color-cream: #f7f1e6;
+  --color-cream-dark: #ede3d2;
+  --color-ink: #3a2a2e;
+  --color-ink-inverse: #f2e9dc;
+
+  /* Özel gün aksanları — yalnızca ürün/kutu bağlamında */
+  --color-occasion-teacher: #2e4636;
+  --color-occasion-mother: #e9a8b4;
+  --color-occasion-valentine: #a32530;
+
+  /* Tipografi */
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Saf siyah/beyaz kullanılmaz: en koyu bordo-deep, en açık cream. */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  background: var(--color-bordo-deep);
+  color: var(--color-ink-inverse);
+  font-family: var(--font-sans);
+}
+
+/* Display başlıklarda markanın geniş harf aralığı */
+.tracking-display {
+  letter-spacing: 0.18em;
 }

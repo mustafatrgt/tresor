@@ -1,10 +1,12 @@
 {
   "Brand": {
-    "name": "Tresor",
-    "tagline": "Luxury confections and bespoke gift boxes"
+    "name": "Trésor",
+    "tagline": "Luxury confections and bespoke gift boxes",
+    "motto": "L'art d'offrir",
+    "categories": "Douceurs · Fleurs · Cadeaux"
   },
   "Metadata": {
-    "title": "Tresor — Luxury Confections & Bespoke Boxes",
+    "title": "Trésor — Luxury Confections & Bespoke Boxes",
     "description": "Handcrafted luxury confections and bespoke gift boxes designed for your special occasions."
   },
   "Nav": {

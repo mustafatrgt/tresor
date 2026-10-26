@@ -1,10 +1,12 @@
 {
   "Brand": {
-    "name": "Tresor",
-    "tagline": "Lüks tatlılar ve özel tasarım kutular"
+    "name": "Trésor",
+    "tagline": "Lüks tatlılar ve özel tasarım kutular",
+    "motto": "L'art d'offrir",
+    "categories": "Douceurs · Fleurs · Cadeaux"
   },
   "Metadata": {
-    "title": "Tresor — Lüks Tatlılar & Özel Tasarım Kutular",
+    "title": "Trésor — Lüks Tatlılar & Özel Tasarım Kutular",
     "description": "Özel günleriniz için el yapımı lüks tatlılar ve size özel tasarlanan hediye kutuları."
   },
   "Nav": {
