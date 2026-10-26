@@ -64,7 +64,9 @@
     "customTitle": "A box as special as they are.",
     "customText": "Choose the occasion, fill it with their favourite things and add a few words from the heart.",
     "faqTitle": "A little more to know",
-    "heroAlt": "Trésor gift boxes for Teachers’ Day, Mother’s Day and Valentine’s Day"
+    "heroAlt": "Trésor gift boxes for Teachers’ Day, Mother’s Day and Valentine’s Day",
+    "deliveryLabel": "Same-day delivery",
+    "sameDayDelivery": "Orders placed before <hour>18:00</hour> are <strong>delivered the same day.</strong>"
   },
   "Occasions": {
     "teachers": "Teachers’ Day",

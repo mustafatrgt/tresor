@@ -64,7 +64,9 @@
     "customTitle": "Onun kadar özel bir kutu.",
     "customText": "Özel günü seçin, içini sevdiği şeylerle doldurun ve kalbinizden geçenleri ekleyin.",
     "faqTitle": "Merak ettikleriniz",
-    "heroAlt": "Öğretmenler, Anneler ve Sevgililer Günü için hazırlanmış Trésor hediye kutuları"
+    "heroAlt": "Öğretmenler, Anneler ve Sevgililer Günü için hazırlanmış Trésor hediye kutuları",
+    "deliveryLabel": "Aynı gün teslimat",
+    "sameDayDelivery": "<hour>18:00</hour>’a kadar vereceğiniz siparişler <strong>aynı gün teslim edilir.</strong>"
   },
   "Occasions": {
     "teachers": "Öğretmenler Günü",
