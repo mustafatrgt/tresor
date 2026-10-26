@@ -66,7 +66,11 @@
     "faqTitle": "A little more to know",
     "heroAlt": "Trésor gift boxes for Teachers’ Day, Mother’s Day and Valentine’s Day",
     "deliveryLabel": "Same-day delivery",
-    "sameDayDelivery": "Orders placed before <hour>18:00</hour> are <strong>delivered the same day.</strong>"
+    "sameDayDelivery": "Orders placed before <hour>18:00</hour> are <strong>delivered the same day.</strong>",
+    "deliveryBefore": "order cutoff",
+    "deliveryOrders": "Orders placed before 18:00",
+    "deliveryPromise": "delivered the same day.",
+    "deliveryCutoff": "18:00"
   },
   "Occasions": {
     "teachers": "Teachers’ Day",

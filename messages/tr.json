@@ -66,7 +66,11 @@
     "faqTitle": "Merak ettikleriniz",
     "heroAlt": "Öğretmenler, Anneler ve Sevgililer Günü için hazırlanmış Trésor hediye kutuları",
     "deliveryLabel": "Aynı gün teslimat",
-    "sameDayDelivery": "<hour>18:00</hour>’a kadar vereceğiniz siparişler <strong>aynı gün teslim edilir.</strong>"
+    "sameDayDelivery": "<hour>18:00</hour>’a kadar vereceğiniz siparişler <strong>aynı gün teslim edilir.</strong>",
+    "deliveryBefore": "’a kadar",
+    "deliveryOrders": "Vereceğiniz siparişler",
+    "deliveryPromise": "aynı gün teslim edilir.",
+    "deliveryCutoff": "18:00"
   },
   "Occasions": {
     "teachers": "Öğretmenler Günü",
