@@ -44,3 +44,13 @@ Dördüncü standart ürün: `/urun/anadolu`.
 - Kutu 28 × 29 × 6 cm; gramaj 1400–1800 g.
 - Adet dağılımı ve porsiyon bilgisi ayrıca doğrulanmadığı için sayısal adet/porsiyon belirtilmez.
 - Görsel henüz sağlanmadı. Metinler `Anadolu` çeviri grubundadır.
+
+## Tiramisu
+
+Beşinci standart ürün: `/urun/tiramisu`.
+
+- Kutu fiyatı **₺2.090** (`209000` kuruş).
+- 8–10 kişilik; kutu 28 × 29 × 6 cm; gramaj 1600–1900 g.
+- Klasik İtalyan, Lotuslu, Fıstıklı, Çilekli, Limonlu, Karamel & Ceviz.
+- Adet dağılımı ve lezzetlerin içerik açıklamaları verilmedi; yalnızca lezzet isimleri gösterilir.
+- Görsel bekleniyor. Metinler `Tiramisu` çeviri grubundadır.

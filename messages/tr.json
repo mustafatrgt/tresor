@@ -115,6 +115,11 @@
       "name": "Anadolu",
       "summary": "Çilekli Fraisier, Limon & Haşhaş, Lotuslu, Kara Orman, Bitter Çikolata, Fıstık Rüyası, Red Velvet ve Klasik",
       "description": "Anadolu kutusunda sekiz farklı lezzet: Çilekli Fraisier, Limon & Haşhaş, Lotuslu, Kara Orman, Bitter Çikolata, Fıstık Rüyası, Red Velvet ve Klasik."
+    },
+    "tiramisu": {
+      "name": "Tiramisu",
+      "summary": "6 lezzet · 8–10 kişilik",
+      "description": "Klasik İtalyan, Lotuslu, Fıstıklı, Çilekli, Limonlu ve Karamel & Ceviz lezzetleriyle Tiramisu. 8–10 kişilik kutu."
     }
   },
   "Shop": {
@@ -510,6 +515,36 @@
     "boxSizeValue": "28 × 29 × 6 cm",
     "weight": "Gramaj",
     "weightValue": "1400–1800 g",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "Tiramisu": {
+    "flavors": {
+      "classicItalian": {
+        "name": "Klasik İtalyan"
+      },
+      "lotus": {
+        "name": "Lotuslu"
+      },
+      "pistachio": {
+        "name": "Fıstıklı"
+      },
+      "strawberry": {
+        "name": "Çilekli"
+      },
+      "lemon": {
+        "name": "Limonlu"
+      },
+      "caramelWalnut": {
+        "name": "Karamel & Ceviz"
+      }
+    },
+    "flavorsTitle": "Lezzetler",
+    "servings": "Porsiyon",
+    "servingsValue": "8–10 kişilik",
+    "boxSize": "Kutu ölçüsü",
+    "boxSizeValue": "28 × 29 × 6 cm",
+    "weight": "Gramaj",
+    "weightValue": "1600–1900 g",
     "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   }
 }

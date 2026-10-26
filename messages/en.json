@@ -115,6 +115,11 @@
       "name": "Anadolu",
       "summary": "Strawberry Fraisier, Lemon & Poppy Seed, Lotus, Black Forest, Dark Chocolate, Pistachio Dream, Red Velvet and Classic",
       "description": "Eight different flavours in the Anadolu box: Strawberry Fraisier, Lemon & Poppy Seed, Lotus, Black Forest, Dark Chocolate, Pistachio Dream, Red Velvet and Classic."
+    },
+    "tiramisu": {
+      "name": "Tiramisu",
+      "summary": "6 flavours · serves 8–10",
+      "description": "Tiramisu in Classic Italian, Lotus, Pistachio, Strawberry, Lemon and Caramel & Walnut flavours. A box serving 8–10."
     }
   },
   "Shop": {
@@ -510,6 +515,36 @@
     "boxSizeValue": "28 × 29 × 6 cm",
     "weight": "Weight",
     "weightValue": "1400–1800 g",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
+  },
+  "Tiramisu": {
+    "flavors": {
+      "classicItalian": {
+        "name": "Classic Italian"
+      },
+      "lotus": {
+        "name": "Lotus"
+      },
+      "pistachio": {
+        "name": "Pistachio"
+      },
+      "strawberry": {
+        "name": "Strawberry"
+      },
+      "lemon": {
+        "name": "Lemon"
+      },
+      "caramelWalnut": {
+        "name": "Caramel & Walnut"
+      }
+    },
+    "flavorsTitle": "Flavours",
+    "servings": "Servings",
+    "servingsValue": "Serves 8–10",
+    "boxSize": "Box dimensions",
+    "boxSizeValue": "28 × 29 × 6 cm",
+    "weight": "Weight",
+    "weightValue": "1600–1900 g",
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
   }
 }
