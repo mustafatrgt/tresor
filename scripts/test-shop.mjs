@@ -52,3 +52,21 @@ test('Base Cheesecake is one assorted box priced at 1945 TRY with eight distinct
  assert.deepEqual(parseCart(JSON.stringify([item])), [item]);
  assert.equal(cartTotal([item]), 389000);
 });
+test('standard products keep their own flavour lists and specifications', () => {
+ const {getProduct, waffleTacoFlavors} = require(join(folder, 'catalog.js'));
+ const waffle = getProduct('waffle-taco');
+ const cheesecake = getProduct('base-cheesecake');
+ assert.equal(waffle.kind, 'standard');
+ assert.equal(waffle.price, 224500);
+ const waffleItem = {key:'waffle', productId:'waffleTaco', quantity:2, message:''};
+ assert.deepEqual(parseCart(JSON.stringify([waffleItem])), [waffleItem]);
+ assert.equal(cartTotal([waffleItem]), 449000);
+ assert.equal(waffle.details.namespace, 'WaffleTaco');
+ assert.equal(cheesecake.details.namespace, 'Cheesecake');
+ assert.equal(waffleTacoFlavors.length, 8);
+ assert.equal(new Set(waffleTacoFlavors).size, 8);
+ const tr = JSON.parse(readFileSync(new URL('../messages/tr.json', import.meta.url)));
+ assert.equal(tr.WaffleTaco.weightValue, '1100–1350 g');
+ assert.equal(tr.Cheesecake.weightValue, '1400–1750 g');
+ assert.match(tr.WaffleTaco.flavors.bounty.description, /altın çilek/);
+});

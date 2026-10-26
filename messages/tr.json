@@ -100,6 +100,11 @@
       "name": "Base Cheesecake",
       "summary": "Her lezzetten 1 dilim · toplam 8 üçgen dilim · 6–8 kişilik",
       "description": "Frambuaz, limon, çikolata, Antep fıstığı, Lotus Biscoff, Oreo, tuzlu karamel ve yaban mersini. Her lezzetten birer üçgen dilim içeren tek kutu Base Cheesecake; toplam 8 dilim, 6–8 kişilik."
+    },
+    "waffleTaco": {
+      "name": "Waffle Taco",
+      "summary": "Her çeşitten 1 adet · toplam 8 Waffle Taco · 6–8 kişilik",
+      "description": "Klasik, Çikolata – Muz, Lotus Dream, Fıstık Rüyası, Bounty, Orman Meyveli, Snickers ve Elma – Tarçın. Her çeşitten birer adet içeren tek kutuda toplam 8 Waffle Taco; 6–8 kişilik."
     }
   },
   "Shop": {
@@ -364,5 +369,51 @@
     "allergenNote": "İçerikler seçilen lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
     "slices": "Kutu içeriği",
     "slicesValue": "Her lezzetten 1 adet, toplam 8 üçgen dilim"
+  },
+  "WaffleTaco": {
+    "flavors": {
+      "classic": {
+        "name": "Klasik",
+        "description": "Krema, taze çilek, muz"
+      },
+      "chocolateBanana": {
+        "name": "Çikolata – Muz",
+        "description": "Çikolatalı krema, muz, parça fındık"
+      },
+      "lotusDream": {
+        "name": "Lotus Dream",
+        "description": "Lotuslu krema, Lotus dolgu, Lotus bisküvi"
+      },
+      "pistachioDream": {
+        "name": "Fıstık Rüyası",
+        "description": "Fıstıklı krema, Antep fıstığı parçaları"
+      },
+      "bounty": {
+        "name": "Bounty",
+        "description": "Beyaz çikolatalı krema, Hindistan cevizi, altın çilek"
+      },
+      "forestFruits": {
+        "name": "Orman Meyveli",
+        "description": "Beyaz çikolatalı orman meyveli krema, çilek, böğürtlen, frambuaz"
+      },
+      "snickers": {
+        "name": "Snickers",
+        "description": "Karamel dolgu, çikolatalı krema, yer fıstığı parçaları"
+      },
+      "appleCinnamon": {
+        "name": "Elma – Tarçın",
+        "description": "Elma, tarçın, ceviz, karamel sos, krema"
+      }
+    },
+    "flavorsTitle": "Lezzetler ve içerikleri",
+    "servings": "Porsiyon",
+    "servingsValue": "6–8 kişilik",
+    "boxSize": "Kutu ölçüsü",
+    "boxSizeValue": "28 × 29 × 6 cm",
+    "weight": "Gramaj",
+    "weightValue": "1100–1350 g",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
+    "pieces": "Kutu içeriği",
+    "piecesValue": "Her çeşitten 1 adet, toplam 8 Waffle Taco"
   }
 }

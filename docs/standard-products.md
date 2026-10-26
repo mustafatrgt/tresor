@@ -11,3 +11,15 @@
 Ürün kimliği, fiyat ve görsel alanları `src/lib/catalog.ts` içinde; ad ve açıklamalar `messages/tr.json` / `messages/en.json` içindedir. Görünen ürün adı kimlikten bağımsızdır; isim değişikliği ürün kimliğini veya eski sepet kayıtlarını değiştirmeyi gerektirmez.
 
 Görsel henüz sağlanmadığı için açıkça belirtilen bir yer tutucu kullanılır. Gerçek görsel `public/images` içine eklenip katalogdaki `image` ve `gallery` alanları güncellenmelidir. Kutudaki lezzetler sabittir; müşteri lezzet seçmez. Ürün Douceurs ve Standart Ürünler altında listelenir. Hediye kutularının pop-up, makaron ve boyut açıklamaları bu üründe gösterilmez.
+
+## Waffle Taco
+
+İkinci standart ürün: `/urun/waffle-taco`.
+
+- Kutu fiyatı **₺2.245** (`224500` kuruş).
+- Her çeşitten birer adet: toplam 8 Waffle Taco; müşteri lezzet seçmez.
+- 6–8 kişilik; kutu 28 × 29 × 6 cm; gramaj 1100–1350 g.
+- Klasik, Çikolata – Muz, Lotus Dream, Fıstık Rüyası, Bounty, Orman Meyveli, Snickers, Elma – Tarçın.
+- Görsel henüz sağlanmadı; ürün görseli yer tutucusu kullanılır.
+
+Her standart ürün katalogdaki `details.namespace`, `details.specs` ve `details.flavors` alanlarıyla kendi içeriklerini gösterir. Cheesecake'in gramajı veya mum notu diğer standart ürünlere otomatik uygulanmaz. Lezzet açıklamaları Waffle Taco için `WaffleTaco`, cheesecake için `Cheesecake` çeviri gruplarındadır.

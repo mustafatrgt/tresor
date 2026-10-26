@@ -100,6 +100,11 @@
       "name": "Base Cheesecake",
       "summary": "One slice of each flavour · 8 triangular slices · serves 6–8",
       "description": "Raspberry, lemon, chocolate, pistachio, Lotus Biscoff, Oreo, salted caramel and blueberry. One triangular slice of each flavour in a single Base Cheesecake box: 8 slices, serving 6–8."
+    },
+    "waffleTaco": {
+      "name": "Waffle Taco",
+      "summary": "One of each flavour · 8 Waffle Tacos · serves 6–8",
+      "description": "Classic, Chocolate – Banana, Lotus Dream, Pistachio Dream, Bounty, Forest Fruits, Snickers and Apple – Cinnamon. One of each flavour in a single box: 8 Waffle Tacos, serving 6–8."
     }
   },
   "Shop": {
@@ -364,5 +369,51 @@
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open.",
     "slices": "Box contents",
     "slicesValue": "One of each flavour, 8 triangular slices in total"
+  },
+  "WaffleTaco": {
+    "flavors": {
+      "classic": {
+        "name": "Classic",
+        "description": "Cream, fresh strawberries and banana"
+      },
+      "chocolateBanana": {
+        "name": "Chocolate – Banana",
+        "description": "Chocolate cream, banana and hazelnut pieces"
+      },
+      "lotusDream": {
+        "name": "Lotus Dream",
+        "description": "Lotus cream, Lotus filling and Lotus biscuits"
+      },
+      "pistachioDream": {
+        "name": "Pistachio Dream",
+        "description": "Pistachio cream and pistachio pieces"
+      },
+      "bounty": {
+        "name": "Bounty",
+        "description": "White chocolate cream, coconut and goldenberry"
+      },
+      "forestFruits": {
+        "name": "Forest Fruits",
+        "description": "White chocolate forest-fruit cream, strawberries, blackberries and raspberries"
+      },
+      "snickers": {
+        "name": "Snickers",
+        "description": "Caramel filling, chocolate cream and peanut pieces"
+      },
+      "appleCinnamon": {
+        "name": "Apple – Cinnamon",
+        "description": "Apple, cinnamon, walnuts, caramel sauce and cream"
+      }
+    },
+    "flavorsTitle": "Flavours and ingredients",
+    "servings": "Serves",
+    "servingsValue": "6–8 people",
+    "boxSize": "Box dimensions",
+    "boxSizeValue": "28 × 29 × 6 cm",
+    "weight": "Weight",
+    "weightValue": "1100–1350 g",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open.",
+    "pieces": "Box contents",
+    "piecesValue": "One of each flavour, 8 Waffle Tacos in total"
   }
 }
