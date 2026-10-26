@@ -26,7 +26,15 @@
     "all": "Tüm koleksiyon",
     "sweets": "Tatlılar",
     "flowers": "Çiçekler",
-    "gifts": "Hediyeler"
+    "gifts": "Hediyeler",
+    "accountMenu": "Hesap menüsü",
+    "membership": "Üyelik",
+    "favorites": "Favorilerim",
+    "tracking": "Sipariş Takibi",
+    "categoriesTitle": "Kategoriler",
+    "membershipNotice": "Üyelik işlemleri test mağazasında henüz etkin değil.",
+    "favoritesNotice": "Favori ürünler özelliği test mağazasında henüz etkin değil.",
+    "trackingNotice": "Bu ortamda gerçek sipariş oluşturulmadığı için sipariş takibi henüz etkin değil."
   },
   "Home": {
     "eyebrow": "Özel günler için, özenle",

@@ -26,7 +26,15 @@
     "all": "All collections",
     "sweets": "Sweets",
     "flowers": "Flowers",
-    "gifts": "Gifts"
+    "gifts": "Gifts",
+    "accountMenu": "Account menu",
+    "membership": "Membership",
+    "favorites": "My favourites",
+    "tracking": "Order tracking",
+    "categoriesTitle": "Categories",
+    "membershipNotice": "Member accounts are not yet enabled in this test store.",
+    "favoritesNotice": "Favourite products are not yet enabled in this test store.",
+    "trackingNotice": "Order tracking is not yet available because this environment does not create real orders."
   },
   "Home": {
     "eyebrow": "For your special moments",
