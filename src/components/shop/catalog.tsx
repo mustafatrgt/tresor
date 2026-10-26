@@ -1,0 +1,15 @@
+'use client';
+import {useLocale, useTranslations} from 'next-intl';
+import {useMemo, useState} from 'react';
+import {occasions, products} from '@/lib/catalog';
+import {ProductCard} from './product-card';
+import {Link} from '@/i18n/navigation';
+import {Icon} from '@/components/ui';
+export function Catalog({initialOccasion = '', category = ''}: {initialOccasion?: string; category?: string}) {
+  const t = useTranslations('Shop'); const p = useTranslations('Products'); const o = useTranslations('Occasions'); const n = useTranslations('Nav'); const locale = useLocale();
+  const [occasion, setOccasion] = useState(initialOccasion); const [query, setQuery] = useState(''); const [sort, setSort] = useState('featured');
+
+  function choose(value: string) {setOccasion(value); const url = new URL(window.location.href); if (value) url.searchParams.set('occasion', value); else url.searchParams.delete('occasion'); window.history.replaceState({}, '', url);}
+  const filtered = useMemo(() => products.filter(product => (!occasion || product.occasion === occasion) && `${p(`${product.id}.name`)} ${p(`${product.id}.summary`)} ${o(product.occasion)}`.toLocaleLowerCase(locale).includes(query.toLocaleLowerCase(locale))).sort((a, b) => sort === 'priceAsc' ? a.price - b.price : sort === 'priceDesc' ? b.price - a.price : 0), [occasion, query, sort, p, o, locale]);
+  return <><div className="catalog-tools"><label className="search-field"><Icon name="search"/><span className="sr-only">{t('search')}</span><input id="search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t('search')}/></label><label className="sort-field"><span>{t('sort')}</span><select value={sort} onChange={e => setSort(e.target.value)}>{['featured', 'priceAsc', 'priceDesc'].map(key => <option key={key} value={key}>{t(key)}</option>)}</select></label></div><div className="filters" aria-label={n('occasions')}><button className={!occasion ? 'active' : ''} onClick={() => choose('')}>{t('all')}</button>{occasions.map(day => <button key={day} className={occasion === day ? 'active' : ''} aria-pressed={occasion === day} onClick={() => choose(day)}>{o(day)}</button>)}</div>{['fleurs', 'douceurs'].includes(category) && <p className="notice">{t('noCategory')}</p>}<p className="result-count" role="status">{t('results', {count: filtered.length})}</p>{filtered.length ? <div className="product-grid">{filtered.map(product => <ProductCard headingLevel="h2" key={product.id} product={product}/>)}</div> : <div className="empty-state"><Icon name="search"/><h2>{t('empty')}</h2><button className="button" onClick={() => {choose(''); setQuery('');}}>{t('reset')}</button><Link className="text-link" href="/kutunu-tasarla">{n('boxes')} →</Link></div>}<p className="preview-note">{t('preview')}</p></>;
+}

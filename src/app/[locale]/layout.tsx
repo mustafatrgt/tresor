@@ -5,6 +5,10 @@ import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
 import '../globals.css';
+import {CartProvider} from '@/components/shop/cart-provider';
+import {Header} from '@/components/layout/header';
+import {Footer} from '@/components/layout/footer';
+import {canIndex, siteUrl} from '@/lib/seo';
 
 // latin-ext, Türkçe karakterler (ğ ı ş ç ö ü İ) için zorunludur
 const cormorant = Cormorant_Garamond({
@@ -32,8 +36,10 @@ export async function generateMetadata({
   const t = await getTranslations({locale, namespace: 'Metadata'});
 
   return {
-    title: t('title'),
-    description: t('description')
+    metadataBase: new URL(siteUrl || 'http://localhost:3000'),
+    title: {default: t('title'), template: '%s | Trésor'},
+    description: t('description'),
+    robots: {index: canIndex, follow: true}
   };
 }
 
@@ -53,10 +59,11 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
+      data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider><CartProvider><Header/>{children}<Footer/></CartProvider></NextIntlClientProvider>
       </body>
     </html>
   );

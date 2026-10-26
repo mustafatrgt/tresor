@@ -1,39 +1,25 @@
+import Image from 'next/image';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-
+import {Link} from '@/i18n/navigation';
+import {occasions, products} from '@/lib/catalog';
+import {JsonLd, pageMetadata, siteUrl} from '@/lib/seo';
+import {ProductCard} from '@/components/shop/product-card';
+import {Divider, Icon} from '@/components/ui';
+export async function generateMetadata({params}: PageProps<'/[locale]'>) {
+  const {locale} = await params; const t = await getTranslations({locale, namespace: 'Metadata'});
+  return {...pageMetadata(locale, '', t('title'), t('description')), title: {absolute: t('title')}};
+}
 export default async function HomePage({params}: PageProps<'/[locale]'>) {
-  const {locale} = await params;
-  setRequestLocale(locale);
-
-  const t = await getTranslations();
-
-  return (
-    <main className="flex flex-1 flex-col items-center justify-center px-6 py-24 text-center">
-      {/* Logo kilidi — kanvastaki stil sayfasıyla aynı kurgu */}
-      <h1 className="font-display text-gold-bright text-5xl font-normal tracking-display sm:text-7xl">
-        {t('Brand.name')}
-      </h1>
-
-      <p className="font-display text-gold mt-4 text-lg tracking-[0.32em] sm:text-xl">
-        {t('Brand.motto')}
-      </p>
-
-      {/* Altın hairline ayraç — ortada ✦ */}
-      <div
-        className="mt-8 flex w-full max-w-sm items-center gap-4"
-        aria-hidden="true"
-      >
-        <span className="bg-gold-deep h-px flex-1" />
-        <span className="text-gold text-xs">✦</span>
-        <span className="bg-gold-deep h-px flex-1" />
-      </div>
-
-      <p className="text-gold mt-8 text-xs tracking-[0.3em] sm:text-sm">
-        {t('Brand.categories')}
-      </p>
-
-      <p className="text-ink-inverse/40 mt-16 text-xs tracking-[0.3em] uppercase">
-        {t('Home.comingSoon')}
-      </p>
-    </main>
-  );
+  const {locale} = await params; setRequestLocale(locale);
+  const t = await getTranslations('Home'); const o = await getTranslations('Occasions'); const n = await getTranslations('Nav'); const h = await getTranslations('Help');
+  return <main id="main"><section className="home-hero"><Image className="hero-image" src="/images/trio.webp" alt={t('heroAlt')} fill sizes="100vw" preload/><div className="hero-veil"/><div className="hero-copy container"><span className="eyebrow">{t('eyebrow')}</span><h1>{t('title')}</h1><Divider/><p>{t('description')}</p><div className="hero-buttons"><Link href="/kutunu-tasarla" className="button button-light">{t('design')}<Icon name="arrow"/></Link><Link href="/koleksiyonlar" className="text-link">{t('explore')}</Link></div></div><a className="hero-scroll" href="#koleksiyon">{t('scroll')} <span>↓</span></a><span className="hero-edition" aria-hidden="true">TRÉSOR · L’ART D’OFFRIR</span></section>
+  <section id="koleksiyon" className="category-section"><div className="container category-grid">{(['douceurs', 'fleurs', 'cadeaux'] as const).map((category, i) => <Link href={`/koleksiyonlar?category=${category}`} className="category-card" key={category}><div className="category-image"><Image src={`/images/${['store.webp', 'scene-mothers.webp', 'box-valentines.webp'][i]}`} alt={n(['sweets', 'flowers', 'gifts'][i])} fill sizes="(max-width: 700px) 85vw, 30vw"/></div><div className="category-caption"><h2>{category}</h2><span>{n(['sweets', 'flowers', 'gifts'][i])}<Icon name="arrow"/></span></div></Link>)}</div></section>
+  <section id="ozel-gunler" className="section container"><div className="section-heading"><div><span className="eyebrow">{n('occasions')}</span><h2>{t('occasions')}</h2></div><p>{t('occasionNote')}</p></div><div className="occasion-grid">{occasions.map((day, i) => <Link key={day} href={`/koleksiyonlar?occasion=${day}`} className={`occasion-card occasion-${day}`}><span className="occasion-date">{o(`${day}Date`)}</span><span className="occasion-symbol" aria-hidden="true">{['✧', '❀', '♡', '✦', '∞'][i]}</span><h3>{o(day)}</h3><span className="occasion-bottom"><span/>↗</span></Link>)}</div></section>
+  <section className="section container featured-section"><div className="section-heading"><div><span className="eyebrow">{t('featuredLabel')}</span><h2>{t('featured')}</h2></div><Link href="/koleksiyonlar" className="text-link">{n('all')}<Icon name="arrow"/></Link></div><div className="product-grid">{products.map(product => <ProductCard product={product} key={product.id}/>)}</div></section>
+  <section className="story-section"><div className="container story-grid"><div className="story-image"><Image src="/images/box-teacher-open.webp" alt={t('storyTitle')} width={850} height={740} sizes="(max-width: 800px) 90vw, 48vw"/></div><div className="story-copy"><span className="eyebrow">{t('storyLabel')}</span><h2>{t('storyTitle')}</h2><Divider/><p>{t('storyText')}</p><Link href="/hikayemiz" className="button button-outline">{t('storyLink')}<Icon name="arrow"/></Link></div></div></section>
+  <section className="values container">{(['craft', 'personal', 'keep'] as const).map((key, i) => <div key={key}><Icon name={(['flower', 'spark', 'gift'] as const)[i]}/><div><h2>{t(key)}</h2><p>{t(`${key}Text`)}</p></div></div>)}</section>
+  <section className="custom-section"><div className="container custom-grid"><div><span className="eyebrow">{t('customLabel')}</span><h2>{t('customTitle')}</h2><p>{t('customText')}</p><Link href="/kutunu-tasarla" className="button">{t('design')}<Icon name="arrow"/></Link></div><div className="custom-image"><Image src="/images/box-mothers.webp" alt={o('mothers')} fill sizes="(max-width: 700px) 90vw, 40vw"/></div></div></section>
+  <section className="section container faq-section"><div><span className="eyebrow">Trésor</span><h2>{t('faqTitle')}</h2></div><div>{[1, 2, 3].map(i => <details key={i}><summary>{h(`q${i}`)}</summary><p>{h(`a${i}`)}</p></details>)}<Link className="text-link" href="/yardim">{n('help')}<Icon name="arrow"/></Link></div></section>
+  {siteUrl && <JsonLd data={{'@context': 'https://schema.org', '@type': 'Organization', name: 'Trésor', url: siteUrl, logo: `${siteUrl}/images/logo.webp`, description: (await getTranslations('Metadata'))('description')}}/>}
+  </main>;
 }

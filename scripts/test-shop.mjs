@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import {test, after} from 'node:test';
+import {mkdtempSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createRequire} from 'node:module';
+import ts from 'typescript';
+const folder = mkdtempSync(join(tmpdir(), 'tresor-tests-'));
+for (const name of ['catalog', 'cart', 'checkout']) {
+ const code = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), 'utf8');
+ writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
+}
+const require = createRequire(import.meta.url);
+const {configPrice, validConfig} = require(join(folder, 'catalog.js'));
+const {parseCart, cartTotal} = require(join(folder, 'cart.js'));
+const {validPhone, localDate, testReceipt} = require(join(folder, 'checkout.js'));
+const config = {occasion: 'teachers', color: 'green', size: 'medium', contents: ['macarons', 'flowers'], message: 'Teşekkürler'};
+after(() => rmSync(folder, {recursive: true}));
+test('custom pricing uses integer cents and includes every selected content', () => {assert.equal(configPrice(config), 160000); assert.equal(cartTotal([{productId:'custom', config, quantity: 2}]), 320000);});
+test('invalid quantities and stale products never enter the restored bag', () => {
+ const valid = {key:'one', productId:'teacher', quantity:2, message:''};
+ const data = [valid, {...valid, quantity:-1}, {...valid, quantity:1.5}, {...valid, quantity:21}, {...valid, productId:'missing'}, {...valid, config}, {...valid, message:'x'.repeat(121)}];
+ assert.deepEqual(parseCart(JSON.stringify(data)), [valid]);
+ assert.deepEqual(parseCart('{broken'), []);
+ assert.deepEqual(parseCart('{"not":"array"}'), []);
+});
+test('custom box capacity, duplicates and unknown selections are rejected', () => {
+ assert.equal(validConfig(config), true);
+ for (const invalid of [{...config, contents:[]}, {...config, contents:['macarons','macarons']}, {...config, contents:['missing']}, {...config, size:'small', contents:['macarons','flowers','rose']}, {...config, size:'missing'}, {...config, occasion:'missing'}]) assert.equal(validConfig(invalid), false);
+});
+test('saved custom bags are recalculated rather than trusting a stored price', () => {
+ const item = {key:'custom', productId:'custom', quantity:1, message:'', config, price:1};
+ const restored = parseCart(JSON.stringify([item])); assert.equal(cartTotal(restored), 160000);
+});
+test('checkout phone validation and test receipt cannot create payment claims', () => {
+ assert.equal(validPhone('+90 555 000 00 00'), true); assert.equal(validPhone('abcdefghij'), false); assert.equal(validPhone('555'), false);
+ assert.match(localDate(), /^\d{4}-\d{2}-\d{2}$/);
+ const receipt = testReceipt(160000, 1); assert.match(receipt.reference, /^TEST-/); assert.equal(receipt.total, 160000); assert.deepEqual(Object.keys(receipt).sort(), ['quantity','reference','total']);
+});
+test('TR and EN have identical translation trees', () => {
+ const keys = (data, prefix = '') => Object.entries(data).flatMap(([k,v]) => typeof v === 'object' ? keys(v, `${prefix}${k}.`) : `${prefix}${k}`).sort();
+ assert.deepEqual(keys(JSON.parse(readFileSync(new URL('../messages/tr.json', import.meta.url)))), keys(JSON.parse(readFileSync(new URL('../messages/en.json', import.meta.url)))));
+});
