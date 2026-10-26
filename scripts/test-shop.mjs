@@ -70,3 +70,18 @@ test('standard products keep their own flavour lists and specifications', () => 
  assert.equal(tr.Cheesecake.weightValue, '1400–1750 g');
  assert.match(tr.WaffleTaco.flavors.bounty.description, /altın çilek/);
 });
+test('San Sebastian Magnum preserves its eight flavours, box price and own specifications', () => {
+ const {getProduct, sanSebastianFlavors} = require(join(folder, 'catalog.js'));
+ const product = getProduct('san-sebastian-magnum');
+ assert.equal(product.price, 289000);
+ assert.equal(product.details.namespace, 'SanSebastianMagnum');
+ assert.equal(sanSebastianFlavors.length, 8);
+ assert.equal(new Set(sanSebastianFlavors).size, 8);
+ assert.equal(product.details.specs.includes('servings'), false);
+ const item = {key:'san-sebastian', productId:'sanSebastianMagnum', quantity:2, message:''};
+ assert.deepEqual(parseCart(JSON.stringify([item])), [item]);
+ assert.equal(cartTotal([item]), 578000);
+ const tr = JSON.parse(readFileSync(new URL('../messages/tr.json', import.meta.url)));
+ assert.equal(tr.SanSebastianMagnum.weightValue, '1800–2100 g');
+ assert.equal(tr.SanSebastianMagnum.flavors.lotus.description, 'Karamelli çikolata');
+});

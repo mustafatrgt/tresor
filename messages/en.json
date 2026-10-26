@@ -105,6 +105,11 @@
       "name": "Waffle Taco",
       "summary": "One of each flavour · 8 Waffle Tacos · serves 6–8",
       "description": "Classic, Chocolate – Banana, Lotus Dream, Pistachio Dream, Bounty, Forest Fruits, Snickers and Apple – Cinnamon. One of each flavour in a single box: 8 Waffle Tacos, serving 6–8."
+    },
+    "sanSebastianMagnum": {
+      "name": "San Sebastian Magnum",
+      "summary": "One of each flavour · 8 San Sebastian Magnums",
+      "description": "Classic Milk Chocolate, Dark Chocolate & Orange, Pistachio, Lotus, Raspberry, Snow White, Lemon and Ruby. One of each flavour in a single box: 8 San Sebastian Magnums."
     }
   },
   "Shop": {
@@ -415,5 +420,49 @@
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open.",
     "pieces": "Box contents",
     "piecesValue": "One of each flavour, 8 Waffle Tacos in total"
+  },
+  "SanSebastianMagnum": {
+    "flavors": {
+      "classicMilk": {
+        "name": "Classic Milk Chocolate",
+        "description": "Milk chocolate and finely chopped hazelnuts"
+      },
+      "darkOrange": {
+        "name": "Dark Chocolate & Orange",
+        "description": "Orange filling and dark chocolate"
+      },
+      "pistachio": {
+        "name": "Pistachio",
+        "description": "Pistachio paste, white chocolate and pistachios"
+      },
+      "lotus": {
+        "name": "Lotus",
+        "description": "Caramel chocolate"
+      },
+      "raspberry": {
+        "name": "Raspberry",
+        "description": "Raspberry filling and raspberry chocolate"
+      },
+      "snowWhite": {
+        "name": "Snow White",
+        "description": "White chocolate and coconut"
+      },
+      "lemon": {
+        "name": "Lemon",
+        "description": "Lemon filling, white chocolate and lemon zest"
+      },
+      "ruby": {
+        "name": "Ruby",
+        "description": "Strawberry filling, white chocolate and strawberry pieces"
+      }
+    },
+    "flavorsTitle": "Flavours and ingredients",
+    "pieces": "Box contents",
+    "piecesValue": "One of each flavour, 8 San Sebastian Magnums in total",
+    "boxSize": "Box dimensions",
+    "boxSizeValue": "28 × 29 × 6 cm",
+    "weight": "Weight",
+    "weightValue": "1800–2100 g",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
   }
 }

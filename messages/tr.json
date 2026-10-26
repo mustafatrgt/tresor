@@ -105,6 +105,11 @@
       "name": "Waffle Taco",
       "summary": "Her çeşitten 1 adet · toplam 8 Waffle Taco · 6–8 kişilik",
       "description": "Klasik, Çikolata – Muz, Lotus Dream, Fıstık Rüyası, Bounty, Orman Meyveli, Snickers ve Elma – Tarçın. Her çeşitten birer adet içeren tek kutuda toplam 8 Waffle Taco; 6–8 kişilik."
+    },
+    "sanSebastianMagnum": {
+      "name": "San Sebastian Magnum",
+      "summary": "Her çeşitten 1 adet · toplam 8 San Sebastian Magnum",
+      "description": "Klasik Sütlü, Bitter & Portakal, Antep Fıstığı, Lotus, Frambuaz, Kar Beyazı, Limon ve Ruby. Her çeşitten birer adet içeren tek kutuda toplam 8 San Sebastian Magnum."
     }
   },
   "Shop": {
@@ -415,5 +420,49 @@
     "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
     "pieces": "Kutu içeriği",
     "piecesValue": "Her çeşitten 1 adet, toplam 8 Waffle Taco"
+  },
+  "SanSebastianMagnum": {
+    "flavors": {
+      "classicMilk": {
+        "name": "Klasik Sütlü",
+        "description": "Sütlü çikolata ve pirinç fındık"
+      },
+      "darkOrange": {
+        "name": "Bitter & Portakal",
+        "description": "Portakal dolgu, bitter çikolata"
+      },
+      "pistachio": {
+        "name": "Antep Fıstığı",
+        "description": "Antep fıstık ezmesi, beyaz çikolata, Antep fıstığı"
+      },
+      "lotus": {
+        "name": "Lotus",
+        "description": "Karamelli çikolata"
+      },
+      "raspberry": {
+        "name": "Frambuaz",
+        "description": "Frambuaz dolgu, frambuazlı çikolata"
+      },
+      "snowWhite": {
+        "name": "Kar Beyazı",
+        "description": "Beyaz çikolata, Hindistan cevizi"
+      },
+      "lemon": {
+        "name": "Limon",
+        "description": "Limon dolgu, beyaz çikolata, limon kabuğu"
+      },
+      "ruby": {
+        "name": "Ruby",
+        "description": "Çilek dolgu, beyaz çikolata, çilek parçaları"
+      }
+    },
+    "flavorsTitle": "Lezzetler ve içerikleri",
+    "pieces": "Kutu içeriği",
+    "piecesValue": "Her çeşitten 1 adet, toplam 8 San Sebastian Magnum",
+    "boxSize": "Kutu ölçüsü",
+    "boxSizeValue": "28 × 29 × 6 cm",
+    "weight": "Gramaj",
+    "weightValue": "1800–2100 g",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   }
 }

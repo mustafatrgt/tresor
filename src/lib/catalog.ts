@@ -2,6 +2,7 @@ export const occasions = ['teachers', 'mothers', 'valentines', 'birthday', 'anni
 export type Occasion = (typeof occasions)[number];
 export const cheesecakeFlavors = ['raspberry', 'lemon', 'chocolate', 'pistachio', 'lotus', 'oreo', 'saltedCaramel', 'blueberry'] as const;
 export const waffleTacoFlavors = ['classic', 'chocolateBanana', 'lotusDream', 'pistachioDream', 'bounty', 'forestFruits', 'snickers', 'appleCinnamon'] as const;
+export const sanSebastianFlavors = ['classicMilk', 'darkOrange', 'pistachio', 'lotus', 'raspberry', 'snowWhite', 'lemon', 'ruby'] as const;
 export type Product = {
   id: string; slug: string; kind: 'gift' | 'standard'; price: number | null;
   occasion: Occasion | null; image: string | null; gallery: readonly string[];
@@ -13,7 +14,8 @@ export const products: readonly Product[] = [
   {id: 'mother', kind: 'gift', slug: 'iyi-ki-varsin-canim-annem', price: 165000, occasion: 'mothers', image: 'box-mothers.webp', gallery: ['box-mothers.webp', 'scene-mothers.webp'], size: 'medium'},
   {id: 'valentine', kind: 'gift', slug: 'seni-cok-seviyorum', price: 185000, occasion: 'valentines', image: 'box-valentines.webp', gallery: ['box-valentines.webp', 'scene-valentines.webp'], size: 'large'},
   {id: 'baseCheesecake', kind: 'standard', slug: 'base-cheesecake', price: 194500, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'Cheesecake', specs: ['slices', 'servings', 'boxSize', 'weight'], flavors: cheesecakeFlavors, candleNote: true}},
-  {id: 'waffleTaco', kind: 'standard', slug: 'waffle-taco', price: 224500, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'WaffleTaco', specs: ['pieces', 'servings', 'boxSize', 'weight'], flavors: waffleTacoFlavors}}
+  {id: 'waffleTaco', kind: 'standard', slug: 'waffle-taco', price: 224500, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'WaffleTaco', specs: ['pieces', 'servings', 'boxSize', 'weight'], flavors: waffleTacoFlavors}},
+  {id: 'sanSebastianMagnum', kind: 'standard', slug: 'san-sebastian-magnum', price: 289000, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'SanSebastianMagnum', specs: ['pieces', 'boxSize', 'weight'], flavors: sanSebastianFlavors}}
 ];
 export function purchasable(product: Product) { return product.price !== null; }
 export function getProduct(slug: string) { return products.find(p => p.slug === slug); }

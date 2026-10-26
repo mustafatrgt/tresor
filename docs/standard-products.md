@@ -23,3 +23,14 @@ Görsel henüz sağlanmadığı için açıkça belirtilen bir yer tutucu kullan
 - Görsel henüz sağlanmadı; ürün görseli yer tutucusu kullanılır.
 
 Her standart ürün katalogdaki `details.namespace`, `details.specs` ve `details.flavors` alanlarıyla kendi içeriklerini gösterir. Cheesecake'in gramajı veya mum notu diğer standart ürünlere otomatik uygulanmaz. Lezzet açıklamaları Waffle Taco için `WaffleTaco`, cheesecake için `Cheesecake` çeviri gruplarındadır.
+
+## San Sebastian Magnum
+
+Üçüncü standart ürün: `/urun/san-sebastian-magnum`.
+
+- Kutu fiyatı **₺2.890** (`289000` kuruş).
+- Her çeşitten birer adet: toplam 8 adet.
+- Kutu 28 × 29 × 6 cm; gramaj 1800–2100 g.
+- Klasik Sütlü, Bitter & Portakal, Antep Fıstığı, Lotus, Frambuaz, Kar Beyazı, Limon, Ruby.
+- Kişi/porsiyon bilgisi verilmediği için bu üründe gösterilmez. Görsel henüz sağlanmadı.
+- Ürüne özgü metinler `SanSebastianMagnum` çeviri grubundadır.
