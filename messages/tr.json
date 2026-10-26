@@ -34,7 +34,10 @@
     "categoriesTitle": "Kategoriler",
     "membershipNotice": "Üyelik işlemleri test mağazasında henüz etkin değil.",
     "favoritesNotice": "Favori ürünler özelliği test mağazasında henüz etkin değil.",
-    "trackingNotice": "Bu ortamda gerçek sipariş oluşturulmadığı için sipariş takibi henüz etkin değil."
+    "trackingNotice": "Bu ortamda gerçek sipariş oluşturulmadığı için sipariş takibi henüz etkin değil.",
+    "tickerMessage": "Unutulmayacak bir an isteyenler Trésor gönderiyor.",
+    "tickerPause": "Kayan yazıyı duraklat",
+    "tickerPlay": "Kayan yazıyı devam ettir"
   },
   "Home": {
     "eyebrow": "Özel günler için, özenle",

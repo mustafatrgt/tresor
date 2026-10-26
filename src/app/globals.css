@@ -44,7 +44,7 @@ body {
   letter-spacing: 0.18em;
 }
 
-:root { --sticky-header-offset: 64px; --hairline: color-mix(in srgb, var(--color-gold) 35%, transparent); }
+:root { --sticky-header-offset: 98px; --hairline: color-mix(in srgb, var(--color-gold) 35%, transparent); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--sticky-header-offset) + 20px); }
 body { margin: 0; background: var(--color-cream); color: var(--color-ink); }
@@ -377,7 +377,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .builder-bottom small { width: 100%; }
 }
 @media (min-width: 900px) {
- :root { --sticky-header-offset: 72px; }
+ :root { --sticky-header-offset: 106px; }
  .container { width: min(100% - 100px, 1312px); }
  .section { padding-block: 90px; }
  .page-section { padding-block: 55px 90px; }
@@ -457,3 +457,19 @@ legend { font-size: 13px; margin-bottom: 18px; }
 @media (max-width: 359px) { .subnav { gap: 16px; font-size: 8px; } .hero-copy h1 { letter-spacing: .04em; } .announcement { font-size: 8px; } }
 
 @media (max-width: 899px) { .builder { padding-bottom: 130px; } .builder-bottom { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding-bottom: max(18px, env(safe-area-inset-bottom)); } }
+
+.promo-ticker { position: relative; overflow: hidden; min-height: 33px; background: var(--color-bordo); color: var(--color-cream); border-bottom: 1px solid var(--hairline); }
+.promo-track { display: flex; width: max-content; animation: promo-travel 50s linear infinite; }
+.promo-group { display: flex; flex-shrink: 0; min-width: 100vw; justify-content: space-around; }
+.promo-group > span { display: inline-flex; align-items: center; min-height: 32px; padding-inline: 24px; white-space: nowrap; font-size: 11px; letter-spacing: .08em; }
+.promo-star { padding-left: 48px; color: var(--color-gold-bright); font-size: 10px; }
+.promo-toggle { position: absolute; right: 0; top: 0; width: 34px; height: 32px; display: flex; align-items: center; justify-content: center; border: 0; background: var(--color-bordo); color: var(--color-cream); }
+.promo-toggle:focus-visible { outline-offset: -4px; }
+.promo-ticker[data-paused='true'] .promo-track { animation-play-state: paused; }
+@keyframes promo-travel { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .promo-track { animation: none; width: 100%; }
+  .promo-group { min-width: 0; width: 100%; }
+  .promo-group + .promo-group, .promo-group > span ~ span, .promo-star, .promo-toggle { display: none; }
+  .promo-group > span { white-space: normal; text-align: center; padding: 8px 16px; font-size: 10px; }
+}

@@ -34,7 +34,10 @@
     "categoriesTitle": "Categories",
     "membershipNotice": "Member accounts are not yet enabled in this test store.",
     "favoritesNotice": "Favourite products are not yet enabled in this test store.",
-    "trackingNotice": "Order tracking is not yet available because this environment does not create real orders."
+    "trackingNotice": "Order tracking is not yet available because this environment does not create real orders.",
+    "tickerMessage": "Those who want an unforgettable moment send Trésor.",
+    "tickerPause": "Pause scrolling message",
+    "tickerPlay": "Resume scrolling message"
   },
   "Home": {
     "eyebrow": "For your special moments",
