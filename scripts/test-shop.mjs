@@ -41,3 +41,14 @@ test('TR and EN have identical translation trees', () => {
  const keys = (data, prefix = '') => Object.entries(data).flatMap(([k,v]) => typeof v === 'object' ? keys(v, `${prefix}${k}.`) : `${prefix}${k}`).sort();
  assert.deepEqual(keys(JSON.parse(readFileSync(new URL('../messages/tr.json', import.meta.url)))), keys(JSON.parse(readFileSync(new URL('../messages/en.json', import.meta.url)))));
 });
+test('Base Cheesecake is one assorted box priced at 1945 TRY with eight distinct flavours', () => {
+ const {getProduct, cheesecakeFlavors} = require(join(folder, 'catalog.js'));
+ const cheesecake = getProduct('base-cheesecake');
+ assert.equal(cheesecake.kind, 'standard');
+ assert.equal(cheesecake.price, 194500);
+ assert.equal(cheesecakeFlavors.length, 8);
+ assert.equal(new Set(cheesecakeFlavors).size, 8);
+ const item = {key:'cheesecake', productId:'baseCheesecake', quantity:2, message:''};
+ assert.deepEqual(parseCart(JSON.stringify([item])), [item]);
+ assert.equal(cartTotal([item]), 389000);
+});

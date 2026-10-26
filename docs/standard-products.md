@@ -1,0 +1,13 @@
+# Standart ürünler
+
+İlk ürün: **Base Cheesecake** (`/urun/base-cheesecake`).
+
+- Tek kutu, her lezzetten birer üçgen dilim: toplam 8 dilim.
+- Kutu fiyatı: **₺1.945** (`194500` kuruş).
+- 6–8 kişilik; kutu 28 × 29 × 6 cm; gramaj 1400–1750 g.
+- Frambuaz, limon, çikolata, Antep fıstığı, Lotus Biscoff, Oreo, tuzlu karamel ve yaban mersini.
+- Mum dahil değildir. Ürün sayfasında kullanıcı tarafından verilen mum notu yer alır; ödeme ekranındaki mum çeşitleri ve fiyatları henüz tanımlanmamıştır.
+
+Ürün kimliği, fiyat ve görsel alanları `src/lib/catalog.ts` içinde; ad ve açıklamalar `messages/tr.json` / `messages/en.json` içindedir. Görünen ürün adı kimlikten bağımsızdır; isim değişikliği ürün kimliğini veya eski sepet kayıtlarını değiştirmeyi gerektirmez.
+
+Görsel henüz sağlanmadığı için açıkça belirtilen bir yer tutucu kullanılır. Gerçek görsel `public/images` içine eklenip katalogdaki `image` ve `gallery` alanları güncellenmelidir. Kutudaki lezzetler sabittir; müşteri lezzet seçmez. Ürün Douceurs ve Standart Ürünler altında listelenir. Hediye kutularının pop-up, makaron ve boyut açıklamaları bu üründe gösterilmez.

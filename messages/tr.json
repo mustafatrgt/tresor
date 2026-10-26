@@ -95,6 +95,11 @@
       "name": "Seni Çok Seviyorum",
       "summary": "8 makaron · gül · pop-up sahne · büyük boy",
       "description": "Bazen üç kelime, koca bir dünya. Derin kırmızı bir kutu, sekiz makaron, bir gül ve sevginizi anlatan özel bir kâğıt sahne. Son dokunuş, sizin mesajınız."
+    },
+    "baseCheesecake": {
+      "name": "Base Cheesecake",
+      "summary": "Her lezzetten 1 dilim · toplam 8 üçgen dilim · 6–8 kişilik",
+      "description": "Frambuaz, limon, çikolata, Antep fıstığı, Lotus Biscoff, Oreo, tuzlu karamel ve yaban mersini. Her lezzetten birer üçgen dilim içeren tek kutu Base Cheesecake; toplam 8 dilim, 6–8 kişilik."
     }
   },
   "Shop": {
@@ -112,7 +117,7 @@
     "reset": "Filtreleri temizle",
     "view": "Kutuyu keşfet",
     "from": "Başlangıç",
-    "preview": "Test koleksiyonu · Fiyatlar tasarım kanvasından alınmıştır. Gerçek sipariş veya ödeme oluşturulmaz.",
+    "preview": "Test koleksiyonu · Gerçek sipariş veya ödeme oluşturulmaz.",
     "noCategory": "Bu kategori için ayrı ürünler henüz eklenmedi. Birlikte sunulan hediye kutularını keşfedebilir veya kendi kutunuzu tasarlayabilirsiniz.",
     "related": "Biraz daha ilham",
     "details": "Kutu hakkında",
@@ -137,7 +142,11 @@
     "large": "Büyük",
     "small": "Küçük",
     "previousCategories": "Önceki kategoriler",
-    "nextCategories": "Sonraki kategoriler"
+    "nextCategories": "Sonraki kategoriler",
+    "standardProducts": "Standart Ürünler",
+    "pricePending": "Fiyat yakında",
+    "photoPending": "Ürün görseli henüz eklenmedi",
+    "notForSale": "Satış fiyatı henüz belirlenmedi."
   },
   "Builder": {
     "title": "Kendi hazineni tasarla",
@@ -307,5 +316,53 @@
     "professions": "Mesleklere Özel",
     "contact": "İletişim",
     "empty": "Bu kategoriye henüz ürün eklenmedi."
+  },
+  "Cheesecake": {
+    "flavors": {
+      "raspberry": {
+        "name": "Frambuaz",
+        "description": "Frambuaz dolgu, krema ve frambuaz"
+      },
+      "lemon": {
+        "name": "Limon",
+        "description": "Limon dolgu, krema, limon parçaları"
+      },
+      "chocolate": {
+        "name": "Çikolata",
+        "description": "Krema, çikolata ve parça çikolata"
+      },
+      "pistachio": {
+        "name": "Antep Fıstığı",
+        "description": "Antep fıstıklı krema, antep fıstığı"
+      },
+      "lotus": {
+        "name": "Lotus Biscoff",
+        "description": "Lotus dolgu, lotuslu krema, Lotus bisküvi"
+      },
+      "oreo": {
+        "name": "Oreo",
+        "description": "Oreo parçacıklı krema, çikolata ve Oreo bisküvi"
+      },
+      "saltedCaramel": {
+        "name": "Tuzlu Karamel",
+        "description": "Karamel dolgu, krema ve badem parçaları"
+      },
+      "blueberry": {
+        "name": "Yaban Mersini",
+        "description": "Yaban mersinli krema, yaban mersini"
+      }
+    },
+    "flavorsTitle": "Lezzetler ve içerikleri",
+    "specs": "Ürün özellikleri",
+    "servings": "Porsiyon",
+    "servingsValue": "6–8 kişilik",
+    "boxSize": "Kutu ölçüsü",
+    "boxSizeValue": "28 × 29 × 6 cm",
+    "weight": "Gramaj",
+    "weightValue": "1400–1750 g",
+    "candleNote": "Mum dahil değildir. Ödeme sayfasında mum seçeneklerini bulabilirsiniz.",
+    "allergenNote": "İçerikler seçilen lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
+    "slices": "Kutu içeriği",
+    "slicesValue": "Her lezzetten 1 adet, toplam 8 üçgen dilim"
   }
 }

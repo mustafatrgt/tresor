@@ -8,7 +8,7 @@ import {money, products} from '@/lib/catalog';
 import type {CartItem} from '@/types/shop';
 import {Icon} from '@/components/ui';
 export function ItemName({item}: {item: CartItem}) {const p = useTranslations('Products'); const b = useTranslations('Builder'); return item.config ? b('custom') : p(`${item.productId}.name`);}
-export function ItemDescription({item}: {item: CartItem}) {const b = useTranslations('Builder'); const o = useTranslations('Occasions'); const s = useTranslations('Shop'); return item.config ? <>{o(item.config.occasion)} · {s(item.config.size)} · {b(item.config.color)}<br/>{item.config.contents.map(id => b(id)).join(' · ')}</> : null;}
+export function ItemDescription({item}: {item: CartItem}) {const b = useTranslations('Builder'); const o = useTranslations('Occasions'); const s = useTranslations('Shop'); const p = useTranslations('Products'); return item.config ? <>{o(item.config.occasion)} · {s(item.config.size)} · {b(item.config.color)}<br/>{item.config.contents.map(id => b(id)).join(' · ')}</> : products.some(product => product.id === item.productId) ? p(`${item.productId}.summary`) : null;}
 export function EmptyBag() {const t = useTranslations('Cart'); return <div className="empty-state"><Icon name="bag"/><h2>{t('emptyTitle')}</h2><p>{t('emptyText')}</p><Link href="/koleksiyonlar" className="button">{t('continue')}<Icon name="arrow"/></Link></div>;}
 export function OrderSummary({checkout = false}: {checkout?: boolean}) {
  const {items} = useCart(); const locale = useLocale(); const t = useTranslations('Cart');

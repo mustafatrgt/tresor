@@ -95,6 +95,11 @@
       "name": "I Love You So Much",
       "summary": "8 macarons · rose · pop-up scene · large box",
       "description": "Sometimes three words hold an entire world. A deep red gift box, eight macarons, a rose and a romantic paper scene, finished with your own message."
+    },
+    "baseCheesecake": {
+      "name": "Base Cheesecake",
+      "summary": "One slice of each flavour · 8 triangular slices · serves 6–8",
+      "description": "Raspberry, lemon, chocolate, pistachio, Lotus Biscoff, Oreo, salted caramel and blueberry. One triangular slice of each flavour in a single Base Cheesecake box: 8 slices, serving 6–8."
     }
   },
   "Shop": {
@@ -112,7 +117,7 @@
     "reset": "Clear filters",
     "view": "Discover the box",
     "from": "From",
-    "preview": "Test collection · Prices come from the design canvas. No real order or payment is created.",
+    "preview": "Test collection · No real order or payment is created.",
     "noCategory": "Individual products for this category have not been added yet. Explore our combined gift boxes or design your own.",
     "related": "A little more inspiration",
     "details": "About the box",
@@ -137,7 +142,11 @@
     "large": "Large",
     "small": "Small",
     "previousCategories": "Previous categories",
-    "nextCategories": "Next categories"
+    "nextCategories": "Next categories",
+    "standardProducts": "Signature products",
+    "pricePending": "Price coming soon",
+    "photoPending": "Product image not yet available",
+    "notForSale": "The selling price has not been set yet."
   },
   "Builder": {
     "title": "Create your own treasure",
@@ -307,5 +316,53 @@
     "professions": "Gifts by Profession",
     "contact": "Contact",
     "empty": "No products have been added to this category yet."
+  },
+  "Cheesecake": {
+    "flavors": {
+      "raspberry": {
+        "name": "Raspberry",
+        "description": "Raspberry filling, cream and raspberries"
+      },
+      "lemon": {
+        "name": "Lemon",
+        "description": "Lemon filling, cream and lemon pieces"
+      },
+      "chocolate": {
+        "name": "Chocolate",
+        "description": "Cream, chocolate and chocolate chunks"
+      },
+      "pistachio": {
+        "name": "Pistachio",
+        "description": "Pistachio cream and pistachios"
+      },
+      "lotus": {
+        "name": "Lotus Biscoff",
+        "description": "Lotus filling, Lotus cream and Lotus biscuits"
+      },
+      "oreo": {
+        "name": "Oreo",
+        "description": "Oreo-piece cream, chocolate and Oreo biscuits"
+      },
+      "saltedCaramel": {
+        "name": "Salted Caramel",
+        "description": "Caramel filling, cream and almond pieces"
+      },
+      "blueberry": {
+        "name": "Blueberry",
+        "description": "Blueberry cream and blueberries"
+      }
+    },
+    "flavorsTitle": "Flavours and ingredients",
+    "specs": "Product details",
+    "servings": "Serves",
+    "servingsValue": "6–8 people",
+    "boxSize": "Box dimensions",
+    "boxSizeValue": "28 × 29 × 6 cm",
+    "weight": "Weight",
+    "weightValue": "1400–1750 g",
+    "candleNote": "Candles are not included. You can find candle options at checkout.",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open.",
+    "slices": "Box contents",
+    "slicesValue": "One of each flavour, 8 triangular slices in total"
   }
 }
