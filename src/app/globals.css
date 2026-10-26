@@ -26,6 +26,8 @@
   --color-occasion-teacher: #2e4636;
   --color-occasion-mother: #e9a8b4;
   --color-occasion-valentine: #a32530;
+  --color-occasion-birthday: #9b4b2e;
+  --color-occasion-anniversary: #654364;
 
   /* Tipografi */
   --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
@@ -136,17 +138,18 @@ img { max-width: 100%; }
 .section-heading h2, .faq-section h2 { font-size: clamp(32px, 3vw, 43px); line-height: 1.14; margin: 10px 0 0; }
 .section-heading > p { margin: 0; color: var(--color-bordo-light); font-size: 12px; max-width: 280px; }
 .occasion-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.occasion-card { display: flex; flex-direction: column; padding: 20px; min-height: 225px; position: relative; }
+.occasion-card { min-width: 0; container-type: inline-size; display: flex; flex-direction: column; padding: 20px; min-height: 225px; position: relative; }
 .occasion-card:last-child { grid-column: span 2; min-height: 170px; }
 .occasion-date { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
-.occasion-card h3 { font-size: 26px; line-height: 1.1; margin: auto 0 12px; max-width: 145px; }
+.occasion-card h3 { font-size: 26px; line-height: 1.1; margin: auto 0 12px; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
 .occasion-symbol { align-self: end; font-family: var(--font-display); font-size: 54px; opacity: .6; line-height: 1.4; }
 .occasion-bottom { display: flex; align-items: center; justify-content: space-between; }
 .occasion-bottom > span { width: 35px; height: 1px; background: currentColor; opacity: .5; }
 .occasion-teachers { background: var(--color-occasion-teacher); color: var(--color-cream); }
 .occasion-mothers { background: var(--color-occasion-mother); color: var(--color-ink); }
 .occasion-valentines { background: var(--color-occasion-valentine); color: var(--color-cream); }
-.occasion-birthday, .occasion-anniversary { background: var(--color-cream-dark); color: var(--color-bordo); }
+.occasion-birthday { background: var(--color-occasion-birthday); color: var(--color-cream); }
+.occasion-anniversary { background: var(--color-occasion-anniversary); color: var(--color-cream); }
 .featured-section { padding-top: 0; }
 .product-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
 .product-card { min-width: 0; }
@@ -361,7 +364,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
  .category-caption { flex-wrap: wrap; gap: 10px; }
  .category-caption h2 { font-size: 24px; }
- .occasion-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+ .occasion-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
  .occasion-card { padding: 16px; min-height: 250px; }
  .occasion-card:last-child { grid-column: auto; min-height: 250px; }
  .occasion-card h3 { font-size: 24px; }
@@ -500,3 +503,6 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .delivery-time { font-size: 26px; }
  .delivery-promise { font-size: 13px; }
 }
+
+.occasion-card h3 { width: 100%; max-width: none; font-size: clamp(22px, 13cqi, 29px); }
+@media (min-width: 1200px) { .occasion-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
