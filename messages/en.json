@@ -130,7 +130,9 @@
     "size": "Box size",
     "medium": "Medium",
     "large": "Large",
-    "small": "Small"
+    "small": "Small",
+    "previousCategories": "Previous categories",
+    "nextCategories": "Next categories"
   },
   "Builder": {
     "title": "Create your own treasure",

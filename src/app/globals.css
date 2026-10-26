@@ -204,9 +204,12 @@ details > p { font-size: 13px; color: var(--color-bordo-light); padding-right: 2
 .search-field input { border: 0; background: transparent; padding: 15px 0; font-size: 14px; width: 100%; min-width: 0; color: var(--color-ink); }
 .sort-field { display: flex; align-items: center; gap: 12px; font-size: 11px; }
 .sort-field select { min-height: 44px; padding: 10px; border: 1px solid var(--hairline); background: transparent; color: var(--color-ink); flex: 1; }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 25px 20px; }
-.filters button { min-height: 44px; font-size: 11px; padding: 10px 16px; border: 1px solid var(--color-cream-dark); color: var(--color-bordo); }
-.filters button.active { background: var(--color-bordo); color: var(--color-cream); border-color: var(--color-bordo); }
+.category-strip { display: flex; align-items: center; gap: 8px; margin-block: 25px 20px; min-width: 0; }
+.filters { display: flex; flex: 1; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; gap: 8px; padding: 6px 3px 12px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--color-gold-deep) var(--color-cream-dark); }
+.filters a { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; white-space: nowrap; scroll-snap-align: start; min-height: 44px; font-size: 11px; padding: 10px 16px; border: 1px solid var(--color-cream-dark); color: var(--color-bordo); }
+.filters a.active { background: var(--color-bordo); color: var(--color-cream); border-color: var(--color-bordo); }
+.strip-arrow { width: 44px; height: 44px; display: flex; flex-shrink: 0; align-items: center; justify-content: center; border: 1px solid var(--hairline); color: var(--color-bordo); }
+.strip-arrow-previous svg { transform: rotate(180deg); }
 .result-count { font-size: 11px; color: var(--color-bordo-light); margin-bottom: 20px; }
 .preview-note { font-size: 11px; padding: 18px 0; border-top: 1px solid var(--hairline); margin-top: 40px; color: var(--color-bordo-light); }
 .notice, .test-banner { padding: 20px; border: 1px solid var(--hairline); font-size: 13px; background: var(--color-cream-dark); }

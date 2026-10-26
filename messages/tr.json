@@ -130,7 +130,9 @@
     "size": "Kutu boyutu",
     "medium": "Orta",
     "large": "Büyük",
-    "small": "Küçük"
+    "small": "Küçük",
+    "previousCategories": "Önceki kategoriler",
+    "nextCategories": "Sonraki kategoriler"
   },
   "Builder": {
     "title": "Kendi hazineni tasarla",
