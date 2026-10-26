@@ -51,6 +51,8 @@ npm run lint     # ESLint
 ## Klasör yapısı
 
 ```
+design/              # Claude Design kanvasları + referans görseller (README'ye bakın)
+docs/                # brand-brief.md — palet, tipografi, ambalaj sistemi
 messages/            # tr.json, en.json — çeviri kaynakları
 src/
   app/[locale]/      # tüm rotalar dil segmenti altında (root layout burada)
@@ -63,6 +65,13 @@ src/
   proxy.ts           # dil algılama/yönlendirme (eski adıyla middleware)
 ```
 
+## Tasarım sistemi
+
+Karara bağlandı — kaynak `design/` kanvasları, özet `docs/brand-brief.md`.
+Renkler ve fontlar `src/app/globals.css` içinde Tailwind `@theme` tokeni olarak
+tanımlı (`bg-bordo`, `text-gold`, `font-display` vb.). Hex değeri koda
+gömmeyin; token kullanın.
+
 ## Henüz karara bağlanmamış
 
 Bunlar bilinçli olarak ertelendi — uygulamadan önce kullanıcıya sorun:
@@ -70,5 +79,4 @@ Bunlar bilinçli olarak ertelendi — uygulamadan önce kullanıcıya sorun:
 - Veritabanı ve ORM (ürün, sipariş, müşteri şeması)
 - Ödeme sağlayıcısı (TR pazarı için iyzico/PayTR, uluslararası için Stripe)
 - İçerik yönetimi: ürünler koddan mı, CMS'ten mi gelecek
-- Tasarım sistemi: marka renkleri, tipografi, görsel dil
 - Kimlik doğrulama ve müşteri hesapları
