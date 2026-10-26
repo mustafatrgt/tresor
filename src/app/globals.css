@@ -480,23 +480,14 @@ legend { font-size: 13px; margin-bottom: 18px; }
 /* The delivery promise is part of the hero composition, not another header band. */
 .home-hero { height: auto; min-height: 680px; max-height: none; }
 .hero-copy { padding-block: 60px 48px; }
-.delivery-signature { display: flex; align-items: center; justify-content: center; gap: 22px; width: fit-content; max-width: 100%; margin: 32px auto 0; padding-top: 22px; border-top: 1px solid var(--hairline); text-align: left; }
-.delivery-signature-time { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; padding-right: 22px; border-right: 1px solid var(--hairline); }
-.delivery-signature-time > span { font-family: var(--font-display); font-size: 46px; line-height: 1; letter-spacing: -.03em; color: var(--color-gold-bright); }
-.delivery-signature-time small { font-size: 9px; letter-spacing: .15em; margin-top: 7px; color: var(--color-ink-inverse); }
-.delivery-signature-copy > span { display: block; color: var(--color-gold-bright); font-size: 8px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 7px; }
-.hero-copy .delivery-signature p { margin: 0; font-size: 12px; line-height: 1.5; }
-.delivery-signature-copy strong { display: block; font-family: var(--font-display); font-style: italic; font-size: 23px; line-height: 1.2; font-weight: 400; color: var(--color-cream); }
+.delivery-signature { width: fit-content; max-width: 700px; margin: 28px auto 0; padding: 17px 24px; background: var(--color-bordo-deep); border: 1px solid var(--hairline); text-align: center; }
+.hero-copy .delivery-signature p { max-width: none; margin: 0; font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.7; letter-spacing: .01em; color: var(--color-cream); text-wrap: balance; }
+.delivery-time { font-family: inherit; font-size: inherit; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; color: var(--color-gold-bright); }
 @media (min-width: 900px) {
  .home-hero { min-height: 720px; }
  .hero-copy { padding-block: 65px 55px; }
- .delivery-signature { margin-top: 36px; gap: 26px; }
- .delivery-signature-time { padding-right: 26px; }
- .delivery-signature-time > span { font-size: 52px; }
+ .hero-copy .delivery-signature p { font-size: 16px; }
 }
-@media (max-width: 359px) {
- .delivery-signature { gap: 15px; }
- .delivery-signature-time { padding-right: 15px; }
- .delivery-signature-time > span { font-size: 39px; }
- .delivery-signature-copy strong { font-size: 21px; }
+@media (max-width: 599px) {
+ .delivery-signature { max-width: 100%; padding: 15px 18px; margin-top: 24px; }
 }
