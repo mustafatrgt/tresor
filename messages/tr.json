@@ -110,6 +110,11 @@
       "name": "San Sebastian Magnum",
       "summary": "Her çeşitten 1 adet · toplam 8 San Sebastian Magnum",
       "description": "Klasik Sütlü, Bitter & Portakal, Antep Fıstığı, Lotus, Frambuaz, Kar Beyazı, Limon ve Ruby. Her çeşitten birer adet içeren tek kutuda toplam 8 San Sebastian Magnum."
+    },
+    "anadolu": {
+      "name": "Anadolu",
+      "summary": "Çilekli Fraisier, Limon & Haşhaş, Lotuslu, Kara Orman, Bitter Çikolata, Fıstık Rüyası, Red Velvet ve Klasik",
+      "description": "Anadolu kutusunda sekiz farklı lezzet: Çilekli Fraisier, Limon & Haşhaş, Lotuslu, Kara Orman, Bitter Çikolata, Fıstık Rüyası, Red Velvet ve Klasik."
     }
   },
   "Shop": {
@@ -463,6 +468,48 @@
     "boxSizeValue": "28 × 29 × 6 cm",
     "weight": "Gramaj",
     "weightValue": "1800–2100 g",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "Anadolu": {
+    "flavors": {
+      "strawberryFraisier": {
+        "name": "Çilekli Fraisier",
+        "description": "Sade krema, taze çilek"
+      },
+      "lemonPoppy": {
+        "name": "Limon & Haşhaş",
+        "description": "Limon ve haşhaşlı krema, limon parçaları"
+      },
+      "lotus": {
+        "name": "Lotuslu",
+        "description": "Çikolatalı pandispanya, Lotuslu krema, Lotus bisküvi"
+      },
+      "blackForest": {
+        "name": "Kara Orman",
+        "description": "Çikolatalı pandispanya, krema, vişne"
+      },
+      "darkChocolate": {
+        "name": "Bitter Çikolata",
+        "description": "Browni kek, bitter çikolatalı krema, parça çikolata"
+      },
+      "pistachioDream": {
+        "name": "Fıstık Rüyası",
+        "description": "Sade pandispanya, fıstıklı krema, beyaz çikolata ve fıstık parçaları"
+      },
+      "redVelvet": {
+        "name": "Red Velvet",
+        "description": "Velvet kek, frambuazlı krema, frambuaz"
+      },
+      "classic": {
+        "name": "Klasik",
+        "description": "Çikolatalı pandispanya, krema, çikolata"
+      }
+    },
+    "flavorsTitle": "Lezzetler ve içerikleri",
+    "boxSize": "Kutu ölçüsü",
+    "boxSizeValue": "28 × 29 × 6 cm",
+    "weight": "Gramaj",
+    "weightValue": "1400–1800 g",
     "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   }
 }

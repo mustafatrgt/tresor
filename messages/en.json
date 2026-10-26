@@ -110,6 +110,11 @@
       "name": "San Sebastian Magnum",
       "summary": "One of each flavour · 8 San Sebastian Magnums",
       "description": "Classic Milk Chocolate, Dark Chocolate & Orange, Pistachio, Lotus, Raspberry, Snow White, Lemon and Ruby. One of each flavour in a single box: 8 San Sebastian Magnums."
+    },
+    "anadolu": {
+      "name": "Anadolu",
+      "summary": "Strawberry Fraisier, Lemon & Poppy Seed, Lotus, Black Forest, Dark Chocolate, Pistachio Dream, Red Velvet and Classic",
+      "description": "Eight different flavours in the Anadolu box: Strawberry Fraisier, Lemon & Poppy Seed, Lotus, Black Forest, Dark Chocolate, Pistachio Dream, Red Velvet and Classic."
     }
   },
   "Shop": {
@@ -463,6 +468,48 @@
     "boxSizeValue": "28 × 29 × 6 cm",
     "weight": "Weight",
     "weightValue": "1800–2100 g",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
+  },
+  "Anadolu": {
+    "flavors": {
+      "strawberryFraisier": {
+        "name": "Strawberry Fraisier",
+        "description": "Plain cream, fresh strawberries"
+      },
+      "lemonPoppy": {
+        "name": "Lemon & Poppy Seed",
+        "description": "Lemon and poppy seed cream, lemon pieces"
+      },
+      "lotus": {
+        "name": "Lotus",
+        "description": "Chocolate sponge, Lotus cream, Lotus biscuit"
+      },
+      "blackForest": {
+        "name": "Black Forest",
+        "description": "Chocolate sponge, cream, sour cherries"
+      },
+      "darkChocolate": {
+        "name": "Dark Chocolate",
+        "description": "Brownie cake, dark chocolate cream, chocolate pieces"
+      },
+      "pistachioDream": {
+        "name": "Pistachio Dream",
+        "description": "Plain sponge, pistachio cream, white chocolate and pistachio pieces"
+      },
+      "redVelvet": {
+        "name": "Red Velvet",
+        "description": "Velvet cake, raspberry cream, raspberries"
+      },
+      "classic": {
+        "name": "Classic",
+        "description": "Chocolate sponge, cream, chocolate"
+      }
+    },
+    "flavorsTitle": "Flavours and ingredients",
+    "boxSize": "Box dimensions",
+    "boxSizeValue": "28 × 29 × 6 cm",
+    "weight": "Weight",
+    "weightValue": "1400–1800 g",
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
   }
 }

@@ -34,3 +34,13 @@ Her standart ürün katalogdaki `details.namespace`, `details.specs` ve `details
 - Klasik Sütlü, Bitter & Portakal, Antep Fıstığı, Lotus, Frambuaz, Kar Beyazı, Limon, Ruby.
 - Kişi/porsiyon bilgisi verilmediği için bu üründe gösterilmez. Görsel henüz sağlanmadı.
 - Ürüne özgü metinler `SanSebastianMagnum` çeviri grubundadır.
+
+## Anadolu
+
+Dördüncü standart ürün: `/urun/anadolu`.
+
+- Kutu fiyatı **₺1.900** (`190000` kuruş).
+- Sekiz lezzet: Çilekli Fraisier, Limon & Haşhaş, Lotuslu, Kara Orman, Bitter Çikolata, Fıstık Rüyası, Red Velvet, Klasik.
+- Kutu 28 × 29 × 6 cm; gramaj 1400–1800 g.
+- Adet dağılımı ve porsiyon bilgisi ayrıca doğrulanmadığı için sayısal adet/porsiyon belirtilmez.
+- Görsel henüz sağlanmadı. Metinler `Anadolu` çeviri grubundadır.
