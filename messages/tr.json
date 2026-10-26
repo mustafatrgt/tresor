@@ -280,5 +280,25 @@
     "home": "Ana sayfaya dön",
     "retry": "Yeniden dene",
     "unexpected": "Bir şeyler yolunda gitmedi."
+  },
+  "CategoryMenu": {
+    "forLove": "Sevgiliye Özel",
+    "thanks": "Teşekkürler",
+    "justBecause": "İçimden Geldi",
+    "newJob": "Yeni İş, Tebrik",
+    "birthday": "Doğum Günü",
+    "anniversary": "Yıl Dönümü",
+    "sorry": "Özür Dilerim",
+    "congratulations": "Tebrikler",
+    "getWell": "Geçmiş Olsun",
+    "children": "Çocuğa Hediyeler",
+    "baby": "Hoş Geldin Bebek",
+    "flowers": "Çiçekler",
+    "balloons": "Uçan Balon",
+    "plush": "Peluş Oyuncak",
+    "corporate": "Kurumsal",
+    "professions": "Mesleklere Özel",
+    "contact": "İletişim",
+    "empty": "Bu kategoriye henüz ürün eklenmedi."
   }
 }

@@ -280,5 +280,25 @@
     "home": "Back to home",
     "retry": "Try again",
     "unexpected": "Something went wrong."
+  },
+  "CategoryMenu": {
+    "forLove": "For Your Loved One",
+    "thanks": "Thank You",
+    "justBecause": "Just Because",
+    "newJob": "New Job, Congratulations",
+    "birthday": "Birthday",
+    "anniversary": "Anniversary",
+    "sorry": "I’m Sorry",
+    "congratulations": "Congratulations",
+    "getWell": "Get Well Soon",
+    "children": "Gifts for Children",
+    "baby": "Welcome Baby",
+    "flowers": "Flowers",
+    "balloons": "Helium Balloons",
+    "plush": "Plush Toys",
+    "corporate": "Corporate Gifts",
+    "professions": "Gifts by Profession",
+    "contact": "Contact",
+    "empty": "No products have been added to this category yet."
   }
 }

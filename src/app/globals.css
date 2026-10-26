@@ -108,7 +108,8 @@ img { max-width: 100%; }
 .account-navigation nav svg { width: 17px; }
 .account-navigation h2 { margin: 28px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--color-gold-deep); font-family: var(--font-sans); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-bordo-light); }
 .account-menu-message { font-size: 12px; line-height: 1.7; margin: 16px 0 0; }
-.category-menu-placeholder { min-height: 20px; }
+.category-menu-links a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px; padding: 12px 0; border-bottom: 1px solid var(--color-cream-dark); font-size: 13px; color: var(--color-bordo); }
+.category-menu-links a:hover { color: var(--color-bordo-light); }
 .home-hero { position: relative; min-height: 640px; height: min(770px, 90svh); display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--color-bordo); color: var(--color-cream); }
 .hero-image { object-fit: cover; object-position: 52% 25%; opacity: .62; }
 .hero-veil { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--color-bordo-deep) 28%, transparent), color-mix(in srgb, var(--color-bordo) 55%, transparent) 35%, color-mix(in srgb, var(--color-bordo-deep) 95%, transparent)); }
