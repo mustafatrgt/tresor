@@ -165,6 +165,11 @@
       "name": "San Sebastian Magnum, Panda, Floating Balloon, Flowers",
       "summary": "1 heart balloon · 1 plush panda · 8-piece San Sebastian Magnum · flowers",
       "description": "A gift package with 1 heart balloon, 1 plush panda toy, an 8-piece San Sebastian Magnum and flowers."
+    },
+    "sanSebastianBouquet": {
+      "name": "San Sebastian + Flower Bouquet",
+      "summary": "8-piece San Sebastian Magnum · flower bouquet",
+      "description": "A gift package with an 8-piece San Sebastian Magnum and a flower bouquet."
     }
   },
   "Shop": {
@@ -668,6 +673,13 @@
     "dessertValue": "8-piece San Sebastian Magnum",
     "flowers": "Flowers",
     "flowersValue": "Flowers",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
+  },
+  "SanSebastianBouquet": {
+    "dessert": "Dessert box",
+    "dessertValue": "8-piece San Sebastian Magnum",
+    "flowers": "Flowers",
+    "flowersValue": "Flower bouquet",
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
   }
 }

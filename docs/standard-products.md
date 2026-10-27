@@ -141,3 +141,12 @@ Hediye paketi: `/urun/san-sebastian-magnum-panda-ucan-balon-cicek`.
 - Başlıkta belirtilen çiçek pakete dahildir; tür/adet verilmediğinden belirtilmez.
 - Görsel, ölçü ve pakete özel gramaj verilmedi.
 - Metinler `SanSebastianPandaFlowers` grubundadır.
+
+## San Sebastian + Buket Çiçek
+
+Hediye paketi: `/urun/san-sebastian-buket-cicek`.
+
+- Fiyat **₺3.089** (`308900` kuruş).
+- 8’li San Sebastian Magnum ve buket çiçek.
+- Buketin türü, rengi, ölçüsü ve görseli verilmedi.
+- Metinler `SanSebastianBouquet` grubundadır.

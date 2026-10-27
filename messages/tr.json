@@ -165,6 +165,11 @@
       "name": "San Sebastian Magnum, Panda, Uçan Balon, Çiçek",
       "summary": "1 kalpli balon · 1 panda peluş · 8’li San Sebastian Magnum · çiçek",
       "description": "1 adet kalpli balon, 1 adet panda peluş oyuncak, 8’li San Sebastian Magnum ve çiçek içeren hediye paketi."
+    },
+    "sanSebastianBouquet": {
+      "name": "San Sebastian + Buket Çiçek",
+      "summary": "8’li San Sebastian Magnum · buket çiçek",
+      "description": "8’li San Sebastian Magnum ve buket çiçek içeren hediye paketi."
     }
   },
   "Shop": {
@@ -668,6 +673,13 @@
     "dessertValue": "8’li San Sebastian Magnum",
     "flowers": "Çiçek",
     "flowersValue": "Çiçek",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "SanSebastianBouquet": {
+    "dessert": "Tatlı kutusu",
+    "dessertValue": "8’li San Sebastian Magnum",
+    "flowers": "Çiçek",
+    "flowersValue": "Buket çiçek",
     "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   }
 }
