@@ -101,3 +101,13 @@ Hediye paketi: `/urun/la-joie-ayicikli-kutlama-paketi`.
 - 1 peluş ayı, 4 kırmızı kalp uçan balon, 8’li La Joie Anadolu.
 - Sabit içerikli hediye paketi; kutu konfigüratörüne yönlendirilmez.
 - Görsel bekleniyor; gramaj/porsiyon verilmedi. Metinler `LaJoieBearCelebration` grubundadır.
+
+## Denizkızı Tiramisu - Çiçek - Balon
+
+Hediye paketi: `/urun/denizkizi-tiramisu-cicek-balon`.
+
+- Fiyat **₺2.900** (`290000` kuruş).
+- 6’lı Tiramisu, taze mevsim çiçekleri ve kalpli uçan balon.
+- Günlük taze çiçeklerin renk ve türlerinin mevsime göre görselden farklı olabileceği notu ürün sayfasında görünür.
+- Sabit içerikli paket; görsel bekleniyor. Ölçü, gramaj ve porsiyon verilmedi.
+- Metinler `MermaidTiramisuFlowersBalloon` grubundadır.

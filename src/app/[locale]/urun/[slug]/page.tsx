@@ -33,11 +33,11 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
     <div className="product-detail">
       <ProductGallery product={product}/>
       <div className="product-info">
-        <span className={`badge ${product.occasion ? `occasion-${product.occasion}` : 'standard-badge'}`}>{product.occasion ? o(product.occasion) : t('standardProducts')}</span>
+        <span className={`badge ${product.occasion ? `occasion-${product.occasion}` : 'standard-badge'}`}>{product.occasion ? o(product.occasion) : t(standard ? 'standardProducts' : 'collection')}</span>
         <h1>{name}</h1>
         <p className="product-price">{product.price === null ? t('pricePending') : money(product.price, locale)}</p>
         <p className="product-description">{p(`${product.id}.description`)}</p>
-        {details ? <><dl className="product-specs">{details.specs.map(key => <div key={key}><dt>{c(key)}</dt><dd>{c(`${key}Value`)}</dd></div>)}</dl>{details.candleNote && <p className="candle-note">{c('candleNote')}</p>}</> : <p className="product-facts">✧ {t('handmade')} <span>·</span> {t('personalize')}</p>}
+        {details ? <><dl className="product-specs">{details.specs.map(key => <div key={key}><dt>{c(key)}</dt><dd>{c(`${key}Value`)}</dd></div>)}</dl>{details.seasonalNote && <p className="product-description">{c('seasonalNote')}</p>}{details.candleNote && <p className="candle-note">{c('candleNote')}</p>}</> : <p className="product-facts">✧ {t('handmade')} <span>·</span> {t('personalize')}</p>}
         <ProductOptions product={product}/>
         <div className="product-accordions">
           {!standard && !details && <details open><summary>{t('contents')}</summary><p>{p(`${product.id}.summary`)}. {t('inBox')}</p>{product.size && <p>{t('size')}: {t(product.size)}</p>}</details>}

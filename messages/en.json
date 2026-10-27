@@ -145,6 +145,11 @@
       "name": "La Joie Teddy Bear Celebration Package",
       "summary": "1 plush teddy bear · 4 red heart floating balloons · 8-piece La Joie Anadolu",
       "description": "La Joie – I Love You. A celebration package with 1 plush teddy bear, 4 red heart floating balloons and an 8-piece La Joie Anadolu. Teddy bear dimensions: 50 × 50 × 80 cm."
+    },
+    "mermaidTiramisuFlowersBalloon": {
+      "name": "Mermaid Tiramisu - Flowers - Balloon",
+      "summary": "6-piece Tiramisu · fresh seasonal flowers · heart-shaped floating balloon",
+      "description": "6-piece Tiramisu, the freshest seasonal flowers and a heart-shaped floating balloon together."
     }
   },
   "Shop": {
@@ -611,6 +616,16 @@
     "balloonsValue": "4 red heart floating balloons",
     "anadolu": "Dessert box",
     "anadoluValue": "8-piece La Joie Anadolu",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
+  },
+  "MermaidTiramisuFlowersBalloon": {
+    "tiramisu": "Dessert",
+    "tiramisuValue": "6-piece Tiramisu",
+    "flowers": "Flowers",
+    "flowersValue": "The freshest seasonal flowers",
+    "balloon": "Balloon",
+    "balloonValue": "Heart-shaped floating balloon",
+    "seasonalNote": "Our flowers are sourced fresh daily and may differ from the image depending on the season. We send fresh seasonal flowers; colours and varieties may vary.",
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
   }
 }

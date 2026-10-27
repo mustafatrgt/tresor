@@ -145,6 +145,11 @@
       "name": "La Joie Ayıcıklı Kutlama Paketi",
       "summary": "1 peluş ayı · 4 kırmızı kalp uçan balon · 8’li La Joie Anadolu",
       "description": "La Joie – Seni Seviyorum. 1 adet peluş ayı, 4 adet kırmızı kalp uçan balon ve 8’li La Joie Anadolu içeren kutlama paketi. Peluş ayı ölçüsü: 50 × 50 × 80 cm."
+    },
+    "mermaidTiramisuFlowersBalloon": {
+      "name": "Denizkızı Tiramisu - Çiçek - Balon",
+      "summary": "6’lı Tiramisu · taze mevsim çiçekleri · kalpli uçan balon",
+      "description": "6’lı Tiramisu, mevsimin en taze çiçekleri ve kalpli uçan balon bir arada."
     }
   },
   "Shop": {
@@ -611,6 +616,16 @@
     "balloonsValue": "4 adet kırmızı kalp uçan balon",
     "anadolu": "Tatlı kutusu",
     "anadoluValue": "8’li La Joie Anadolu",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "MermaidTiramisuFlowersBalloon": {
+    "tiramisu": "Tatlı",
+    "tiramisuValue": "6’lı Tiramisu",
+    "flowers": "Çiçekler",
+    "flowersValue": "Mevsimin en taze çiçekleri",
+    "balloon": "Balon",
+    "balloonValue": "Kalpli uçan balon",
+    "seasonalNote": "Çiçeklerimiz günlük taze alındığından, mevsimsel olarak görseldekinden farklılık gösterebilir. Çiçeklerimiz mevsimsel ve taze olarak gönderilmektedir. Renklerinde ve türlerinde değişiklik olabilmektedir.",
     "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   }
 }

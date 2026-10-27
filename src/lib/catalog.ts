@@ -9,7 +9,7 @@ export type Product = {
   id: string; slug: string; kind: 'gift' | 'standard'; price: number | null;
   occasion: Occasion | null; image: string | null; gallery: readonly string[];
   size: 'small' | 'medium' | 'large' | null;
-  details?: {namespace: string; specs: readonly string[]; flavors: readonly string[]; candleNote?: boolean};
+  details?: {namespace: string; specs: readonly string[]; flavors: readonly string[]; candleNote?: boolean; seasonalNote?: boolean};
 };
 export const products: readonly Product[] = [
   {id: 'teacher', kind: 'gift', slug: 'iyi-ki-varsiniz-ogretmenim', price: 145000, occasion: 'teachers', image: 'box-teachers.webp', gallery: ['box-teacher-open.webp', 'box-teacher-closed.webp', 'scene-teachers.webp', 'box-teachers.webp'], size: 'medium'},
@@ -24,7 +24,8 @@ export const products: readonly Product[] = [
   {id: 'magnoliaOreoChocolate', kind: 'standard', slug: 'magnolia-vin-oreo-cikolata', price: 180000, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'MagnoliaOreoChocolate', specs: ['servings', 'weight'], flavors: []}},
   {id: 'magnoliaPistachioRaspberry', kind: 'standard', slug: 'magnolia-vin-fistik-ahududu', price: 204500, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'MagnoliaPistachioRaspberry', specs: ['servings', 'weight'], flavors: []}},
   {id: 'magnoliaBanoffee', kind: 'standard', slug: 'magnolia-vin-banoffee', price: 204500, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'MagnoliaBanoffee', specs: ['servings', 'weight'], flavors: []}},
-  {id: 'laJoieBearCelebration', kind: 'gift', slug: 'la-joie-ayicikli-kutlama-paketi', price: 539000, occasion: 'valentines', image: null, gallery: [], size: null, details: {namespace: 'LaJoieBearCelebration', specs: ['theme', 'packageSize', 'bear', 'balloons', 'anadolu'], flavors: []}}
+  {id: 'laJoieBearCelebration', kind: 'gift', slug: 'la-joie-ayicikli-kutlama-paketi', price: 539000, occasion: 'valentines', image: null, gallery: [], size: null, details: {namespace: 'LaJoieBearCelebration', specs: ['theme', 'packageSize', 'bear', 'balloons', 'anadolu'], flavors: []}},
+  {id: 'mermaidTiramisuFlowersBalloon', kind: 'gift', slug: 'denizkizi-tiramisu-cicek-balon', price: 290000, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'MermaidTiramisuFlowersBalloon', specs: ['tiramisu', 'flowers', 'balloon'], flavors: [], seasonalNote: true}}
 ];
 export function purchasable(product: Product) { return product.price !== null; }
 export function getProduct(slug: string) { return products.find(p => p.slug === slug); }
