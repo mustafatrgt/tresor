@@ -120,6 +120,11 @@
       "name": "Tiramisu",
       "summary": "6 flavours · serves 8–10",
       "description": "Tiramisu in Classic Italian, Lotus, Pistachio, Strawberry, Lemon and Caramel & Walnut flavours. A box serving 8–10."
+    },
+    "magnoliaClassic": {
+      "name": "Classic Magnolia",
+      "summary": "Classic Magnolia Vin · serves 1–2",
+      "description": "Classic Magnolia Vin. Serves 1–2, 400–650 g."
     }
   },
   "Shop": {
@@ -545,6 +550,13 @@
     "boxSizeValue": "28 × 29 × 6 cm",
     "weight": "Weight",
     "weightValue": "1600–1900 g",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
+  },
+  "MagnoliaClassic": {
+    "servings": "Servings",
+    "servingsValue": "Serves 1–2",
+    "weight": "Weight",
+    "weightValue": "400–650 g",
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
   }
 }

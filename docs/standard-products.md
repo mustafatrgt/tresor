@@ -54,3 +54,13 @@ Beşinci standart ürün: `/urun/tiramisu`.
 - Klasik İtalyan, Lotuslu, Fıstıklı, Çilekli, Limonlu, Karamel & Ceviz.
 - Adet dağılımı ve lezzetlerin içerik açıklamaları verilmedi; yalnızca lezzet isimleri gösterilir.
 - Görsel bekleniyor. Metinler `Tiramisu` çeviri grubundadır.
+
+## Magnolia Klasik
+
+Altıncı standart ürün: `/urun/magnolia-klasik`.
+
+- Ürün açıklaması: Klasik Magnolia Vin.
+- Fiyat **₺1.800** (`180000` kuruş).
+- 1–2 kişilik; gramaj 400–650 g.
+- Kutu ölçüsü, içerikler ve adet bilgisi verilmediği için eklenmedi.
+- Görsel bekleniyor. Metinler `MagnoliaClassic` çeviri grubundadır.

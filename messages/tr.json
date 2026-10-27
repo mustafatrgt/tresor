@@ -120,6 +120,11 @@
       "name": "Tiramisu",
       "summary": "6 lezzet · 8–10 kişilik",
       "description": "Klasik İtalyan, Lotuslu, Fıstıklı, Çilekli, Limonlu ve Karamel & Ceviz lezzetleriyle Tiramisu. 8–10 kişilik kutu."
+    },
+    "magnoliaClassic": {
+      "name": "Magnolia Klasik",
+      "summary": "Klasik Magnolia Vin · 1–2 kişilik",
+      "description": "Klasik Magnolia Vin. 1–2 kişilik, 400–650 g."
     }
   },
   "Shop": {
@@ -545,6 +550,13 @@
     "boxSizeValue": "28 × 29 × 6 cm",
     "weight": "Gramaj",
     "weightValue": "1600–1900 g",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "MagnoliaClassic": {
+    "servings": "Porsiyon",
+    "servingsValue": "1–2 kişilik",
+    "weight": "Gramaj",
+    "weightValue": "400–650 g",
     "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   }
 }
