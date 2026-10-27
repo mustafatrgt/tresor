@@ -121,3 +121,13 @@ Hediye paketi: `/urun/la-joie-dogum-gunu-paketi-kiz-cocuk`.
 - Doğum günü kategorisinde, sabit içerikli paket.
 - Görsel, ölçü, gramaj, balon rengi/şekli ve peluş türü verilmedi.
 - Metinler `LaJoieGirlBirthday` grubundadır.
+
+## Magnolia Vin Klasik – Kalp Balonlu Paket
+
+Hediye paketi: `/urun/magnolia-vin-klasik-kalp-balon`.
+
+- Görünen adı: Magnolia Vin Klasik. Fiyat **₺2.345** (`234500` kuruş).
+- Magnolia Vin Klasik ve 1 adet kalp balon.
+- ₺1.800 fiyatlı balonsuz Magnolia Klasik ürünü ayrı kalır.
+- Görsel bekleniyor; pakete özel ölçü, gramaj ve porsiyon verilmedi.
+- Metinler `MagnoliaClassicHeartBalloon` grubundadır.

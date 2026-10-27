@@ -155,6 +155,11 @@
       "name": "La Joie Birthday Package for Girls",
       "summary": "4 floating balloons · 1 adorable plush toy · 8-piece La Joie Anadolu",
       "description": "A La Joie birthday package for girls with 4 floating balloons, 1 adorable plush toy and an 8-piece La Joie Anadolu."
+    },
+    "magnoliaClassicHeartBalloon": {
+      "name": "Magnolia Vin Classic",
+      "summary": "Magnolia Vin Classic · 1 heart balloon",
+      "description": "A gift package with Magnolia Vin Classic and 1 heart balloon."
     }
   },
   "Shop": {
@@ -640,6 +645,13 @@
     "plushValue": "1 adorable plush toy",
     "anadolu": "Dessert box",
     "anadoluValue": "8-piece La Joie Anadolu",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
+  },
+  "MagnoliaClassicHeartBalloon": {
+    "dessert": "Dessert",
+    "dessertValue": "Magnolia Vin Classic",
+    "balloon": "Balloon",
+    "balloonValue": "1 heart balloon",
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
   }
 }

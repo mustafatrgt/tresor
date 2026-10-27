@@ -155,6 +155,11 @@
       "name": "La Joie Doğum Günü Paketi Kız Çocuk",
       "summary": "4 uçan balon · 1 sevimli peluş oyuncak · 8’li La Joie Anadolu",
       "description": "Kız çocuklar için La Joie doğum günü paketi. 4 adet uçan balon, 1 adet sevimli peluş oyuncak ve 8’li La Joie Anadolu içerir."
+    },
+    "magnoliaClassicHeartBalloon": {
+      "name": "Magnolia Vin Klasik",
+      "summary": "Magnolia Vin Klasik · 1 adet kalp balon",
+      "description": "Magnolia Vin Klasik ve 1 adet kalp balon içeren hediye paketi."
     }
   },
   "Shop": {
@@ -640,6 +645,13 @@
     "plushValue": "1 adet sevimli peluş oyuncak",
     "anadolu": "Tatlı kutusu",
     "anadoluValue": "8’li La Joie Anadolu",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "MagnoliaClassicHeartBalloon": {
+    "dessert": "Tatlı",
+    "dessertValue": "Magnolia Vin Klasik",
+    "balloon": "Balon",
+    "balloonValue": "1 adet kalp balon",
     "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   }
 }
