@@ -111,3 +111,13 @@ Hediye paketi: `/urun/denizkizi-tiramisu-cicek-balon`.
 - Günlük taze çiçeklerin renk ve türlerinin mevsime göre görselden farklı olabileceği notu ürün sayfasında görünür.
 - Sabit içerikli paket; görsel bekleniyor. Ölçü, gramaj ve porsiyon verilmedi.
 - Metinler `MermaidTiramisuFlowersBalloon` grubundadır.
+
+## La Joie Doğum Günü Paketi Kız Çocuk
+
+Hediye paketi: `/urun/la-joie-dogum-gunu-paketi-kiz-cocuk`.
+
+- Fiyat **₺5.390** (`539000` kuruş).
+- 4 uçan balon, 1 sevimli peluş oyuncak, 8’li La Joie Anadolu.
+- Doğum günü kategorisinde, sabit içerikli paket.
+- Görsel, ölçü, gramaj, balon rengi/şekli ve peluş türü verilmedi.
+- Metinler `LaJoieGirlBirthday` grubundadır.

@@ -150,6 +150,11 @@
       "name": "Denizkızı Tiramisu - Çiçek - Balon",
       "summary": "6’lı Tiramisu · taze mevsim çiçekleri · kalpli uçan balon",
       "description": "6’lı Tiramisu, mevsimin en taze çiçekleri ve kalpli uçan balon bir arada."
+    },
+    "laJoieGirlBirthday": {
+      "name": "La Joie Doğum Günü Paketi Kız Çocuk",
+      "summary": "4 uçan balon · 1 sevimli peluş oyuncak · 8’li La Joie Anadolu",
+      "description": "Kız çocuklar için La Joie doğum günü paketi. 4 adet uçan balon, 1 adet sevimli peluş oyuncak ve 8’li La Joie Anadolu içerir."
     }
   },
   "Shop": {
@@ -626,6 +631,15 @@
     "balloon": "Balon",
     "balloonValue": "Kalpli uçan balon",
     "seasonalNote": "Çiçeklerimiz günlük taze alındığından, mevsimsel olarak görseldekinden farklılık gösterebilir. Çiçeklerimiz mevsimsel ve taze olarak gönderilmektedir. Renklerinde ve türlerinde değişiklik olabilmektedir.",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "LaJoieGirlBirthday": {
+    "balloons": "Uçan balonlar",
+    "balloonsValue": "4 adet uçan balon",
+    "plush": "Peluş oyuncak",
+    "plushValue": "1 adet sevimli peluş oyuncak",
+    "anadolu": "Tatlı kutusu",
+    "anadoluValue": "8’li La Joie Anadolu",
     "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   }
 }
