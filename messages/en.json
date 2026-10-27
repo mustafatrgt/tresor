@@ -125,6 +125,11 @@
       "name": "Classic Magnolia",
       "summary": "Classic Magnolia Vin · serves 1–2",
       "description": "Classic Magnolia Vin. Serves 1–2, 400–650 g."
+    },
+    "magnoliaOreoChocolate": {
+      "name": "Magnolia Vin Oreo & Chocolate",
+      "summary": "Magnolia Vin Oreo & Chocolate · serves 1–2",
+      "description": "Magnolia Vin Oreo & Chocolate. Serves 1–2, 400–650 g."
     }
   },
   "Shop": {
@@ -553,6 +558,13 @@
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
   },
   "MagnoliaClassic": {
+    "servings": "Servings",
+    "servingsValue": "Serves 1–2",
+    "weight": "Weight",
+    "weightValue": "400–650 g",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
+  },
+  "MagnoliaOreoChocolate": {
     "servings": "Servings",
     "servingsValue": "Serves 1–2",
     "weight": "Weight",

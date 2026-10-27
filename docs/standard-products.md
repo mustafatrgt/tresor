@@ -64,3 +64,12 @@ Altıncı standart ürün: `/urun/magnolia-klasik`.
 - 1–2 kişilik; gramaj 400–650 g.
 - Kutu ölçüsü, içerikler ve adet bilgisi verilmediği için eklenmedi.
 - Görsel bekleniyor. Metinler `MagnoliaClassic` çeviri grubundadır.
+
+## Magnolia Vin Oreo & Çikolata
+
+Standart ürün: `/urun/magnolia-vin-oreo-cikolata`.
+
+- Fiyat **₺1.800** (`180000` kuruş).
+- 1–2 kişilik; gramaj 400–650 g.
+- Kutu ölçüsü, ayrıntılı içerikler ve adet bilgisi verilmediği için eklenmedi.
+- Görsel bekleniyor. Metinler `MagnoliaOreoChocolate` çeviri grubundadır.
