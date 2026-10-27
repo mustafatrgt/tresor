@@ -135,6 +135,11 @@
       "name": "Magnolia Vin Pistachio & Raspberry",
       "summary": "Magnolia Vin Pistachio & Raspberry · serves 1–2",
       "description": "Magnolia Vin Pistachio & Raspberry. Serves 1–2, 400–650 g."
+    },
+    "magnoliaBanoffee": {
+      "name": "Magnolia Vin Banoffee",
+      "summary": "Magnolia Vin Banoffee · serves 1–2",
+      "description": "Magnolia Vin Banoffee. Serves 1–2, 400–650 g."
     }
   },
   "Shop": {
@@ -577,6 +582,13 @@
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
   },
   "MagnoliaPistachioRaspberry": {
+    "servings": "Servings",
+    "servingsValue": "Serves 1–2",
+    "weight": "Weight",
+    "weightValue": "400–650 g",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
+  },
+  "MagnoliaBanoffee": {
     "servings": "Servings",
     "servingsValue": "Serves 1–2",
     "weight": "Weight",

@@ -82,3 +82,12 @@ Standart ürün: `/urun/magnolia-vin-fistik-ahududu`.
 - 1–2 kişilik; gramaj 400–650 g.
 - Kutu ölçüsü, ayrıntılı içerikler ve adet bilgisi verilmediği için eklenmedi.
 - Görsel bekleniyor. Metinler `MagnoliaPistachioRaspberry` çeviri grubundadır.
+
+## Magnolia Vin Banoffee
+
+Standart ürün: `/urun/magnolia-vin-banoffee`.
+
+- Fiyat **₺2.045** (`204500` kuruş).
+- 1–2 kişilik; gramaj 400–650 g.
+- Kutu ölçüsü, ayrıntılı içerikler ve adet bilgisi verilmediği için eklenmedi.
+- Görsel bekleniyor. Metinler `MagnoliaBanoffee` çeviri grubundadır.
