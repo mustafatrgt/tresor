@@ -140,6 +140,11 @@
       "name": "Magnolia Vin Banoffee",
       "summary": "Magnolia Vin Banoffee · 1–2 kişilik",
       "description": "Magnolia Vin Banoffee. 1–2 kişilik, 400–650 g."
+    },
+    "laJoieBearCelebration": {
+      "name": "La Joie Ayıcıklı Kutlama Paketi",
+      "summary": "1 peluş ayı · 4 kırmızı kalp uçan balon · 8’li La Joie Anadolu",
+      "description": "La Joie – Seni Seviyorum. 1 adet peluş ayı, 4 adet kırmızı kalp uçan balon ve 8’li La Joie Anadolu içeren kutlama paketi. Ölçüler: 50 × 50 × 80 cm."
     }
   },
   "Shop": {
@@ -593,6 +598,19 @@
     "servingsValue": "1–2 kişilik",
     "weight": "Gramaj",
     "weightValue": "400–650 g",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "LaJoieBearCelebration": {
+    "theme": "Tema",
+    "themeValue": "La Joie – Seni Seviyorum",
+    "packageSize": "Paket ölçüsü",
+    "packageSizeValue": "50 × 50 × 80 cm",
+    "bear": "Peluş ayı",
+    "bearValue": "1 adet",
+    "balloons": "Uçan balonlar",
+    "balloonsValue": "4 adet kırmızı kalp uçan balon",
+    "anadolu": "Tatlı kutusu",
+    "anadoluValue": "8’li La Joie Anadolu",
     "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   }
 }

@@ -91,3 +91,13 @@ Standart ürün: `/urun/magnolia-vin-banoffee`.
 - 1–2 kişilik; gramaj 400–650 g.
 - Kutu ölçüsü, ayrıntılı içerikler ve adet bilgisi verilmediği için eklenmedi.
 - Görsel bekleniyor. Metinler `MagnoliaBanoffee` çeviri grubundadır.
+
+## La Joie Ayıcıklı Kutlama Paketi
+
+Hediye paketi: `/urun/la-joie-ayicikli-kutlama-paketi`.
+
+- Fiyat **₺5.390** (`539000` kuruş); tema: La Joie – Seni Seviyorum.
+- Paket ölçüsü 50 × 50 × 80 cm.
+- 1 peluş ayı, 4 kırmızı kalp uçan balon, 8’li La Joie Anadolu.
+- Sabit içerikli hediye paketi; kutu konfigüratörüne yönlendirilmez.
+- Görsel bekleniyor; gramaj/porsiyon verilmedi. Metinler `LaJoieBearCelebration` grubundadır.

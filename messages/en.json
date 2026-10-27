@@ -140,6 +140,11 @@
       "name": "Magnolia Vin Banoffee",
       "summary": "Magnolia Vin Banoffee · serves 1–2",
       "description": "Magnolia Vin Banoffee. Serves 1–2, 400–650 g."
+    },
+    "laJoieBearCelebration": {
+      "name": "La Joie Teddy Bear Celebration Package",
+      "summary": "1 plush teddy bear · 4 red heart floating balloons · 8-piece La Joie Anadolu",
+      "description": "La Joie – I Love You. A celebration package with 1 plush teddy bear, 4 red heart floating balloons and an 8-piece La Joie Anadolu. Dimensions: 50 × 50 × 80 cm."
     }
   },
   "Shop": {
@@ -593,6 +598,19 @@
     "servingsValue": "Serves 1–2",
     "weight": "Weight",
     "weightValue": "400–650 g",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
+  },
+  "LaJoieBearCelebration": {
+    "theme": "Theme",
+    "themeValue": "La Joie – I Love You",
+    "packageSize": "Package dimensions",
+    "packageSizeValue": "50 × 50 × 80 cm",
+    "bear": "Plush teddy bear",
+    "bearValue": "1 piece",
+    "balloons": "Floating balloons",
+    "balloonsValue": "4 red heart floating balloons",
+    "anadolu": "Dessert box",
+    "anadoluValue": "8-piece La Joie Anadolu",
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
   }
 }
