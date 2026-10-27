@@ -21,7 +21,8 @@ export const products: readonly Product[] = [
   {id: 'anadolu', kind: 'standard', slug: 'anadolu', price: 190000, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'Anadolu', specs: ['boxSize', 'weight'], flavors: anadoluFlavors}},
   {id: 'tiramisu', kind: 'standard', slug: 'tiramisu', price: 209000, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'Tiramisu', specs: ['servings', 'boxSize', 'weight'], flavors: tiramisuFlavors}},
   {id: 'magnoliaClassic', kind: 'standard', slug: 'magnolia-klasik', price: 180000, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'MagnoliaClassic', specs: ['servings', 'weight'], flavors: []}},
-  {id: 'magnoliaOreoChocolate', kind: 'standard', slug: 'magnolia-vin-oreo-cikolata', price: 180000, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'MagnoliaOreoChocolate', specs: ['servings', 'weight'], flavors: []}}
+  {id: 'magnoliaOreoChocolate', kind: 'standard', slug: 'magnolia-vin-oreo-cikolata', price: 180000, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'MagnoliaOreoChocolate', specs: ['servings', 'weight'], flavors: []}},
+  {id: 'magnoliaPistachioRaspberry', kind: 'standard', slug: 'magnolia-vin-fistik-ahududu', price: 204500, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'MagnoliaPistachioRaspberry', specs: ['servings', 'weight'], flavors: []}}
 ];
 export function purchasable(product: Product) { return product.price !== null; }
 export function getProduct(slug: string) { return products.find(p => p.slug === slug); }

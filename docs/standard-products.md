@@ -73,3 +73,12 @@ Standart ürün: `/urun/magnolia-vin-oreo-cikolata`.
 - 1–2 kişilik; gramaj 400–650 g.
 - Kutu ölçüsü, ayrıntılı içerikler ve adet bilgisi verilmediği için eklenmedi.
 - Görsel bekleniyor. Metinler `MagnoliaOreoChocolate` çeviri grubundadır.
+
+## Magnolia Vin Fıstık & Ahududu
+
+Standart ürün: `/urun/magnolia-vin-fistik-ahududu`.
+
+- Fiyat **₺2.045** (`204500` kuruş).
+- 1–2 kişilik; gramaj 400–650 g.
+- Kutu ölçüsü, ayrıntılı içerikler ve adet bilgisi verilmediği için eklenmedi.
+- Görsel bekleniyor. Metinler `MagnoliaPistachioRaspberry` çeviri grubundadır.

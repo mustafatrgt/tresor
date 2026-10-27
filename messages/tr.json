@@ -130,6 +130,11 @@
       "name": "Magnolia Vin Oreo & Çikolata",
       "summary": "Magnolia Vin Oreo & Çikolata · 1–2 kişilik",
       "description": "Magnolia Vin Oreo & Çikolata. 1–2 kişilik, 400–650 g."
+    },
+    "magnoliaPistachioRaspberry": {
+      "name": "Magnolia Vin Fıstık & Ahududu",
+      "summary": "Magnolia Vin Fıstık & Ahududu · 1–2 kişilik",
+      "description": "Magnolia Vin Fıstık & Ahududu. 1–2 kişilik, 400–650 g."
     }
   },
   "Shop": {
@@ -565,6 +570,13 @@
     "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   },
   "MagnoliaOreoChocolate": {
+    "servings": "Porsiyon",
+    "servingsValue": "1–2 kişilik",
+    "weight": "Gramaj",
+    "weightValue": "400–650 g",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "MagnoliaPistachioRaspberry": {
     "servings": "Porsiyon",
     "servingsValue": "1–2 kişilik",
     "weight": "Gramaj",
