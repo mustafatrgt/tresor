@@ -150,3 +150,12 @@ Hediye paketi: `/urun/san-sebastian-buket-cicek`.
 - 8’li San Sebastian Magnum ve buket çiçek.
 - Buketin türü, rengi, ölçüsü ve görseli verilmedi.
 - Metinler `SanSebastianBouquet` grubundadır.
+
+## Base Cheesecake, Buket Çiçek, Peluş Ayıcık, Uçan Balon
+
+Hediye paketi: `/urun/base-cheesecake-buket-cicek-pelus-ayicik-ucan-balon`.
+
+- Fiyat **₺4.799** (`479900` kuruş).
+- 1 uçan balon, 1 peluş ayıcık, buket çiçek ve 8’li Base Cheesecake.
+- Görsel, paket ölçüsü, balon rengi/şekli ve buket türü verilmedi.
+- Metinler `CheesecakeBouquetBearBalloon` grubundadır.

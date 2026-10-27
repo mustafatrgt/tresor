@@ -170,6 +170,11 @@
       "name": "San Sebastian + Flower Bouquet",
       "summary": "8-piece San Sebastian Magnum · flower bouquet",
       "description": "A gift package with an 8-piece San Sebastian Magnum and a flower bouquet."
+    },
+    "cheesecakeBouquetBearBalloon": {
+      "name": "Base Cheesecake, Flower Bouquet, Teddy Bear, Floating Balloon",
+      "summary": "1 floating balloon · 1 plush teddy bear · flower bouquet · 8-piece Base Cheesecake",
+      "description": "A gift package with 1 floating balloon, 1 plush teddy bear, a flower bouquet and an 8-piece Base Cheesecake."
     }
   },
   "Shop": {
@@ -680,6 +685,17 @@
     "dessertValue": "8-piece San Sebastian Magnum",
     "flowers": "Flowers",
     "flowersValue": "Flower bouquet",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
+  },
+  "CheesecakeBouquetBearBalloon": {
+    "balloon": "Balloon",
+    "balloonValue": "1 floating balloon",
+    "bear": "Plush toy",
+    "bearValue": "1 plush teddy bear",
+    "flowers": "Flowers",
+    "flowersValue": "Flower bouquet",
+    "dessert": "Dessert box",
+    "dessertValue": "8-piece Base Cheesecake",
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
   }
 }

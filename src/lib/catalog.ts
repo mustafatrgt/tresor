@@ -29,7 +29,8 @@ export const products: readonly Product[] = [
   {id: 'laJoieGirlBirthday', kind: 'gift', slug: 'la-joie-dogum-gunu-paketi-kiz-cocuk', price: 539000, occasion: 'birthday', image: null, gallery: [], size: null, details: {namespace: 'LaJoieGirlBirthday', specs: ['balloons', 'plush', 'anadolu'], flavors: []}},
   {id: 'magnoliaClassicHeartBalloon', kind: 'gift', slug: 'magnolia-vin-klasik-kalp-balon', price: 234500, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'MagnoliaClassicHeartBalloon', specs: ['dessert', 'balloon'], flavors: []}},
   {id: 'sanSebastianPandaFlowers', kind: 'gift', slug: 'san-sebastian-magnum-panda-ucan-balon-cicek', price: 479900, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'SanSebastianPandaFlowers', specs: ['balloon', 'panda', 'dessert', 'flowers'], flavors: []}},
-  {id: 'sanSebastianBouquet', kind: 'gift', slug: 'san-sebastian-buket-cicek', price: 308900, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'SanSebastianBouquet', specs: ['dessert', 'flowers'], flavors: []}}
+  {id: 'sanSebastianBouquet', kind: 'gift', slug: 'san-sebastian-buket-cicek', price: 308900, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'SanSebastianBouquet', specs: ['dessert', 'flowers'], flavors: []}},
+  {id: 'cheesecakeBouquetBearBalloon', kind: 'gift', slug: 'base-cheesecake-buket-cicek-pelus-ayicik-ucan-balon', price: 479900, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'CheesecakeBouquetBearBalloon', specs: ['balloon', 'bear', 'flowers', 'dessert'], flavors: []}}
 ];
 export function purchasable(product: Product) { return product.price !== null; }
 export function getProduct(slug: string) { return products.find(p => p.slug === slug); }

@@ -170,6 +170,11 @@
       "name": "San Sebastian + Buket Çiçek",
       "summary": "8’li San Sebastian Magnum · buket çiçek",
       "description": "8’li San Sebastian Magnum ve buket çiçek içeren hediye paketi."
+    },
+    "cheesecakeBouquetBearBalloon": {
+      "name": "Base Cheesecake, Buket Çiçek, Peluş Ayıcık, Uçan Balon",
+      "summary": "1 uçan balon · 1 peluş ayıcık · buket çiçek · 8’li Base Cheesecake",
+      "description": "1 adet uçan balon, 1 adet peluş ayıcık, buket çiçek ve 8’li Base Cheesecake içeren hediye paketi."
     }
   },
   "Shop": {
@@ -681,5 +686,16 @@
     "flowers": "Çiçek",
     "flowersValue": "Buket çiçek",
     "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "CheesecakeBouquetBearBalloon": {
+    "balloon": "Balon",
+    "balloonValue": "1 adet uçan balon",
+    "bear": "Peluş oyuncak",
+    "bearValue": "1 adet peluş ayıcık",
+    "flowers": "Çiçek",
+    "flowersValue": "Buket çiçek",
+    "dessert": "Tatlı kutusu",
+    "dessertValue": "8’li Base Cheesecake",
+    "allergenNote": "İçerikler seçilen lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   }
 }
