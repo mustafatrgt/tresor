@@ -144,7 +144,7 @@
     "laJoieBearCelebration": {
       "name": "La Joie Teddy Bear Celebration Package",
       "summary": "1 plush teddy bear · 4 red heart floating balloons · 8-piece La Joie Anadolu",
-      "description": "La Joie – I Love You. A celebration package with 1 plush teddy bear, 4 red heart floating balloons and an 8-piece La Joie Anadolu. Dimensions: 50 × 50 × 80 cm."
+      "description": "La Joie – I Love You. A celebration package with 1 plush teddy bear, 4 red heart floating balloons and an 8-piece La Joie Anadolu. Teddy bear dimensions: 50 × 50 × 80 cm."
     }
   },
   "Shop": {
@@ -603,7 +603,7 @@
   "LaJoieBearCelebration": {
     "theme": "Theme",
     "themeValue": "La Joie – I Love You",
-    "packageSize": "Package dimensions",
+    "packageSize": "Teddy bear dimensions",
     "packageSizeValue": "50 × 50 × 80 cm",
     "bear": "Plush teddy bear",
     "bearValue": "1 piece",

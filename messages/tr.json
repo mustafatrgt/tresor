@@ -144,7 +144,7 @@
     "laJoieBearCelebration": {
       "name": "La Joie Ayıcıklı Kutlama Paketi",
       "summary": "1 peluş ayı · 4 kırmızı kalp uçan balon · 8’li La Joie Anadolu",
-      "description": "La Joie – Seni Seviyorum. 1 adet peluş ayı, 4 adet kırmızı kalp uçan balon ve 8’li La Joie Anadolu içeren kutlama paketi. Ölçüler: 50 × 50 × 80 cm."
+      "description": "La Joie – Seni Seviyorum. 1 adet peluş ayı, 4 adet kırmızı kalp uçan balon ve 8’li La Joie Anadolu içeren kutlama paketi. Peluş ayı ölçüsü: 50 × 50 × 80 cm."
     }
   },
   "Shop": {
@@ -603,7 +603,7 @@
   "LaJoieBearCelebration": {
     "theme": "Tema",
     "themeValue": "La Joie – Seni Seviyorum",
-    "packageSize": "Paket ölçüsü",
+    "packageSize": "Peluş ayı ölçüsü",
     "packageSizeValue": "50 × 50 × 80 cm",
     "bear": "Peluş ayı",
     "bearValue": "1 adet",
