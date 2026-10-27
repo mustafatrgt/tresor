@@ -160,6 +160,11 @@
       "name": "Magnolia Vin Classic",
       "summary": "Magnolia Vin Classic · 1 heart balloon",
       "description": "A gift package with Magnolia Vin Classic and 1 heart balloon."
+    },
+    "sanSebastianPandaFlowers": {
+      "name": "San Sebastian Magnum, Panda, Floating Balloon, Flowers",
+      "summary": "1 heart balloon · 1 plush panda · 8-piece San Sebastian Magnum · flowers",
+      "description": "A gift package with 1 heart balloon, 1 plush panda toy, an 8-piece San Sebastian Magnum and flowers."
     }
   },
   "Shop": {
@@ -652,6 +657,17 @@
     "dessertValue": "Magnolia Vin Classic",
     "balloon": "Balloon",
     "balloonValue": "1 heart balloon",
+    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
+  },
+  "SanSebastianPandaFlowers": {
+    "balloon": "Balloon",
+    "balloonValue": "1 heart balloon",
+    "panda": "Plush toy",
+    "pandaValue": "1 plush panda toy",
+    "dessert": "Dessert box",
+    "dessertValue": "8-piece San Sebastian Magnum",
+    "flowers": "Flowers",
+    "flowersValue": "Flowers",
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
   }
 }

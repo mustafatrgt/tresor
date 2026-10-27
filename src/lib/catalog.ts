@@ -27,7 +27,8 @@ export const products: readonly Product[] = [
   {id: 'laJoieBearCelebration', kind: 'gift', slug: 'la-joie-ayicikli-kutlama-paketi', price: 539000, occasion: 'valentines', image: null, gallery: [], size: null, details: {namespace: 'LaJoieBearCelebration', specs: ['theme', 'packageSize', 'bear', 'balloons', 'anadolu'], flavors: []}},
   {id: 'mermaidTiramisuFlowersBalloon', kind: 'gift', slug: 'denizkizi-tiramisu-cicek-balon', price: 290000, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'MermaidTiramisuFlowersBalloon', specs: ['tiramisu', 'flowers', 'balloon'], flavors: [], seasonalNote: true}},
   {id: 'laJoieGirlBirthday', kind: 'gift', slug: 'la-joie-dogum-gunu-paketi-kiz-cocuk', price: 539000, occasion: 'birthday', image: null, gallery: [], size: null, details: {namespace: 'LaJoieGirlBirthday', specs: ['balloons', 'plush', 'anadolu'], flavors: []}},
-  {id: 'magnoliaClassicHeartBalloon', kind: 'gift', slug: 'magnolia-vin-klasik-kalp-balon', price: 234500, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'MagnoliaClassicHeartBalloon', specs: ['dessert', 'balloon'], flavors: []}}
+  {id: 'magnoliaClassicHeartBalloon', kind: 'gift', slug: 'magnolia-vin-klasik-kalp-balon', price: 234500, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'MagnoliaClassicHeartBalloon', specs: ['dessert', 'balloon'], flavors: []}},
+  {id: 'sanSebastianPandaFlowers', kind: 'gift', slug: 'san-sebastian-magnum-panda-ucan-balon-cicek', price: 479900, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'SanSebastianPandaFlowers', specs: ['balloon', 'panda', 'dessert', 'flowers'], flavors: []}}
 ];
 export function purchasable(product: Product) { return product.price !== null; }
 export function getProduct(slug: string) { return products.find(p => p.slug === slug); }

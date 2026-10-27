@@ -131,3 +131,13 @@ Hediye paketi: `/urun/magnolia-vin-klasik-kalp-balon`.
 - ₺1.800 fiyatlı balonsuz Magnolia Klasik ürünü ayrı kalır.
 - Görsel bekleniyor; pakete özel ölçü, gramaj ve porsiyon verilmedi.
 - Metinler `MagnoliaClassicHeartBalloon` grubundadır.
+
+## San Sebastian Magnum, Panda, Uçan Balon, Çiçek
+
+Hediye paketi: `/urun/san-sebastian-magnum-panda-ucan-balon-cicek`.
+
+- Fiyat **₺4.799** (`479900` kuruş).
+- 1 kalpli balon, 1 panda peluş oyuncak, 8’li San Sebastian Magnum.
+- Başlıkta belirtilen çiçek pakete dahildir; tür/adet verilmediğinden belirtilmez.
+- Görsel, ölçü ve pakete özel gramaj verilmedi.
+- Metinler `SanSebastianPandaFlowers` grubundadır.

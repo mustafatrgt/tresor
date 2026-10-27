@@ -160,6 +160,11 @@
       "name": "Magnolia Vin Klasik",
       "summary": "Magnolia Vin Klasik · 1 adet kalp balon",
       "description": "Magnolia Vin Klasik ve 1 adet kalp balon içeren hediye paketi."
+    },
+    "sanSebastianPandaFlowers": {
+      "name": "San Sebastian Magnum, Panda, Uçan Balon, Çiçek",
+      "summary": "1 kalpli balon · 1 panda peluş · 8’li San Sebastian Magnum · çiçek",
+      "description": "1 adet kalpli balon, 1 adet panda peluş oyuncak, 8’li San Sebastian Magnum ve çiçek içeren hediye paketi."
     }
   },
   "Shop": {
@@ -652,6 +657,17 @@
     "dessertValue": "Magnolia Vin Klasik",
     "balloon": "Balon",
     "balloonValue": "1 adet kalp balon",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "SanSebastianPandaFlowers": {
+    "balloon": "Balon",
+    "balloonValue": "1 adet kalpli balon",
+    "panda": "Peluş oyuncak",
+    "pandaValue": "1 adet panda peluş oyuncak",
+    "dessert": "Tatlı kutusu",
+    "dessertValue": "8’li San Sebastian Magnum",
+    "flowers": "Çiçek",
+    "flowersValue": "Çiçek",
     "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   }
 }
