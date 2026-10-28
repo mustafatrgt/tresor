@@ -227,3 +227,12 @@ Kullanıcının ekran görüntüsü, yerleşik imagegen ile sadık restorasyon i
 Yerleşik imagegen ile kullanıcı fotoğrafı netleştirildi. PNG: `public/images/pink-star-balloons-enhanced.png`; web sürümü: `public/images/pink-star-balloons.webp` (quality 95). Galeri görselin oranını kullanır.
 
 İstem: Fotoğraftaki üç pembe metalik yıldız balonu, yerleşimi, yansımaları, ipleri ve pembe-kırmızı arka planı koruyarak netliği artır; ekran görüntüsü kenarlarını kaldır; nesne veya yazı ekleme.
+
+## Mavi Kalp - Yıldız Uçan Balon Koleksiyonu
+
+Ürün: `/urun/mavi-kalp-yildiz-ucan-balon-koleksiyonu`. Fiyat **₺1.275** (`127500` kuruş).
+
+- 1 mavi kalp uçan balon ve 2 mavi yıldız uçan balon; Uçan Balon kategorisinde.
+- Yerleşik imagegen ile fotoğraf netleştirildi; PNG `public/images/blue-heart-star-balloons-enhanced.png`, WebP `public/images/blue-heart-star-balloons.webp` (quality 95). Galeri oranı 1091/1442.
+- İstem: Bir mavi kalp ve iki mavi yıldız balonun yerleşimini, renklerini, dikişlerini, yansımalarını, iplerini ve arka planını koruyarak netliği artır; kenarları temizle; yazı/nesne ekleme.
+- Metinler `BlueHeartStarBalloons` grubundadır.

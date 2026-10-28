@@ -205,6 +205,11 @@
       "name": "Kalpli Uçan Balon Kırmızı",
       "summary": "Kırmızı kalpli uçan balon",
       "description": "Kırmızı renkli, kalp şeklinde uçan balon."
+    },
+    "blueHeartStarBalloons": {
+      "name": "Mavi Kalp - Yıldız Uçan Balon Koleksiyonu",
+      "summary": "1 mavi kalp uçan balon · 2 mavi yıldız uçan balon",
+      "description": "1 adet mavi kalp uçan balon ve 2 adet mavi yıldız uçan balon içeren koleksiyon."
     }
   },
   "Shop": {
@@ -776,6 +781,14 @@
     "colorValue": "Kırmızı",
     "shape": "Şekil",
     "shapeValue": "Kalp",
+    "careTitle": "Ürün bilgileri",
+    "allergenNote": "Balonun ölçüsü, malzemesi ve kullanım bilgileri henüz belirtilmemiştir."
+  },
+  "BlueHeartStarBalloons": {
+    "heart": "Kalp balon",
+    "heartValue": "1 adet mavi kalp uçan balon",
+    "stars": "Yıldız balonlar",
+    "starsValue": "2 adet mavi yıldız uçan balon",
     "careTitle": "Ürün bilgileri",
     "allergenNote": "Balonun ölçüsü, malzemesi ve kullanım bilgileri henüz belirtilmemiştir."
   }

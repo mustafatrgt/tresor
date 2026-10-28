@@ -205,6 +205,11 @@
       "name": "Red Heart Floating Balloon",
       "summary": "Red heart-shaped floating balloon",
       "description": "A red, heart-shaped floating balloon."
+    },
+    "blueHeartStarBalloons": {
+      "name": "Blue Heart - Star Floating Balloon Collection",
+      "summary": "1 blue heart floating balloon · 2 blue star floating balloons",
+      "description": "A collection with 1 blue heart floating balloon and 2 blue star floating balloons."
     }
   },
   "Shop": {
@@ -776,6 +781,14 @@
     "colorValue": "Red",
     "shape": "Shape",
     "shapeValue": "Heart",
+    "careTitle": "Product information",
+    "allergenNote": "Balloon dimensions, material and usage details have not yet been specified."
+  },
+  "BlueHeartStarBalloons": {
+    "heart": "Heart balloon",
+    "heartValue": "1 blue heart floating balloon",
+    "stars": "Star balloons",
+    "starsValue": "2 blue star floating balloons",
     "careTitle": "Product information",
     "allergenNote": "Balloon dimensions, material and usage details have not yet been specified."
   }
