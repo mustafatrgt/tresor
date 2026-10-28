@@ -185,6 +185,11 @@
       "name": "Base Cheesecake + Plush Teddy Bear",
       "summary": "8-piece Base Cheesecake · 1 plush teddy bear",
       "description": "A gift package with an 8-piece Base Cheesecake and 1 plush teddy bear."
+    },
+    "pinkStarBalloons": {
+      "name": "Pink Star Balloon Collection",
+      "summary": "Pink star balloon collection",
+      "description": "Pink Star Balloon Collection."
     }
   },
   "Shop": {
@@ -722,5 +727,13 @@
     "bear": "Plush toy",
     "bearValue": "1 plush teddy bear",
     "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
+  },
+  "PinkStarBalloons": {
+    "color": "Colour",
+    "colorValue": "Pink",
+    "shape": "Shape",
+    "shapeValue": "Star",
+    "allergenNote": "Balloon quantity, dimensions, material and usage details have not yet been specified.",
+    "careTitle": "Product information"
   }
 }

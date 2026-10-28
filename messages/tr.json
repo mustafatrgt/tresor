@@ -185,6 +185,11 @@
       "name": "Base Cheesecake + Peluş Ayıcık",
       "summary": "8’li Base Cheesecake · 1 peluş ayıcık",
       "description": "8’li Base Cheesecake ve 1 adet peluş ayıcık içeren hediye paketi."
+    },
+    "pinkStarBalloons": {
+      "name": "Pembe Yıldız Balon Koleksiyonu",
+      "summary": "Pembe yıldız balon koleksiyonu",
+      "description": "Pembe Yıldız Balon Koleksiyonu."
     }
   },
   "Shop": {
@@ -722,5 +727,13 @@
     "bear": "Peluş oyuncak",
     "bearValue": "1 adet peluş ayıcık",
     "allergenNote": "İçerikler seçilen lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "PinkStarBalloons": {
+    "color": "Renk",
+    "colorValue": "Pembe",
+    "shape": "Şekil",
+    "shapeValue": "Yıldız",
+    "allergenNote": "Balon adedi, ölçüsü, malzemesi ve kullanım bilgileri henüz belirtilmemiştir.",
+    "careTitle": "Ürün bilgileri"
   }
 }

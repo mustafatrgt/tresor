@@ -41,7 +41,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
         <ProductOptions product={product}/>
         <div className="product-accordions">
           {!standard && !details && <details open><summary>{t('contents')}</summary><p>{p(`${product.id}.summary`)}. {t('inBox')}</p>{product.size && <p>{t('size')}: {t(product.size)}</p>}</details>}
-          <details><summary>{t('care')}</summary><p>{details ? c('allergenNote') : t('careText')}</p></details>
+          <details><summary>{details && c.has('careTitle') ? c('careTitle') : t('care')}</summary><p>{details ? c('allergenNote') : t('careText')}</p></details>
           <details><summary>{t('delivery')}</summary><p>{t('deliveryText')}</p></details>
         </div>
       </div>

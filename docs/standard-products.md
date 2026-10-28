@@ -177,3 +177,12 @@ Hediye paketi: `/urun/base-cheesecake-pelus-ayicik`.
 - 8’li Base Cheesecake ve 1 peluş ayıcık.
 - Görsel, paket ölçüsü ve ayıcık ölçüsü verilmedi.
 - Metinler `CheesecakeBear` grubundadır.
+
+## Pembe Yıldız Balon Koleksiyonu
+
+Ürün: `/urun/pembe-yildiz-balon-koleksiyonu`.
+
+- Fiyat **₺1.275** (`127500` kuruş).
+- Renk: pembe; şekil: yıldız. Uçan Balon kategorisine eklendi.
+- Görsel, adet, ölçü, malzeme ve kullanım bilgileri verilmedi.
+- Metinler `PinkStarBalloons` grubundadır.
