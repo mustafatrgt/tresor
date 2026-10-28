@@ -200,6 +200,11 @@
       "name": "Chick + Flower Bouquet",
       "summary": "1 plush chick · flower bouquet",
       "description": "A gift package with 1 plush chick and a flower bouquet."
+    },
+    "redHeartBalloon": {
+      "name": "Red Heart Floating Balloon",
+      "summary": "Red heart-shaped floating balloon",
+      "description": "A red, heart-shaped floating balloon."
     }
   },
   "Shop": {
@@ -765,5 +770,13 @@
     "seasonalNote": "Our flowers are sourced fresh daily and may differ from the image depending on the season. We send fresh seasonal flowers; colours and varieties may vary.",
     "careTitle": "Product information",
     "allergenNote": "The plush chick dimensions and bouquet flower varieties have not yet been specified."
+  },
+  "RedHeartBalloon": {
+    "color": "Colour",
+    "colorValue": "Red",
+    "shape": "Shape",
+    "shapeValue": "Heart",
+    "careTitle": "Product information",
+    "allergenNote": "Balloon dimensions, material and usage details have not yet been specified."
   }
 }

@@ -204,3 +204,12 @@ Hediye paketi: `/urun/civciv-buket-cicek`.
 - 1 peluş civciv ve buket çiçek.
 - Günlük taze çiçeklerin mevsimsel renk/tür değişikliği notu sayfada gösterilir.
 - Görsel, peluş ölçüsü ve buket türü verilmedi. Metinler `ChickBouquet` grubundadır.
+
+## Kalpli Uçan Balon Kırmızı
+
+Ürün: `/urun/kalpli-ucan-balon-kirmizi`.
+
+- Fiyat **₺415** (`41500` kuruş).
+- Kırmızı renkli, kalp şeklinde uçan balon; Uçan Balon kategorisinde.
+- Görsel, ölçü ve malzeme bilgisi verilmedi.
+- Metinler `RedHeartBalloon` grubundadır.
