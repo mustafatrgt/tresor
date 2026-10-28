@@ -36,7 +36,7 @@ export const products: readonly Product[] = [
   {id: 'pinkStarBalloons', kind: 'gift', slug: 'pembe-yildiz-balon-koleksiyonu', price: 127500, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'PinkStarBalloons', specs: ['color', 'shape'], flavors: []}},
   {id: 'chickBouquetBalloon', kind: 'gift', slug: 'civciv-buket-cicek-ucan-balon', price: 259900, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'ChickBouquetBalloon', specs: ['chick', 'flowers', 'balloon'], flavors: [], seasonalNote: true}},
   {id: 'chickBouquet', kind: 'gift', slug: 'civciv-buket-cicek', price: 219900, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'ChickBouquet', specs: ['plush', 'flowers'], flavors: [], seasonalNote: true}},
-  {id: 'redHeartBalloon', kind: 'gift', slug: 'kalpli-ucan-balon-kirmizi', price: 41500, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'RedHeartBalloon', specs: ['color', 'shape'], flavors: []}}
+  {id: 'redHeartBalloon', kind: 'gift', slug: 'kalpli-ucan-balon-kirmizi', price: 41500, occasion: null, image: 'red-heart-balloon.webp', gallery: ['red-heart-balloon.webp'], size: null, details: {namespace: 'RedHeartBalloon', specs: ['color', 'shape'], flavors: []}}
 ];
 export function purchasable(product: Product) { return product.price !== null; }
 export function getProduct(slug: string) { return products.find(p => p.slug === slug); }

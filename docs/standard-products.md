@@ -213,3 +213,11 @@ Hediye paketi: `/urun/civciv-buket-cicek`.
 - Kırmızı renkli, kalp şeklinde uçan balon; Uçan Balon kategorisinde.
 - Görsel, ölçü ve malzeme bilgisi verilmedi.
 - Metinler `RedHeartBalloon` grubundadır.
+
+### Kırmızı kalpli balon görseli
+
+Kullanıcının ekran görüntüsü, yerleşik imagegen ile sadık restorasyon isteği kullanılarak netleştirildi. Çıktı 1086 × 1448 pikseldir; sınırsız kayıpsız yakınlaştırma garantisi yoktur.
+
+- Kaynak: `public/images/red-heart-balloon-enhanced.png`
+- Web sürümü: `public/images/red-heart-balloon.webp` (quality 95).
+- İstem: Orijinal tek kırmızı kalp folyo balonun şeklini, dikişlerini, yansımalarını, düğümünü, açık renk ipini ve kırmızı arka planını koruyarak çözünürlüğü/netliği artır; ekran görüntüsü kenarlarını kaldır; yazı veya nesne ekleme.
