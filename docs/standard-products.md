@@ -186,3 +186,12 @@ Hediye paketi: `/urun/base-cheesecake-pelus-ayicik`.
 - Renk: pembe; şekil: yıldız. Uçan Balon kategorisine eklendi.
 - Görsel, adet, ölçü, malzeme ve kullanım bilgileri verilmedi.
 - Metinler `PinkStarBalloons` grubundadır.
+
+## Civciv, Buket Çiçek, Uçan Balon
+
+Hediye paketi: `/urun/civciv-buket-cicek-ucan-balon`.
+
+- Fiyat **₺2.599** (`259900` kuruş).
+- Civciv, buket çiçek ve uçan balon; civcivin türü, adetler ve ölçüler verilmedi.
+- Günlük taze çiçeklerin mevsimsel renk/tür değişikliği notu sayfada gösterilir.
+- Görsel bekleniyor. Metinler `ChickBouquetBalloon` grubundadır.

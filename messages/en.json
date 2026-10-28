@@ -190,6 +190,11 @@
       "name": "Pink Star Balloon Collection",
       "summary": "Pink star balloon collection",
       "description": "Pink Star Balloon Collection."
+    },
+    "chickBouquetBalloon": {
+      "name": "Chick, Flower Bouquet, Floating Balloon",
+      "summary": "Chick · flower bouquet · floating balloon",
+      "description": "A gift package with a chick, a flower bouquet and a floating balloon."
     }
   },
   "Shop": {
@@ -735,5 +740,16 @@
     "shapeValue": "Star",
     "allergenNote": "Balloon quantity, dimensions, material and usage details have not yet been specified.",
     "careTitle": "Product information"
+  },
+  "ChickBouquetBalloon": {
+    "chick": "Chick",
+    "chickValue": "Chick",
+    "flowers": "Flowers",
+    "flowersValue": "Flower bouquet",
+    "balloon": "Balloon",
+    "balloonValue": "Floating balloon",
+    "seasonalNote": "Our flowers are sourced fresh daily and may differ from the image depending on the season. We send fresh seasonal flowers; colours and varieties may vary.",
+    "careTitle": "Product information",
+    "allergenNote": "The chick type, item quantities and dimensions have not yet been specified."
   }
 }

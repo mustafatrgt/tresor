@@ -190,6 +190,11 @@
       "name": "Pembe Yıldız Balon Koleksiyonu",
       "summary": "Pembe yıldız balon koleksiyonu",
       "description": "Pembe Yıldız Balon Koleksiyonu."
+    },
+    "chickBouquetBalloon": {
+      "name": "Civciv, Buket Çiçek, Uçan Balon",
+      "summary": "Civciv · buket çiçek · uçan balon",
+      "description": "Civciv, buket çiçek ve uçan balon içeren hediye paketi."
     }
   },
   "Shop": {
@@ -735,5 +740,16 @@
     "shapeValue": "Yıldız",
     "allergenNote": "Balon adedi, ölçüsü, malzemesi ve kullanım bilgileri henüz belirtilmemiştir.",
     "careTitle": "Ürün bilgileri"
+  },
+  "ChickBouquetBalloon": {
+    "chick": "Civciv",
+    "chickValue": "Civciv",
+    "flowers": "Çiçek",
+    "flowersValue": "Buket çiçek",
+    "balloon": "Balon",
+    "balloonValue": "Uçan balon",
+    "seasonalNote": "Çiçeklerimiz günlük taze alındığından, mevsimsel olarak görseldekinden farklılık gösterebilir. Çiçeklerimiz mevsimsel ve taze olarak gönderilmektedir. Renklerinde ve türlerinde değişiklik olabilmektedir.",
+    "careTitle": "Ürün bilgileri",
+    "allergenNote": "Civcivin türü, ürün adetleri ve ölçüleri henüz belirtilmemiştir."
   }
 }
