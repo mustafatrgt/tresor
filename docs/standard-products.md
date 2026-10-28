@@ -159,3 +159,12 @@ Hediye paketi: `/urun/base-cheesecake-buket-cicek-pelus-ayicik-ucan-balon`.
 - 1 uçan balon, 1 peluş ayıcık, buket çiçek ve 8’li Base Cheesecake.
 - Görsel, paket ölçüsü, balon rengi/şekli ve buket türü verilmedi.
 - Metinler `CheesecakeBouquetBearBalloon` grubundadır.
+
+## Base Cheesecake + Buket Çiçek
+
+Hediye paketi: `/urun/base-cheesecake-buket-cicek`.
+
+- Fiyat **₺2.699** (`269900` kuruş).
+- 8’li Base Cheesecake ve buket çiçek.
+- Günlük taze çiçeklerin renk ve türlerinin mevsime göre görselden farklı olabileceği notu sayfada gösterilir.
+- Görsel ve paket ölçüsü verilmedi. Metinler `CheesecakeBouquet` grubundadır.
