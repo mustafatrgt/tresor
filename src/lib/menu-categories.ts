@@ -12,7 +12,7 @@ export const menuCategories: {id: string; key: string; productIds: readonly stri
   {id: 'cocuga-hediyeler', key: 'children', productIds: []},
   {id: 'hos-geldin-bebek', key: 'baby', productIds: []},
   {id: 'cicekler', key: 'flowers', productIds: []},
-  {id: 'ucan-balon', key: 'balloons', productIds: ['pinkStarBalloons', 'redHeartBalloon', 'blueHeartStarBalloons']},
+  {id: 'ucan-balon', key: 'balloons', productIds: ['pinkStarBalloons', 'redHeartBalloon', 'blueHeartStarBalloons', 'rainbowBalloon']},
   {id: 'pelus-oyuncak', key: 'plush', productIds: []},
   {id: 'kurumsal', key: 'corporate', productIds: []},
   {id: 'mesleklere-ozel', key: 'professions', productIds: ['teacher']},

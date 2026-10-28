@@ -210,6 +210,11 @@
       "name": "Blue Heart - Star Floating Balloon Collection",
       "summary": "1 blue heart floating balloon · 2 blue star floating balloons",
       "description": "A collection with 1 blue heart floating balloon and 2 blue star floating balloons."
+    },
+    "rainbowBalloon": {
+      "name": "Rainbow Floating Balloon",
+      "summary": "Floating balloon with a rainbow and smiling clouds",
+      "description": "A floating balloon with a rainbow and smiling cloud design."
     }
   },
   "Shop": {
@@ -789,6 +794,12 @@
     "heartValue": "1 blue heart floating balloon",
     "stars": "Star balloons",
     "starsValue": "2 blue star floating balloons",
+    "careTitle": "Product information",
+    "allergenNote": "Balloon dimensions, material and usage details have not yet been specified."
+  },
+  "RainbowBalloon": {
+    "design": "Design",
+    "designValue": "Rainbow and smiling clouds",
     "careTitle": "Product information",
     "allergenNote": "Balloon dimensions, material and usage details have not yet been specified."
   }

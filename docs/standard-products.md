@@ -236,3 +236,12 @@ Yerleşik imagegen ile kullanıcı fotoğrafı netleştirildi. PNG: `public/imag
 - Yerleşik imagegen ile fotoğraf netleştirildi; PNG `public/images/blue-heart-star-balloons-enhanced.png`, WebP `public/images/blue-heart-star-balloons.webp` (quality 95). Galeri oranı 1091/1442.
 - İstem: Bir mavi kalp ve iki mavi yıldız balonun yerleşimini, renklerini, dikişlerini, yansımalarını, iplerini ve arka planını koruyarak netliği artır; kenarları temizle; yazı/nesne ekleme.
 - Metinler `BlueHeartStarBalloons` grubundadır.
+
+## Gökkuşağı Uçan Balon
+
+Ürün: `/urun/gokkusagi-ucan-balon`. Fiyat **₺619** (`61900` kuruş). Uçan Balon kategorisinde.
+
+- Görseldeki gökkuşağı ve gülen bulut tasarımı korunarak yerleşik imagegen ile netleştirildi.
+- PNG: `public/images/rainbow-balloon-enhanced.png`; WebP: `public/images/rainbow-balloon.webp` (quality 95); galeri oranı 1094/1438.
+- İstem: Tek gökkuşağı balonunun pastel renklerini, iki gülen bulutunu, baskılarını, ipini, yansımalarını ve arka planını koruyarak netliği artır; ekran kenarlarını kaldır; tasarımı değiştirme.
+- Ölçü ve malzeme verilmedi. Metinler `RainbowBalloon` grubundadır.
