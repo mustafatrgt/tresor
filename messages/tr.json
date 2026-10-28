@@ -180,6 +180,11 @@
       "name": "Base Cheesecake + Buket Çiçek",
       "summary": "8’li Base Cheesecake · buket çiçek",
       "description": "8’li Base Cheesecake ve buket çiçek içeren hediye paketi."
+    },
+    "cheesecakeBear": {
+      "name": "Base Cheesecake + Peluş Ayıcık",
+      "summary": "8’li Base Cheesecake · 1 peluş ayıcık",
+      "description": "8’li Base Cheesecake ve 1 adet peluş ayıcık içeren hediye paketi."
     }
   },
   "Shop": {
@@ -709,6 +714,13 @@
     "flowers": "Çiçek",
     "flowersValue": "Buket çiçek",
     "seasonalNote": "Çiçeklerimiz günlük taze alındığından, mevsimsel olarak görseldekinden farklılık gösterebilir. Çiçeklerimiz mevsimsel ve taze olarak gönderilmektedir. Renklerinde ve türlerinde değişiklik olabilmektedir.",
+    "allergenNote": "İçerikler seçilen lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
+  },
+  "CheesecakeBear": {
+    "dessert": "Tatlı kutusu",
+    "dessertValue": "8’li Base Cheesecake",
+    "bear": "Peluş oyuncak",
+    "bearValue": "1 adet peluş ayıcık",
     "allergenNote": "İçerikler seçilen lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
   }
 }
