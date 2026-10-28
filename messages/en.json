@@ -195,6 +195,11 @@
       "name": "Chick, Flower Bouquet, Floating Balloon",
       "summary": "Chick · flower bouquet · floating balloon",
       "description": "A gift package with a chick, a flower bouquet and a floating balloon."
+    },
+    "chickBouquet": {
+      "name": "Chick + Flower Bouquet",
+      "summary": "1 plush chick · flower bouquet",
+      "description": "A gift package with 1 plush chick and a flower bouquet."
     }
   },
   "Shop": {
@@ -751,5 +756,14 @@
     "seasonalNote": "Our flowers are sourced fresh daily and may differ from the image depending on the season. We send fresh seasonal flowers; colours and varieties may vary.",
     "careTitle": "Product information",
     "allergenNote": "The chick type, item quantities and dimensions have not yet been specified."
+  },
+  "ChickBouquet": {
+    "plush": "Plush toy",
+    "plushValue": "1 plush chick",
+    "flowers": "Flowers",
+    "flowersValue": "Flower bouquet",
+    "seasonalNote": "Our flowers are sourced fresh daily and may differ from the image depending on the season. We send fresh seasonal flowers; colours and varieties may vary.",
+    "careTitle": "Product information",
+    "allergenNote": "The plush chick dimensions and bouquet flower varieties have not yet been specified."
   }
 }

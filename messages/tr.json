@@ -195,6 +195,11 @@
       "name": "Civciv, Buket Çiçek, Uçan Balon",
       "summary": "Civciv · buket çiçek · uçan balon",
       "description": "Civciv, buket çiçek ve uçan balon içeren hediye paketi."
+    },
+    "chickBouquet": {
+      "name": "Civciv + Buket Çiçek",
+      "summary": "1 peluş civciv · buket çiçek",
+      "description": "1 adet peluş civciv ve buket çiçek içeren hediye paketi."
     }
   },
   "Shop": {
@@ -751,5 +756,14 @@
     "seasonalNote": "Çiçeklerimiz günlük taze alındığından, mevsimsel olarak görseldekinden farklılık gösterebilir. Çiçeklerimiz mevsimsel ve taze olarak gönderilmektedir. Renklerinde ve türlerinde değişiklik olabilmektedir.",
     "careTitle": "Ürün bilgileri",
     "allergenNote": "Civcivin türü, ürün adetleri ve ölçüleri henüz belirtilmemiştir."
+  },
+  "ChickBouquet": {
+    "plush": "Peluş oyuncak",
+    "plushValue": "1 adet peluş civciv",
+    "flowers": "Çiçek",
+    "flowersValue": "Buket çiçek",
+    "seasonalNote": "Çiçeklerimiz günlük taze alındığından, mevsimsel olarak görseldekinden farklılık gösterebilir. Çiçeklerimiz mevsimsel ve taze olarak gönderilmektedir. Renklerinde ve türlerinde değişiklik olabilmektedir.",
+    "careTitle": "Ürün bilgileri",
+    "allergenNote": "Peluş civcivin ölçüsü ve buketin çiçek türleri henüz belirtilmemiştir."
   }
 }

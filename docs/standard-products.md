@@ -195,3 +195,12 @@ Hediye paketi: `/urun/civciv-buket-cicek-ucan-balon`.
 - Civciv, buket çiçek ve uçan balon; civcivin türü, adetler ve ölçüler verilmedi.
 - Günlük taze çiçeklerin mevsimsel renk/tür değişikliği notu sayfada gösterilir.
 - Görsel bekleniyor. Metinler `ChickBouquetBalloon` grubundadır.
+
+## Civciv + Buket Çiçek
+
+Hediye paketi: `/urun/civciv-buket-cicek`.
+
+- Fiyat **₺2.199** (`219900` kuruş).
+- 1 peluş civciv ve buket çiçek.
+- Günlük taze çiçeklerin mevsimsel renk/tür değişikliği notu sayfada gösterilir.
+- Görsel, peluş ölçüsü ve buket türü verilmedi. Metinler `ChickBouquet` grubundadır.
