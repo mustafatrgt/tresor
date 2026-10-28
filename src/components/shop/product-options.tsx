@@ -9,8 +9,8 @@ import {ProductVisual} from './product-visual';
 import {Icon} from '@/components/ui';
 export function ProductGallery({product}: {product: Product}) {
  const [selected, setSelected] = useState<string | null>(product.gallery[0] ?? product.image); const t = useTranslations('Shop'); const p = useTranslations('Products');
- const aspectRatio = (selected ? product.galleryAspectRatios?.[selected] : undefined) ?? product.galleryAspectRatio;
- return <div className="gallery"><div className="gallery-main" style={aspectRatio ? {aspectRatio} : undefined}><ProductVisual image={selected} name={p(`${product.id}.name`)} sizes="(max-width: 800px) 90vw, 55vw" preload/></div>{product.gallery.length > 1 && <div className="gallery-thumbnails">{product.gallery.map((image, i) => <button key={image} aria-label={t('gallery', {number: i + 1})} aria-pressed={selected === image} onClick={() => setSelected(image)}><Image src={`/images/${image}`} alt="" width={130} height={110}/></button>)}</div>}</div>;
+ const aspectRatio = product.galleryAspectRatio;
+ return <div className="gallery"><div className={`gallery-main${product.galleryFit === 'cover' ? ' gallery-fill' : ''}`} style={aspectRatio ? {aspectRatio} : undefined}><ProductVisual image={selected} name={p(`${product.id}.name`)} sizes="(max-width: 800px) 90vw, 55vw" preload/></div>{product.gallery.length > 1 && <div className="gallery-thumbnails">{product.gallery.map((image, i) => <button key={image} aria-label={t('gallery', {number: i + 1})} aria-pressed={selected === image} onClick={() => setSelected(image)}><Image src={`/images/${image}`} alt="" width={130} height={110}/></button>)}</div>}</div>;
 }
 export function ProductOptions({product}: {product: Product}) {
   const t = useTranslations('Shop'); const [message, setMessage] = useState(''); const [quantity, setQuantity] = useState(1); const [added, setAdded] = useState(false); const {add, ready} = useCart(); const locale = useLocale();

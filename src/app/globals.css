@@ -221,6 +221,7 @@ details > p { font-size: 13px; color: var(--color-bordo-light); padding-right: 2
 .product-detail { display: grid; gap: 35px; align-items: start; }
 .gallery-main { position: relative; aspect-ratio: 5/4; background: var(--color-cream-dark); }
 .gallery-main img { object-fit: contain; }
+.gallery-main.gallery-fill img { object-fit: cover; }
 .gallery-thumbnails { display: flex; gap: 10px; margin-top: 12px; }
 .gallery-thumbnails button { width: 23%; padding: 3px; border: 1px solid transparent; }
 .gallery-thumbnails button[aria-pressed='true'] { border-color: var(--color-gold-deep); }
