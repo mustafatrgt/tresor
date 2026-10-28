@@ -221,3 +221,9 @@ Kullanıcının ekran görüntüsü, yerleşik imagegen ile sadık restorasyon i
 - Kaynak: `public/images/red-heart-balloon-enhanced.png`
 - Web sürümü: `public/images/red-heart-balloon.webp` (quality 95).
 - İstem: Orijinal tek kırmızı kalp folyo balonun şeklini, dikişlerini, yansımalarını, düğümünü, açık renk ipini ve kırmızı arka planını koruyarak çözünürlüğü/netliği artır; ekran görüntüsü kenarlarını kaldır; yazı veya nesne ekleme.
+
+### Pembe yıldız balon görseli
+
+Yerleşik imagegen ile kullanıcı fotoğrafı netleştirildi. PNG: `public/images/pink-star-balloons-enhanced.png`; web sürümü: `public/images/pink-star-balloons.webp` (quality 95). Galeri görselin oranını kullanır.
+
+İstem: Fotoğraftaki üç pembe metalik yıldız balonu, yerleşimi, yansımaları, ipleri ve pembe-kırmızı arka planı koruyarak netliği artır; ekran görüntüsü kenarlarını kaldır; nesne veya yazı ekleme.
