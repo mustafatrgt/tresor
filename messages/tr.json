@@ -215,6 +215,11 @@
       "name": "Gökkuşağı Uçan Balon",
       "summary": "Gökkuşağı ve gülen bulut tasarımlı uçan balon",
       "description": "Gökkuşağı ve gülen bulut tasarımlı uçan balon."
+    },
+    "catBalloons": {
+      "name": "Kedicik Uçan Balon Koleksiyonu",
+      "summary": "Taçlı ve kanatlı kedicik tasarımlı uçan balon koleksiyonu",
+      "description": "Taçlı ve kanatlı kedicik tasarımlarını bir araya getiren uçan balon koleksiyonu."
     }
   },
   "Shop": {
@@ -800,6 +805,12 @@
   "RainbowBalloon": {
     "design": "Tasarım",
     "designValue": "Gökkuşağı ve gülen bulutlar",
+    "careTitle": "Ürün bilgileri",
+    "allergenNote": "Balonun ölçüsü, malzemesi ve kullanım bilgileri henüz belirtilmemiştir."
+  },
+  "CatBalloons": {
+    "design": "Tasarım",
+    "designValue": "Taçlı ve kanatlı kedicikler",
     "careTitle": "Ürün bilgileri",
     "allergenNote": "Balonun ölçüsü, malzemesi ve kullanım bilgileri henüz belirtilmemiştir."
   }

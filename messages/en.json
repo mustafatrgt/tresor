@@ -215,6 +215,11 @@
       "name": "Rainbow Floating Balloon",
       "summary": "Floating balloon with a rainbow and smiling clouds",
       "description": "A floating balloon with a rainbow and smiling cloud design."
+    },
+    "catBalloons": {
+      "name": "Kitten Floating Balloon Collection",
+      "summary": "Floating balloon collection with crowned and winged kitten designs",
+      "description": "A floating balloon collection bringing together crowned and winged kitten designs."
     }
   },
   "Shop": {
@@ -800,6 +805,12 @@
   "RainbowBalloon": {
     "design": "Design",
     "designValue": "Rainbow and smiling clouds",
+    "careTitle": "Product information",
+    "allergenNote": "Balloon dimensions, material and usage details have not yet been specified."
+  },
+  "CatBalloons": {
+    "design": "Design",
+    "designValue": "Crowned and winged kittens",
     "careTitle": "Product information",
     "allergenNote": "Balloon dimensions, material and usage details have not yet been specified."
   }

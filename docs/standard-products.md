@@ -245,3 +245,12 @@ Yerleşik imagegen ile kullanıcı fotoğrafı netleştirildi. PNG: `public/imag
 - PNG: `public/images/rainbow-balloon-enhanced.png`; WebP: `public/images/rainbow-balloon.webp` (quality 95); galeri oranı 1094/1438.
 - İstem: Tek gökkuşağı balonunun pastel renklerini, iki gülen bulutunu, baskılarını, ipini, yansımalarını ve arka planını koruyarak netliği artır; ekran kenarlarını kaldır; tasarımı değiştirme.
 - Ölçü ve malzeme verilmedi. Metinler `RainbowBalloon` grubundadır.
+
+## Kedicik Uçan Balon Koleksiyonu
+
+Ürün: `/urun/kedicik-ucan-balon-koleksiyonu`. Fiyat **₺1.090** (`109000` kuruş). Uçan Balon kategorisinde.
+
+- Görseldeki taçlı ve kanatlı kedicik tasarımları korunarak yerleşik imagegen ile netleştirildi.
+- PNG: `public/images/cat-balloons-enhanced.png`; WebP: `public/images/cat-balloons.webp` (quality 95); galeri oranı 1106/1422.
+- İstem: İki kedicik balonunun baskılarını, tacını, kanatlarını, renklerini, yerleşimini, iplerini ve arka planını koruyarak netliği artır; ekran kenarlarını temizle; tasarımı değiştirme.
+- Ölçü ve malzeme verilmedi. Metinler `CatBalloons` grubundadır.

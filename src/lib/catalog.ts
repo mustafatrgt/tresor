@@ -39,7 +39,8 @@ export const products: readonly Product[] = [
   {id: 'chickBouquet', kind: 'gift', slug: 'civciv-buket-cicek', price: 219900, occasion: null, image: null, gallery: [], size: null, details: {namespace: 'ChickBouquet', specs: ['plush', 'flowers'], flavors: [], seasonalNote: true}},
   {id: 'redHeartBalloon', kind: 'gift', slug: 'kalpli-ucan-balon-kirmizi', price: 41500, occasion: null, image: 'red-heart-balloon.webp', gallery: ['red-heart-balloon.webp'], galleryAspectRatio: '3 / 4', size: null, details: {namespace: 'RedHeartBalloon', specs: ['color', 'shape'], flavors: []}},
   {id: 'blueHeartStarBalloons', kind: 'gift', slug: 'mavi-kalp-yildiz-ucan-balon-koleksiyonu', price: 127500, occasion: null, image: 'blue-heart-star-balloons.webp', gallery: ['blue-heart-star-balloons.webp'], galleryAspectRatio: '1091 / 1442', size: null, details: {namespace: 'BlueHeartStarBalloons', specs: ['heart', 'stars'], flavors: []}},
-  {id: 'rainbowBalloon', kind: 'gift', slug: 'gokkusagi-ucan-balon', price: 61900, occasion: null, image: 'rainbow-balloon.webp', gallery: ['rainbow-balloon.webp'], galleryAspectRatio: '1094 / 1438', size: null, details: {namespace: 'RainbowBalloon', specs: ['design'], flavors: []}}
+  {id: 'rainbowBalloon', kind: 'gift', slug: 'gokkusagi-ucan-balon', price: 61900, occasion: null, image: 'rainbow-balloon.webp', gallery: ['rainbow-balloon.webp'], galleryAspectRatio: '1094 / 1438', size: null, details: {namespace: 'RainbowBalloon', specs: ['design'], flavors: []}},
+  {id: 'catBalloons', kind: 'gift', slug: 'kedicik-ucan-balon-koleksiyonu', price: 109000, occasion: null, image: 'cat-balloons.webp', gallery: ['cat-balloons.webp'], galleryAspectRatio: '1106 / 1422', size: null, details: {namespace: 'CatBalloons', specs: ['design'], flavors: []}}
 ];
 export function purchasable(product: Product) { return product.price !== null; }
 export function getProduct(slug: string) { return products.find(p => p.slug === slug); }
