@@ -254,3 +254,7 @@ Yerleşik imagegen ile kullanıcı fotoğrafı netleştirildi. PNG: `public/imag
 - PNG: `public/images/cat-balloons-enhanced.png`; WebP: `public/images/cat-balloons.webp` (quality 95); galeri oranı 1106/1422.
 - İstem: İki kedicik balonunun baskılarını, tacını, kanatlarını, renklerini, yerleşimini, iplerini ve arka planını koruyarak netliği artır; ekran kenarlarını temizle; tasarımı değiştirme.
 - Ölçü ve malzeme verilmedi. Metinler `CatBalloons` grubundadır.
+
+### Magnolia Klasik görselleri
+
+Kullanıcının sağladığı iki PNG, tasarımları değiştirilmeden quality 93 WebP olarak eklendi: `public/images/magnolia-classic-open.webp` (ana görsel), `public/images/magnolia-classic-closed.webp` (ikinci görsel). Galeri açık kutunun 1025/1534 oranını kullanır; iki görsel arasında geçiş yapılabilir.
