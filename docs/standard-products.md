@@ -173,7 +173,7 @@ Hediye paketi: `/urun/base-cheesecake-buket-cicek`.
 
 Hediye paketi: `/urun/base-cheesecake-pelus-ayicik`.
 
-- Fiyat **₺2.899** (`289900` kuruş).
+- Fiyat **₺3.299** (`329900` kuruş).
 - 8’li Base Cheesecake ve 1 peluş ayıcık.
 - Görsel, paket ölçüsü ve ayıcık ölçüsü verilmedi.
 - Metinler `CheesecakeBear` grubundadır.
