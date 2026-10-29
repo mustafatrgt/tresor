@@ -1,0 +1,36 @@
+import {PGlite} from '@electric-sql/pglite';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const db=new PGlite();
+try {
+ await db.exec(`create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz); create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$; grant usage on schema auth to anon,authenticated; grant execute on function auth.uid() to anon,authenticated;`);
+ await db.exec(readFileSync('supabase/schema/commerce.sql','utf8'));
+ await db.exec(readFileSync('supabase/migrations/20261029182915_commerce_policy_indexes.sql','utf8'));
+ await db.exec(readFileSync('supabase/migrations/20261029183835_initial_owner_bootstrap.sql','utf8'));
+ await db.exec(readFileSync('supabase/migrations/20261029184246_bootstrap_explicit_deny.sql','utf8'));
+ await db.exec(readFileSync('supabase/seed.sql','utf8'));
+ const count=(await db.query('select count(*)::int n from public.store_products')).rows[0].n;
+ assert.equal(count,30);
+ await db.exec(`insert into public.store_products(id,slug,sku,kind,status,price_cents) values('hidden','hidden','hidden','gift','draft',100); set role anon;`);
+ assert.equal((await db.query('select count(*)::int n from public.store_products')).rows[0].n,30);
+ await assert.rejects(db.exec(`update public.store_products set price_cents=1`));
+ await assert.rejects(db.query('select * from public.store_addresses'));
+ await db.exec(`reset role; insert into auth.users(id) values('00000000-0000-0000-0000-000000000001'),('00000000-0000-0000-0000-000000000002'); insert into public.store_staff(user_id,role) values('00000000-0000-0000-0000-000000000002','admin'); set role authenticated; select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',false);`);
+ await db.exec(`insert into public.store_profiles(user_id,full_name) values(auth.uid(),'Test');`);
+ await assert.rejects(db.exec(`insert into public.store_profiles(user_id,full_name) values('00000000-0000-0000-0000-000000000002','Other')`));
+ await assert.rejects(db.exec(`insert into public.store_staff(user_id,role) values(auth.uid(),'owner')`));
+ assert.equal((await db.query(`select count(*)::int n from public.store_products where id='hidden'`)).rows[0].n,0);
+ const customerUpdate=await db.query(`update public.store_products set price_cents=1 where id='baseCheesecake' returning id`);assert.equal(customerUpdate.rows.length,0);
+ await db.exec(`select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000002',false); update public.store_products set price_cents=199900 where id='baseCheesecake';`);
+ assert.equal((await db.query(`select price_cents from public.store_products where id='baseCheesecake'`)).rows[0].price_cents,199900);
+ assert.equal((await db.query(`select count(*)::int n from public.store_profiles`)).rows[0].n,1);
+ await assert.rejects(db.exec(`insert into public.store_cross_sells(source_product_id,target_product_id) values('baseCheesecake','baseCheesecake')`));
+ await db.exec('reset role;');
+ assert.ok((await db.query('select count(*)::int n from public.store_audit_log')).rows[0].n>30);
+ const security=(await db.query(`select count(*)::int n from pg_tables where schemaname='public' and tablename like 'store\_%' and not rowsecurity`)).rows[0].n;assert.equal(security,0);
+ await db.exec(`insert into store_private.owner_bootstrap(email) values('owner@example.test'); insert into auth.users(id,email) values('00000000-0000-0000-0000-000000000003','owner@example.test');`);
+ assert.equal((await db.query("select count(*)::int n from public.store_staff where user_id='00000000-0000-0000-0000-000000000003'")).rows[0].n,0);
+ await db.exec("update auth.users set email_confirmed_at=now() where id='00000000-0000-0000-0000-000000000003'");
+ assert.equal((await db.query("select role from public.store_staff where user_id='00000000-0000-0000-0000-000000000003'")).rows[0].role,'owner');
+ console.log('Commerce SQL verified: schema + 30-product seed, anonymous draft protection, write denial, profile ownership, no self-promotion, admin update, cross-sell constraints, audit and RLS.');
+} finally {await db.close();}

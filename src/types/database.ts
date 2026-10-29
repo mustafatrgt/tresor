@@ -1,0 +1,965 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.18"
+  }
+  public: {
+    Tables: {
+      store_addresses: {
+        Row: {
+          city: string
+          country_code: string
+          created_at: string
+          district: string
+          id: string
+          label: string
+          phone: string
+          postal_code: string | null
+          recipient: string
+          street: string
+          user_id: string
+        }
+        Insert: {
+          city: string
+          country_code?: string
+          created_at?: string
+          district: string
+          id?: string
+          label: string
+          phone: string
+          postal_code?: string | null
+          recipient: string
+          street: string
+          user_id: string
+        }
+        Update: {
+          city?: string
+          country_code?: string
+          created_at?: string
+          district?: string
+          id?: string
+          label?: string
+          phone?: string
+          postal_code?: string | null
+          recipient?: string
+          street?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      store_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: string
+          record_id: string | null
+          table_name: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          record_id?: string | null
+          table_name: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          record_id?: string | null
+          table_name?: string
+        }
+        Relationships: []
+      }
+      store_bundle_items: {
+        Row: {
+          bundle_variant_id: string
+          component_variant_id: string
+          quantity: number
+        }
+        Insert: {
+          bundle_variant_id: string
+          component_variant_id: string
+          quantity: number
+        }
+        Update: {
+          bundle_variant_id?: string
+          component_variant_id?: string
+          quantity?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_bundle_items_bundle_variant_id_fkey"
+            columns: ["bundle_variant_id"]
+            isOneToOne: false
+            referencedRelation: "store_variants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "store_bundle_items_component_variant_id_fkey"
+            columns: ["component_variant_id"]
+            isOneToOne: false
+            referencedRelation: "store_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_categories: {
+        Row: {
+          active: boolean
+          id: string
+          name: Json
+          parent_id: string | null
+          position: number
+          slug: string
+        }
+        Insert: {
+          active?: boolean
+          id: string
+          name: Json
+          parent_id?: string | null
+          position?: number
+          slug: string
+        }
+        Update: {
+          active?: boolean
+          id?: string
+          name?: Json
+          parent_id?: string | null
+          position?: number
+          slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_categories_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "store_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_coupon_redemptions: {
+        Row: {
+          coupon_id: string
+          created_at: string
+          order_id: string
+          user_id: string | null
+        }
+        Insert: {
+          coupon_id: string
+          created_at?: string
+          order_id: string
+          user_id?: string | null
+        }
+        Update: {
+          coupon_id?: string
+          created_at?: string
+          order_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_coupon_redemptions_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "store_coupons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "store_coupon_redemptions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "store_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_coupons: {
+        Row: {
+          active: boolean
+          code: string
+          ends_at: string | null
+          id: string
+          kind: string
+          minimum_cents: number
+          starts_at: string
+          usage_limit: number | null
+          value: number
+        }
+        Insert: {
+          active?: boolean
+          code: string
+          ends_at?: string | null
+          id?: string
+          kind: string
+          minimum_cents?: number
+          starts_at?: string
+          usage_limit?: number | null
+          value: number
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          ends_at?: string | null
+          id?: string
+          kind?: string
+          minimum_cents?: number
+          starts_at?: string
+          usage_limit?: number | null
+          value?: number
+        }
+        Relationships: []
+      }
+      store_cross_sells: {
+        Row: {
+          active: boolean
+          ends_at: string | null
+          id: string
+          placement: string
+          priority: number
+          source_product_id: string
+          starts_at: string | null
+          target_product_id: string
+        }
+        Insert: {
+          active?: boolean
+          ends_at?: string | null
+          id?: string
+          placement?: string
+          priority?: number
+          source_product_id: string
+          starts_at?: string | null
+          target_product_id: string
+        }
+        Update: {
+          active?: boolean
+          ends_at?: string | null
+          id?: string
+          placement?: string
+          priority?: number
+          source_product_id?: string
+          starts_at?: string | null
+          target_product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_cross_sells_source_product_id_fkey"
+            columns: ["source_product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "store_cross_sells_target_product_id_fkey"
+            columns: ["target_product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_delivery_slots: {
+        Row: {
+          capacity: number
+          cutoff_at: string
+          ends_at: string
+          id: string
+          reserved: number
+          starts_at: string
+          zone_id: string
+        }
+        Insert: {
+          capacity: number
+          cutoff_at: string
+          ends_at: string
+          id?: string
+          reserved?: number
+          starts_at: string
+          zone_id: string
+        }
+        Update: {
+          capacity?: number
+          cutoff_at?: string
+          ends_at?: string
+          id?: string
+          reserved?: number
+          starts_at?: string
+          zone_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_delivery_slots_zone_id_fkey"
+            columns: ["zone_id"]
+            isOneToOne: false
+            referencedRelation: "store_delivery_zones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_delivery_zones: {
+        Row: {
+          active: boolean
+          city: string
+          districts: string[]
+          fee_cents: number
+          id: string
+          name: string
+        }
+        Insert: {
+          active?: boolean
+          city: string
+          districts: string[]
+          fee_cents: number
+          id?: string
+          name: string
+        }
+        Update: {
+          active?: boolean
+          city?: string
+          districts?: string[]
+          fee_cents?: number
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      store_favorites: {
+        Row: {
+          created_at: string
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_favorites_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_inventory: {
+        Row: {
+          low_stock_threshold: number
+          on_hand: number
+          reserved: number
+          updated_at: string
+          variant_id: string
+        }
+        Insert: {
+          low_stock_threshold?: number
+          on_hand?: number
+          reserved?: number
+          updated_at?: string
+          variant_id: string
+        }
+        Update: {
+          low_stock_threshold?: number
+          on_hand?: number
+          reserved?: number
+          updated_at?: string
+          variant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_inventory_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: true
+            referencedRelation: "store_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_order_events: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          id: string
+          note: string | null
+          order_id: string
+          status: string
+        }
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          order_id: string
+          status: string
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          order_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_order_events_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "store_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_order_items: {
+        Row: {
+          configuration: Json
+          id: string
+          line_total_cents: number | null
+          name_snapshot: string
+          order_id: string
+          product_id: string | null
+          quantity: number
+          sku_snapshot: string
+          unit_price_cents: number
+          variant_id: string | null
+        }
+        Insert: {
+          configuration?: Json
+          id?: string
+          line_total_cents?: number | null
+          name_snapshot: string
+          order_id: string
+          product_id?: string | null
+          quantity: number
+          sku_snapshot: string
+          unit_price_cents: number
+          variant_id?: string | null
+        }
+        Update: {
+          configuration?: Json
+          id?: string
+          line_total_cents?: number | null
+          name_snapshot?: string
+          order_id?: string
+          product_id?: string | null
+          quantity?: number
+          sku_snapshot?: string
+          unit_price_cents?: number
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "store_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "store_order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "store_order_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "store_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_orders: {
+        Row: {
+          billing_address: Json | null
+          created_at: string
+          currency: string
+          delivery_address: Json
+          delivery_cents: number
+          delivery_slot_id: string | null
+          discount_cents: number
+          email: string
+          gift_message: string | null
+          id: string
+          idempotency_key: string
+          number: number
+          payment_status: string
+          status: string
+          subtotal_cents: number
+          total_cents: number | null
+          user_id: string | null
+        }
+        Insert: {
+          billing_address?: Json | null
+          created_at?: string
+          currency?: string
+          delivery_address: Json
+          delivery_cents?: number
+          delivery_slot_id?: string | null
+          discount_cents?: number
+          email: string
+          gift_message?: string | null
+          id?: string
+          idempotency_key: string
+          number?: never
+          payment_status?: string
+          status?: string
+          subtotal_cents: number
+          total_cents?: number | null
+          user_id?: string | null
+        }
+        Update: {
+          billing_address?: Json | null
+          created_at?: string
+          currency?: string
+          delivery_address?: Json
+          delivery_cents?: number
+          delivery_slot_id?: string | null
+          discount_cents?: number
+          email?: string
+          gift_message?: string | null
+          id?: string
+          idempotency_key?: string
+          number?: never
+          payment_status?: string
+          status?: string
+          subtotal_cents?: number
+          total_cents?: number | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_orders_delivery_slot_id_fkey"
+            columns: ["delivery_slot_id"]
+            isOneToOne: false
+            referencedRelation: "store_delivery_slots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_product_categories: {
+        Row: {
+          category_id: string
+          product_id: string
+        }
+        Insert: {
+          category_id: string
+          product_id: string
+        }
+        Update: {
+          category_id?: string
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_product_categories_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "store_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "store_product_categories_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_product_media: {
+        Row: {
+          alt: Json
+          height: number | null
+          id: string
+          path: string
+          position: number
+          product_id: string
+          width: number | null
+        }
+        Insert: {
+          alt?: Json
+          height?: number | null
+          id?: string
+          path: string
+          position?: number
+          product_id: string
+          width?: number | null
+        }
+        Update: {
+          alt?: Json
+          height?: number | null
+          id?: string
+          path?: string
+          position?: number
+          product_id?: string
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_product_media_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_product_translations: {
+        Row: {
+          description: string
+          details: Json
+          locale: string
+          name: string
+          product_id: string
+          summary: string
+        }
+        Insert: {
+          description?: string
+          details?: Json
+          locale: string
+          name: string
+          product_id: string
+          summary?: string
+        }
+        Update: {
+          description?: string
+          details?: Json
+          locale?: string
+          name?: string
+          product_id?: string
+          summary?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_product_translations_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_products: {
+        Row: {
+          created_at: string
+          currency: string
+          id: string
+          kind: string
+          presentation: Json
+          price_cents: number
+          seo: Json
+          sku: string
+          slug: string
+          status: string
+          track_inventory: boolean
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          id: string
+          kind: string
+          presentation?: Json
+          price_cents: number
+          seo?: Json
+          sku: string
+          slug: string
+          status?: string
+          track_inventory?: boolean
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          id?: string
+          kind?: string
+          presentation?: Json
+          price_cents?: number
+          seo?: Json
+          sku?: string
+          slug?: string
+          status?: string
+          track_inventory?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      store_profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          locale: string
+          marketing_consent_at: string | null
+          phone: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          full_name?: string
+          locale?: string
+          marketing_consent_at?: string | null
+          phone?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          locale?: string
+          marketing_consent_at?: string | null
+          phone?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      store_staff: {
+        Row: {
+          active: boolean
+          created_at: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      store_stock_movements: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          delta: number
+          id: string
+          reason: string
+          variant_id: string
+        }
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          delta: number
+          id?: string
+          reason: string
+          variant_id: string
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          delta?: number
+          id?: string
+          reason?: string
+          variant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_stock_movements_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "store_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_variants: {
+        Row: {
+          active: boolean
+          id: string
+          options: Json
+          price_cents: number | null
+          product_id: string
+          sku: string
+        }
+        Insert: {
+          active?: boolean
+          id?: string
+          options?: Json
+          price_cents?: number | null
+          product_id: string
+          sku: string
+        }
+        Update: {
+          active?: boolean
+          id?: string
+          options?: Json
+          price_cents?: number | null
+          product_id?: string
+          sku?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      [_ in never]: never
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {},
+  },
+} as const
+

@@ -1,3 +1,4 @@
+import {recommendedProducts} from '@/lib/commerce/recommendations';
 import {notFound} from 'next/navigation';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {getProduct, products, money} from '@/lib/catalog';
@@ -24,6 +25,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const o = await getTranslations('Occasions');
   const n = await getTranslations('Nav');
   const c = await getTranslations(product.details?.namespace ?? 'Cheesecake');
+  const recommendations = await recommendedProducts(product.id);
   const name = p(`${product.id}.name`);
   const standard = product.kind === 'standard';
   const details = product.details;
@@ -47,6 +49,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
       </div>
     </div>
     {details && details.flavors.length > 0 && <section className="section cheesecake-flavors"><div className="section-heading"><div><span className="eyebrow">{name}</span><h2>{c('flavorsTitle')}</h2></div></div><div className="flavor-description-grid">{details.flavors.map(id => <article key={id}><h3>{c(`flavors.${id}.name`)}</h3>{c.has(`flavors.${id}.description`) && <p>{c(`flavors.${id}.description`)}</p>}</article>)}</div></section>}
+    {recommendations.length > 0 && <section className="section"><div className="section-heading"><h2>{t('crossSellTitle')}</h2></div><div className="product-grid related-grid">{recommendations.map(item => <ProductCard key={item.id} product={item}/>)}</div></section>}
     <p className="preview-note">{t('preview')}</p>
     {related.length > 0 && <section className="section"><div className="section-heading"><h2>{t('related')}</h2></div><div className="product-grid related-grid">{related.map(p => <ProductCard key={p.id} product={p}/>)}</div></section>}
     {siteUrl && <><JsonLd data={{'@context': 'https://schema.org', '@type': 'Product', name, description: p(`${product.id}.description`), ...(product.image ? {image: [`${siteUrl}/images/${product.image}`]} : {}), sku: product.id, brand: {'@type': 'Brand', name: 'Trésor'}}}/><JsonLd data={{'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{name: n('home'), item: `${siteUrl}${localizedPath(locale)}`}, {name: t('collection'), item: `${siteUrl}${localizedPath(locale, '/koleksiyonlar')}`}, {name, item: `${siteUrl}${localizedPath(locale, `/urun/${slug}`)}`}].map((item, index) => ({'@type': 'ListItem', position: index + 1, ...item}))}}/></>}
