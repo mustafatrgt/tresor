@@ -3,6 +3,8 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Keep production builds from rewriting files used by the running dev server.
+  distDir: process.env.NODE_ENV === 'development' ? '.next' : '.next-build',
   async headers() {
     return [{source: "/:path*", headers: [
       {key: "X-Content-Type-Options", value: "nosniff"},

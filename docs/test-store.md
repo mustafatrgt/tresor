@@ -55,3 +55,7 @@ npm run start
 - Bağımlılıklar Next.js 16.4.3'e yükseltildi; güncelleme sonrası `npm audit`: 0 açık.
 
 Kaynaklar: [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals), [Google AI özellikleri ve siteler](https://developers.google.com/search/docs/appearance/ai-features).
+
+## Geliştirme ve üretim çıktıları
+
+Geliştirme sunucusu `.next`, üretim derlemesi ve `next start` `.next-build` kullanır. Böylece açık geliştirme sunucusunun manifest dosyaları üretim kontrolü sırasında yeniden yazılmaz; geçici JSON okuma ve sayfa yükleme hataları önlenir.
