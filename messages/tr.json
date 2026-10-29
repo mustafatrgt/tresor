@@ -225,6 +225,11 @@
       "name": "Peluş Panda",
       "summary": "Siyah-beyaz panda peluş oyuncak",
       "description": "Siyah-beyaz panda tasarımlı peluş oyuncak."
+    },
+    "plushKangarooBalloons": {
+      "name": "Peluş Kanguru, Uçan Balon Koleksiyonu",
+      "summary": "Peluş kanguru · kedicik ve yıldız tasarımlı uçan balonlar",
+      "description": "Peluş kanguru ile kedicik ve yıldız tasarımlı uçan balonları bir araya getiren hediye koleksiyonu."
     }
   },
   "Shop": {
@@ -824,5 +829,13 @@
     "designValue": "Panda",
     "careTitle": "Ürün bilgileri",
     "allergenNote": "Ürün ölçüsü, malzeme ve bakım bilgileri henüz belirtilmemiştir."
+  },
+  "PlushKangarooBalloons": {
+    "plush": "Peluş oyuncak",
+    "plushValue": "Peluş kanguru",
+    "balloons": "Uçan balonlar",
+    "balloonsValue": "Kedicik ve yıldız tasarımlı balonlar",
+    "careTitle": "Ürün bilgileri",
+    "allergenNote": "Ürün ölçüleri, malzeme ve bakım bilgileri henüz belirtilmemiştir."
   }
 }

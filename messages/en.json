@@ -225,6 +225,11 @@
       "name": "Plush Panda",
       "summary": "Black and white plush panda toy",
       "description": "A plush toy with a black and white panda design."
+    },
+    "plushKangarooBalloons": {
+      "name": "Plush Kangaroo, Floating Balloon Collection",
+      "summary": "Plush kangaroo · kitten and star floating balloons",
+      "description": "A gift collection combining a plush kangaroo with kitten and star floating balloons."
     }
   },
   "Shop": {
@@ -824,5 +829,13 @@
     "designValue": "Panda",
     "careTitle": "Product information",
     "allergenNote": "Product dimensions, material and care details have not yet been specified."
+  },
+  "PlushKangarooBalloons": {
+    "plush": "Plush toy",
+    "plushValue": "Plush kangaroo",
+    "balloons": "Floating balloons",
+    "balloonsValue": "Kitten and star balloons",
+    "careTitle": "Product information",
+    "allergenNote": "Product dimensions, materials and care details have not yet been specified."
   }
 }

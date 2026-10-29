@@ -12,8 +12,8 @@ export const menuCategories: {id: string; key: string; productIds: readonly stri
   {id: 'cocuga-hediyeler', key: 'children', productIds: []},
   {id: 'hos-geldin-bebek', key: 'baby', productIds: []},
   {id: 'cicekler', key: 'flowers', productIds: []},
-  {id: 'ucan-balon', key: 'balloons', productIds: ['pinkStarBalloons', 'redHeartBalloon', 'blueHeartStarBalloons', 'rainbowBalloon', 'catBalloons']},
-  {id: 'pelus-oyuncak', key: 'plush', productIds: ['plushPanda']},
+  {id: 'ucan-balon', key: 'balloons', productIds: ['pinkStarBalloons', 'redHeartBalloon', 'blueHeartStarBalloons', 'rainbowBalloon', 'catBalloons', 'plushKangarooBalloons']},
+  {id: 'pelus-oyuncak', key: 'plush', productIds: ['plushPanda', 'plushKangarooBalloons']},
   {id: 'kurumsal', key: 'corporate', productIds: []},
   {id: 'mesleklere-ozel', key: 'professions', productIds: ['teacher']},
   {id: 'iletisim', key: 'contact', productIds: [], href: '/yardim#iletisim'}

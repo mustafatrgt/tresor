@@ -265,3 +265,11 @@ Kullanıcının sağladığı iki PNG, tasarımları değiştirilmeden quality 9
 
 - Kullanıcının gönderdiği görsel değiştirilmeden WebP olarak optimize edildi: `public/images/plush-panda.webp`. Galeri oranı 428/560.
 - Ölçü, malzeme ve bakım bilgileri verilmedi. Metinler `PlushPanda` grubundadır.
+
+## Peluş Kanguru, Uçan Balon Koleksiyonu
+
+Ürün: `/urun/pelus-kanguru-ucan-balon-koleksiyonu`. Fiyat **₺2.699** (`269900` kuruş). Peluş Oyuncak ve Uçan Balon kategorilerinde.
+
+- Peluş kanguru, görseldeki kedicik ve yıldız tasarımlı balonlar.
+- Kullanıcı görseli değiştirilmeden WebP olarak optimize edildi: `public/images/plush-kangaroo-balloons.webp`; galeri oranı 422/560.
+- Ölçü, malzeme ve bakım bilgileri verilmedi. Metinler `PlushKangarooBalloons` grubundadır.
