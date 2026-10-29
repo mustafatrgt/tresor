@@ -220,6 +220,11 @@
       "name": "Kedicik Uçan Balon Koleksiyonu",
       "summary": "Taçlı ve kanatlı kedicik tasarımlı uçan balon koleksiyonu",
       "description": "Taçlı ve kanatlı kedicik tasarımlarını bir araya getiren uçan balon koleksiyonu."
+    },
+    "plushPanda": {
+      "name": "Peluş Panda",
+      "summary": "Siyah-beyaz panda peluş oyuncak",
+      "description": "Siyah-beyaz panda tasarımlı peluş oyuncak."
     }
   },
   "Shop": {
@@ -813,5 +818,11 @@
     "designValue": "Taçlı ve kanatlı kedicikler",
     "careTitle": "Ürün bilgileri",
     "allergenNote": "Balonun ölçüsü, malzemesi ve kullanım bilgileri henüz belirtilmemiştir."
+  },
+  "PlushPanda": {
+    "design": "Tasarım",
+    "designValue": "Panda",
+    "careTitle": "Ürün bilgileri",
+    "allergenNote": "Ürün ölçüsü, malzeme ve bakım bilgileri henüz belirtilmemiştir."
   }
 }

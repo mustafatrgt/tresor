@@ -220,6 +220,11 @@
       "name": "Kitten Floating Balloon Collection",
       "summary": "Floating balloon collection with crowned and winged kitten designs",
       "description": "A floating balloon collection bringing together crowned and winged kitten designs."
+    },
+    "plushPanda": {
+      "name": "Plush Panda",
+      "summary": "Black and white plush panda toy",
+      "description": "A plush toy with a black and white panda design."
     }
   },
   "Shop": {
@@ -813,5 +818,11 @@
     "designValue": "Crowned and winged kittens",
     "careTitle": "Product information",
     "allergenNote": "Balloon dimensions, material and usage details have not yet been specified."
+  },
+  "PlushPanda": {
+    "design": "Design",
+    "designValue": "Panda",
+    "careTitle": "Product information",
+    "allergenNote": "Product dimensions, material and care details have not yet been specified."
   }
 }

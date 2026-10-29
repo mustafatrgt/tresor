@@ -258,3 +258,10 @@ Yerleşik imagegen ile kullanıcı fotoğrafı netleştirildi. PNG: `public/imag
 ### Magnolia Klasik görselleri
 
 Kullanıcının sağladığı iki PNG, tasarımları değiştirilmeden quality 93 WebP olarak eklendi: `public/images/magnolia-classic-open.webp` (ana görsel), `public/images/magnolia-classic-closed.webp` (ikinci görsel). Galeri açık kutunun 1025/1534 oranını kullanır; iki görsel arasında geçiş yapılabilir.
+
+## Peluş Panda
+
+Ürün: `/urun/pelus-panda`. Fiyat **₺1.299** (`129900` kuruş). Peluş Oyuncak kategorisinde.
+
+- Kullanıcının gönderdiği görsel değiştirilmeden WebP olarak optimize edildi: `public/images/plush-panda.webp`. Galeri oranı 428/560.
+- Ölçü, malzeme ve bakım bilgileri verilmedi. Metinler `PlushPanda` grubundadır.
