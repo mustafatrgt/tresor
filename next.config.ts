@@ -3,6 +3,7 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {serverActions: {bodySizeLimit: '25mb'}},
   // Keep production builds from rewriting files used by the running dev server.
   distDir: process.env.NODE_ENV === 'development' ? '.next' : '.next-build',
   async headers() {
@@ -14,7 +15,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     // Ürün görselleri modern formatlarda servis edilsin
-    formats: ['image/avif', 'image/webp']
+    formats: ['image/avif', 'image/webp'],
+    remotePatterns: [{protocol:'https',hostname:'liccbqsjmdqftwftxmbf.supabase.co',pathname:'/storage/v1/object/public/product-media/**'}]
   }
 };
 

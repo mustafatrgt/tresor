@@ -829,7 +829,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      store_create_product: { Args: { input: Json }; Returns: string }
     }
     Enums: {
       [_ in never]: never

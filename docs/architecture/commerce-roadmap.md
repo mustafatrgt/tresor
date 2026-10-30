@@ -47,7 +47,7 @@ Mevcut Supabase projesi `Tresor Yönetim` (PostgreSQL 17) Tokyo bölgesindedir. 
 - Yeni projede şema uygulandı; 30 ürün, 60 çeviri ve 12 ürün sayfası öneri kuralı aktarıldı.
 - RLS ve negatif yetki testleri PGlite üzerinde geçti; uzak güvenlik danışmanında bulgu yok.
 - `/panel`: personel girişi, katalog fiyat/durum düzenleme, son siparişler ve çapraz satış kuralı ekleme hazır. İlk yönetici adresi özel şemada yapılandırıldı; yalnızca o e-postanın doğrulanmasıyla bir defalık owner ataması yapılır. Henüz Auth kullanıcısı oluşturulmadı.
-- Mağaza halen statik katalog fiyatları kullanır; panelde fiyat değişikliklerinin mağazaya yansıması üçüncü aşamada tamamlanacak. Öneriler yalnızca statik/uzak fiyatları eşleşiyorsa ve stok takipsiz aktif ürünlerse gösterilir.
+- 30 Ekim güncellemesi: mağaza, ürün sayfası, kategori ve sepet Supabase kataloğuna bağlandı; panelde fiyat/durum değişiklikleri mağazaya yansır. Öneriler yalnızca statik/uzak fiyatları eşleşiyorsa ve stok takipsiz aktif ürünlerse gösterilir.
 - Üyelik/adres/favori ekranları, stok işlemleri, teslimat, kupon, gerçek sipariş oluşturma, Storage görsel yükleme ve tam ürün CRUD sonraki aşamalardır. **Ödeme tek eksik haline henüz gelinmedi.**
 - İlk yetkili kişi `/hesabim` sayfasında kendisi parola belirleyip hesabını ve e-postasını doğrular. Güvenilir Auth tetikleyicisi, özel şemada yapılandırılmış e-posta ile eşleşen ilk doğrulanmış hesaba owner atar. E-posta kişisel veri olduğu için Git içine yazılmaz.
 
@@ -58,3 +58,12 @@ Node 24 kullanın (`.nvmrc`). `npm run test:db` gerçek PostgreSQL motorunda (PG
 Güvenlik danışmanı: bulgu yok. Performans danışmanında eksik FK indeksi ve tekrarlanan okuma politikaları giderildi. Yeni projede henüz kullanılmamış indeks bilgilendirmeleri var; gerçek sorgu yükü ölçülmeden indeksler silinmez. [Danışman açıklaması](https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index).
 
 Uzak API kontrolü: anonim kullanıcı 30 yayındaki ürünü görebiliyor; geçici siparişle yapılan işlem içi RLS testinde siparişi göremiyor (test kaydı rollback ile kaldırıldı). İlk owner ataması, doğrulanmamış e-postaya yetki vermediği senaryoyla yerelde doğrulandı. Gerçek yönetici oturumuyla panel CRUD uçtan uca testi, kullanıcının hesabını oluşturmasını bekliyor.
+
+## 30 Ekim: Panelden ürün ekleme
+
+- `/panel/urun-ekle`: TR/EN ad, açıklama, fiyat, kategori, porsiyon/gramaj/ölçü, bakım/alerjen, SKU ve URL formu.
+- En fazla 5 görsel yüklenebilir; Sharp ile WebP dönüştürülüp Supabase Storage `product-media` alanına alınır. İlk görsel kapaktır.
+- Ürün, çeviriler, varyant, kategoriler ve görseller tek yetkili `store_create_product` SQL işlemiyle oluşturulur. Hata halinde DB satırları geri alınır; yüklenen dosyalar temizlenir.
+- Mağaza ve sepet artık Supabase kataloğunu kullanır. Taslak/arşiv ürünler halka görünmez. Fiyat/durum güncellemesi etiketli katalog önbelleğini ve sayfaları yeniler.
+- Ürün yayınlama ve sepette kalıcılık geçici bir uzak kayıtla tarayıcıda doğrulandı; test ürünü temizlendi. SQL testleri yetkisiz ürün oluşturmayı reddetme ve hatada tüm işlemin geri alınmasını kapsar.
+- Oturum kapalı tarayıcıda form yönetici girişine yönlendirir. Gerçek yönetici oturumuyla dosya seçip gönderme testi ayrıca yapılmalıdır; SQL ve herkese açık mağaza/sepet akışı doğrulandı.

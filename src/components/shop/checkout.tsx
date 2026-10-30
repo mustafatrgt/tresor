@@ -9,7 +9,7 @@ import {money} from '@/lib/catalog';
 import {localDate, testReceipt, validPhone, type TestReceipt} from '@/lib/checkout';
 import {Divider, Icon} from '@/components/ui';
 export function Checkout() {
- const {items, ready, clear} = useCart(); const t = useTranslations('Checkout'); const c = useTranslations('Cart'); const locale = useLocale();
+ const {items, ready, clear,catalogue} = useCart(); const t = useTranslations('Checkout'); const c = useTranslations('Cart'); const locale = useLocale();
  const [scenario, setScenario] = useState('approved'); const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [receipt, setReceipt] = useState<TestReceipt | null>(null); const submitLock = useRef(false); const result = useRef<HTMLDivElement>(null); const today = localDate();
  async function submit(event: React.FormEvent<HTMLFormElement>) {
    event.preventDefault(); if (submitLock.current) return; setError('');
@@ -19,7 +19,7 @@ export function Checkout() {
    submitLock.current = true; setBusy(true);
    await new Promise(resolve => setTimeout(resolve, 650));
    if (scenario === 'declined') setError(t('failed'));
-   else {setReceipt(testReceipt(cartTotal(items), items.reduce((n, i) => n + i.quantity, 0))); clear(); requestAnimationFrame(() => result.current?.focus());}
+   else {setReceipt(testReceipt(cartTotal(items,catalogue), items.reduce((n, i) => n + i.quantity, 0))); clear(); requestAnimationFrame(() => result.current?.focus());}
    setBusy(false); submitLock.current = false;
  }
  if (!ready) return <p role="status">{c('load')}</p>;

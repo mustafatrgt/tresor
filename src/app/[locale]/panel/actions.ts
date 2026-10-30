@@ -1,6 +1,6 @@
 'use server';
 import {getLocale, getTranslations} from 'next-intl/server';
-import {revalidatePath} from 'next/cache';
+import {revalidatePath,updateTag} from 'next/cache';
 import {redirect} from '@/i18n/navigation';
 import {createStoreClient, staffSession} from '@/lib/supabase/server';
 export async function signIn(form: FormData) {
@@ -25,7 +25,8 @@ export async function updateProduct(form: FormData) {
  const cents=Math.round(Number(raw)*100);
  const {error}=await session.client.from('store_products').update({price_cents:cents,status,updated_at:new Date().toISOString()}).eq('id',id);
  if(error) throw new Error(t('saveError'));
- revalidatePath('/[locale]/panel','page');
+ updateTag('store-catalog');
+ revalidatePath('/','layout');
  revalidatePath('/[locale]/urun/[slug]','page');
 }
 export async function saveCrossSell(form: FormData) {
@@ -35,6 +36,7 @@ export async function saveCrossSell(form: FormData) {
  if(!source || source===target || !['product','cart','checkout'].includes(placement)) throw new Error(t('invalid'));
  const {error}=await session.client.from('store_cross_sells').upsert({source_product_id:source,target_product_id:target,placement,active:true},{onConflict:'source_product_id,target_product_id,placement'});
  if(error) throw new Error(t('saveError'));
- revalidatePath('/[locale]/panel','page');
+ updateTag('store-catalog');
+ revalidatePath('/','layout');
  revalidatePath('/[locale]/urun/[slug]','page');
 }

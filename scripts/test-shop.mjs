@@ -10,6 +10,7 @@ for (const name of ['catalog', 'cart', 'checkout']) {
  const code = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), 'utf8');
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
+writeFileSync(join(folder, 'product-input.js'), ts.transpileModule(readFileSync(new URL('../src/lib/commerce/product-input.ts', import.meta.url), 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 const require = createRequire(import.meta.url);
 const {configPrice, validConfig} = require(join(folder, 'catalog.js'));
 const {parseCart, cartTotal} = require(join(folder, 'cart.js'));
@@ -84,4 +85,18 @@ test('San Sebastian Magnum preserves its eight flavours, box price and own speci
  const tr = JSON.parse(readFileSync(new URL('../messages/tr.json', import.meta.url)));
  assert.equal(tr.SanSebastianMagnum.weightValue, '1800–2100 g');
  assert.equal(tr.SanSebastianMagnum.flavors.lotus.description, 'Karamelli çikolata');
+});
+
+test('database catalogue products keep their live prices and survive restored carts', () => {
+ const product={id:'p_database',slug:'yeni-urun',kind:'gift',price:129950,image:null,gallery:[],occasion:null,size:null};
+ const item={key:'db',productId:product.id,quantity:2,message:''};
+ assert.deepEqual(parseCart(JSON.stringify([item]),[product]),[item]);
+ assert.equal(cartTotal([item],[product]),259900);
+ assert.deepEqual(parseCart(JSON.stringify([item]),[]),[]);
+});
+test('product input accepts Turkish price notation and creates stable Turkish slugs', () => {
+ const {productSlug,productPrice}=require(join(folder,'product-input.js'));
+ assert.equal(productSlug('Çilekli Özel Hediye & Işık'),'cilekli-ozel-hediye-isik');
+ assert.equal(productPrice('1299,50'),129950);
+ for(const input of ['-1','1.999','1e3','Infinity','']) assert.equal(productPrice(input),null);
 });

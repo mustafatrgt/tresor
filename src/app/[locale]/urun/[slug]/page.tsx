@@ -1,24 +1,27 @@
+import {storeCatalogue} from '@/lib/commerce/catalogue';
 import {recommendedProducts} from '@/lib/commerce/recommendations';
 import {notFound} from 'next/navigation';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {getProduct, products, money} from '@/lib/catalog';
+import {products as staticProducts, money,productImageUrl} from '@/lib/catalog';
 import {JsonLd, localizedPath, pageMetadata, siteUrl} from '@/lib/seo';
 import {ProductGallery, ProductOptions} from '@/components/shop/product-options';
 import {ProductCard} from '@/components/shop/product-card';
 import {Link} from '@/i18n/navigation';
 
-export function generateStaticParams() {return products.map(p => ({slug: p.slug}));}
+export function generateStaticParams() {return staticProducts.map(p => ({slug: p.slug}));}
 export async function generateMetadata({params}: PageProps<'/[locale]/urun/[slug]'>) {
   const {locale, slug} = await params;
-  const product = getProduct(slug);
+  const {products} = await storeCatalogue();
+  const product = products.find(p=>p.slug===slug);
   if (!product) notFound();
   const t = await getTranslations({locale, namespace: 'Products'});
-  return pageMetadata(locale, `/urun/${slug}`, t(`${product.id}.name`), t(`${product.id}.description`), product.image ? `/images/${product.image}` : '/images/logo.webp');
+  return pageMetadata(locale, `/urun/${slug}`, t.raw(`${product.id}.name`), t.raw(`${product.id}.description`), product.image ? productImageUrl(product.image) : '/images/logo.webp');
 }
 export default async function ProductPage({params}: PageProps<'/[locale]/urun/[slug]'>) {
   const {locale, slug} = await params;
   setRequestLocale(locale);
-  const product = getProduct(slug);
+  const {products} = await storeCatalogue();
+  const product = products.find(p=>p.slug===slug);
   if (!product) notFound();
   const t = await getTranslations('Shop');
   const p = await getTranslations('Products');
@@ -26,7 +29,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const n = await getTranslations('Nav');
   const c = await getTranslations(product.details?.namespace ?? 'Cheesecake');
   const recommendations = await recommendedProducts(product.id);
-  const name = p(`${product.id}.name`);
+  const name = p.raw(`${product.id}.name`);
   const standard = product.kind === 'standard';
   const details = product.details;
   const related = products.filter(p => p.id !== product.id && p.kind === product.kind);
@@ -38,20 +41,20 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
         <span className={`badge ${product.occasion ? `occasion-${product.occasion}` : 'standard-badge'}`}>{product.occasion ? o(product.occasion) : t(standard ? 'standardProducts' : 'collection')}</span>
         <h1>{name}</h1>
         <p className="product-price">{product.price === null ? t('pricePending') : money(product.price, locale)}</p>
-        <p className="product-description">{p(`${product.id}.description`)}</p>
-        {details ? <><dl className="product-specs">{details.specs.map(key => <div key={key}><dt>{c(key)}</dt><dd>{c(`${key}Value`)}</dd></div>)}</dl>{details.seasonalNote && <p className="product-description">{c('seasonalNote')}</p>}{details.candleNote && <p className="candle-note">{c('candleNote')}</p>}</> : <p className="product-facts">✧ {t('handmade')} <span>·</span> {t('personalize')}</p>}
+        <p className="product-description">{p.raw(`${product.id}.description`)}</p>
+        {details ? <><dl className="product-specs">{details.specs.map(key => <div key={key}><dt>{c.raw(key)}</dt><dd>{c.raw(`${key}Value`)}</dd></div>)}</dl>{details.seasonalNote && <p className="product-description">{c.raw('seasonalNote')}</p>}{details.candleNote && <p className="candle-note">{c.raw('candleNote')}</p>}</> : <p className="product-facts">✧ {t('handmade')} <span>·</span> {t('personalize')}</p>}
         <ProductOptions product={product}/>
         <div className="product-accordions">
-          {!standard && !details && <details open><summary>{t('contents')}</summary><p>{p(`${product.id}.summary`)}. {t('inBox')}</p>{product.size && <p>{t('size')}: {t(product.size)}</p>}</details>}
-          <details><summary>{details && c.has('careTitle') ? c('careTitle') : t('care')}</summary><p>{details ? c('allergenNote') : t('careText')}</p></details>
+          {!standard && !details && <details open><summary>{t('contents')}</summary><p>{p.raw(`${product.id}.summary`)}. {t('inBox')}</p>{product.size && <p>{t('size')}: {t(product.size)}</p>}</details>}
+          <details><summary>{details && c.has('careTitle') ? c.raw('careTitle') : t('care')}</summary><p>{details ? c.raw('allergenNote') : t('careText')}</p></details>
           <details><summary>{t('delivery')}</summary><p>{t('deliveryText')}</p></details>
         </div>
       </div>
     </div>
-    {details && details.flavors.length > 0 && <section className="section cheesecake-flavors"><div className="section-heading"><div><span className="eyebrow">{name}</span><h2>{c('flavorsTitle')}</h2></div></div><div className="flavor-description-grid">{details.flavors.map(id => <article key={id}><h3>{c(`flavors.${id}.name`)}</h3>{c.has(`flavors.${id}.description`) && <p>{c(`flavors.${id}.description`)}</p>}</article>)}</div></section>}
+    {details && details.flavors.length > 0 && <section className="section cheesecake-flavors"><div className="section-heading"><div><span className="eyebrow">{name}</span><h2>{c.raw('flavorsTitle')}</h2></div></div><div className="flavor-description-grid">{details.flavors.map(id => <article key={id}><h3>{c.raw(`flavors.${id}.name`)}</h3>{c.has(`flavors.${id}.description`) && <p>{c.raw(`flavors.${id}.description`)}</p>}</article>)}</div></section>}
     {recommendations.length > 0 && <section className="section"><div className="section-heading"><h2>{t('crossSellTitle')}</h2></div><div className="product-grid related-grid">{recommendations.map(item => <ProductCard key={item.id} product={item}/>)}</div></section>}
     <p className="preview-note">{t('preview')}</p>
     {related.length > 0 && <section className="section"><div className="section-heading"><h2>{t('related')}</h2></div><div className="product-grid related-grid">{related.map(p => <ProductCard key={p.id} product={p}/>)}</div></section>}
-    {siteUrl && <><JsonLd data={{'@context': 'https://schema.org', '@type': 'Product', name, description: p(`${product.id}.description`), ...(product.image ? {image: [`${siteUrl}/images/${product.image}`]} : {}), sku: product.id, brand: {'@type': 'Brand', name: 'Trésor'}}}/><JsonLd data={{'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{name: n('home'), item: `${siteUrl}${localizedPath(locale)}`}, {name: t('collection'), item: `${siteUrl}${localizedPath(locale, '/koleksiyonlar')}`}, {name, item: `${siteUrl}${localizedPath(locale, `/urun/${slug}`)}`}].map((item, index) => ({'@type': 'ListItem', position: index + 1, ...item}))}}/></>}
+    {siteUrl && <><JsonLd data={{'@context': 'https://schema.org', '@type': 'Product', name, description: p.raw(`${product.id}.description`), ...(product.image ? {image: [productImageUrl(product.image).startsWith('https://') ? productImageUrl(product.image) : `${siteUrl}${productImageUrl(product.image)}`]} : {}), sku: product.id, brand: {'@type': 'Brand', name: 'Trésor'}}}/><JsonLd data={{'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{name: n('home'), item: `${siteUrl}${localizedPath(locale)}`}, {name: t('collection'), item: `${siteUrl}${localizedPath(locale, '/koleksiyonlar')}`}, {name, item: `${siteUrl}${localizedPath(locale, `/urun/${slug}`)}`}].map((item, index) => ({'@type': 'ListItem', position: index + 1, ...item}))}}/></>}
   </main>;
 }

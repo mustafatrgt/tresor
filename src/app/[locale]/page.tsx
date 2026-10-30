@@ -1,7 +1,8 @@
+import {storeCatalogue} from '@/lib/commerce/catalogue';
 import Image from 'next/image';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
-import {occasions, products} from '@/lib/catalog';
+import {occasions} from '@/lib/catalog';
 import {JsonLd, pageMetadata, siteUrl} from '@/lib/seo';
 import {ProductCard} from '@/components/shop/product-card';
 import {Divider, Icon} from '@/components/ui';
@@ -10,6 +11,7 @@ export async function generateMetadata({params}: PageProps<'/[locale]'>) {
   return {...pageMetadata(locale, '', t('title'), t('description')), title: {absolute: t('title')}};
 }
 export default async function HomePage({params}: PageProps<'/[locale]'>) {
+  const {products} = await storeCatalogue();
   const {locale} = await params; setRequestLocale(locale);
   const t = await getTranslations('Home'); const o = await getTranslations('Occasions'); const n = await getTranslations('Nav'); const h = await getTranslations('Help');
   return <main id="main"><section className="home-hero"><Image className="hero-image" src="/images/trio.webp" alt={t('heroAlt')} fill sizes="100vw" preload/><div className="hero-veil"/><div className="hero-copy container"><span className="eyebrow">{t('eyebrow')}</span><h1>{t('title')}</h1><Divider/><p>{t('description')}</p><div className="hero-buttons"><Link href="/kutunu-tasarla" className="button button-light">{t('design')}<Icon name="arrow"/></Link><Link href="/koleksiyonlar" className="text-link">{t('explore')}</Link></div><aside className="delivery-signature" aria-label={t('deliveryLabel')}><p>{t.rich('sameDayDelivery', {line: chunks => <span className="delivery-line">{chunks}</span>, hour: chunks => <strong className="delivery-time">{chunks}</strong>, strong: chunks => <span className="delivery-line delivery-promise">{chunks}</span>})}</p></aside></div><span className="hero-edition" aria-hidden="true">TRÉSOR · L’ART D’OFFRIR</span></section>

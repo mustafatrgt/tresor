@@ -9,6 +9,7 @@ export type Product = {
   id: string; slug: string; kind: 'gift' | 'standard'; price: number | null;
   occasion: Occasion | null; image: string | null; gallery: readonly string[];
   size: 'small' | 'medium' | 'large' | null;
+  categoryIds?: readonly string[];
   galleryAspectRatio?: string;
   galleryFit?: 'contain' | 'backdrop';
   details?: {namespace: string; specs: readonly string[]; flavors: readonly string[]; candleNote?: boolean; seasonalNote?: boolean};
@@ -63,3 +64,5 @@ export function validConfig(value: unknown): value is BoxConfig {
   const c = value as BoxConfig;
   return occasions.includes(c.occasion) && colors.includes(c.color) && Object.hasOwn(boxSizes, c.size) && Array.isArray(c.contents) && c.contents.length > 0 && c.contents.length <= boxSizes[c.size].capacity && new Set(c.contents).size === c.contents.length && c.contents.every(id => Object.hasOwn(contents, id)) && typeof c.message === 'string' && c.message.length <= 120;
 }
+
+export function productImageUrl(image: string) {return image.startsWith('/') || image.startsWith('https://') ? image : `/images/${image}`;}

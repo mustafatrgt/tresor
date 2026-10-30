@@ -1,3 +1,4 @@
+import {storeCatalogue} from '@/lib/commerce/catalogue';
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {Cormorant_Garamond, Inter} from 'next/font/google';
@@ -56,6 +57,7 @@ export default async function LocaleLayout({
   // Statik render için aktif dili sabitler
   setRequestLocale(locale);
 
+  const catalogue = await storeCatalogue();
   return (
     <html
       lang={locale}
@@ -63,7 +65,7 @@ export default async function LocaleLayout({
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider><CartProvider><Header/>{children}<Footer/></CartProvider></NextIntlClientProvider>
+        <NextIntlClientProvider><CartProvider catalogue={catalogue.products}><Header/>{children}<Footer/></CartProvider></NextIntlClientProvider>
       </body>
     </html>
   );

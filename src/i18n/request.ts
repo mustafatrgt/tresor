@@ -1,5 +1,7 @@
 import {hasLocale} from 'next-intl';
 import {getRequestConfig} from 'next-intl/server';
+import {catalogueMessages} from '@/lib/commerce/catalogue';
+import type {AbstractIntlMessages} from 'next-intl';
 import {routing} from './routing';
 
 export default getRequestConfig(async ({requestLocale}) => {
@@ -8,8 +10,10 @@ export default getRequestConfig(async ({requestLocale}) => {
     ? requested
     : routing.defaultLocale;
 
+  const base = (await import(`../../messages/${locale}.json`)).default;
+  const commerce = await catalogueMessages(locale);
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default
+    messages: {...base,...commerce,Products:{...base.Products,...commerce.Products}} as AbstractIntlMessages
   };
 });
