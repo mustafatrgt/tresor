@@ -5,6 +5,7 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {products as staticProducts, money,productImageUrl} from '@/lib/catalog';
 import {JsonLd, localizedPath, pageMetadata, siteUrl} from '@/lib/seo';
 import {ProductGallery, ProductOptions} from '@/components/shop/product-options';
+import {ProductAssurances} from '@/components/shop/product-assurances';
 import {ProductCard} from '@/components/shop/product-card';
 import {Link} from '@/i18n/navigation';
 
@@ -54,6 +55,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
           <details><summary>{details && c.has('careTitle') ? c.raw('careTitle') : t('care')}</summary><p>{details ? c.raw('allergenNote') : t('careText')}</p></details>
           <details><summary>{t('delivery')}</summary><p>{t('deliveryText')}</p></details>
         </div>
+        <ProductAssurances/>
       </div>
     </div>
     {details && details.flavors.length > 0 && <section className="section cheesecake-flavors"><div className="section-heading"><div><span className="eyebrow">{name}</span><h2>{c.raw('flavorsTitle')}</h2></div></div><div className="flavor-description-grid">{details.flavors.map(id => <article key={id}><h3>{c.raw(`flavors.${id}.name`)}</h3>{c.has(`flavors.${id}.description`) && <p>{c.raw(`flavors.${id}.description`)}</p>}</article>)}</div></section>}

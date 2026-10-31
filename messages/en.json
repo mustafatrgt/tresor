@@ -1035,5 +1035,14 @@
     "date": "Preferred collection date",
     "dateHint": "This is your preferred date, not confirmation that your order is ready.",
     "saved": "Your collection choice was updated."
+},
+  "Assurances": {
+    "title": "Trésor delivery and packaging care",
+    "deliveryTop": "Within Adana",
+    "deliveryBottom": "Same-day delivery",
+    "careTop": "Hygienic packaging",
+    "careBottom": "and service",
+    "pause": "Pause animation",
+    "play": "Play animation"
 }
 }

@@ -1035,5 +1035,14 @@
     "date": "Tercih edilen teslim alma tarihi",
     "dateHint": "Tercih ettiğiniz tarihtir; hazırlık onayı anlamına gelmez.",
     "saved": "Teslim alma seçiminiz güncellendi."
+},
+  "Assurances": {
+    "title": "Trésor teslimat ve paketleme özeni",
+    "deliveryTop": "Adana içi",
+    "deliveryBottom": "Aynı gün teslimat",
+    "careTop": "Hijyenik paket",
+    "careBottom": "ve servis",
+    "pause": "Animasyonu durdur",
+    "play": "Animasyonu oynat"
 }
 }
