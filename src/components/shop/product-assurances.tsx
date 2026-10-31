@@ -15,8 +15,9 @@ function CourierArtwork(){
   <path className="assurance-gold" d="M177 59a24 24 0 0 1 48 0v12h-30l-18-12Z"/>
   <path className="assurance-cream" d="M192 59h34v10h-25Z"/>
   <path className="assurance-line" d="M207 72v8M142 138h-24"/>
-  <path className="assurance-burgundy" d="M68 92h68v59H68Z"/>
-  <path className="assurance-line" d="M68 107h68M101 93v58M87 83c-8-12 5-20 14 8 9-28 22-20 14-8l-14 10Z"/>
+  <path className="assurance-burgundy" d="M58 88h84v68H58Z"/>
+  <path className="assurance-line" d="M58 104h84M101 89v15M87 79c-8-12 5-20 14 8 9-28 22-20 14-8l-14 10Z"/>
+  <image href="/images/logo.webp" x="62" y="111" width="76" height="33" preserveAspectRatio="xMidYMid meet"/>
   <path className="assurance-star" d="m282 45 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
  </g></svg>;
 }
@@ -36,7 +37,7 @@ function CareArtwork(){
 export function ProductAssurances(){
  const t=useTranslations('Assurances'),[paused,setPaused]=useState(false);
  return <section className="product-assurances" aria-label={t('title')} data-paused={paused}>
-  <div className="assurance-grid">{['delivery','care'].map(kind=><article className={`assurance-card assurance-${kind}`} key={kind}><div className="assurance-visual"><span className="assurance-halo" aria-hidden="true"/>{kind==='delivery'?<CourierArtwork/>:<CareArtwork/>}<span className="assurance-glint" aria-hidden="true"/></div><h3>{t(`${kind}Top`)}<span>{t(`${kind}Bottom`)}</span></h3></article>)}</div>
+  <div className="assurance-grid">{['delivery','care'].map(kind=><article className={`assurance-card assurance-${kind}`} key={kind}><div className="assurance-visual"><div className="assurance-scene"><span className="assurance-halo" aria-hidden="true"/>{kind==='delivery'?<CourierArtwork/>:<CareArtwork/>}<span className="assurance-glint" aria-hidden="true"/></div></div><h3>{t(`${kind}Top`)}<span>{t(`${kind}Bottom`)}</span></h3></article>)}</div>
   <button type="button" className="assurance-motion-control" aria-pressed={paused} onClick={()=>setPaused(!paused)}>{t(paused?'play':'pause')}</button>
  </section>;
 }
