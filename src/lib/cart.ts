@@ -2,7 +2,7 @@ import {configImage, configPrice, products, purchasable, validConfig,type Produc
 import type {CartItem} from '@/types/shop';
 export const CART_KEY = 'tresor-bag-v1';
 export function itemPrice(item: CartItem,catalogue:readonly Product[]=products) { return item.config ? configPrice(item.config) : catalogue.find(p => p.id === item.productId)?.price ?? 0; }
-export function itemImage(item: CartItem,catalogue:readonly Product[]=products) { return item.config ? configImage(item.config) : catalogue.find(p => p.id === item.productId)?.image ?? 'logo.webp'; }
+export function itemImage(item: CartItem,catalogue:readonly Product[]=products) { return item.config ? configImage(item.config) : catalogue.find(p => p.id === item.productId)?.image ?? null; }
 export function cartTotal(items: CartItem[],catalogue:readonly Product[]=products) { return items.reduce((sum, item) => sum + itemPrice(item,catalogue) * item.quantity, 0); }
 export function parseCart(raw: string | null,catalogue:readonly Product[]=products): CartItem[] {
   try {

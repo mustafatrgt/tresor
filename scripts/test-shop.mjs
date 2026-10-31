@@ -13,7 +13,7 @@ for (const name of ['catalog', 'cart', 'checkout']) {
 writeFileSync(join(folder, 'product-input.js'), ts.transpileModule(readFileSync(new URL('../src/lib/commerce/product-input.ts', import.meta.url), 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 const require = createRequire(import.meta.url);
 const {configPrice, validConfig} = require(join(folder, 'catalog.js'));
-const {parseCart, cartTotal} = require(join(folder, 'cart.js'));
+const {parseCart, cartTotal, itemImage} = require(join(folder, 'cart.js'));
 const {validPhone, localDate, testReceipt} = require(join(folder, 'checkout.js'));
 const config = {occasion: 'teachers', color: 'green', size: 'medium', contents: ['macarons', 'flowers'], message: 'Teşekkürler'};
 after(() => rmSync(folder, {recursive: true}));
@@ -99,4 +99,10 @@ test('product input accepts Turkish price notation and creates stable Turkish sl
  assert.equal(productSlug('Çilekli Özel Hediye & Işık'),'cilekli-ozel-hediye-isik');
  assert.equal(productPrice('1299,50'),129950);
  for(const input of ['-1','1.999','1e3','Infinity','']) assert.equal(productPrice(input),null);
+});
+
+test('missing product photos stay empty instead of being replaced by the brand logo',()=>{
+ assert.equal(itemImage({productId:'magnoliaPistachioRaspberry'}),null);
+ assert.equal(itemImage({productId:'redHeartBalloon'}),'red-heart-balloon.webp');
+ assert.equal(itemImage({productId:'custom',config}),'box-teachers.webp');
 });
