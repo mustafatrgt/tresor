@@ -15,9 +15,10 @@ function CourierArtwork(){
   <path className="assurance-gold" d="M177 59a24 24 0 0 1 48 0v12h-30l-18-12Z"/>
   <path className="assurance-cream" d="M192 59h34v10h-25Z"/>
   <path className="assurance-line" d="M207 72v8M142 138h-24"/>
-  <path className="assurance-burgundy" d="M58 88h84v68H58Z"/>
-  <path className="assurance-line" d="M58 104h84M101 89v15M87 79c-8-12 5-20 14 8 9-28 22-20 14-8l-14 10Z"/>
-  <image href="/images/logo.webp" x="62" y="111" width="76" height="33" preserveAspectRatio="xMidYMid meet"/>
+  <path className="assurance-burgundy" d="M18 76h132v88H18Z"/>
+  <path className="assurance-line" d="M18 96h132M84 77v19M70 67c-8-12 5-20 14 8 9-28 22-20 14-8L84 88Z"/>
+  <rect className="assurance-logo-plate" x="23" y="102" width="122" height="48" rx="3"/>
+  <svg x="26" y="109" width="116" height="34" viewBox="75 18 700 145" preserveAspectRatio="xMidYMid meet" className="assurance-parcel-logo"><image href="/images/logo.webp" width="852" height="371"/></svg>
   <path className="assurance-star" d="m282 45 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
  </g></svg>;
 }

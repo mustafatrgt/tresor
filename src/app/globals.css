@@ -691,3 +691,8 @@ legend { font-size: 13px; margin-bottom: 18px; }
 @keyframes assurance-rise { 0%,4% { transform:translateY(110%); opacity:0; } 18% { transform:translateY(-3%); opacity:1; } 24%,80% { transform:translateY(0); opacity:1; } 94%,100% { transform:translateY(110%); opacity:0; } }
 @keyframes assurance-glint { 0%,17%,30%,100% { opacity:0; } 21% { opacity:.8; } }
 @media(prefers-reduced-motion:reduce) { .assurance-scene,.assurance-glint { animation:none; } .assurance-glint { display:none; } .assurance-motion-control { display:none; } }
+
+.assurance-logo-plate { fill:var(--color-bordo-deep); stroke:var(--color-gold-bright); stroke-width:2; }
+.assurance-parcel-logo { overflow:hidden; filter:brightness(1.45) contrast(1.12); }
+.product-assurances[data-paused=true] .assurance-scene { transform:translateY(0)!important; opacity:1!important; }
+.product-assurances[data-paused=true] .assurance-glint { opacity:0!important; }
