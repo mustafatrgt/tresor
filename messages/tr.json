@@ -1007,5 +1007,15 @@
     "inactive": "Teslimata kapalı",
     "neighborhoods": "{count} mahalle",
     "readOnly": "Bölge ayarlarını yalnızca yönetici değiştirebilir."
+},
+  "CartAddress": {
+    "title": "Teslimat adresi",
+    "edit": "Adresi düzenle",
+    "add": "Adres ekle",
+    "apply": "Bu adresi kullan",
+    "saved": "Teslimat adresiniz güncellendi. Ödeme adımında bu adres kullanılacak.",
+    "missing": "Teslimat adresiniz eksik. Devam etmeden önce adresinizi tamamlayabilirsiniz.",
+    "loading": "Adres bilgileri yükleniyor…",
+    "scope": "Bu adres sepetinizdeki tüm ürünler için geçerlidir. Siparişi tamamlamadan önce değiştirebilirsiniz."
 }
 }

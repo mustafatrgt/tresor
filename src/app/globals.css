@@ -632,3 +632,17 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .address-number-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
 .delivery-address-fields .field,.delivery-address-fields input { min-width:0; }
 .delivery-address-fields > small { font-size:11px; color:var(--color-bordo-light); line-height:1.5; }
+
+/* One editable delivery address for the entire bag. */
+.cart-delivery-address { padding:24px; margin-bottom:28px; border:1px solid var(--color-cream-dark); min-width:0; }
+.cart-address-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px; }
+.cart-address-heading h2 { font-size:24px; margin:0; }
+.cart-address-heading button { font-size:12px; min-height:44px; }
+.cart-delivery-address address { font-style:normal; font-size:14px; line-height:1.8; overflow-wrap:anywhere; }
+.cart-delivery-address p { font-size:12px; line-height:1.6; }
+.cart-address-hint { color:var(--color-bordo-light); margin:14px 0 0; }
+.cart-delivery-address form { margin-top:20px; }
+.cart-delivery-address form > .button { width:100%; }
+.cart-address-feedback { color:var(--color-bordo-light); margin:12px 0 0; }
+.cart-address-feedback:empty { display:none; }
+@media(min-width:600px) { .cart-delivery-address .delivery-select-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .cart-delivery-address .delivery-select-grid > :last-child { grid-column:1/-1; } }

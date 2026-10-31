@@ -1007,5 +1007,15 @@
     "inactive": "Delivery disabled",
     "neighborhoods": "{count} neighborhoods",
     "readOnly": "Only administrators can change delivery areas."
+},
+  "CartAddress": {
+    "title": "Delivery address",
+    "edit": "Edit address",
+    "add": "Add address",
+    "apply": "Use this address",
+    "saved": "Your delivery address was updated. This address will be used at checkout.",
+    "missing": "Your delivery address is incomplete. You can complete it before continuing.",
+    "loading": "Loading address details…",
+    "scope": "This address applies to all items in your bag. You can change it before completing your order."
 }
 }
