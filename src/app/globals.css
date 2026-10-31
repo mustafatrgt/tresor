@@ -316,10 +316,11 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .cart-item-details p { font-size: 11px; color: var(--color-bordo-light); }
 .cart-item blockquote { font-family: var(--font-display); font-size: 18px; font-style: italic; line-height: 1.4; margin: 10px 0; overflow-wrap: anywhere; }
 .remove-button { border: 0; padding: 6px 0; color: var(--color-bordo-light); font-size: 10px; text-decoration: underline; }
-.quantity-control { display: flex; width: 130px; align-items: center; grid-column: 2; border: 1px solid var(--color-cream-dark); }
+.cart-item-actions { grid-column:2; display:flex; flex-direction:column; align-items:flex-start; gap:14px; align-self:start; min-width:0; }
+.quantity-control { display: flex; width: 130px; align-items: center; flex-shrink:0; border: 1px solid var(--color-cream-dark); }
 .quantity-control button { min-width: 44px; min-height: 44px; border: 0; color: var(--color-bordo); }
 .quantity-control span { min-width: 40px; text-align: center; font-size: 13px; }
-.cart-line-price { grid-column: 2; font-weight: 400; font-size: 15px; }
+.cart-line-price { font-weight: 400; font-size: 15px; }
 .continue-link { margin-top: 20px; }
 .order-summary { padding: 28px; background: var(--color-cream-dark); }
 .order-summary h2 { font-family: var(--font-sans); font-size: 10px; text-transform: uppercase; letter-spacing: .17em; border-bottom: 1px solid var(--color-gold-deep); padding-bottom: 18px; margin-bottom: 22px; }
@@ -376,8 +377,8 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .full-width { grid-column: span 2; }
  .color-choices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
  .cart-item { grid-template-columns: 110px 1fr 130px; }
- .quantity-control { grid-column: 3; grid-row: 1; }
- .cart-line-price { grid-column: 3; text-align: right; }
+ .cart-item-actions { grid-column:3; grid-row:1; align-items:flex-end; }
+ .cart-line-price { text-align:right; }
  .builder-bottom { flex-direction: row; justify-content: space-between; align-items: center; }
  .builder-bottom > div:first-child { max-width: 35%; }
  .builder-bottom small { width: 100%; }
@@ -453,7 +454,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .quantity-control { width: 115px; }
  .quantity-control button { min-width: 38px; }
  .quantity-control span { min-width: 37px; }
- .cart-line-price { grid-column: 3; grid-row: 1; padding-top: 60px; }
+ .cart-line-price { padding-top:0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
