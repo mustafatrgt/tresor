@@ -840,6 +840,9 @@
     "allergenNote": "Product dimensions, materials and care details have not yet been specified."
   },
   "Admin": {
+    "categories": "Categories",
+    "categoryHint": "Select multiple categories. Uncheck a category to remove the product.",
+    "saved": "Changes saved.",
     "title": "Store management",
     "intro": "Manage your collection and shopping experience in one place.",
     "unconfigured": "The store connection is not configured yet. Management access will open once connected.",

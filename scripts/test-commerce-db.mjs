@@ -10,6 +10,7 @@ try {
  await db.exec(readFileSync('supabase/migrations/20261029184246_bootstrap_explicit_deny.sql','utf8'));
  await db.exec(`create schema storage; create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]); create table storage.objects(id uuid primary key default gen_random_uuid(),bucket_id text references storage.buckets(id)); alter table storage.objects enable row level security;`);
  await db.exec(readFileSync('supabase/migrations/20261030184401_product_creation_storage.sql','utf8'));
+ await db.exec(readFileSync('supabase/migrations/20261031174801_product_category_editing.sql','utf8'));
  await db.exec(readFileSync('supabase/seed.sql','utf8'));
  const count=(await db.query('select count(*)::int n from public.store_products')).rows[0].n;
  assert.equal(count,30);
@@ -43,8 +44,17 @@ try {
  const broken={...newProduct,id:'p_'+'b'.repeat(32),slug:'broken-product',sku:'BROKEN',categories:['missing-category']};
  await assert.rejects(db.query('select public.store_create_product($1::jsonb)',[JSON.stringify(broken)]));
  assert.equal((await db.query('select count(*)::int n from public.store_products where id=$1',[broken.id])).rows[0].n,0);
+ const edit={id:newProduct.id,price_cents:222200,status:'active',categories:['cicekler','ucan-balon','cicekler']};
+ await db.query('select public.store_update_product($1::jsonb)',[JSON.stringify(edit)]);
+ assert.equal((await db.query('select count(*)::int n from store_product_categories where product_id=$1',[newProduct.id])).rows[0].n,2);
+ await assert.rejects(db.query('select public.store_update_product($1::jsonb)',[JSON.stringify({...edit,price_cents:1,categories:['missing']})]));
+ assert.equal((await db.query('select price_cents from store_products where id=$1',[newProduct.id])).rows[0].price_cents,222200);
+ await db.query('select public.store_update_product($1::jsonb)',[JSON.stringify({...edit,categories:[]})]);
+ assert.equal((await db.query('select count(*)::int n from store_product_categories where product_id=$1',[newProduct.id])).rows[0].n,0);
+ await db.exec("select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',false)");
+ await assert.rejects(db.query('select public.store_update_product($1::jsonb)',[JSON.stringify(edit)]));
  await db.exec('set role anon;');
- assert.equal((await db.query('select price_cents from public.store_products where id=$1',[newProduct.id])).rows[0].price_cents,123450);
+ assert.equal((await db.query('select price_cents from public.store_products where id=$1',[newProduct.id])).rows[0].price_cents,222200);
  await db.exec('reset role;');
  console.log('Commerce SQL verified: schema + 30-product seed, anonymous draft protection, write denial, profile ownership, no self-promotion, admin update, cross-sell constraints, audit and RLS.');
 } finally {await db.close();}

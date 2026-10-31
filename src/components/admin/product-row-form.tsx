@@ -1,0 +1,25 @@
+'use client';
+import {useActionState} from 'react';
+import {useTranslations} from 'next-intl';
+import {updateProduct} from '@/app/[locale]/panel/actions';
+import {AdminSubmit} from './submit';
+
+type Props={
+ product:{id:string;price_cents:number;status:string;store_product_categories:{category_id:string}[]};
+ categories:{id:string;name:string}[];
+};
+export function ProductRowForm({product,categories}:Props) {
+ const t=useTranslations('Admin');
+ const [state,action]=useActionState(updateProduct,{message:'',ok:false});
+ return <form action={action} className="admin-product-form">
+  <input type="hidden" name="id" value={product.id}/>
+  <label>{t('price')}<input name="price" type="number" min="0" max="9999999" step="0.01" defaultValue={product.price_cents/100} required/></label>
+  <label>{t('status')}<select name="status" defaultValue={product.status}>{['draft','active','archived'].map(s=><option key={s} value={s}>{t(s)}</option>)}</select></label>
+  <AdminSubmit label={t('save')} pendingLabel={t('pending')}/>
+  <details className="admin-product-categories">
+   <summary>{t('categories')}</summary>
+   <fieldset><legend className="sr-only">{t('categories')}</legend><p>{t('categoryHint')}</p><div>{categories.map(c=><label key={c.id}><input type="checkbox" name="categories" value={c.id} defaultChecked={product.store_product_categories.some(x=>x.category_id===c.id)}/>{c.name}</label>)}</div></fieldset>
+  </details>
+  {state.message&&<p className="admin-product-feedback" role={state.ok?'status':'alert'}>{state.message}</p>}
+ </form>;
+}

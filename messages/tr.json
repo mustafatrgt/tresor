@@ -840,6 +840,9 @@
     "allergenNote": "Ürün ölçüleri, malzeme ve bakım bilgileri henüz belirtilmemiştir."
   },
   "Admin": {
+    "categories": "Kategoriler",
+    "categoryHint": "Birden fazla kategori seçebilirsiniz. Kategoriden çıkarmak için işaretini kaldırın.",
+    "saved": "Değişiklikler kaydedildi.",
     "title": "Mağaza yönetimi",
     "intro": "Koleksiyonunuzu ve alışveriş deneyimini tek yerden yönetin.",
     "unconfigured": "Mağaza bağlantısı henüz yapılandırılmadı. Yönetim erişimi bağlantı kurulduktan sonra açılacak.",

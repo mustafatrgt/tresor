@@ -17,17 +17,19 @@ export async function signOut() {
  const client=await createStoreClient(); await client?.auth.signOut();
  redirect({href:'/panel',locale:await getLocale()});
 }
-export async function updateProduct(form: FormData) {
+export async function updateProduct(_previous: {message:string;ok:boolean}, form: FormData) {
  const session=await staffSession(), t=await getTranslations('Admin');
  if(!session || !['owner','admin'].includes(session.role)) throw new Error(t('denied'));
  const id=String(form.get('id')??''), raw=String(form.get('price')??''), status=String(form.get('status')??'');
- if(!/^\d{1,7}(\.\d{1,2})?$/.test(raw) || !['draft','active','archived'].includes(status)) throw new Error(t('invalid'));
+ if(!/^\d{1,7}(\.\d{1,2})?$/.test(raw) || !['draft','active','archived'].includes(status)) return {message:t('invalid'),ok:false};
  const cents=Math.round(Number(raw)*100);
- const {error}=await session.client.from('store_products').update({price_cents:cents,status,updated_at:new Date().toISOString()}).eq('id',id);
- if(error) throw new Error(t('saveError'));
+ const categories=[...new Set(form.getAll('categories').map(String))];
+ const {error}=await session.client.rpc('store_update_product',{input:{id,price_cents:cents,status,categories}});
+ if(error) return {message:t('saveError'),ok:false};
  updateTag('store-catalog');
  revalidatePath('/','layout');
  revalidatePath('/[locale]/urun/[slug]','page');
+ return {message:t('saved'),ok:true};
 }
 export async function saveCrossSell(form: FormData) {
  const session=await staffSession(), t=await getTranslations('Admin');
