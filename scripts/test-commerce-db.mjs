@@ -11,6 +11,7 @@ try {
  await db.exec(`create schema storage; create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]); create table storage.objects(id uuid primary key default gen_random_uuid(),bucket_id text references storage.buckets(id)); alter table storage.objects enable row level security;`);
  await db.exec(readFileSync('supabase/migrations/20261030184401_product_creation_storage.sql','utf8'));
  await db.exec(readFileSync('supabase/migrations/20261031174801_product_category_editing.sql','utf8'));
+ await db.exec(readFileSync('supabase/migrations/20261031175414_customer_test_checkout.sql','utf8'));
  await db.exec(readFileSync('supabase/seed.sql','utf8'));
  const count=(await db.query('select count(*)::int n from public.store_products')).rows[0].n;
  assert.equal(count,30);
@@ -55,6 +56,31 @@ try {
  await assert.rejects(db.query('select public.store_update_product($1::jsonb)',[JSON.stringify(edit)]));
  await db.exec('set role anon;');
  assert.equal((await db.query('select price_cents from public.store_products where id=$1',[newProduct.id])).rows[0].price_cents,222200);
+ await db.exec('reset role;');
+ // Guests can create only unpaid test drafts, never read orders or choose their owner/prices.
+ const payload={key:'11111111-1111-4111-8111-111111111111',locale:'tr',email:'guest@example.test',expectedTotal:83000,items:[{productId:'redHeartBalloon',quantity:2,message:'İyi ki varsın',price:1}],address:{name:'Test Alıcı',phone:'+90 555 000 00 00',street:'Test Mahallesi, Test Sokak 1',city:'İstanbul',district:'Kadıköy',date:new Date().toISOString().slice(0,10)},user_id:'00000000-0000-0000-0000-000000000002',status:'confirmed',payment_status:'paid',saveAddress:true};
+ await db.exec("set role anon; select set_config('request.jwt.claim.sub','',false)");
+ const guest=(await db.query('select public.store_create_test_order($1::jsonb) receipt',[JSON.stringify(payload)])).rows[0].receipt;
+ assert.match(guest.reference,/^TEST-/);assert.equal(guest.total,83000);
+ assert.deepEqual((await db.query('select public.store_create_test_order($1::jsonb) receipt',[JSON.stringify(payload)])).rows[0].receipt,guest);
+ await assert.rejects(db.query('select * from public.store_orders'));
+ await assert.rejects(db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify({...payload,email:'someone@example.test'})]));
+ await assert.rejects(db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify({...payload,key:'22222222-2222-4222-8222-222222222222',expectedTotal:1})]));
+ const custom={...payload,key:'33333333-3333-4333-8333-333333333333',expectedTotal:160000,items:[{productId:'custom',quantity:1,message:'',config:{occasion:'teachers',color:'green',size:'medium',contents:['macarons','flowers'],message:'Test'}}]};
+ assert.equal((await db.query('select public.store_create_test_order($1::jsonb) receipt',[JSON.stringify(custom)])).rows[0].receipt.total,160000);
+ await assert.rejects(db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify({...custom,key:'44444444-4444-4444-8444-444444444444',items:[{...custom.items[0],config:{...custom.items[0].config,contents:['macarons','macarons']}}]})]));
+ await db.exec('reset role;');
+ const stored=(await db.query('select user_id,status,payment_status,is_test,total_cents from public.store_orders where idempotency_key=$1',[payload.key])).rows[0];
+ assert.deepEqual(stored,{user_id:null,status:'draft',payment_status:'unpaid',is_test:true,total_cents:83000});
+ await db.exec("update auth.users set email='member@example.test',email_confirmed_at=now() where id='00000000-0000-0000-0000-000000000001'; set role authenticated; select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',false)");
+ const member={...payload,key:'55555555-5555-4555-8555-555555555555'};
+ await db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify(member)]);
+ const visible=(await db.query('select user_id,email from public.store_orders')).rows;
+ assert.equal(visible.length,1);assert.equal(visible[0].user_id,'00000000-0000-0000-0000-000000000001');assert.equal(visible[0].email,'member@example.test');
+ assert.equal((await db.query('select count(*)::int n from public.store_addresses')).rows[0].n,1);
+ await db.exec("reset role; insert into auth.users(id,email,email_confirmed_at) values('00000000-0000-0000-0000-000000000004','other@example.test',now()); set role authenticated; select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000004',false)");
+ assert.equal((await db.query('select count(*)::int n from public.store_orders')).rows[0].n,0);
+ assert.equal((await db.query('select count(*)::int n from public.store_addresses')).rows[0].n,0);
  await db.exec('reset role;');
  console.log('Commerce SQL verified: schema + 30-product seed, anonymous draft protection, write denial, profile ownership, no self-promotion, admin update, cross-sell constraints, audit and RLS.');
 } finally {await db.close();}

@@ -493,6 +493,7 @@ export type Database = {
       store_orders: {
         Row: {
           billing_address: Json | null
+          checkout_fingerprint: string | null
           created_at: string
           currency: string
           delivery_address: Json
@@ -503,6 +504,7 @@ export type Database = {
           gift_message: string | null
           id: string
           idempotency_key: string
+          is_test: boolean
           number: number
           payment_status: string
           status: string
@@ -512,6 +514,7 @@ export type Database = {
         }
         Insert: {
           billing_address?: Json | null
+          checkout_fingerprint?: string | null
           created_at?: string
           currency?: string
           delivery_address: Json
@@ -522,6 +525,7 @@ export type Database = {
           gift_message?: string | null
           id?: string
           idempotency_key: string
+          is_test?: boolean
           number?: never
           payment_status?: string
           status?: string
@@ -531,6 +535,7 @@ export type Database = {
         }
         Update: {
           billing_address?: Json | null
+          checkout_fingerprint?: string | null
           created_at?: string
           currency?: string
           delivery_address?: Json
@@ -541,6 +546,7 @@ export type Database = {
           gift_message?: string | null
           id?: string
           idempotency_key?: string
+          is_test?: boolean
           number?: never
           payment_status?: string
           status?: string
@@ -829,8 +835,9 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      store_update_product: { Args: { input: Json }; Returns: undefined }
       store_create_product: { Args: { input: Json }; Returns: string }
+      store_create_test_order: { Args: { input: Json }; Returns: Json }
+      store_update_product: { Args: { input: Json }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never
@@ -963,4 +970,3 @@ export const Constants = {
     Enums: {},
   },
 } as const
-

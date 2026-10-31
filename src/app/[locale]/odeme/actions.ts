@@ -1,0 +1,22 @@
+'use server';
+import {getLocale,getTranslations} from 'next-intl/server';
+import {revalidatePath} from 'next/cache';
+import {createStoreClient} from '@/lib/supabase/server';
+import type {Json} from '@/types/database';
+export async function createTestOrder(form:FormData) {
+ const t=await getTranslations('Checkout'),client=await createStoreClient();
+ if(!client) return {error:t('saveError')};
+ const raw=String(form.get('items')??'');
+ if(raw.length>100000) return {error:t('required')};
+ let items:Json;
+ try {items=JSON.parse(raw);} catch {return {error:t('required')};}
+ const {data:{user}}=await client.auth.getUser();
+ const input={key:String(form.get('key')??''),locale:await getLocale(),items,
+  email:user?.email??String(form.get('email')??'').trim(),expectedTotal:String(form.get('expectedTotal')??''),
+  saveAddress:Boolean(user&&form.get('saveAddress')),
+  address:{name:String(form.get('name')??'').trim(),phone:String(form.get('phone')??'').trim(),street:String(form.get('address')??'').trim(),city:String(form.get('city')??'').trim(),district:String(form.get('district')??'').trim(),date:String(form.get('date')??''),hidePrice:Boolean(form.get('gift'))}};
+ const {data,error}=await client.rpc('store_create_test_order',{input});
+ if(error||!data||typeof data!=='object'||Array.isArray(data)||typeof data.reference!=='string'||typeof data.total!=='number') return {error:t('saveError')};
+ revalidatePath('/[locale]/hesabim','page');revalidatePath('/[locale]/panel','page');
+ return {receipt:{reference:data.reference,total:data.total}};
+}
