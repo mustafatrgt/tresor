@@ -42,3 +42,13 @@ export async function saveCrossSell(form: FormData) {
  revalidatePath('/','layout');
  revalidatePath('/[locale]/urun/[slug]','page');
 }
+export async function saveDeliveryDistrict(_previous:{message:string;ok:boolean},form:FormData) {
+ const session=await staffSession(),t=await getTranslations('Admin');
+ if(!session||!['owner','admin'].includes(session.role))throw new Error(t('denied'));
+ const city=String(form.get('city')??''),district=String(form.get('district')??''),active=String(form.get('active')??'');
+ if(!city||city.length>80||!district||district.length>80||!['true','false'].includes(active))return {message:t('invalid'),ok:false};
+ const {data,error}=await session.client.from('store_delivery_areas').update({active:active==='true'}).eq('city',city).eq('district',district).select('id');
+ if(error||!data?.length)return {message:t('saveError'),ok:false};
+ updateTag('store-catalog');revalidatePath('/','layout');
+ return {message:t('saved'),ok:true};
+}

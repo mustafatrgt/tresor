@@ -1,0 +1,14 @@
+export type DeliveryArea={id:string;city:string;district:string;neighborhood:string};
+export type DeliverySelection={city:string;district:string;areaId:string};
+export const DELIVERY_KEY='tresor-delivery-v1';
+export function deliverySelection(raw:string|null,areas:readonly DeliveryArea[]):DeliverySelection {
+ const empty={city:areas[0]?.city??'',district:'',areaId:''};
+ try {
+  const data:unknown=JSON.parse(raw??'null');
+  if(!data||typeof data!=='object')return empty;
+  const value=data as DeliverySelection,area=areas.find(a=>a.id===value.areaId);
+  if(area)return {city:area.city,district:area.district,areaId:area.id};
+  if(value.areaId===''&&areas.some(a=>a.city===value.city)){const district=areas.some(a=>a.city===value.city&&a.district===value.district)?value.district:'';return {city:value.city,district,areaId:''};}
+  return empty;
+ } catch {return empty;}
+}

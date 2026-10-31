@@ -233,6 +233,7 @@
     }
   },
   "Shop": {
+    "addNamed": "{name} — Sepete ekle",
     "collection": "Koleksiyon",
     "title": "Özenle seçildi. Sevgiyle verilecek.",
     "intro": "Tatlı bir teşekkürden unutulmaz bir kutlamaya. Küçük dünyamızı keşfedin.",
@@ -978,5 +979,27 @@
     "loadError": "Kategoriler okunamadı. Daha sonra tekrar deneyin.",
     "information": "Ürün bilgileri",
     "carePending": "Ürünle ilgili ayrıntılı bilgiler henüz eklenmemiştir."
-  }
+  },
+  "Delivery": {
+    "title": "Teslimat bölgenizi seçin",
+    "intro": "Teslimat için il, ilçe ve mahalle seçin. Seçiminiz ödeme adımında da kullanılacak.",
+    "city": "İl",
+    "district": "İlçe",
+    "neighborhood": "Mahalle",
+    "chooseCity": "İl seçin",
+    "chooseDistrict": "İlçe seçin",
+    "chooseNeighborhood": "Mahalle seçin",
+    "required": "Devam etmek için teslimat mahallenizi seçin.",
+    "selected": "Seçilen bölge: {area}",
+    "unconfigured": "Teslimat bölgeleri henüz tanımlanmadı.",
+    "scope": "Şimdilik Adana: Seyhan, Çukurova, Yüreğir ve Sarıçam."
+},
+  "DeliveryAdmin": {
+    "title": "Teslimat bölgeleri",
+    "intro": "Bir ilçeyi açtığınızda kayıtlı tüm mahalleleri müşterilere sunulur. Kapalı bölgeler seçilemez. Şimdilik Seyhan, Çukurova, Yüreğir ve Sarıçam açık.",
+    "active": "Teslimata açık",
+    "inactive": "Teslimata kapalı",
+    "neighborhoods": "{count} mahalle",
+    "readOnly": "Bölge ayarlarını yalnızca yönetici değiştirebilir."
+}
 }

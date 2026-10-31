@@ -607,3 +607,24 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .cart-photo-pending svg { width:24px; height:24px; flex-shrink:0; color:var(--color-gold-deep); }
 .cart-photo-pending small { font-size:10px; line-height:1.4; }
 .summary-thumbnail { display:block; position:relative; width:64px; height:64px; flex-shrink:0; }
+
+/* Delivery coverage and one-tap catalogue purchases. */
+.product-card { display:flex; flex-direction:column; }
+.product-card .product-image { flex-shrink:0; }
+.quick-add { margin-top:auto; padding-top:18px; }
+.quick-add > .button { width:100%; min-height:46px; }
+.quick-add-feedback { min-height:24px; margin-top:8px; font-size:11px; color:var(--color-bordo-light); }
+.delivery-selector { border:1px solid var(--color-cream-dark); padding:20px; margin-bottom:24px; min-width:0; }
+.delivery-selector h3 { font-family:var(--font-inter); font-size:14px; font-weight:500; margin:0 0 10px; }
+.delivery-selector p { font-size:12px; line-height:1.6; margin:0 0 14px; }
+.delivery-select-grid { display:grid; gap:12px; grid-template-columns:minmax(0,1fr); }
+.delivery-selector .field { min-width:0; gap:6px; }
+.delivery-selector .field > span { font-size:12px; }
+.delivery-selector select,.delivery-admin-row select { width:100%; min-width:0; min-height:48px; padding:10px; background:var(--color-cream); color:var(--color-ink); border:1px solid var(--color-cream-dark); }
+.delivery-selector .delivery-selection-status { margin:14px 0 0; color:var(--color-bordo-light); overflow-wrap:anywhere; }
+.delivery-admin-list { display:grid; gap:12px; margin-top:24px; }
+.delivery-admin-row { display:grid; grid-template-columns:minmax(0,1fr); align-items:end; gap:16px; padding:20px; border:1px solid var(--color-cream-dark); }
+.delivery-admin-row > div { min-width:0; overflow-wrap:anywhere; }
+.delivery-admin-row small { display:block; font-size:12px; margin-top:8px; }
+.delivery-admin-row > p { grid-column:1/-1; margin:0; font-size:12px; }
+@media(min-width:600px) { .product-info .delivery-select-grid,.checkout-form .delivery-select-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .product-info .delivery-select-grid > :last-child,.checkout-form .delivery-select-grid > :last-child { grid-column:1/-1; } .delivery-admin-row { grid-template-columns:minmax(0,1fr) 200px 140px; } }

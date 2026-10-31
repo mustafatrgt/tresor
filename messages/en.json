@@ -233,6 +233,7 @@
     }
   },
   "Shop": {
+    "addNamed": "{name} — Add to bag",
     "collection": "Collection",
     "title": "Thoughtfully chosen. Lovingly given.",
     "intro": "From a sweet thank you to an unforgettable celebration. Discover our little world.",
@@ -978,5 +979,27 @@
     "loadError": "Unable to load categories. Try again later.",
     "information": "Product information",
     "carePending": "Detailed product information has not yet been added."
-  }
+  },
+  "Delivery": {
+    "title": "Choose your delivery area",
+    "intro": "Choose a province, district and neighborhood. Your selection will also be used at checkout.",
+    "city": "Province",
+    "district": "District",
+    "neighborhood": "Neighborhood",
+    "chooseCity": "Choose a province",
+    "chooseDistrict": "Choose a district",
+    "chooseNeighborhood": "Choose a neighborhood",
+    "required": "Choose your delivery neighborhood to continue.",
+    "selected": "Selected area: {area}",
+    "unconfigured": "Delivery areas have not been configured yet.",
+    "scope": "Currently in Adana: Seyhan, Çukurova, Yüreğir and Sarıçam."
+},
+  "DeliveryAdmin": {
+    "title": "Delivery areas",
+    "intro": "Enabling a district makes all its registered neighborhoods available to customers. Disabled areas cannot be selected. Seyhan, Çukurova, Yüreğir and Sarıçam are initially enabled.",
+    "active": "Delivery enabled",
+    "inactive": "Delivery disabled",
+    "neighborhoods": "{count} neighborhoods",
+    "readOnly": "Only administrators can change delivery areas."
+}
 }

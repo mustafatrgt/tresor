@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 const folder = mkdtempSync(join(tmpdir(), 'tresor-tests-'));
-for (const name of ['catalog', 'cart', 'checkout']) {
+for (const name of ['catalog', 'cart', 'checkout','delivery']) {
  const code = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), 'utf8');
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -105,4 +105,13 @@ test('missing product photos stay empty instead of being replaced by the brand l
  assert.equal(itemImage({productId:'magnoliaPistachioRaspberry'}),null);
  assert.equal(itemImage({productId:'redHeartBalloon'}),'red-heart-balloon.webp');
  assert.equal(itemImage({productId:'custom',config}),'box-teachers.webp');
+});
+
+test('delivery selection restores only a currently enabled area and resets stale choices',()=>{
+ const {deliverySelection}=require(join(folder,'delivery.js'));
+ const areas=[{id:'one',city:'Adana',district:'Seyhan',neighborhood:'Alidede'}];
+ assert.deepEqual(deliverySelection(JSON.stringify({areaId:'one',city:'İstanbul',district:'wrong'}),areas),{city:'Adana',district:'Seyhan',areaId:'one'});
+ assert.deepEqual(deliverySelection(JSON.stringify({areaId:'disabled'}),areas),{city:'Adana',district:'',areaId:''});
+ assert.deepEqual(deliverySelection(JSON.stringify({city:'Adana',district:'Seyhan',areaId:''}),areas),{city:'Adana',district:'Seyhan',areaId:''});
+ assert.deepEqual(deliverySelection('{broken',areas),{city:'Adana',district:'',areaId:''});
 });

@@ -22,6 +22,7 @@ export type Database = {
           district: string
           id: string
           label: string
+          neighborhood: string | null
           phone: string
           postal_code: string | null
           recipient: string
@@ -35,6 +36,7 @@ export type Database = {
           district: string
           id?: string
           label: string
+          neighborhood?: string | null
           phone: string
           postal_code?: string | null
           recipient: string
@@ -48,6 +50,7 @@ export type Database = {
           district?: string
           id?: string
           label?: string
+          neighborhood?: string | null
           phone?: string
           postal_code?: string | null
           recipient?: string
@@ -270,6 +273,30 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      store_delivery_areas: {
+        Row: {
+          active: boolean
+          city: string
+          district: string
+          id: string
+          neighborhood: string
+        }
+        Insert: {
+          active?: boolean
+          city: string
+          district: string
+          id: string
+          neighborhood: string
+        }
+        Update: {
+          active?: boolean
+          city?: string
+          district?: string
+          id?: string
+          neighborhood?: string
+        }
+        Relationships: []
       }
       store_delivery_slots: {
         Row: {

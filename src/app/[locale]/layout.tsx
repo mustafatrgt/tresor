@@ -6,6 +6,7 @@ import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
 import '../globals.css';
+import {DeliveryProvider} from '@/components/shop/delivery-provider';
 import {CartProvider} from '@/components/shop/cart-provider';
 import {Header} from '@/components/layout/header';
 import {Footer} from '@/components/layout/footer';
@@ -65,7 +66,7 @@ export default async function LocaleLayout({
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider><CartProvider catalogue={catalogue.products}><Header/>{children}<Footer/></CartProvider></NextIntlClientProvider>
+        <NextIntlClientProvider><DeliveryProvider areas={catalogue.areas}><CartProvider catalogue={catalogue.products}><Header/>{children}<Footer/></CartProvider></DeliveryProvider></NextIntlClientProvider>
       </body>
     </html>
   );
