@@ -23,6 +23,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const {products} = await storeCatalogue();
   const product = products.find(p=>p.slug===slug);
   if (!product) notFound();
+  const delivery = await getTranslations('ProductDelivery');
   const t = await getTranslations('Shop');
   const p = await getTranslations('Products');
   const o = await getTranslations('Occasions');
@@ -35,6 +36,10 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const related = products.filter(p => p.id !== product.id && p.kind === product.kind);
   return <main id="main" className="container page-section">
     <nav className="breadcrumbs" aria-label={t('collection')}><Link href="/">{n('home')}</Link><span>/</span><Link href={standard ? '/koleksiyonlar?category=douceurs' : '/koleksiyonlar'}>{standard ? t('standardProducts') : t('collection')}</Link><span>/</span><span aria-current="page">{name}</span></nav>
+    <aside className="product-delivery-signature" aria-label={delivery('label')}>
+      <span className="product-delivery-eyebrow">{delivery('label')}</span>
+      <p>{delivery.rich('message',{deadline:chunks=><span className="product-delivery-deadline">{chunks}</span>,hour:chunks=><strong>{chunks}</strong>,promise:chunks=><span className="product-delivery-promise">{chunks}</span>})}</p>
+    </aside>
     <div className="product-detail">
       <ProductGallery product={product}/>
       <div className="product-info">

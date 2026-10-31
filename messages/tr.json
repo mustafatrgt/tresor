@@ -1017,5 +1017,9 @@
     "missing": "Teslimat adresiniz eksik. Devam etmeden önce adresinizi tamamlayabilirsiniz.",
     "loading": "Adres bilgileri yükleniyor…",
     "scope": "Bu adres sepetinizdeki tüm ürünler için geçerlidir. Siparişi tamamlamadan önce değiştirebilirsiniz."
+},
+  "ProductDelivery": {
+    "label": "Aynı gün teslimat",
+    "message": "<deadline><hour>19:00</hour>’a kadar verilen siparişler </deadline><promise>aynı gün teslim edilir.</promise>"
 }
 }

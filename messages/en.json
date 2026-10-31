@@ -1017,5 +1017,9 @@
     "missing": "Your delivery address is incomplete. You can complete it before continuing.",
     "loading": "Loading address details…",
     "scope": "This address applies to all items in your bag. You can change it before completing your order."
+},
+  "ProductDelivery": {
+    "label": "Same-day delivery",
+    "message": "<deadline><hour>19:00</hour>Order before this time </deadline><promise>for same-day delivery.</promise>"
 }
 }
