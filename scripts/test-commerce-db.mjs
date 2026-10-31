@@ -14,6 +14,7 @@ try {
  await db.exec(readFileSync('supabase/migrations/20261031175414_customer_test_checkout.sql','utf8'));
  await db.exec(readFileSync('supabase/migrations/20261031181909_delivery_areas.sql','utf8'));
  await db.exec(readFileSync('supabase/migrations/20261031183544_structured_delivery_address.sql','utf8'));
+ await db.exec(readFileSync('supabase/migrations/20261031185623_store_pickup_discount.sql','utf8'));
  await db.exec(readFileSync('supabase/delivery-areas-seed.sql','utf8'));
  await db.exec(readFileSync('supabase/seed.sql','utf8'));
  const count=(await db.query('select count(*)::int n from public.store_products')).rows[0].n;
@@ -80,6 +81,18 @@ try {
  const custom={...payload,key:'33333333-3333-4333-8333-333333333333',expectedTotal:160000,items:[{productId:'custom',quantity:1,message:'',config:{occasion:'teachers',color:'green',size:'medium',contents:['macarons','flowers'],message:'Test'}}]};
  assert.equal((await db.query('select public.store_create_test_order($1::jsonb) receipt',[JSON.stringify(custom)])).rows[0].receipt.total,160000);
  await assert.rejects(db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify({...custom,key:'44444444-4444-4444-8444-444444444444',items:[{...custom.items[0],config:{...custom.items[0].config,contents:['macarons','macarons']}}]})]));
+ const pickup={...payload,key:'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',fulfillment:'pickup',expectedTotal:73000,address:{name:'Pickup Test',phone:'+90 555 000 00 00',date:payload.address.date},discount_cents:999999,saveAddress:true};
+ const pickupReceipt=(await db.query('select public.store_create_test_order($1::jsonb) receipt',[JSON.stringify(pickup)])).rows[0].receipt;
+ assert.equal(pickupReceipt.total,73000);
+ await assert.rejects(db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify({...pickup,key:'cccccccc-cccc-4ccc-8ccc-cccccccccccc',expectedTotal:0})]));
+ await assert.rejects(db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify({...pickup,key:'dddddddd-dddd-4ddd-8ddd-dddddddddddd',fulfillment:'other'})]));
+ await db.exec('reset role;');
+ const storedPickup=(await db.query('select subtotal_cents,discount_cents,total_cents,fulfillment_method,delivery_address from public.store_orders where idempotency_key=$1',[pickup.key])).rows[0];
+ assert.equal(storedPickup.subtotal_cents,83000);assert.equal(storedPickup.discount_cents,10000);assert.equal(storedPickup.total_cents,73000);assert.equal(storedPickup.fulfillment_method,'pickup');assert.equal(storedPickup.delivery_address.street,undefined);
+ // A cheap test product cannot produce a negative payable amount.
+ await db.exec("insert into public.store_products(id,slug,sku,kind,status,price_cents) values('cheap','cheap','CHEAP','gift','active',5000); set role anon; select set_config('request.jwt.claim.sub','',false)");
+ const cheap={...pickup,key:'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',expectedTotal:0,items:[{productId:'cheap',quantity:1,message:''}]};
+ assert.equal((await db.query('select public.store_create_test_order($1::jsonb) receipt',[JSON.stringify(cheap)])).rows[0].receipt.total,0);
  await db.exec('reset role;');
  const stored=(await db.query('select user_id,status,payment_status,is_test,total_cents from public.store_orders where idempotency_key=$1',[payload.key])).rows[0];
  assert.deepEqual(stored,{user_id:null,status:'draft',payment_status:'unpaid',is_test:true,total_cents:83000});
@@ -92,6 +105,8 @@ try {
  const savedAddress=(await db.query('select street,building_no,floor,apartment_no from public.store_addresses')).rows[0];
  assert.deepEqual(savedAddress,{street:'80. Sokak',building_no:'12/A',floor:'-1',apartment_no:'7B'});
  await db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify({...member,key:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',address:{...member.address,apartmentNo:'8'}})]);
+ assert.equal((await db.query('select count(*)::int n from public.store_addresses')).rows[0].n,2);
+ await db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify({...pickup,key:'ffffffff-ffff-4fff-8fff-ffffffffffff'})]);
  assert.equal((await db.query('select count(*)::int n from public.store_addresses')).rows[0].n,2);
  await db.exec("reset role; insert into auth.users(id,email,email_confirmed_at) values('00000000-0000-0000-0000-000000000004','other@example.test',now()); set role authenticated; select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000004',false)");
  assert.equal((await db.query('select count(*)::int n from public.store_orders')).rows[0].n,0);

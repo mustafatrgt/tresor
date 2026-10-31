@@ -1021,5 +1021,19 @@
   "ProductDelivery": {
     "label": "Same-day delivery",
     "message": "<deadline>Order by <hour>19:00</hour>.</deadline><promise>Get same-day delivery.</promise>"
+},
+  "Pickup": {
+    "method": "How would you like to receive your order?",
+    "delivery": "Deliver to my address",
+    "pickup": "I will collect from the store",
+    "benefit": "Save TRY 100",
+    "hint": "Collect your order from the store and save TRY 100 on your order total.",
+    "discount": "Store collection discount",
+    "total": "Discounted total",
+    "scope": "This choice applies to all items in your bag. No delivery address is needed.",
+    "change": "Change selection",
+    "date": "Preferred collection date",
+    "dateHint": "This is your preferred date, not confirmation that your order is ready.",
+    "saved": "Your collection choice was updated."
 }
 }

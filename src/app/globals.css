@@ -656,3 +656,13 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .product-delivery-deadline strong { font-size:1.1em; font-weight:600; font-variant-numeric:lining-nums tabular-nums; color:var(--color-gold-bright); white-space:nowrap; }
 .product-delivery-promise { display:block; font-family:var(--font-display); font-size:clamp(28px,4vw,48px); line-height:1.12; text-wrap:balance; }
 @media(min-width:700px) { .product-delivery-signature { padding:34px 48px; } }
+
+/* Fulfillment choice keeps the pickup saving visible before checkout. */
+.fulfillment-choice { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin:16px 0; }
+.fulfillment-choice button { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; min-height:64px; padding:12px; border:1px solid var(--color-cream-dark); color:var(--color-bordo); background:var(--color-cream); font-size:13px; line-height:1.5; }
+.fulfillment-choice button[aria-pressed=true] { border-color:var(--color-gold-deep); color:var(--color-cream); background:var(--color-bordo); box-shadow:inset 0 0 0 1px var(--color-gold-deep); }
+.fulfillment-choice strong { color:var(--color-gold-deep); font-size:12px; }
+.fulfillment-choice button[aria-pressed=true] strong { color:var(--color-gold-bright); }
+.pickup-notice { padding:14px; border:1px solid var(--hairline); background:var(--color-cream-dark); color:var(--color-bordo); font-size:13px; line-height:1.6; }
+.order-summary .pickup-discount-row { color:var(--color-bordo); font-weight:500; }
+@media(min-width:480px) { .fulfillment-choice { grid-template-columns:repeat(2,minmax(0,1fr)); } }

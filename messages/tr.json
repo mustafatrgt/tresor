@@ -1021,5 +1021,19 @@
   "ProductDelivery": {
     "label": "Aynı gün teslimat",
     "message": "<deadline><hour>19:00’a</hour> kadar sipariş verin.</deadline><promise>Siparişiniz aynı gün teslim edilsin.</promise>"
+},
+  "Pickup": {
+    "method": "Teslim alma yöntemi",
+    "delivery": "Adresime teslim edilsin",
+    "pickup": "Mağazadan teslim alacağım",
+    "benefit": "100 TL indirim",
+    "hint": "Siparişinizi mağazadan teslim alın, sepet toplamında 100 TL indirim kazanın.",
+    "discount": "Mağazadan teslim indirimi",
+    "total": "İndirimli toplam",
+    "scope": "Bu seçim sepetinizdeki tüm ürünler için geçerlidir. Adres girmeden devam edebilirsiniz.",
+    "change": "Seçimi düzenle",
+    "date": "Tercih edilen teslim alma tarihi",
+    "dateHint": "Tercih ettiğiniz tarihtir; hazırlık onayı anlamına gelmez.",
+    "saved": "Teslim alma seçiminiz güncellendi."
 }
 }

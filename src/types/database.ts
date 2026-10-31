@@ -537,6 +537,7 @@ export type Database = {
           delivery_slot_id: string | null
           discount_cents: number
           email: string
+          fulfillment_method: string
           gift_message: string | null
           id: string
           idempotency_key: string
@@ -558,6 +559,7 @@ export type Database = {
           delivery_slot_id?: string | null
           discount_cents?: number
           email: string
+          fulfillment_method?: string
           gift_message?: string | null
           id?: string
           idempotency_key: string
@@ -579,6 +581,7 @@ export type Database = {
           delivery_slot_id?: string | null
           discount_cents?: number
           email?: string
+          fulfillment_method?: string
           gift_message?: string | null
           id?: string
           idempotency_key?: string

@@ -1,6 +1,8 @@
 'use client';
 import Image from 'next/image';
 import {useLocale, useTranslations} from 'next-intl';
+import {pickupDiscount,payableTotal} from '@/lib/delivery';
+import {useDelivery} from './delivery-provider';
 import {CartDeliveryAddress} from './cart-delivery-address';
 import {useCart} from './cart-provider';
 import {Link} from '@/i18n/navigation';
@@ -16,8 +18,8 @@ export function ItemName({item}: {item: CartItem}) {const p = useTranslations('P
 export function ItemDescription({item}: {item: CartItem}) {const {catalogue:products}=useCart();const b = useTranslations('Builder'); const o = useTranslations('Occasions'); const s = useTranslations('Shop'); const p = useTranslations('Products'); return item.config ? <>{o(item.config.occasion)} · {s(item.config.size)} · {b(item.config.color)}<br/>{item.config.contents.map(id => b(id)).join(' · ')}</> : products.some(product => product.id === item.productId) ? p.raw(`${item.productId}.summary`) : null;}
 export function EmptyBag() {const t = useTranslations('Cart'); return <div className="empty-state"><Icon name="bag"/><h2>{t('emptyTitle')}</h2><p>{t('emptyText')}</p><Link href="/koleksiyonlar" className="button">{t('continue')}<Icon name="arrow"/></Link></div>;}
 export function OrderSummary({checkout = false}: {checkout?: boolean}) {
- const {items,catalogue} = useCart(); const locale = useLocale(); const t = useTranslations('Cart');
- return <aside className="order-summary"><h2>{t('summary')}</h2>{checkout && <div className="summary-items">{items.map(item => <div key={item.key}><span className="summary-thumbnail"><CartThumbnail item={item} catalogue={catalogue} compact/></span><span><ItemName item={item}/><small>× {item.quantity}</small></span><span>{money(itemPrice(item,catalogue) * item.quantity, locale)}</span></div>)}</div>}<dl><div><dt>{t('subtotal')}</dt><dd>{money(cartTotal(items,catalogue), locale)}</dd></div><div><dt>{t('shipping')}</dt><dd>{t('shippingPending')}</dd></div></dl><div className="summary-total"><span>{t('total')}</span><strong>{money(cartTotal(items,catalogue), locale)}</strong></div>{!checkout && <Link href="/odeme" className="button">{t('checkout')}<Icon name="arrow"/></Link>}<p>{t('note')}</p></aside>;
+ const {items,catalogue} = useCart(); const {pickup}=useDelivery(); const pickupText=useTranslations('Pickup'); const subtotal=cartTotal(items,catalogue),discount=pickupDiscount(subtotal,pickup); const locale = useLocale(); const t = useTranslations('Cart');
+ return <aside className="order-summary"><h2>{t('summary')}</h2>{checkout && <div className="summary-items">{items.map(item => <div key={item.key}><span className="summary-thumbnail"><CartThumbnail item={item} catalogue={catalogue} compact/></span><span><ItemName item={item}/><small>× {item.quantity}</small></span><span>{money(itemPrice(item,catalogue) * item.quantity, locale)}</span></div>)}</div>}<dl><div><dt>{t('subtotal')}</dt><dd>{money(cartTotal(items,catalogue), locale)}</dd></div><div><dt>{t('shipping')}</dt><dd>{pickup?pickupText('pickup'):t('shippingPending')}</dd></div>{discount>0&&<div className="pickup-discount-row"><dt>{pickupText('discount')}</dt><dd>−{money(discount,locale)}</dd></div>}</dl><div className="summary-total"><span>{pickup?pickupText('total'):t('total')}</span><strong>{money(payableTotal(subtotal,pickup), locale)}</strong></div>{!checkout && <Link href="/odeme" className="button">{t('checkout')}<Icon name="arrow"/></Link>}<p>{t('note')}</p></aside>;
 }
 export function CartView() {
  const {items, ready, update, remove,catalogue:products} = useCart(); const locale = useLocale(); const t = useTranslations('Cart'); const b = useTranslations('Builder'); const p = useTranslations('Products');

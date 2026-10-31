@@ -11,12 +11,14 @@ export async function createTestOrder(form:FormData) {
  if(raw.length>100000) return {error:t('required')};
  let items:Json;
  try {items=JSON.parse(raw);} catch {return {error:t('required')};}
+ const fulfillment=String(form.get('fulfillment')??'delivery');
+ if(!['delivery','pickup'].includes(fulfillment))return {error:t('saveError')};
  const street=String(form.get('address')??'').trim();
- if(!validStreet(street))return {error:t('streetRequired')};
+ if(fulfillment==='delivery'&&!validStreet(street))return {error:t('streetRequired')};
  const {data:{user}}=await client.auth.getUser();
- const input={key:String(form.get('key')??''),locale:await getLocale(),items,
+ const input={fulfillment,key:String(form.get('key')??''),locale:await getLocale(),items,
   email:user?.email??String(form.get('email')??'').trim(),expectedTotal:String(form.get('expectedTotal')??''),
-  saveAddress:Boolean(user&&form.get('saveAddress')),
+  saveAddress:Boolean(fulfillment==='delivery'&&user&&form.get('saveAddress')),
   address:{name:String(form.get('name')??'').trim(),phone:String(form.get('phone')??'').trim(),street,buildingNo:String(form.get('buildingNo')??'').trim(),floor:String(form.get('floor')??'').trim(),apartmentNo:String(form.get('apartmentNo')??'').trim(),city:String(form.get('city')??'').trim(),district:String(form.get('district')??'').trim(),date:String(form.get('date')??''),neighborhood:String(form.get('neighborhood')??''),areaId:String(form.get('areaId')??''),hidePrice:Boolean(form.get('gift'))}};
  const {data,error}=await client.rpc('store_create_test_order',{input});
  if(error||!data||typeof data!=='object'||Array.isArray(data)||typeof data.reference!=='string'||typeof data.total!=='number') return {error:t('saveError')};
