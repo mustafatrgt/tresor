@@ -1020,6 +1020,6 @@
 },
   "ProductDelivery": {
     "label": "Same-day delivery",
-    "message": "<deadline><hour>19:00</hour>Order before this time </deadline><promise>for same-day delivery.</promise>"
+    "message": "<deadline>Order by <hour>19:00</hour>.</deadline><promise>Get same-day delivery.</promise>"
 }
 }

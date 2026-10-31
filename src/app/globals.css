@@ -651,8 +651,8 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .product-delivery-signature { position:relative; isolation:isolate; margin:0 0 36px; padding:30px 28px; border:1px solid var(--color-gold-deep); background:linear-gradient(115deg,var(--color-bordo-deep),var(--color-bordo)); color:var(--color-cream); text-align:center; }
 .product-delivery-signature::before { content:''; position:absolute; inset:7px; border:1px solid var(--hairline); pointer-events:none; }
 .product-delivery-eyebrow { display:block; font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--color-gold-bright); margin-bottom:18px; }
-.product-delivery-signature p { display:grid; gap:20px; align-items:center; margin:0; }
-.product-delivery-deadline { display:flex; flex-direction:column; gap:8px; font-size:13px; line-height:1.5; }
-.product-delivery-deadline strong { display:block; font-family:var(--font-display); font-size:clamp(68px,8vw,94px); font-weight:500; font-variant-numeric:lining-nums tabular-nums; line-height:.95; letter-spacing:-.04em; color:var(--color-gold-bright); order:-1; }
+.product-delivery-signature p { display:grid; gap:12px; margin:0; text-align:center; }
+.product-delivery-deadline { display:block; font-size:clamp(20px,2.6vw,36px); line-height:1.4; text-wrap:balance; }
+.product-delivery-deadline strong { font-size:1.1em; font-weight:600; font-variant-numeric:lining-nums tabular-nums; color:var(--color-gold-bright); white-space:nowrap; }
 .product-delivery-promise { display:block; font-family:var(--font-display); font-size:clamp(28px,4vw,48px); line-height:1.12; text-wrap:balance; }
-@media(min-width:700px) { .product-delivery-signature { padding:30px 48px; text-align:left; } .product-delivery-signature p { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:36px; } .product-delivery-eyebrow { margin-bottom:20px; } .product-delivery-promise { border-left:1px solid var(--hairline); padding-left:36px; } }
+@media(min-width:700px) { .product-delivery-signature { padding:34px 48px; } }

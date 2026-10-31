@@ -1020,6 +1020,6 @@
 },
   "ProductDelivery": {
     "label": "Aynı gün teslimat",
-    "message": "<deadline><hour>19:00</hour>’a kadar verilen siparişler </deadline><promise>aynı gün teslim edilir.</promise>"
+    "message": "<deadline><hour>19:00’a</hour> kadar sipariş verin.</deadline><promise>Siparişiniz aynı gün teslim edilsin.</promise>"
 }
 }
