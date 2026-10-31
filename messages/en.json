@@ -352,6 +352,12 @@
     "edit": "Edit"
   },
   "Checkout": {
+    "street": "Street / Avenue name",
+    "buildingNo": "Building / Door no.",
+    "floor": "Floor",
+    "apartmentNo": "Apartment no.",
+    "numberHint": "Building, floor and apartment details are optional.",
+    "streetRequired": "Enter your street or avenue name.",
     "guestTitle": "Continue as a guest",
     "guestText": "No account is required. Simply enter your contact and delivery details.",
     "memberTitle": "Continue with your account",

@@ -115,3 +115,8 @@ test('delivery selection restores only a currently enabled area and resets stale
  assert.deepEqual(deliverySelection(JSON.stringify({city:'Adana',district:'Seyhan',areaId:''}),areas),{city:'Adana',district:'Seyhan',areaId:''});
  assert.deepEqual(deliverySelection('{broken',areas),{city:'Adana',district:'',areaId:''});
 });
+
+test('street names are required without rejecting short numbered streets',()=>{
+ const {validStreet}=require(join(folder,'delivery.js'));
+ assert.equal(validStreet('80. Sokak'),true);assert.equal(validStreet('  '),false);assert.equal(validStreet('A'),false);assert.equal(validStreet('x'.repeat(401)),false);
+});

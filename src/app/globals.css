@@ -628,3 +628,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .delivery-admin-row small { display:block; font-size:12px; margin-top:8px; }
 .delivery-admin-row > p { grid-column:1/-1; margin:0; font-size:12px; }
 @media(min-width:600px) { .product-info .delivery-select-grid,.checkout-form .delivery-select-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .product-info .delivery-select-grid > :last-child,.checkout-form .delivery-select-grid > :last-child { grid-column:1/-1; } .delivery-admin-row { grid-template-columns:minmax(0,1fr) 200px 140px; } }
+.delivery-address-fields { display:grid; gap:12px; margin-top:16px; }
+.address-number-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.delivery-address-fields .field,.delivery-address-fields input { min-width:0; }
+.delivery-address-fields > small { font-size:11px; color:var(--color-bordo-light); line-height:1.5; }

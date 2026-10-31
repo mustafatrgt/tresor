@@ -2,9 +2,9 @@
 
 İlk kapsam Adana ili içinde Seyhan, Çukurova, Yüreğir ve Sarıçam ilçeleridir. Bu dört ilçenin toplam 300 kayıtlı mahallesi seçime açıktır. Diğer 11 Adana ilçesinin mahalleleri veritabanında kapalı tutulur.
 
-- Ürün kartındaki **Sepete ekle**, bölge seçiliyse bir adet ürünü doğrudan sepete ekler. Seçim yoksa önce il/ilçe/mahalle alanları açılır; seçimden sonra düğmeye tekrar basılır. Kişisel mesaj ve adet seçimi ürün detayındadır.
-- Ürün detayında bölge seçimi görünür. İlçe değişince mahalle temizlenir. Bölge seçilmeden ürünü sepete ekleme etkinleşmez.
-- Seçim `tresor-delivery-v1` ile cihazda tutulur; adres veya telefon saklanmaz. Geçerliliğini yitiren bölge yeniden seçilmelidir.
+- Ürün kartındaki **Sepete ekle**, bölge seçili ve sokak adı girilmişse bir adet ürünü doğrudan sepete ekler. Eksik bilgi varsa önce il/ilçe/mahalle ve sokak alanları açılır; tamamlandıktan sonra düğmeye tekrar basılır. Kişisel mesaj ve adet seçimi ürün detayındadır.
+- Ürün detayında bölge seçimi görünür. İlçe değişince mahalle ve sokak/kapı/kat/daire ayrıntıları temizlenir. Mahalle seçilince **Sokak / Cadde adı** zorunlu; **Kapı no**, **Kat**, **Daire no** isteğe bağlı olarak açılır. Sokak adı en az 2 karakter olmalıdır. Mahalle ve sokak adı tamamlanmadan sepete ekleme etkinleşmez.
+- İl/ilçe/mahalle seçimi `tresor-delivery-v1` ile cihazda tutulur; sokak, kapı, kat ve daire ayrıntıları yalnızca açık sayfa oturumunun belleğinde tutularak ödeme adımına taşınır. Sayfa yenilenirse bu ayrıntılar yeniden girilir. Üye sipariş sırasında adresi kaydetmeyi seçerse ayrıntılar Supabase adres defterinde saklanır. Telefon tarayıcı depolamasında tutulmaz. Geçerliliğini yitiren bölge yeniden seçilmelidir.
 - Ödeme adımı aynı seçimi kullanır. Kaydedilmiş adres seçildiğinde mahalle hâlâ açıksa seçim otomatik yapılır; eski veya kapsam dışı adres için yeniden bölge seçimi istenir.
 - Test siparişi RPC'si bölge kimliğini ve il/ilçe/mahalle zincirini sunucuda doğrular. Kapalı bölgeye veya değiştirilmiş bir zincire sipariş verilemez. Seçim teslimat tarihi/saati, ücret veya aynı gün teslimat garantisi oluşturmaz; test ödeme/teslimat sınırlamaları geçerlidir.
 - **Panel → Teslimat bölgeleri** bölümünde bir ilçeyi açıp kapatabilirsiniz. Bu işlem o ilçenin tüm kayıtlı mahallelerine uygulanır. Yönetici yetkisi gerekir.

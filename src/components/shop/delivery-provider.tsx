@@ -1,7 +1,7 @@
 'use client';
-import {createContext,useContext,useSyncExternalStore} from 'react';
-import {DELIVERY_KEY,deliverySelection,type DeliveryArea,type DeliverySelection} from '@/lib/delivery';
-const Context=createContext<{areas:readonly DeliveryArea[];selection:DeliverySelection;area:DeliveryArea|null;ready:boolean;choose:(value:DeliverySelection)=>void}|null>(null);
+import {createContext,useContext,useState,useSyncExternalStore} from 'react';
+import {DELIVERY_KEY,deliverySelection,emptyDeliveryAddress,type DeliveryAddress,type DeliveryArea,type DeliverySelection} from '@/lib/delivery';
+const Context=createContext<{areas:readonly DeliveryArea[];selection:DeliverySelection;area:DeliveryArea|null;ready:boolean;address:DeliveryAddress;setAddress:(value:DeliveryAddress,areaId?:string)=>void;choose:(value:DeliverySelection)=>void}|null>(null);
 const changeEvent='tresor-delivery-change';
 let memoryValue:string|null|undefined;
 function snapshot(){if(memoryValue!==undefined)return memoryValue;try{return localStorage.getItem(DELIVERY_KEY);}catch{return null;}}
@@ -14,8 +14,11 @@ const serverSnapshot=()=>null,hydrated=()=>true,notHydrated=()=>false;
 export function DeliveryProvider({areas,children}:{areas:readonly DeliveryArea[];children:React.ReactNode}) {
  const raw=useSyncExternalStore(subscribe,snapshot,serverSnapshot),ready=useSyncExternalStore(subscribe,hydrated,notHydrated);
  const selection=deliverySelection(raw,areas);
- const choose=(value:DeliverySelection)=>{memoryValue=JSON.stringify(value);try{localStorage.setItem(DELIVERY_KEY,memoryValue);}catch{/* Keep the selection in memory when storage is unavailable. */}window.dispatchEvent(new Event(changeEvent));};
+ const [draft,setDraft]=useState({areaId:'',value:emptyDeliveryAddress});
+ const address=draft.areaId===selection.areaId?draft.value:emptyDeliveryAddress;
+ const setAddress=(value:DeliveryAddress,areaId=selection.areaId)=>setDraft({areaId,value});
+ const choose=(value:DeliverySelection)=>{if(value.areaId!==selection.areaId)setDraft({areaId:value.areaId,value:emptyDeliveryAddress});memoryValue=JSON.stringify(value);try{localStorage.setItem(DELIVERY_KEY,memoryValue);}catch{/* Keep the selection in memory when storage is unavailable. */}window.dispatchEvent(new Event(changeEvent));};
  const area=areas.find(a=>a.id===selection.areaId&&a.city===selection.city&&a.district===selection.district)??null;
- return <Context.Provider value={{areas,selection,area,ready,choose}}>{children}</Context.Provider>;
+ return <Context.Provider value={{areas,selection,area,ready,choose,address,setAddress}}>{children}</Context.Provider>;
 }
 export function useDelivery(){const context=useContext(Context);if(!context)throw new Error('DeliveryProvider is required');return context;}

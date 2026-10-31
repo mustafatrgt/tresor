@@ -12,3 +12,7 @@ export function deliverySelection(raw:string|null,areas:readonly DeliveryArea[])
   return empty;
  } catch {return empty;}
 }
+
+export type DeliveryAddress={street:string;buildingNo:string;floor:string;apartmentNo:string};
+export const emptyDeliveryAddress:DeliveryAddress={street:'',buildingNo:'',floor:'',apartmentNo:''};
+export function validStreet(street:string){return street.trim().length>=2&&street.trim().length<=400;}

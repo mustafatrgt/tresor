@@ -352,6 +352,12 @@
     "edit": "Düzenle"
   },
   "Checkout": {
+    "street": "Sokak / Cadde adı",
+    "buildingNo": "Kapı no",
+    "floor": "Kat",
+    "apartmentNo": "Daire no",
+    "numberHint": "Kapı no, kat ve daire alanları isteğe bağlıdır.",
+    "streetRequired": "Sokak / Cadde adını girin.",
     "guestTitle": "Üye olmadan devam edin",
     "guestText": "Hesap açmanız gerekmez. Sipariş için iletişim ve teslimat bilgilerinizi doldurmanız yeterli.",
     "memberTitle": "Hesabınızla devam ediyorsunuz",

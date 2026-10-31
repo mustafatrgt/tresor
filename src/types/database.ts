@@ -16,10 +16,13 @@ export type Database = {
     Tables: {
       store_addresses: {
         Row: {
+          apartment_no: string | null
+          building_no: string | null
           city: string
           country_code: string
           created_at: string
           district: string
+          floor: string | null
           id: string
           label: string
           neighborhood: string | null
@@ -30,10 +33,13 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          apartment_no?: string | null
+          building_no?: string | null
           city: string
           country_code?: string
           created_at?: string
           district: string
+          floor?: string | null
           id?: string
           label: string
           neighborhood?: string | null
@@ -44,10 +50,13 @@ export type Database = {
           user_id: string
         }
         Update: {
+          apartment_no?: string | null
+          building_no?: string | null
           city?: string
           country_code?: string
           created_at?: string
           district?: string
+          floor?: string | null
           id?: string
           label?: string
           neighborhood?: string | null
