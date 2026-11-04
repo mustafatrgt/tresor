@@ -90,6 +90,6 @@ function CareArtwork(){
 export function ProductAssurances(){
  const t=useTranslations('Assurances');
  return <section className="product-assurances" aria-label={t('title')}>
-  <div className="assurance-grid">{['delivery','care'].map(kind=><article className={`assurance-card assurance-${kind}`} key={kind}><div className="assurance-visual"><div className="assurance-scene"><span className="assurance-halo" aria-hidden="true"/>{kind==='delivery'?<CourierArtwork/>:<CareArtwork/>}<span className="assurance-glint" aria-hidden="true"/></div></div><h3>{t(`${kind}Top`)}<span>{t(`${kind}Bottom`)}</span></h3></article>)}</div>
+  <div className="assurance-grid">{['delivery','care'].map(kind=><article className={`assurance-card assurance-${kind}`} key={kind}><div className="assurance-visual"><div className="assurance-scene"><div className="assurance-window" aria-hidden="true"><span className="assurance-halo"/><span className="assurance-glint"/></div>{kind==='delivery'?<CourierArtwork/>:<CareArtwork/>}</div></div><h3>{t(`${kind}Top`)}<span>{t(`${kind}Bottom`)}</span></h3></article>)}</div>
  </section>;
 }

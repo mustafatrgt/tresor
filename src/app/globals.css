@@ -668,13 +668,16 @@ legend { font-size: 13px; margin-bottom: 18px; }
 @media(min-width:480px) { .fulfillment-choice { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
 /* Original vector assurances: the labels remain still while the artwork rises. */
-.product-assurances { margin-top:30px; }
+.product-assurances { margin-top:56px; }
 .assurance-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-.assurance-card { min-width:0; overflow:hidden; }
-.assurance-visual { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:1.4; }
-.assurance-scene { position:relative; width:100%; height:100%; overflow:hidden; background:var(--color-bordo-deep); border:1px solid var(--color-gold-deep); border-bottom:0; border-radius:100px 100px 0 0; animation:assurance-rise 4s linear infinite both; }
+.assurance-card { min-width:0; overflow:visible; }
+.assurance-visual { position:relative; isolation:isolate; overflow:visible; clip-path:inset(-30% -6% 0); aspect-ratio:1.4; }
+.assurance-scene { position:relative; width:100%; height:100%; overflow:visible; animation:assurance-rise 4s linear infinite both; }
+.assurance-window { position:absolute; inset:0; overflow:hidden; background:var(--color-bordo-deep); border:1px solid var(--color-gold-deep); border-bottom:0; border-radius:100px 100px 0 0; }
 .assurance-halo { position:absolute; inset:16% 12% -20%; border:1px solid var(--hairline); border-radius:50% 50% 0 0; background:radial-gradient(ellipse at center,color-mix(in srgb,var(--color-gold) 13%,transparent),transparent 70%); }
-.assurance-artwork { display:block; position:relative; width:100%; height:100%; overflow:visible; }
+.assurance-artwork { display:block; position:relative; width:100%; height:100%; overflow:visible; transform-origin:center bottom; animation:assurance-step-forward 4s cubic-bezier(.22,.7,.3,1) infinite both; filter:drop-shadow(0 4px 3px color-mix(in srgb,var(--color-bordo-deep) 24%,transparent)); }
+/* Art comes in front of the arch, then fits back inside before the descent. */
+@keyframes assurance-step-forward { 0%,8%,76%,100% { transform:translateY(0) scale(1); } 22%,58% { transform:translateY(-14%) scale(1.1); } }
 .assurance-line { fill:none; stroke:var(--color-gold-bright); }
 .assurance-line.faint { opacity:.55; }
 .assurance-wheel { fill:var(--color-bordo); stroke:var(--color-gold-bright); }
@@ -741,4 +744,4 @@ legend { font-size: 13px; margin-bottom: 18px; }
 @keyframes assurance-spark { 0%,100% { transform:scale(.8) rotate(-8deg); opacity:.55; } 50% { transform:scale(1.08) rotate(8deg); opacity:1; } }
 @keyframes assurance-shield-lift { 0%,100% { transform:translateY(2px); } 50% { transform:translateY(-3px); } }
 @keyframes assurance-speed { from { stroke-dashoffset:-64; opacity:.7; } to { stroke-dashoffset:0; opacity:.7; } }
-@media(prefers-reduced-motion:reduce) { .assurance-artwork * { animation:none!important; } }
+@media(prefers-reduced-motion:reduce) { .assurance-artwork,.assurance-artwork * { animation:none!important; } }
