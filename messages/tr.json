@@ -413,12 +413,26 @@
     "note": "Test mağazası. Gerçek ödeme ve sipariş alınmaz."
   },
   "About": {
-    "title": "Bir hediye, bir hikâye.",
-    "label": "Trésor’un dünyası",
-    "intro": "Trésor, Fransızcada hazine demek. Bizim içinse bir hediyenin değerini, açıldığı anda yarattığı duygu belirliyor.",
-    "text": "Tatlıları, çiçekleri ve küçük hatıraları aynı özenle bir araya getiriyoruz. Kutunun dışında sessiz bir zarafet, içinde ise yalnızca o güne ait bir dünya var.",
-    "second": "Sizin kelimelerinizle tamamlanır.",
-    "secondText": "Teşekkür etmek, kutlamak ya da yalnızca “iyi ki varsın” demek için. Her kutu kişisel mesajınızla sizin hikâyenizin bir parçasına dönüşür."
+    "label": "Hakkımızda",
+    "metaDescription": "Trésor’un dünyasını keşfedin: tatlılar, çiçekler ve kişisel dokunuşlarla hazırlanan hediye kutuları. Adana’da özel anlara eşlik eden hediyeler.",
+    "title": "Bir kutudan fazlası, bir his.",
+    "intro": "Bazen bir “iyi ki varsın”, bazen içten bir teşekkür, bazen de kelimelere sığmayan bir sevgi… Trésor, bu duyguları bir hediyenin içinde buluşturmak için var. Tatlıları, çiçekleri ve küçük sürprizleri bir araya getirirken yalnızca güzel görünen bir kutu değil, açıldığı anda yüzlerde bir gülümseme bırakan bir deneyim düşünüyoruz.",
+    "imageAlt": "Trésor’un çiçekler ve tatlılarla hazırlanan açık hediye kutusu",
+    "storyTitle": "Bizim hazinemiz, paylaştığınız anlar.",
+    "text": "Fransızcada “hazine” anlamına gelen Trésor, bizim için saklanan bir eşyadan çok, hatırlanan bir anı anlatıyor. Bir kutunun renginden içindeki lezzetlerin uyumuna, çiçeğin dokusundan kişisel mesaja kadar her ayrıntıyı bu anlayışla ele alıyoruz. İstiyoruz ki hediyeniz, kapağı açılmadan merak uyandırsın; açıldığında ise kime ve neden seçildiğini hissettirsin.",
+    "tasteTitle": "Tatlı bir buluşma, size ait bir seçim.",
+    "tasteText": "Base Cheesecake, Waffle Taco, San Sebastian Magnum, Anadolu, Tiramisu ve Magnolia Vin… Tatlı koleksiyonumuz, farklı lezzetleri keşfetmeyi ve paylaşmayı sevenler için bir araya geliyor. Çikolatanın yoğunluğundan meyvenin ferahlığına, fıstıktan karamele uzanan seçeneklerle, her kutunun içinde farklı bir zevke yer açıyoruz. İçerik, porsiyon ve gramaj bilgilerini ürün sayfalarında paylaşarak seçiminizi kolaylaştırıyoruz.",
+    "momentsTitle": "Yalnızca özel günlerde değil.",
+    "momentsText": "Doğum günleri, yıldönümleri, yeni başlangıçlar ve kutlamalar… Her birinin anlatmak istediği başka bir duygu var. Bazen de bir takvime ihtiyacınız olmaz; yalnızca içinizden gelir. Trésor’da tatlılara eşlik eden çiçekler, balonlar ve peluş oyuncaklarla, hem büyük kutlamalara hem de gündelik hayatı güzelleştiren küçük jestlere yer veriyoruz.",
+    "second": "Son dokunuş sizin kelimeleriniz.",
+    "secondText": "Bir hediyeyi kişisel kılan, onu seçerken düşündüğünüz kişidir. Hazır koleksiyonlarımızdan ilham alabilir ya da kutu tasarlama alanında kendi seçimlerinizi bir araya getirebilirsiniz. Eklediğiniz bir not, “tebrikler” ya da “seni düşünüyorum” demenin yalnızca size ait bir yoluna dönüşür.",
+    "careTitle": "Özen, görünmeyen ayrıntılarda da var.",
+    "careText": "Bizim için sunum, yalnızca dış görünüşten ibaret değil. Ürün bilgilerinin açık olması, tatlılarla diğer hediye parçalarının uyumu ve paketlemenin düzeni de aynı özenin parçası. Çiçekli seçeneklerde mevsime göre renk ve türlerin değişebileceğini ürün açıklamalarında belirtiyor; hediyenizi seçerken ne bekleyeceğinizi bilmenizi önemsiyoruz.",
+    "deliveryTitle": "Adana’dan sevdiklerinize.",
+    "deliveryText": "Trésor’un teslimat yolculuğu Adana’nın Seyhan, Çukurova, Yüreğir ve Sarıçam ilçeleriyle başlıyor. Teslimat bölgenizi ürün sayfasında seçebilir, adresinizi sepetinizde kontrol edip güncelleyebilirsiniz. Şehir dışı gönderim ise ilerleyen dönem için planlarımız arasında. Bugün odağımız, bulunduğumuz şehirde hediyeleşmenin her adımını özenle tasarlamak.",
+    "closing": "Küçük bir kutu. Unutulmayacak bir an. Trésor ile sevdiklerinize, onlar için düşündüğünüzü hissettirin.",
+    "explore": "Koleksiyonları keşfet",
+    "design": "Kutunu tasarla"
   },
   "Help": {
     "title": "Her detayda yanınızdayız.",

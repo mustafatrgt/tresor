@@ -413,12 +413,26 @@
     "note": "Test store. No real orders or payments are taken."
   },
   "About": {
-    "title": "A gift. A story.",
-    "label": "The world of Trésor",
-    "intro": "Trésor means treasure in French. To us, a gift’s true value is the feeling it creates when it opens.",
-    "text": "We bring sweets, flowers and little keepsakes together with equal care. Quiet elegance on the outside; a world made for that special day within.",
-    "second": "Completed with your words.",
-    "secondText": "To say thank you, to celebrate or simply to say “I’m glad you’re here”. Your personal message makes each box part of your story."
+    "label": "About us",
+    "metaDescription": "Discover Trésor: sweets, flowers and gift boxes with a personal touch. Thoughtful gifts for special moments in Adana.",
+    "title": "More than a box. A feeling.",
+    "intro": "Sometimes it is a heartfelt thank you. Sometimes, a quiet reminder that someone matters. Trésor brings these feelings together in a gift. With sweets, flowers and little surprises, we imagine more than a beautiful box: an experience that brings a smile the moment it opens.",
+    "imageAlt": "An open Trésor gift box arranged with flowers and sweets",
+    "storyTitle": "Our treasure is the moment you share.",
+    "text": "Trésor means “treasure” in French. To us, it describes a memory rather than a possession. From the colour of the box and the balance of its flavours to the flowers and your personal note, every detail serves that idea. We want a gift to inspire curiosity before it opens, then reveal why it was chosen and who it was chosen for.",
+    "tasteTitle": "A sweet discovery, chosen by you.",
+    "tasteText": "Base Cheesecake, Waffle Taco, San Sebastian Magnum, Anadolu, Tiramisu and Magnolia Vin: our sweet collection brings together flavours made for discovering and sharing. From rich chocolate to refreshing fruit, pistachio and caramel, there is room for different tastes. Ingredients, serving sizes and weight information on our product pages help you choose.",
+    "momentsTitle": "For occasions, and just because.",
+    "momentsText": "Birthdays, anniversaries, new beginnings and celebrations each carry their own feeling. And sometimes, there is no date to remember: you simply want to make someone happy. Alongside sweets, our flowers, balloons and soft toys offer choices for both big celebrations and the small gestures that brighten an ordinary day.",
+    "second": "Your words make it personal.",
+    "secondText": "What makes a gift personal is the person you have in mind. Explore our ready-made collections or bring your own choices together in our box designer. A note from you turns “congratulations” or “thinking of you” into something only you could say.",
+    "careTitle": "Care extends beyond appearances.",
+    "careText": "Presentation means more than the outside of a box. Clear product information, thoughtful combinations and orderly packaging are part of the same care. For gifts with flowers, our descriptions explain that colours and varieties may change with the season. We want you to know what to expect when choosing your gift.",
+    "deliveryTitle": "From Adana, to someone you love.",
+    "deliveryText": "Our delivery journey begins in Adana’s Seyhan, Çukurova, Yüreğir and Sarıçam districts. Select your delivery area on a product page, then check and update your address in your bag. Delivery beyond Adana is part of our future plans. Today, our focus is on carefully shaping every step of gifting in our own city.",
+    "closing": "A little box. An unforgettable moment. Let someone know you are thinking of them, with Trésor.",
+    "explore": "Explore the collections",
+    "design": "Design your box"
   },
   "Help": {
     "title": "Every detail, taken care of.",

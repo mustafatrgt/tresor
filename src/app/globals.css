@@ -745,3 +745,6 @@ legend { font-size: 13px; margin-bottom: 18px; }
 @keyframes assurance-shield-lift { 0%,100% { transform:translateY(2px); } 50% { transform:translateY(-3px); } }
 @keyframes assurance-speed { from { stroke-dashoffset:-64; opacity:.7; } to { stroke-dashoffset:0; opacity:.7; } }
 @media(prefers-reduced-motion:reduce) { .assurance-artwork,.assurance-artwork * { animation:none!important; } }
+
+.about-actions { display:flex; flex-wrap:wrap; gap:16px; margin-top:32px; }
+.about-page section { margin-block:36px; }
