@@ -13,7 +13,18 @@ function CourierArtwork(){
   {[120,273].map(cx=><g key={cx} className="assurance-wheel-spin"><circle className="assurance-wheel" cx={cx} cy="198" r="29"/><circle className="assurance-line" cx={cx} cy="198" r="13"/><path className="assurance-line" d={`M${cx} 172v13M${cx} 211v13M${cx-26} 198h13M${cx+13} 198h13`}/></g>)}
   <path className="assurance-cream" d="M82 184c0-27 18-44 43-44h52l24 32h24c7-35 16-60 28-81h17l-12 41c27 6 45 25 48 48h-56c-5 18-19 27-37 27h-57l-1-9a35 35 0 0 0-70 0h-3Z"/>
   <path className="assurance-detail-shadow" d="M154 195h62c10 0 18-6 23-15h11c-5 18-19 27-37 27h-57Z"/>
-  <path className="assurance-line" d="m248 91-13-14h-20M267 91h13M126 154h42M188 182h28"/>
+  <path className="assurance-line" d="M126 154h42M188 182h28"/>
+  <g className="assurance-steering">
+   <path className="assurance-line" d="m246 137 13-39M239 101h28M248 99l-10-10"/>
+   <rect className="assurance-burgundy" x="234" y="98" width="17" height="7" rx="3.5"/>
+   <path className="assurance-gold" d="M255 84h17c8 0 13 5 13 12s-5 12-13 12h-17l4-12Z"/>
+   <ellipse className="assurance-cream" cx="279" cy="96" rx="7" ry="11"/>
+   <path className="assurance-line" d="M278 90v12"/>
+   <path className="assurance-detail-highlight" d="m288 91 33-10v30l-33-10Z"/>
+   <path className="assurance-line faint" d="M297 96h22M294 86l16-5M294 106l16 5"/>
+   <path className="assurance-line" d="m260 84-6-14"/>
+   <ellipse className="assurance-burgundy" cx="251" cy="65" rx="9" ry="6"/>
+  </g>
   <g className="assurance-rider">
    {/* Far arm and leg sit behind the tailored jacket. */}
    <path className="assurance-burgundy" d="m178 129 31 13-9 32h-14l4-23-26-9Z"/>
