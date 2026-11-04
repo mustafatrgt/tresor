@@ -62,6 +62,13 @@ function CourierArtwork(){
  </g></svg>;
 }
 function CareArtwork(){
+ const grip=<>
+  {/* Curled fingers overlap the box edge; the palm supports its side. */}
+  <path className="assurance-cream" d="M104 201l-4-16c-5-8-5-16-2-24l8-17c3-6 10-3 8 3l-3 11 13-6c7-3 11 5 5 8l-9 4 10-2c7-1 9 7 3 9l-12 3 11-1c7 0 7 8 1 9l-13 2c1 5-2 9-6 12l3 7Z"/>
+  <path className="assurance-line faint" d="m110 164-4 13 5 9M120 164l-6 3M121 174l-7 2"/>
+  <path className="assurance-burgundy" d="m99 197 22-3 4 18-23 3Z"/>
+  <path className="assurance-line" d="m104 209 15-2"/>
+ </>;
  const hand=<>
   {/* Palm faces the viewer; the thumb points inward toward the parcel. */}
   <path className="assurance-cream" d="M23 111v-15c-8-8-13-18-15-29L3 42c-2-9 8-12 11-3l8 23-6-45c-1-9 10-11 12-2l7 43-1-51c0-9 11-10 12-1l2 52 5-43c1-9 12-8 11 1l-4 55 11-14c6-8 15-1 10 7L65 92c-5 8-9 12-9 19Z"/>
@@ -79,7 +86,8 @@ function CareArtwork(){
   <path className="assurance-burgundy" d="M170 111h20v90h-20Z"/>
   <path className="assurance-line" d="m180 111-21-10c-24-14-6-33 7-14l14 24 14-24c13-19 31 0 7 14Z"/>
   </g>
-  <g transform="translate(62 69) scale(.9)"><g className="assurance-hand-wave">{hand}</g></g><g transform="translate(298 69) scale(-.9 .9)"><g className="assurance-hand-wave">{hand}</g></g>
+  <g className="assurance-hands-gripping">{grip}<g transform="translate(360 0) scale(-1 1)">{grip}</g></g>
+  <g className="assurance-hands-waving"><g transform="translate(62 69) scale(.9)"><g className="assurance-hand-wave">{hand}</g></g><g transform="translate(298 69) scale(-.9 .9)"><g className="assurance-hand-wave">{hand}</g></g></g>
   <g className="assurance-shield-float">
   <path className="assurance-cream" d="m180 34 23 9v19c0 17-12 28-23 34-11-6-23-17-23-34V43Z"/>
   <path className="assurance-line" d="m169 63 8 8 15-19"/>
