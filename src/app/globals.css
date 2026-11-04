@@ -88,7 +88,7 @@ img { max-width: 100%; }
 .announcement a { border-bottom: 1px solid var(--color-gold-deep); }
 .sticky-header { position: sticky; top: 0; z-index: 30; flex-shrink: 0; }
 .site-header { background: var(--color-bordo-deep); color: var(--color-cream); position: relative; z-index: 20; border-bottom: 1px solid var(--hairline); }
-.header-inner { max-width: 1440px; margin: auto; min-height: 64px; padding: 4px 16px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.header-inner { position:relative; max-width: 1440px; margin: auto; min-height: 64px; padding: 4px 16px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
 .brand { line-height: 0; }
 .brand-image { width: 128px; height: auto; }
 .search-link, .bag-word { display: none; }
@@ -104,6 +104,11 @@ img { max-width: 100%; }
 .header-start { display: flex; align-items: center; gap: 20px; min-width: 0; }
 .menu-trigger { flex-shrink: 0; }
 .account-navigation { position: absolute; top: 100%; left: 16px; width: min(350px, calc(100vw - 32px)); max-height: calc(100dvh - var(--sticky-header-offset) - 20px); overflow-y: auto; background: var(--color-cream); color: var(--color-ink); border: 1px solid var(--color-gold-deep); padding: 12px 24px 24px; }
+/* Keep the panel mounted so closing follows the same path as opening.
+   Clipping reveals the content without stretching letters or changing layout. */
+.account-navigation { transform-origin:22px 0; transform:translateY(-8px); clip-path:inset(0 0 100% 0); opacity:0; visibility:hidden; pointer-events:none; transition:clip-path 280ms cubic-bezier(.22,.75,.3,1),transform 280ms cubic-bezier(.22,.75,.3,1),opacity 180ms ease,visibility 0s linear 280ms; }
+.account-navigation[data-open=true] { transform:translateY(0); clip-path:inset(0); opacity:1; visibility:visible; pointer-events:auto; transition-delay:0s; }
+@media(prefers-reduced-motion:reduce) { .account-navigation { transition:none; transform:none; } }
 .account-navigation nav { display: grid; }
 .account-navigation nav button,.account-navigation > nav a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid var(--color-cream-dark); color: var(--color-bordo); text-align: left; font-size: 14px; }
 .account-navigation nav button:hover, .account-navigation nav button[aria-expanded='true'] { color: var(--color-bordo-light); }
