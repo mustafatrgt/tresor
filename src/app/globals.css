@@ -709,3 +709,18 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .review-form textarea {resize:vertical;}
 .review-form button {justify-self:start;}
 @media(max-width:640px) {.review-list {grid-template-columns:1fr;}.review-card,.review-notice,.review-empty {padding:18px;}}
+
+/* Inner SVG motion follows the same reveal cycle as the enclosing scene. */
+.assurance-wheel-spin,.assurance-parcel-sway,.assurance-hand-wave,.assurance-gift-reveal,.assurance-star-twinkle { transform-box:fill-box; transform-origin:center; animation-duration:4s; animation-iteration-count:infinite; animation-fill-mode:both; animation-timing-function:ease-out; }
+.assurance-wheel-spin { animation-name:assurance-wheel-turn; }
+.assurance-parcel-sway { transform-origin:center bottom; animation-name:assurance-parcel-tilt; }
+.assurance-hand-wave { transform-origin:center bottom; animation-name:assurance-hand-greet; }
+.assurance-gift-reveal { animation-name:assurance-gift-open; }
+.assurance-star-twinkle { animation-name:assurance-spark; }
+.assurance-care :is(.assurance-hand-wave,.assurance-gift-reveal,.assurance-star-twinkle) { animation-delay:.32s; }
+@keyframes assurance-wheel-turn { 0%,8% { transform:rotate(-150deg); } 26%,84% { transform:rotate(0); } 92%,100% { transform:rotate(120deg); } }
+@keyframes assurance-parcel-tilt { 0%,8% { transform:rotate(-5deg); } 16% { transform:rotate(3deg); } 24%,84% { transform:rotate(0); } 92%,100% { transform:rotate(-5deg); } }
+@keyframes assurance-hand-greet { 0%,8% { transform:rotate(-10deg); } 16% { transform:rotate(8deg); } 22% { transform:rotate(-4deg); } 28%,84% { transform:rotate(0); } 92%,100% { transform:rotate(-10deg); } }
+@keyframes assurance-gift-open { 0%,8% { transform:scale(.9); } 20%,84% { transform:scale(1); } 92%,100% { transform:scale(.9); } }
+@keyframes assurance-spark { 0%,8% { transform:scale(.55) rotate(-20deg); opacity:.45; } 18% { transform:scale(1.2) rotate(10deg); opacity:1; } 26%,84% { transform:scale(1); opacity:1; } 92%,100% { transform:scale(.55) rotate(-20deg); opacity:.45; } }
+@media(prefers-reduced-motion:reduce) { .assurance-artwork * { animation:none!important; } }
