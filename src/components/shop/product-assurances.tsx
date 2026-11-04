@@ -79,7 +79,7 @@ function CareArtwork(){
   <path className="assurance-burgundy" d="M170 111h20v90h-20Z"/>
   <path className="assurance-line" d="m180 111-21-10c-24-14-6-33 7-14l14 24 14-24c13-19 31 0 7 14Z"/>
   </g>
-  <g transform="translate(41 69) scale(.9)"><g className="assurance-hand-wave">{hand}</g></g><g transform="translate(319 69) scale(-.9 .9)"><g className="assurance-hand-wave">{hand}</g></g>
+  <g transform="translate(62 69) scale(.9)"><g className="assurance-hand-wave">{hand}</g></g><g transform="translate(298 69) scale(-.9 .9)"><g className="assurance-hand-wave">{hand}</g></g>
   <g className="assurance-shield-float">
   <path className="assurance-cream" d="m180 34 23 9v19c0 17-12 28-23 34-11-6-23-17-23-34V43Z"/>
   <path className="assurance-line" d="m169 63 8 8 15-19"/>
