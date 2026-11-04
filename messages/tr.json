@@ -1083,5 +1083,34 @@
     "login": "Hesabıma giriş yap",
     "unavailable": "Değerlendirmeler şu anda yüklenemiyor. Lütfen daha sonra tekrar deneyin.",
     "latest": "En son 50 değerlendirme gösteriliyor."
+  },
+  "CategoryHero": {
+    "eyebrow": "Hediye etme sanatı",
+    "collectionTitle": "Trésor koleksiyonları",
+    "giftsTitle": "Hediye koleksiyonları",
+    "messages": {
+      "collection": "Küçük bir kutuda, söylemek istediğiniz her şey.",
+      "forLove": "Sevginizi, açıldığında yüzünü güldüren bir sürprize dönüştürün.",
+      "thanks": "İçten bir teşekkür, özenle seçilmiş bir hediyeyle tamamlanır.",
+      "justBecause": "Bir sebebe ihtiyacınız yok. İçinizden gelmesi yeter.",
+      "newJob": "Yeni bir başlangıca, tatlı bir kutlama yakışır.",
+      "birthday": "Yeni yaşına, hep hatırlayacağı bir an armağan edin.",
+      "anniversary": "Birlikte geçen her yıla, yeniden seçilmiş bir hediye.",
+      "sorry": "Bazen ilk adım, kalpten gelen küçük bir jesttir.",
+      "congratulations": "Güzel haberleri, paylaşılacak bir mutluluğa dönüştürün.",
+      "getWell": "Yanında olamadığınızda, özeniniz ona ulaşsın.",
+      "children": "Küçük dünyalara, kocaman gülümsemeler.",
+      "baby": "Yeni bir hayata, sevgiyle hazırlanmış bir hoş geldin.",
+      "flowers": "Duygularınızı çiçeklerin zarafetiyle anlatın.",
+      "balloons": "Kutlamanızın havasını değiştiren hafif bir mutluluk.",
+      "plush": "Sarılmalık bir hatıra, yüzünde kalacak bir gülümseme.",
+      "corporate": "İş ilişkilerinize, markanızın özenini taşıyan bir dokunuş.",
+      "professions": "Emek verenlere, yaptıkları kadar özel bir teşekkür.",
+      "teachers": "İz bırakan öğretmenlere, kalpten bir teşekkür.",
+      "mothers": "Her gün yanınızda olan sevgiye, ona özel bir karşılık.",
+      "valentines": "Sevdiğinize, yalnızca ona ait bir an armağan edin.",
+      "sweets": "Paylaşıldıkça güzelleşen tatlar, özenle bir arada.",
+      "gifts": "Bir araya gelen küçük sürprizler, unutulmayacak bir an."
+    }
   }
 }

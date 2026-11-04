@@ -1083,5 +1083,34 @@
     "login": "Sign in",
     "unavailable": "Reviews are temporarily unavailable. Please try again later.",
     "latest": "Showing the latest 50 reviews."
+  },
+  "CategoryHero": {
+    "eyebrow": "The art of giving",
+    "collectionTitle": "The Trésor collections",
+    "giftsTitle": "Gift collections",
+    "messages": {
+      "collection": "Everything you want to say, in one little box.",
+      "forLove": "Turn your love into a surprise that brings a smile.",
+      "thanks": "A heartfelt thank you, completed with a thoughtful gift.",
+      "justBecause": "No occasion needed. Thinking of them is enough.",
+      "newJob": "A sweet celebration for a new beginning.",
+      "birthday": "Give their new year a moment worth remembering.",
+      "anniversary": "A thoughtfully chosen gift for every year together.",
+      "sorry": "Sometimes a small, heartfelt gesture is the first step.",
+      "congratulations": "Turn wonderful news into happiness to share.",
+      "getWell": "Let your care reach them, even when you cannot be there.",
+      "children": "Big smiles for little worlds.",
+      "baby": "A welcome, prepared with love, for a new life.",
+      "flowers": "Let the elegance of flowers express how you feel.",
+      "balloons": "A little lift to make a celebration feel special.",
+      "plush": "A keepsake to hug. A smile to remember.",
+      "corporate": "A thoughtful touch that reflects the care behind your brand.",
+      "professions": "An appreciation as special as the work they do.",
+      "teachers": "A heartfelt thank you to teachers who make a difference.",
+      "mothers": "A special gesture for the love that is always there.",
+      "valentines": "Give someone you love a moment that is theirs alone.",
+      "sweets": "Flavours to share, thoughtfully brought together.",
+      "gifts": "Little surprises, together in one unforgettable moment."
+    }
   }
 }
