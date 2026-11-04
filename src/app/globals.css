@@ -211,8 +211,16 @@ details > p { font-size: 13px; color: var(--color-bordo-light); padding-right: 2
 .catalog-tools { display: flex; flex-direction: column; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--hairline); }
 .search-field { display: flex; align-items: center; gap: 12px; flex: 1; border-bottom: 1px solid var(--color-gold-deep); }
 .search-field input { border: 0; background: transparent; padding: 15px 0; font-size: 14px; width: 100%; min-width: 0; color: var(--color-ink); }
-.sort-field { display: flex; align-items: center; gap: 12px; font-size: 11px; }
-.sort-field select { min-height: 44px; padding: 10px; border: 1px solid var(--hairline); background: transparent; color: var(--color-ink); flex: 1; }
+.sort-field { display:grid; gap:8px; width:min(100%,320px); min-width:0; font-size:13px; color:var(--color-bordo); }
+.sort-field>span:first-child { font-weight:500; letter-spacing:.02em; }
+.sort-select-wrap { position:relative; display:block; }
+.sort-field select { display:block; appearance:none; width:100%; min-height:54px; padding:14px 42px 14px 44px; border:1px solid var(--color-gold-deep); border-radius:8px; background:color-mix(in srgb,var(--color-cream-dark) 45%,var(--color-cream)); color:var(--color-bordo); font:inherit; font-size:14px; cursor:pointer; transition:background-color 160ms ease,box-shadow 160ms ease; }
+.sort-field select:hover { background:var(--color-cream-dark); }
+.sort-field select:focus-visible { outline:2px solid var(--color-gold); outline-offset:3px; }
+.sort-symbol,.sort-chevron { position:absolute; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--color-gold-deep); }
+.sort-symbol { width:20px; height:20px; left:14px; }
+.sort-chevron { width:18px; height:18px; right:14px; }
+@media(max-width:599px) { .sort-field { width:100%; } }
 .category-strip { display: flex; align-items: center; gap: 8px; margin-block: 25px 20px; min-width: 0; }
 .filters { display: flex; flex: 1; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; gap: 8px; padding: 6px 3px 12px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--color-gold-deep) var(--color-cream-dark); }
 .filters a { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; white-space: nowrap; scroll-snap-align: start; min-height: 44px; font-size: 11px; padding: 10px 16px; border: 1px solid var(--color-cream-dark); color: var(--color-bordo); }
