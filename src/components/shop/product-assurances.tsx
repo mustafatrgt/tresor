@@ -11,7 +11,7 @@ function CourierArtwork(){
    <path className="assurance-line assurance-speed-streak assurance-speed-streak-three" d="M18 211h35M34 222h36"/>
   </g>
   {[120,273].map(cx=><g key={cx} className="assurance-wheel-spin"><circle className="assurance-wheel" cx={cx} cy="198" r="29"/><circle className="assurance-line" cx={cx} cy="198" r="13"/><path className="assurance-line" d={`M${cx} 172v13M${cx} 211v13M${cx-26} 198h13M${cx+13} 198h13`}/></g>)}
-  <path className="assurance-cream" d="M71 180c4-30 24-47 54-47h52l24 39h24c7-35 16-60 28-81h17l-12 41c27 6 45 25 48 48h-56c-5 18-19 27-37 27h-57c-4-25-17-39-41-39-21 0-35 9-44 12Z"/>
+  <path className="assurance-cream" d="M82 184c0-27 18-44 43-44h52l24 32h24c7-35 16-60 28-81h17l-12 41c27 6 45 25 48 48h-56c-5 18-19 27-37 27h-57l-1-9a35 35 0 0 0-70 0h-3Z"/>
   <path className="assurance-detail-shadow" d="M154 195h62c10 0 18-6 23-15h11c-5 18-19 27-37 27h-57Z"/>
   <path className="assurance-line" d="m248 91-13-14h-20M267 91h13M126 154h42M188 182h28"/>
   <path className="assurance-gold" d="m153 93 28-24 31 24 22 28-16 14-29-27-12 29-30-5Z"/>
