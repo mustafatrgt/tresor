@@ -4,7 +4,12 @@ import {useTranslations} from 'next-intl';
 function CourierArtwork(){
  return <svg viewBox="0 0 360 250" aria-hidden="true" className="assurance-artwork"><g strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
   <ellipse className="assurance-ground-shadow" cx="182" cy="225" rx="132" ry="8"/>
-  <path className="assurance-line faint assurance-speed-lines" d="M38 148h27M29 160h35M42 172h21"/>
+  <g className="assurance-speed-trail">
+   <path className="assurance-speed-glow" d="M12 178c34-12 65-10 111-4v17c-46-8-78-9-111-3Z"/>
+   <path className="assurance-line assurance-speed-streak assurance-speed-streak-one" d="M9 170h48M20 183h43M8 196h39"/>
+   <path className="assurance-line assurance-speed-streak assurance-speed-streak-two" d="M32 54h68M18 64h58M9 174h49"/>
+   <path className="assurance-line assurance-speed-streak assurance-speed-streak-three" d="M18 211h35M34 222h36"/>
+  </g>
   {[102,273].map(cx=><g key={cx} className="assurance-wheel-spin"><circle className="assurance-wheel" cx={cx} cy="198" r="29"/><circle className="assurance-line" cx={cx} cy="198" r="13"/><path className="assurance-line" d={`M${cx} 172v13M${cx} 211v13M${cx-26} 198h13M${cx+13} 198h13`}/></g>)}
   <path className="assurance-cream" d="M71 180c4-30 24-47 54-47h52l24 39h24c7-35 16-60 28-81h17l-12 41c27 6 45 25 48 48h-56c-5 18-19 27-37 27h-57c-4-25-17-39-41-39-21 0-35 9-44 12Z"/>
   <path className="assurance-detail-shadow" d="M154 195h62c10 0 18-6 23-15h11c-5 18-19 27-37 27h-57Z"/>

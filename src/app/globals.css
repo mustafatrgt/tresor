@@ -721,12 +721,17 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .assurance-gift-reveal { animation:assurance-gift-open 2s ease-in-out infinite; }
 .assurance-star-twinkle { animation:assurance-spark 2s ease-in-out infinite; }
 .assurance-shield-float { animation:assurance-shield-lift 2s ease-in-out infinite; }
-.assurance-speed-lines { animation:assurance-speed 1.2s linear infinite; }
+/* Short gold streaks travel backwards behind the courier, never over the logo. */
+.assurance-speed-trail { pointer-events:none; }
+.assurance-speed-glow { fill:var(--color-gold-bright); opacity:.1; }
+.assurance-speed-streak { stroke-width:2.5; stroke-dasharray:18 46; animation:assurance-speed .7s linear infinite; }
+.assurance-speed-streak-two { animation-delay:-.23s; stroke-width:1.8; }
+.assurance-speed-streak-three { animation-delay:-.46s; stroke-width:1.5; }
 @keyframes assurance-wheel-turn { to { transform:rotate(360deg); } }
 @keyframes assurance-parcel-tilt { 0%,100% { transform:rotate(-2deg); } 50% { transform:rotate(2deg); } }
 @keyframes assurance-hand-greet { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(4deg); } }
 @keyframes assurance-gift-open { 0%,100% { transform:translateY(1px); } 50% { transform:translateY(-3px); } }
 @keyframes assurance-spark { 0%,100% { transform:scale(.8) rotate(-8deg); opacity:.55; } 50% { transform:scale(1.08) rotate(8deg); opacity:1; } }
 @keyframes assurance-shield-lift { 0%,100% { transform:translateY(2px); } 50% { transform:translateY(-3px); } }
-@keyframes assurance-speed { from { transform:translateX(4px); opacity:.25; } to { transform:translateX(-8px); opacity:.65; } }
+@keyframes assurance-speed { from { stroke-dashoffset:-64; opacity:.7; } to { stroke-dashoffset:0; opacity:.7; } }
 @media(prefers-reduced-motion:reduce) { .assurance-artwork * { animation:none!important; } }
