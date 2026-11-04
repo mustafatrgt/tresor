@@ -1112,5 +1112,131 @@
       "sweets": "Paylaşıldıkça güzelleşen tatlar, özenle bir arada.",
       "gifts": "Bir araya gelen küçük sürprizler, unutulmayacak bir an."
     }
+  },
+  "Legal": {
+    "title": "Gizlilik",
+    "intro": "Trésor’da kişisel bilgileriniz, alışveriş güvenliği ve teslimat süreçleri hakkında açık bilgi.",
+    "draft": "Taslak bilgilendirme · Mağaza test ortamındadır. Resmi şirket unvanı, adresi ve başvuru kanalı henüz eklenmemiştir. Bu metinler nihai aydınlatma metni veya kurulmuş bir satış sözleşmesi yerine geçmez; canlı satış öncesinde tamamlanıp hukuki incelemeden geçirilmelidir.",
+    "sources": "Resmi kaynaklar ve iletişim",
+    "kvkkSource": "KVKK — Aydınlatma yükümlülüğü",
+    "rightsSource": "KVKK — İlgili kişinin hakları",
+    "salesSource": "Ticaret Bakanlığı — Mesafeli sözleşmeler",
+    "contact": "İletişim bilgileri",
+    "pages": {
+      "security": {
+        "title": "Güvenli Alışveriş",
+        "intro": "Hediyenizi seçerken bilgilerinizi ve alışveriş adımlarını kontrol edebilmeniz bizim için önemlidir.",
+        "sections": [
+          {
+            "title": "Şeffaf test alışverişi",
+            "text": "Trésor şu anda test mağazası olarak çalışır. Gerçek kart ödemesi alınmaz. Test siparişi kaydı, tahsilat yapıldığı veya ürünün teslimata çıkarıldığı anlamına gelmez. Kart numarası, son kullanma tarihi ve güvenlik kodunuzu hediye notlarına veya diğer metin alanlarına yazmayın."
+          },
+          {
+            "title": "Hesabınız ve siparişiniz",
+            "text": "Üyelik isteğe bağlıdır; üye olmadan da test siparişi oluşturabilirsiniz. Hesapla verilen siparişler ilgili kullanıcıya bağlanır. Yönetim paneli yetkili hesaplarla sınırlıdır. Parolanızı başkalarıyla paylaşmayın ve ortak cihazlarda hesabınızdan çıkın."
+          },
+          {
+            "title": "Fiyatı ve adresi kontrol edin",
+            "text": "Sepetinizde ürün adedini ve adresinizi kontrol edebilirsiniz. Tutarlar sipariş kaydında sunucuda yeniden hesaplanır. Mağazadan teslim seçeneğindeki 100 TL indirim sipariş başına uygulanır. Canlı ödeme sağlayıcısı seçildiğinde ödeme ve güvenlik açıklamaları güncellenecektir."
+          }
+        ]
+      },
+      "kvkk": {
+        "title": "KVKK Bilgilendirmesi",
+        "intro": "Trésor, hediyeleşme deneyiminizin bir parçası olan kişisel bilgilerinizi anlaşılır biçimde açıklamayı amaçlar. Bu taslak, 6698 sayılı Kanun kapsamındaki veri işleme faaliyetlerinin açıklanması için hazırlanmıştır.",
+        "sections": [
+          {
+            "title": "Veri sorumlusu ve kapsam",
+            "text": "Trésor bir marka adıdır. Veri sorumlusunun resmi ticaret unvanı, adresi ve başvuru iletişim bilgileri bu sayfaya henüz eklenmemiştir. Marka adı tek başına veri sorumlusunun kimliğini tamamlamaz. Metin, mevcut üyelik, test siparişi ve değerlendirme akışını esas alır."
+          },
+          {
+            "title": "Hangi bilgiler işlenir?",
+            "text": "Kullandığınız işlemlere göre ad-soyad, e-posta, telefon, teslimat ve alıcı bilgileri, hesap kimliği, sipariş içeriği, teslim alma tercihi ve hediye notu işlenebilir. Hesapla paylaştığınız puan ve yorum, ürün sayfasında herkese açık görünür; e-posta ve sipariş numarası yayınlanmaz. Mevcut formlar T.C. kimlik numarası veya banka kartı bilgisi istemez. Başkasına hediye gönderiyorsanız alıcı bilgilerini yalnızca teslimat için gerekli ölçüde paylaşın."
+          },
+          {
+            "title": "Amaçlar, yöntem ve hukuki sebepler",
+            "text": "Bilgiler web formları ve oturum işlemleri üzerinden elektronik ortamda alınır; hesap yönetimi, test siparişinin kaydı, adres seçimi, yetki kontrolü ve satın alma doğrulaması için kullanılır. Üyelik ve sipariş faaliyetleri için sözleşmenin kurulması veya ifasıyla bağlantılı işleme şartları; güvenlik ve kanuni yükümlülükler için ilgili diğer KVKK şartları işlem bazında değerlendirilmelidir. Açık rıza gereken bir kullanım ayrı olarak sunulmalıdır. Bu metni okumak pazarlama izni vermek anlamına gelmez."
+          },
+          {
+            "title": "Alıcı grupları ve yurt dışı altyapı",
+            "text": "Mevcut hesap, veritabanı ve dosya saklama altyapısında Supabase kullanılır; e-ticaret projesinin veritabanı Frankfurt bölgesindedir. Bu nedenle verilerin yalnızca Türkiye’de tutulduğu söylenemez. Yurt dışı aktarımın hukuki dayanağı ve gerekli güvenceleri ayrıca belirlenmelidir; bu taslak aktarım için açık rıza veya güvence belgesi değildir. Canlı ödeme ve lojistik hizmetleri etkinleştirildiğinde ilgili hizmet sağlayıcılar ve paylaşılacak veri kapsamı açıklanacaktır."
+          },
+          {
+            "title": "Saklama ve güvenlik",
+            "text": "Veriler amaçla sınırlı kullanılmalı; erişim görev ve yetkiyle sınırlandırılmalıdır. Üretim ortamına geçmeden hesap, sipariş, işlem kaydı ve başvuru kayıtları için ayrı saklama süreleri ile silme süreçleri belirlenmelidir. Süresiz saklama izni talep edilmez. Hediye notlarına, yorumlara veya adres açıklamalarına gereksiz hassas bilgiler eklemeyin."
+          },
+          {
+            "title": "Haklarınız ve başvuru",
+            "text": "KVKK’nın 11. maddesi kapsamında işleme yapılıp yapılmadığını öğrenme, bilgi alma, kullanım amacını ve aktarılan kişileri öğrenme; yanlış veya eksik verileri düzelttirme, koşulları oluştuğunda silme veya yok etme ve bu işlemlerin aktarılan kişilere bildirilmesini isteme haklarınız bulunur. Yalnızca otomatik analizle aleyhinize sonuç doğmasına itiraz edebilir, hukuka aykırı işleme nedeniyle zarar oluşursa giderim talep edebilirsiniz. Başvuru için kullanılacak resmi adres ve e-posta henüz doğrulanmamıştır; bu bilgiler eklenmeden başvuru mekanizması tamamlanmış sayılmaz."
+          }
+        ]
+      },
+      "sales": {
+        "title": "Mesafeli Satış Sözleşmesi ve İade Politikası",
+        "intro": "Siparişten önce ürün, fiyat, teslimat ve haklarınıza ilişkin koşulların açık olması gerekir. Bu sayfa Trésor için hazırlanmış sözleşme taslağıdır.",
+        "sections": [
+          {
+            "title": "Taraflar ve sipariş kapsamı",
+            "text": "Satıcının resmi unvanı, açık adresi, vergi ve iletişim bilgileri henüz tamamlanmamıştır. Nihai sözleşmede alıcı, ürün, adet, toplam bedel, teslimat gideri ve teslimat bilgileri siparişe özel olarak yer almalıdır. Mevcut test akışında satış bedeli tahsil edilmez; bu sayfa tek başına bir satış sözleşmesi kurmaz."
+          },
+          {
+            "title": "Ürün, ödeme ve teslimat",
+            "text": "Tatlı, çiçek, balon ve peluş seçeneklerinin içerikleri ürün sayfalarındadır. Görselde yer alan aksesuarların ürüne dahil olup olmadığı açıklamadan kontrol edilmelidir. Canlı satışta toplam tutar ve varsa teslimat bedeli onay öncesinde gösterilmelidir. Ödeme sağlayıcısı, nihai teslim süresi ve sipariş onay prosedürü henüz tanımlı değildir."
+          },
+          {
+            "title": "Cayma hakkı ve istisnalar",
+            "text": "Mesafeli satışlarda kural olarak 14 günlük cayma hakkı bulunur. Çabuk bozulabilen ürünler ile tüketicinin kişisel talebine göre hazırlanan ürünlerde kanuni istisnalar uygulanabilir. Her ürün aynı kapsamda değerlendirilmez; peluş veya balon gibi ürünler için genel bir iade yasağı konulmaz. İstisnalar, ayıplı ürün nedeniyle doğan hakları ortadan kaldırmaz."
+          },
+          {
+            "title": "İade ve uyuşmazlık",
+            "text": "İade bildirimi kanalı, iade adresi, taşıyıcı, süreç ve ücret koşulları canlı satıştan önce tamamlanacaktır. İade bedeli ve yöntemi yürürlükteki mevzuata uygun olarak belirlenmelidir. Tüketicinin yetkili tüketici hakem heyetleri ve tüketici mahkemelerine başvuru hakları saklıdır."
+          }
+        ]
+      },
+      "delivery": {
+        "title": "Teslimat ve İade",
+        "intro": "Seçtiğiniz hediyenin nereye ve nasıl ulaşacağını, siparişinizi tamamlamadan önce bilmenizi isteriz.",
+        "sections": [
+          {
+            "title": "Hizmet bölgemiz",
+            "text": "Mevcut teslimat seçimi Adana’nın Seyhan, Çukurova, Yüreğir ve Sarıçam ilçelerindeki açık mahallelerle sınırlıdır. İl, ilçe, mahalle ve sokak/cadde bilgileri ürün sayfasında seçilir; kapı, kat ve daire bilgileri eklenebilir. Adres sepetten güncellenebilir. Şehir dışı gönderim henüz etkin değildir."
+          },
+          {
+            "title": "Aynı gün ve mağazadan teslim",
+            "text": "Aynı gün teslimat için sitede belirtilen sipariş sınırı 19:00’dır. Ancak test ortamında gerçek teslimat yapılmaz. Canlı satış öncesinde bölge, kapasite ve teslimat saatleriyle birlikte bu koşul kesinleştirilecektir. Mağazadan teslim seçiminde sipariş başına 100 TL indirim hesaplanır; mağaza adresi ve teslim alma saatleri henüz açıklanmamıştır."
+          },
+          {
+            "title": "Eksik, hasarlı veya yanlış ürün",
+            "text": "Teslimat sırasında ürün ve paket kontrolü yapmanız önerilir. Sorun varsa sipariş bilgisi ve mümkünse görselle bildirim yapılması incelemeyi kolaylaştırır. Fotoğraf sunamamak veya kurye yanında kontrol etmemek tek başına kanuni hakları kaldırmaz. Destek kanalı ve iade adresi canlı satıştan önce eklenecektir."
+          },
+          {
+            "title": "Ürüne göre iade değerlendirmesi",
+            "text": "Tatlı ve taze çiçek gibi çabuk bozulabilen ürünler ile kişiye özel hazırlanan ürünler cayma hakkı istisnaları kapsamında olabilir. İade değerlendirmesi ürün türüne göre yapılır; kusurlu veya sözleşmeye aykırı teslimatta tüketici hakları ayrıca korunur. Nihai koşullar Mesafeli Satış Sözleşmesi sayfasında tamamlanacaktır."
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Gizlilik Politikası",
+        "intro": "Bir hediye bazen yalnızca size ve sevdiklerinize ait bir hikâye taşır. Trésor’da hangi bilgiyi neden paylaştığınızı bilmenizi isteriz.",
+        "sections": [
+          {
+            "title": "Bilgilerinizin kullanımı",
+            "text": "Üyelik, adres ve test siparişi alanlarına yazdığınız bilgiler ilgili işlemleri yürütmek için kullanılır. Hediye alıcısının telefon ve adres bilgileri de kişisel veridir. Yalnızca gerekli bilgileri paylaşın. Sağlık bilgisi, kimlik numarası veya kart bilgisi gibi gereksiz verileri hediye notuna ve değerlendirmelere eklemeyin."
+          },
+          {
+            "title": "Tarayıcıda saklanan bilgiler",
+            "text": "Sepet ürünleri ve teslimat bölgesi tercihi cihazın yerel depolamasında tutulur. Ayrıntılı sokak, kapı, kat ve daire alanları mevcut akışta oturum içi bellekte tutulur; kayıtlı müşteri adresleri hesap altyapısında saklanabilir. Giriş oturumunun sürdürülmesinde kimlik doğrulama çerezleri kullanılır. Ortak cihaz kullanıyorsanız sepetinizi ve oturumunuzu kontrol edin."
+          },
+          {
+            "title": "Yorumlar ve üçüncü taraf hizmetler",
+            "text": "Ürün değerlendirmeleriniz herkese açık olabilir; kişisel iletişim bilgilerinizi yorumlara yazmayın. Supabase hesap ve veri altyapısında kullanılır. Altyapı ve yurt dışı aktarım açıklamaları KVKK sayfasında ayrıca yer alır. Pazarlama veya analiz araçları eklenecekse amaçları, sağlayıcıları ve gerekli tercih yönetimi ayrıca açıklanmalıdır."
+          },
+          {
+            "title": "Değişiklikler ve başvuru",
+            "text": "Bu politika kullanılan hizmetlere göre güncellenmelidir. Veri sorumlusunun resmi bilgileri, başvuru kanalı ve saklama süreleri henüz tamamlanmamıştır. Ayrıntılı işleme açıklaması ve haklarınız için KVKK Bilgilendirmesi sayfasını okuyabilirsiniz."
+          }
+        ]
+      }
+    }
   }
 }

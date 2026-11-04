@@ -826,3 +826,26 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .category-hero-rule { margin-block:14px; }
  .category-hero-copy p { font-size:13px; }
 }
+
+.legal-draft { padding:18px 20px; border-left:3px solid var(--color-gold-deep); background:var(--color-cream-dark); font-size:13px; line-height:1.8; margin-block:24px; }
+.legal-cards { display:grid; gap:18px; }
+.legal-cards>a { position:relative; padding:26px 46px 26px 26px; border:1px solid var(--hairline); background:var(--color-cream); }
+.legal-cards h2 { font-size:27px; color:var(--color-bordo); margin-bottom:12px; }
+.legal-cards p { font-size:14px; line-height:1.8; }
+.legal-cards>a>span { position:absolute; right:20px; top:24px; color:var(--color-gold-deep); }
+.legal-layout { display:grid; gap:32px; }
+.legal-layout aside nav { display:flex; flex-direction:column; border:1px solid var(--hairline); }
+.legal-layout aside a { padding:14px 18px; border-bottom:1px solid var(--hairline); color:var(--color-bordo); font-size:13px; }
+.legal-layout aside a:last-child { border-bottom:0; }
+.legal-layout aside a[aria-current=page] { background:var(--color-bordo); color:var(--color-cream); }
+.legal-article { min-width:0; max-width:820px; }
+.legal-article h1 { font-size:clamp(34px,4vw,52px); line-height:1.15; margin-block:18px 22px; }
+.legal-article p { font-size:14px; line-height:1.9; overflow-wrap:anywhere; }
+.legal-article section { margin-block:30px; }
+.legal-article h2 { font-size:27px; margin-bottom:12px; }
+.legal-sources { border-top:1px solid var(--hairline); padding-top:22px; }
+.legal-sources a { display:block; width:fit-content; font-size:13px; text-decoration:underline; text-underline-offset:4px; margin-block:12px; }
+.footer-privacy h2 a { font:inherit!important; letter-spacing:inherit; padding:0!important; }
+@media(min-width:768px) { .legal-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }.legal-layout { grid-template-columns:240px minmax(0,1fr); gap:42px; } }
+@media(min-width:1200px) { .footer-grid { grid-template-columns:1.25fr .9fr .9fr 1fr 1.2fr; gap:26px; } }
+@media(min-width:900px) and (max-width:1199px) { .footer-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }.footer-brand { grid-column:span 1; } }

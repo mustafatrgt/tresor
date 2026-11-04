@@ -1112,5 +1112,131 @@
       "sweets": "Flavours to share, thoughtfully brought together.",
       "gifts": "Little surprises, together in one unforgettable moment."
     }
+  },
+  "Legal": {
+    "title": "Privacy",
+    "intro": "Clear information about your data, shopping security and delivery at Trésor.",
+    "draft": "Draft information · This is a test store. The legal business name, registered address and request channel are not yet supplied. These drafts are not a completed privacy notice or a concluded sales contract. They need completion and legal review before live sales.",
+    "sources": "Official sources and contact",
+    "kvkkSource": "KVKK — Information obligation",
+    "rightsSource": "KVKK — Rights of the data subject",
+    "salesSource": "Ministry of Trade — Distance contracts",
+    "contact": "Contact information",
+    "pages": {
+      "security": {
+        "title": "Secure Shopping",
+        "intro": "Understand each step and check the information you share while choosing a gift.",
+        "sections": [
+          {
+            "title": "A transparent test checkout",
+            "text": "Trésor currently runs as a test store. No real card payment is taken. A test order does not mean a payment or dispatch has occurred. Never enter card numbers, expiry dates or security codes in gift messages or other text fields."
+          },
+          {
+            "title": "Your account and order",
+            "text": "Membership is optional; guests can also create test orders. Account orders are linked to their owner. The management panel is restricted to authorised accounts. Keep passwords private and sign out on shared devices."
+          },
+          {
+            "title": "Check totals and addresses",
+            "text": "You can review quantities and edit your address in your bag. Order totals are recalculated on the server. The TRY 100 collection discount applies once per order. Payment information will be updated when a live provider is selected."
+          }
+        ]
+      },
+      "kvkk": {
+        "title": "KVKK Information Notice",
+        "intro": "Trésor aims to explain the personal data involved in your gifting experience. This draft describes current processing under Turkish Law No. 6698.",
+        "sections": [
+          {
+            "title": "Controller and scope",
+            "text": "Trésor is a brand name. The controller’s legal business name, address and request contact have not yet been provided. A brand name alone does not complete identification of the controller. This draft covers current membership, test order and review flows."
+          },
+          {
+            "title": "Data involved",
+            "text": "Depending on the action, names, email, telephone, recipient and delivery details, account identifiers, order contents, collection preferences and gift messages may be processed. Ratings and comments can be public; order numbers and email addresses are not published with reviews. Current forms do not request national identity numbers or payment card details. Provide a recipient’s information only to the extent needed for delivery."
+          },
+          {
+            "title": "Purposes, collection and legal grounds",
+            "text": "Data is collected electronically through forms and sessions for account administration, test order records, address selection, access control and purchase verification. Contract-related processing conditions and other applicable KVKK grounds for security or legal duties must be assessed by activity. Any consent-based use needs a separate choice. Reading this notice does not grant marketing permission."
+          },
+          {
+            "title": "Recipients and overseas infrastructure",
+            "text": "Supabase supports accounts, the database and file storage. The ecommerce database is hosted in Frankfurt; data cannot therefore be described as stored only in Turkey. Applicable international transfer grounds and safeguards must be established separately. This draft is neither consent to transfer nor a safeguard document. Payment and logistics recipients and data categories must be disclosed when those services are activated."
+          },
+          {
+            "title": "Retention and security",
+            "text": "Use should be limited to the purpose, with access restricted by role. Separate retention periods and deletion processes for accounts, orders, logs and requests must be set before production. No indefinite retention permission is requested. Avoid unnecessary sensitive information in gift messages, comments and address notes."
+          },
+          {
+            "title": "Your rights and requests",
+            "text": "Article 11 gives rights to learn whether data is processed, request information, understand purposes and recipients, seek corrections, and request deletion or destruction where conditions are met, including notification to recipients. You may object to adverse outcomes arising solely from automated analysis and seek compensation for harm from unlawful processing. An official request address and email remain unverified, so the request mechanism is not complete."
+          }
+        ]
+      },
+      "sales": {
+        "title": "Distance Sales Contract and Returns Policy",
+        "intro": "Product, price, delivery and consumer terms should be clear before ordering. This is a draft for Trésor.",
+        "sections": [
+          {
+            "title": "Parties and scope",
+            "text": "The seller’s legal name, registered address, tax and contact details remain incomplete. A final order-specific contract needs buyer, item, quantity, total, delivery cost and delivery details. Test checkout takes no payment; this page alone does not conclude a sale."
+          },
+          {
+            "title": "Products, payment and delivery",
+            "text": "Product pages describe sweets, flowers, balloons and soft toys. Check descriptions for included accessories. A live checkout must show the total and any delivery charge before confirmation. The live payment provider, final delivery period and confirmation process are not yet defined."
+          },
+          {
+            "title": "Withdrawal and exceptions",
+            "text": "Distance sales generally carry a 14-day withdrawal right. Statutory exceptions can apply to perishable or personally customised goods. Products need individual assessment; no blanket returns ban is imposed on soft toys or balloons. Exceptions do not remove rights concerning defective goods."
+          },
+          {
+            "title": "Returns and disputes",
+            "text": "The request channel, returns address, carrier, process and cost conditions need completion before live sales. Refund timing and method must follow applicable law. Consumer rights to apply to competent consumer arbitration committees and courts are reserved."
+          }
+        ]
+      },
+      "delivery": {
+        "title": "Delivery and Returns",
+        "intro": "Know where and how a gift can arrive before completing an order.",
+        "sections": [
+          {
+            "title": "Service area",
+            "text": "Current area selection covers enabled neighbourhoods in Seyhan, Çukurova, Yüreğir and Sarıçam in Adana. Select province, district, neighbourhood and street; building, floor and apartment details can be added. Addresses can be edited in the bag. Shipping beyond Adana is not active."
+          },
+          {
+            "title": "Same-day and store collection",
+            "text": "The displayed same-day cutoff is 19:00. No real deliveries take place in the test environment. Capacity, area and delivery times need confirmation before launch. Store collection deducts TRY 100 once per order; the store address and collection hours remain unpublished."
+          },
+          {
+            "title": "Missing, damaged or wrong goods",
+            "text": "Checking goods and packaging on arrival is recommended. Order details and photographs, where possible, help investigate a problem. Being unable to provide a photograph or inspect with the courier does not by itself remove statutory rights. Support and returns addresses need completion before live sales."
+          },
+          {
+            "title": "Product-specific returns",
+            "text": "Perishable sweets, fresh flowers and customised goods may fall within withdrawal exceptions. Returns require product-specific assessment; separate rights remain for defective or non-conforming goods. Final conditions will be completed on the Distance Sales page."
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Privacy Policy",
+        "intro": "A gift can hold a story meant just for you and someone you love. Know what information you share with Trésor and why.",
+        "sections": [
+          {
+            "title": "Use of information",
+            "text": "Account, address and test order information is used for the relevant actions. A recipient’s telephone number and address are personal data too. Share only what is needed. Do not add unnecessary health information, identity numbers or card details to messages or reviews."
+          },
+          {
+            "title": "Browser storage",
+            "text": "Bag items and delivery area preferences are stored locally on your device. Detailed street, building, floor and apartment fields currently stay in session memory; saved customer addresses can be stored with accounts. Authentication cookies maintain login sessions. Check your bag and sign out on shared devices."
+          },
+          {
+            "title": "Reviews and external services",
+            "text": "Product reviews may be public; avoid including contact details. Supabase supports account and data infrastructure. The KVKK notice explains infrastructure and overseas processing separately. Any future marketing or analytics tools need their own purpose, provider and preference disclosures."
+          },
+          {
+            "title": "Changes and requests",
+            "text": "This policy needs updating as services change. Legal controller details, the request channel and retention periods remain incomplete. Read the KVKK notice for processing information and your rights."
+          }
+        ]
+      }
+    }
   }
 }
