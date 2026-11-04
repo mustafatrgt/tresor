@@ -5,6 +5,7 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {products as staticProducts, money,productImageUrl} from '@/lib/catalog';
 import {JsonLd, localizedPath, pageMetadata, siteUrl} from '@/lib/seo';
 import {ProductGallery, ProductOptions} from '@/components/shop/product-options';
+import {ProductReviews} from '@/components/shop/product-reviews';
 import {ProductAssurances} from '@/components/shop/product-assurances';
 import {ProductCard} from '@/components/shop/product-card';
 import {Link} from '@/i18n/navigation';
@@ -59,6 +60,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
       </div>
     </div>
     {details && details.flavors.length > 0 && <section className="section cheesecake-flavors"><div className="section-heading"><div><span className="eyebrow">{name}</span><h2>{c.raw('flavorsTitle')}</h2></div></div><div className="flavor-description-grid">{details.flavors.map(id => <article key={id}><h3>{c.raw(`flavors.${id}.name`)}</h3>{c.has(`flavors.${id}.description`) && <p>{c.raw(`flavors.${id}.description`)}</p>}</article>)}</div></section>}
+    <ProductReviews productId={product.id} locale={locale}/>
     {recommendations.length > 0 && <section className="section"><div className="section-heading"><h2>{t('crossSellTitle')}</h2></div><div className="product-grid related-grid">{recommendations.map(item => <ProductCard key={item.id} product={item}/>)}</div></section>}
     <p className="preview-note">{t('preview')}</p>
     {related.length > 0 && <section className="section"><div className="section-heading"><h2>{t('related')}</h2></div><div className="product-grid related-grid">{related.map(p => <ProductCard key={p.id} product={p}/>)}</div></section>}

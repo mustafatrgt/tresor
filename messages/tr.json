@@ -1044,5 +1044,29 @@
     "careBottom": "ve servis",
     "pause": "Animasyonu durdur",
     "play": "Animasyonu oynat"
-}
+},
+  "Reviews": {
+    "eyebrow": "Deneyiminiz bizim için değerli",
+    "title": "Müşteri değerlendirmeleri",
+    "rule": "Yalnızca bu ürünü satın alan müşteriler değerlendirme yapabilir.",
+    "count": "{count} değerlendirme",
+    "rating": "Puanınız",
+    "choose": "Puan seçin",
+    "stars": "{count} yıldız",
+    "comment": "Deneyiminizi paylaşın",
+    "privacy": "Yorumunuza adres, telefon veya sipariş numarası gibi kişisel bilgiler eklemeyin. Yorumunuz herkese açık görünür.",
+    "submit": "Değerlendirmeyi paylaş",
+    "saving": "Kaydediliyor…",
+    "success": "Değerlendirmeniz yayınlandı. Teşekkür ederiz.",
+    "duplicate": "Bu ürün için zaten değerlendirme yaptınız.",
+    "error": "Değerlendirme kaydedilemedi. Satın alma koşullarını kontrol edip tekrar deneyin.",
+    "empty": "Bu ürün henüz değerlendirilmedi.",
+    "verified": "Doğrulanmış satın alma",
+    "already": "Bu ürün için değerlendirmenizi paylaştınız.",
+    "notEligible": "Değerlendirme yapabilmek için bu ürüne ait, hesabınıza bağlı, ödenmiş ve teslim edilmiş bir siparişiniz olmalıdır. Test siparişleri değerlendirme hakkı vermez.",
+    "signIn": "Satın aldığınız ürünü değerlendirmek için hesabınıza giriş yapın. Siparişin hesabınıza bağlı olması gerekir.",
+    "login": "Hesabıma giriş yap",
+    "unavailable": "Değerlendirmeler şu anda yüklenemiyor. Lütfen daha sonra tekrar deneyin.",
+    "latest": "En son 50 değerlendirme gösteriliyor."
+  }
 }

@@ -1044,5 +1044,29 @@
     "careBottom": "and service",
     "pause": "Pause animation",
     "play": "Play animation"
-}
+},
+  "Reviews": {
+    "eyebrow": "Your experience matters",
+    "title": "Customer reviews",
+    "rule": "Only customers who purchased this product can leave a review.",
+    "count": "{count} reviews",
+    "rating": "Your rating",
+    "choose": "Choose a rating",
+    "stars": "{count} stars",
+    "comment": "Share your experience",
+    "privacy": "Do not include personal information such as addresses, phone numbers or order numbers. Your review will be public.",
+    "submit": "Share review",
+    "saving": "Saving…",
+    "success": "Your review has been published. Thank you.",
+    "duplicate": "You have already reviewed this product.",
+    "error": "Unable to save your review. Check purchase eligibility and try again.",
+    "empty": "This product has no reviews yet.",
+    "verified": "Verified purchase",
+    "already": "You have already shared your review for this product.",
+    "notEligible": "Reviews require a paid, delivered order for this product linked to your account. Test orders do not qualify.",
+    "signIn": "Sign in to review your purchase. The order must be linked to your account.",
+    "login": "Sign in",
+    "unavailable": "Reviews are temporarily unavailable. Please try again later.",
+    "latest": "Showing the latest 50 reviews."
+  }
 }

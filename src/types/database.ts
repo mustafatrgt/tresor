@@ -874,6 +874,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      store_product_reviews: { Args: { p_product: string }; Returns: Json }
+      store_submit_review: { Args: { p_product: string; p_rating: number; p_body: string }; Returns: undefined }
       store_create_product: { Args: { input: Json }; Returns: string }
       store_create_test_order: { Args: { input: Json }; Returns: Json }
       store_update_product: { Args: { input: Json }; Returns: undefined }
