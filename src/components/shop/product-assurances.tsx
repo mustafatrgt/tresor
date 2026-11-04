@@ -14,13 +14,32 @@ function CourierArtwork(){
   <path className="assurance-cream" d="M82 184c0-27 18-44 43-44h52l24 32h24c7-35 16-60 28-81h17l-12 41c27 6 45 25 48 48h-56c-5 18-19 27-37 27h-57l-1-9a35 35 0 0 0-70 0h-3Z"/>
   <path className="assurance-detail-shadow" d="M154 195h62c10 0 18-6 23-15h11c-5 18-19 27-37 27h-57Z"/>
   <path className="assurance-line" d="m248 91-13-14h-20M267 91h13M126 154h42M188 182h28"/>
-  <path className="assurance-gold" d="m153 93 28-24 31 24 22 28-16 14-29-27-12 29-30-5Z"/>
-  <path className="assurance-cream" d="m176 129 28 13-21 39h-28l17-30-27-10Z"/>
-  <path className="assurance-line" d="m211 108 24 13 11-17"/>
-  <path className="assurance-gold" d="M177 59a24 24 0 0 1 48 0v12h-30l-18-12Z"/>
-  <path className="assurance-cream" d="M192 59h34v10h-25Z"/>
-  <path className="assurance-line" d="M207 72v8M142 138h-24"/>
-  <path className="assurance-detail-shadow" d="m157 99 20-17 12 10-12 37-18-2Z"/>
+  <g className="assurance-rider">
+   {/* Far arm and leg sit behind the tailored jacket. */}
+   <path className="assurance-burgundy" d="m178 129 31 13-9 32h-14l4-23-26-9Z"/>
+   <path className="assurance-burgundy" d="M185 172h17l10 7v6h-30Z"/>
+   <path className="assurance-gold" d="m195 83 18 10 16 15 15-15 8 7-21 24c-3 3-7 3-10 0l-25-20Z"/>
+   <path className="assurance-cream" d="m243 94 7-6c3-2 6 0 5 3l-2 3 5 1c5 1 4 8-1 8h-10Z"/>
+   {/* Jacket, collar and seam make the rider silhouette legible at small sizes. */}
+   <path className="assurance-gold" d="M175 83c6-5 15-5 22-1l14 13-12 35h-42l4-29Z"/>
+   <path className="assurance-burgundy" d="m181 82 8 9 8-9-4-7h-9Z"/>
+   <path className="assurance-line" d="m188 94-7 28M166 122h29"/>
+   <path className="assurance-cream" d="m160 129 35 4 20 15c3 2 4 6 2 9l-13 22h-16l12-23-30-9c-9-3-14-10-10-18Z"/>
+   <path className="assurance-line faint" d="m171 139 34 13-11 22"/>
+   <path className="assurance-burgundy" d="M187 176h18l12 7c4 2 4 8-1 8h-33v-8Z"/>
+   <path className="assurance-line" d="M185 187h30M199 179l-3 4"/>
+   {/* Near sleeve, cuff and gloved fingers are distinct from the handlebar. */}
+   <path className="assurance-gold" d="M197 90c5-4 10-2 13 3l14 18 18-10 6 11-25 15c-4 2-8 1-11-2l-22-23Z"/>
+   <path className="assurance-burgundy" d="m239 101 7-4 8 12-8 5Z"/>
+   <path className="assurance-cream" d="m247 98 6-5c3-2 6 1 4 4l-1 2 8-1c7-1 9 7 3 9l-13 3Z"/>
+   <path className="assurance-line faint" d="m257 102 8-1M257 106l7-1"/>
+   {/* Helmet, face and transparent-looking visor. */}
+   <path className="assurance-cream" d="M194 54h22v17l-6 8h-12l-7-10Z"/>
+   <path className="assurance-burgundy" d="m211 64 9 5-6 4h-5Z"/>
+   <path className="assurance-gold" d="M176 58c0-15 10-25 24-25s25 11 25 26v5h-30l-10 9-9-8Z"/>
+   <path className="assurance-cream" d="M194 53h31v9h-31Z"/>
+   <path className="assurance-line faint" d="M182 53c1-9 7-15 15-16M192 69l6 12h12"/>
+  </g>
   <g className="assurance-parcel-sway">
   <rect className="assurance-burgundy" x="18" y="76" width="132" height="88" rx="5"/>
   <path className="assurance-detail-highlight" d="M23 81h122v5H23Z"/>
