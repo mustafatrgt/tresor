@@ -751,3 +751,5 @@ legend { font-size: 13px; margin-bottom: 18px; }
 
 .about-actions { display:flex; flex-wrap:wrap; gap:16px; margin-top:32px; }
 .about-page section { margin-block:36px; }
+
+.account-navigation .account-navigation-title { margin:8px 0 6px; padding-bottom:14px; color:var(--color-bordo); font-size:14px; font-weight:600; letter-spacing:.12em; }
