@@ -849,3 +849,6 @@ legend { font-size: 13px; margin-bottom: 18px; }
 @media(min-width:768px) { .legal-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }.legal-layout { grid-template-columns:240px minmax(0,1fr); gap:42px; } }
 @media(min-width:1200px) { .footer-grid { grid-template-columns:1.25fr .9fr .9fr 1fr 1.2fr; gap:26px; } }
 @media(min-width:900px) and (max-width:1199px) { .footer-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }.footer-brand { grid-column:span 1; } }
+
+.footer-brand .brand-mark { width:min(100%,260px); }
+.footer-brand .brand-image { margin-left:0; filter:brightness(1.45) contrast(1.12); }
