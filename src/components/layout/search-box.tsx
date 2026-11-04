@@ -22,7 +22,11 @@ export function SearchBox({onOpen}:{onOpen:()=>void}) {
   return ()=>{document.removeEventListener('pointerdown',dismiss);document.removeEventListener('keydown',escape);};
  },[open]);
  function close(){setOpen(false);trigger.current?.focus();}
- return <div className="header-search" ref={wrapper} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget)) setOpen(false);}}>
+ return <div className="header-search" ref={wrapper} onBlur={event=>{
+  // Safari reports null when an input blurs before a button click. Let the
+  // click run; outside pointer events already handle clicks away from search.
+  if(event.relatedTarget&&!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+ }}>
   <button ref={trigger} type="button" className="icon-button search-link" aria-label={n(open?'close':'search')} aria-haspopup="dialog" aria-expanded={open} aria-controls="header-search-panel" onClick={()=>{if(open) close();else {onOpen();setQuery('');setOpen(true);}}}><Icon name={open?'close':'search'}/></button>
   {open&&<div id="header-search-panel" className="header-search-panel" role="dialog" aria-label={n('search')}>
    <form role="search" className="header-search-bar" onSubmit={event=>event.preventDefault()}><label className="search-field"><span className="sr-only">{n('search')}</span><input ref={input} type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder={n('searchPlaceholder')} maxLength={120}/></label><button type="submit" className="icon-button" aria-label={n('search')}><Icon name="search"/></button></form>
