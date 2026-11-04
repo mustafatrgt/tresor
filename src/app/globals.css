@@ -683,13 +683,13 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .assurance-burgundy { fill:var(--color-bordo); stroke:var(--color-gold-bright); }
 .assurance-star { fill:var(--color-gold-bright); stroke:none; }
 .assurance-glint { pointer-events:none; position:absolute; inset:0; background:radial-gradient(ellipse at 65% 28%,color-mix(in srgb,var(--color-gold-bright) 55%,transparent),transparent 62%); opacity:0; animation:assurance-glint 4s ease-out infinite both; mix-blend-mode:screen; }
-.assurance-care .assurance-scene,.assurance-care .assurance-glint { animation-delay:.32s; }
+
 .assurance-card h3 { position:relative; z-index:2; display:flex; flex-direction:column; justify-content:center; min-height:76px; margin:0; padding:14px 8px; border:1px solid var(--color-gold-deep); border-radius:0 0 4px 4px; color:var(--color-cream); background:var(--color-bordo); text-align:center; font-family:var(--font-inter); font-size:clamp(12px,1.3vw,16px); font-weight:500; line-height:1.6; }
 .assurance-card h3 span { display:block; color:var(--color-gold-bright); }
 /* Stop exactly at the label edge: no upward overshoot or bounce. Both
    travel phases last 320ms and use the same constant speed. */
-@keyframes assurance-rise { 0%,8% { transform:translateY(100%); } 16%,84% { transform:translateY(0); } 92%,100% { transform:translateY(100%); } }
-@keyframes assurance-glint { 0%,15%,25%,100% { opacity:0; } 17% { opacity:.65; } }
+@keyframes assurance-rise { 0% { transform:translateY(100%); } 8%,84% { transform:translateY(0); } 92%,100% { transform:translateY(100%); } }
+@keyframes assurance-glint { 0%,5%,16%,100% { opacity:0; } 8% { opacity:.5; } }
 @media(prefers-reduced-motion:reduce) { .assurance-scene { animation:none; transform:none; } .assurance-glint { display:none; } }
 
 .assurance-logo-plate { fill:var(--color-bordo-deep); stroke:var(--color-gold-bright); stroke-width:2; }
@@ -710,17 +710,23 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .review-form button {justify-self:start;}
 @media(max-width:640px) {.review-list {grid-template-columns:1fr;}.review-card,.review-notice,.review-empty {padding:18px;}}
 
-/* Inner SVG motion follows the same reveal cycle as the enclosing scene. */
-.assurance-wheel-spin,.assurance-parcel-sway,.assurance-hand-wave,.assurance-gift-reveal,.assurance-star-twinkle { transform-box:fill-box; transform-origin:center; animation-duration:4s; animation-iteration-count:infinite; animation-fill-mode:both; animation-timing-function:ease-out; }
-.assurance-wheel-spin { animation-name:assurance-wheel-turn; }
-.assurance-parcel-sway { transform-origin:center bottom; animation-name:assurance-parcel-tilt; }
-.assurance-hand-wave { transform-origin:center bottom; animation-name:assurance-hand-greet; }
-.assurance-gift-reveal { animation-name:assurance-gift-open; }
-.assurance-star-twinkle { animation-name:assurance-spark; }
-.assurance-care :is(.assurance-hand-wave,.assurance-gift-reveal,.assurance-star-twinkle) { animation-delay:.32s; }
-@keyframes assurance-wheel-turn { 0%,8% { transform:rotate(-150deg); } 26%,84% { transform:rotate(0); } 92%,100% { transform:rotate(120deg); } }
-@keyframes assurance-parcel-tilt { 0%,8% { transform:rotate(-5deg); } 16% { transform:rotate(3deg); } 24%,84% { transform:rotate(0); } 92%,100% { transform:rotate(-5deg); } }
-@keyframes assurance-hand-greet { 0%,8% { transform:rotate(-10deg); } 16% { transform:rotate(8deg); } 22% { transform:rotate(-4deg); } 28%,84% { transform:rotate(0); } 92%,100% { transform:rotate(-10deg); } }
-@keyframes assurance-gift-open { 0%,8% { transform:scale(.9); } 20%,84% { transform:scale(1); } 92%,100% { transform:scale(.9); } }
-@keyframes assurance-spark { 0%,8% { transform:scale(.55) rotate(-20deg); opacity:.45; } 18% { transform:scale(1.2) rotate(10deg); opacity:1; } 26%,84% { transform:scale(1); opacity:1; } 92%,100% { transform:scale(.55) rotate(-20deg); opacity:.45; } }
+/* Independent motion starts immediately and continues while the scene is visible. */
+.assurance-ground-shadow { fill:var(--color-gold-deep); opacity:.18; }
+.assurance-detail-shadow { fill:var(--color-bordo-deep); opacity:.2; stroke:none; }
+.assurance-detail-highlight { fill:var(--color-gold-bright); opacity:.22; stroke:none; }
+.assurance-wheel-spin,.assurance-parcel-sway,.assurance-hand-wave,.assurance-gift-reveal,.assurance-star-twinkle,.assurance-shield-float { transform-box:fill-box; transform-origin:center; animation-iteration-count:infinite; animation-fill-mode:both; }
+.assurance-wheel-spin { animation:assurance-wheel-turn 1.2s linear infinite; }
+.assurance-parcel-sway { transform-origin:center bottom; animation:assurance-parcel-tilt 1.8s ease-in-out infinite; }
+.assurance-hand-wave { transform-origin:center bottom; animation:assurance-hand-greet 2s ease-in-out infinite; }
+.assurance-gift-reveal { animation:assurance-gift-open 2s ease-in-out infinite; }
+.assurance-star-twinkle { animation:assurance-spark 2s ease-in-out infinite; }
+.assurance-shield-float { animation:assurance-shield-lift 2s ease-in-out infinite; }
+.assurance-speed-lines { animation:assurance-speed 1.2s linear infinite; }
+@keyframes assurance-wheel-turn { to { transform:rotate(360deg); } }
+@keyframes assurance-parcel-tilt { 0%,100% { transform:rotate(-2deg); } 50% { transform:rotate(2deg); } }
+@keyframes assurance-hand-greet { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(4deg); } }
+@keyframes assurance-gift-open { 0%,100% { transform:translateY(1px); } 50% { transform:translateY(-3px); } }
+@keyframes assurance-spark { 0%,100% { transform:scale(.8) rotate(-8deg); opacity:.55; } 50% { transform:scale(1.08) rotate(8deg); opacity:1; } }
+@keyframes assurance-shield-lift { 0%,100% { transform:translateY(2px); } 50% { transform:translateY(-3px); } }
+@keyframes assurance-speed { from { transform:translateX(4px); opacity:.25; } to { transform:translateX(-8px); opacity:.65; } }
 @media(prefers-reduced-motion:reduce) { .assurance-artwork * { animation:none!important; } }
