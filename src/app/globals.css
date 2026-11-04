@@ -444,7 +444,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .footer-bottom > span:nth-child(2) { display: inline; }
  .catalog-tools { flex-direction: row; gap: 60px; }
  .search-field { max-width: 550px; }
- .sort-field { margin-left: auto; }
+ .sort-field { margin-left:0; margin-right:auto; }
  .product-detail { grid-template-columns: 1.2fr 1fr; gap: 65px; }
  .gallery { position: sticky; top: calc(var(--sticky-header-offset) + 20px); }
  .related-grid { grid-template-columns: repeat(2, 1fr); }
