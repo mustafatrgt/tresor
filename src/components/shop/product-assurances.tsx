@@ -63,11 +63,12 @@ function CourierArtwork(){
 }
 function CareArtwork(){
  const hand=<>
-  <path className="assurance-cream" d="m85 220 10-36-16-38c-4-10 8-15 13-6l12 21-7-68c-1-11 12-13 14-2l7 47-1-63c0-11 13-12 14-1l4 63 6-50c1-10 14-9 13 2l-4 67 13-18c6-9 17-2 11 8l-27 44-8 38Z"/>
-  <path className="assurance-detail-shadow" d="m103 172 12 12 6 26-20-3 3-23-9-16Z"/>
-  <path className="assurance-line faint" d="m107 169 14 13 5 14M118 141l4 15M135 139v14M149 143l-3 14"/>
-  <path className="assurance-burgundy" d="m81 215 57 17 6-20-57-17Z"/>
-  <path className="assurance-line" d="m88 209 46 14"/>
+  {/* Palm faces the viewer; the thumb points inward toward the parcel. */}
+  <path className="assurance-cream" d="M23 111v-15c-8-8-13-18-15-29L3 42c-2-9 8-12 11-3l8 23-6-45c-1-9 10-11 12-2l7 43-1-51c0-9 11-10 12-1l2 52 5-43c1-9 12-8 11 1l-4 55 11-14c6-8 15-1 10 7L65 92c-5 8-9 12-9 19Z"/>
+  <path className="assurance-detail-shadow" d="M23 78c4 7 8 12 14 16v14H25V96c-5-6-9-12-11-19Z"/>
+  <path className="assurance-line faint" d="M25 67c10-4 20-3 29 1M53 77c-9 3-13 10-13 18M35 58v10M48 58v10"/>
+  <path className="assurance-burgundy" d="M19 106h41v18H19Z"/>
+  <path className="assurance-line" d="M23 119h33"/>
  </>;
  return <svg viewBox="0 0 360 250" aria-hidden="true" className="assurance-artwork"><g strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
   <ellipse className="assurance-ground-shadow" cx="180" cy="228" rx="116" ry="7"/>
@@ -78,7 +79,7 @@ function CareArtwork(){
   <path className="assurance-burgundy" d="M170 111h20v90h-20Z"/>
   <path className="assurance-line" d="m180 111-21-10c-24-14-6-33 7-14l14 24 14-24c13-19 31 0 7 14Z"/>
   </g>
-  <g transform="translate(-6 8) scale(.8)"><g className="assurance-hand-wave">{hand}</g></g><g transform="translate(366 8) scale(-.8 .8)"><g className="assurance-hand-wave">{hand}</g></g>
+  <g transform="translate(41 69) scale(.9)"><g className="assurance-hand-wave">{hand}</g></g><g transform="translate(319 69) scale(-.9 .9)"><g className="assurance-hand-wave">{hand}</g></g>
   <g className="assurance-shield-float">
   <path className="assurance-cream" d="m180 34 23 9v19c0 17-12 28-23 34-11-6-23-17-23-34V43Z"/>
   <path className="assurance-line" d="m169 63 8 8 15-19"/>
