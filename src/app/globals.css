@@ -475,14 +475,11 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .promo-group { display: flex; flex-shrink: 0; min-width: 100vw; justify-content: space-around; }
 .promo-group > span { display: inline-flex; align-items: center; min-height: 32px; padding-inline: 24px; white-space: nowrap; font-size: 11px; letter-spacing: .08em; }
 .promo-star { padding-left: 48px; color: var(--color-gold-bright); font-size: 10px; }
-.promo-toggle { position: absolute; right: 0; top: 0; width: 34px; height: 32px; display: flex; align-items: center; justify-content: center; border: 0; background: var(--color-bordo); color: var(--color-cream); }
-.promo-toggle:focus-visible { outline-offset: -4px; }
-.promo-ticker[data-paused='true'] .promo-track { animation-play-state: paused; }
 @keyframes promo-travel { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .promo-track { animation: none; width: 100%; }
   .promo-group { min-width: 0; width: 100%; }
-  .promo-group + .promo-group, .promo-group > span ~ span, .promo-star, .promo-toggle { display: none; }
+  .promo-group + .promo-group, .promo-group > span ~ span, .promo-star { display: none; }
   .promo-group > span { white-space: normal; text-align: center; padding: 8px 16px; font-size: 10px; }
 }
 
