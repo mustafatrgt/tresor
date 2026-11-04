@@ -399,7 +399,8 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .brand-image { width: 144px; }
  .language span, .search-link, .bag-word { display: inline-flex; }
  .bag-word { text-transform: uppercase; font-size: 10px; letter-spacing: .1em; }
- .header-actions { gap: 23px; }
+ .header-actions { gap: 8px; }
+ .header-actions .bag-link { margin-left: 15px; }
  .subnav { gap: 40px; font-size: 10px; letter-spacing: .12em; }
  .subnav a { min-height: 40px; }
  .home-hero { min-height: 660px; height: calc(100svh - 180px); max-height: 800px; }
