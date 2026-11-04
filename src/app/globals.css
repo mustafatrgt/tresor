@@ -672,7 +672,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .assurance-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 .assurance-card { min-width:0; overflow:hidden; }
 .assurance-visual { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:1.4; }
-.assurance-scene { position:relative; width:100%; height:100%; overflow:hidden; background:var(--color-bordo-deep); border:1px solid var(--color-gold-deep); border-bottom:0; border-radius:100px 100px 0 0; animation:assurance-rise 6.5s cubic-bezier(.2,.65,.3,1) infinite both; }
+.assurance-scene { position:relative; width:100%; height:100%; overflow:hidden; background:var(--color-bordo-deep); border:1px solid var(--color-gold-deep); border-bottom:0; border-radius:100px 100px 0 0; animation:assurance-rise 4s linear infinite both; }
 .assurance-halo { position:absolute; inset:16% 12% -20%; border:1px solid var(--hairline); border-radius:50% 50% 0 0; background:radial-gradient(ellipse at center,color-mix(in srgb,var(--color-gold) 13%,transparent),transparent 70%); }
 .assurance-artwork { display:block; position:relative; width:100%; height:100%; overflow:visible; }
 .assurance-line { fill:none; stroke:var(--color-gold-bright); }
@@ -682,20 +682,18 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .assurance-gold { fill:var(--color-gold-bright); stroke:var(--color-gold-deep); }
 .assurance-burgundy { fill:var(--color-bordo); stroke:var(--color-gold-bright); }
 .assurance-star { fill:var(--color-gold-bright); stroke:none; }
-.assurance-glint { pointer-events:none; position:absolute; inset:0; background:radial-gradient(ellipse at 65% 28%,color-mix(in srgb,var(--color-gold-bright) 55%,transparent),transparent 62%); opacity:0; animation:assurance-glint 6.5s ease-out infinite both; mix-blend-mode:screen; }
-.assurance-care .assurance-scene,.assurance-care .assurance-glint { animation-delay:.6s; }
+.assurance-glint { pointer-events:none; position:absolute; inset:0; background:radial-gradient(ellipse at 65% 28%,color-mix(in srgb,var(--color-gold-bright) 55%,transparent),transparent 62%); opacity:0; animation:assurance-glint 4s ease-out infinite both; mix-blend-mode:screen; }
+.assurance-care .assurance-scene,.assurance-care .assurance-glint { animation-delay:.32s; }
 .assurance-card h3 { position:relative; z-index:2; display:flex; flex-direction:column; justify-content:center; min-height:76px; margin:0; padding:14px 8px; border:1px solid var(--color-gold-deep); border-radius:0 0 4px 4px; color:var(--color-cream); background:var(--color-bordo); text-align:center; font-family:var(--font-inter); font-size:clamp(12px,1.3vw,16px); font-weight:500; line-height:1.6; }
 .assurance-card h3 span { display:block; color:var(--color-gold-bright); }
-.assurance-motion-control { display:block; margin:10px 0 0 auto; min-height:44px; padding:8px 0 8px 12px; color:var(--color-bordo-light); font-size:10px; text-decoration:underline; text-underline-offset:4px; }
-.product-assurances[data-paused=true] .assurance-scene,.product-assurances[data-paused=true] .assurance-glint { animation-play-state:paused; }
-@keyframes assurance-rise { 0%,4% { transform:translateY(110%); opacity:0; } 18% { transform:translateY(-3%); opacity:1; } 24%,80% { transform:translateY(0); opacity:1; } 94%,100% { transform:translateY(110%); opacity:0; } }
-@keyframes assurance-glint { 0%,17%,30%,100% { opacity:0; } 21% { opacity:.8; } }
-@media(prefers-reduced-motion:reduce) { .assurance-scene,.assurance-glint { animation:none; } .assurance-glint { display:none; } .assurance-motion-control { display:none; } }
+/* Stop exactly at the label edge: no upward overshoot or bounce. Both
+   travel phases last 320ms and use the same constant speed. */
+@keyframes assurance-rise { 0%,8% { transform:translateY(100%); } 16%,84% { transform:translateY(0); } 92%,100% { transform:translateY(100%); } }
+@keyframes assurance-glint { 0%,15%,25%,100% { opacity:0; } 17% { opacity:.65; } }
+@media(prefers-reduced-motion:reduce) { .assurance-scene { animation:none; transform:none; } .assurance-glint { display:none; } }
 
 .assurance-logo-plate { fill:var(--color-bordo-deep); stroke:var(--color-gold-bright); stroke-width:2; }
 .assurance-parcel-logo { overflow:hidden; filter:brightness(1.45) contrast(1.12); }
-.product-assurances[data-paused=true] .assurance-scene { transform:translateY(0)!important; opacity:1!important; }
-.product-assurances[data-paused=true] .assurance-glint { opacity:0!important; }
 
 .product-reviews {border-top:1px solid var(--color-gold);}
 .review-score {font-size:1.5rem;color:var(--color-bordo);}

@@ -1,5 +1,4 @@
 'use client';
-import {useState} from 'react';
 import {useTranslations} from 'next-intl';
 
 function CourierArtwork(){
@@ -36,9 +35,8 @@ function CareArtwork(){
  </g></svg>;
 }
 export function ProductAssurances(){
- const t=useTranslations('Assurances'),[paused,setPaused]=useState(false);
- return <section className="product-assurances" aria-label={t('title')} data-paused={paused}>
+ const t=useTranslations('Assurances');
+ return <section className="product-assurances" aria-label={t('title')}>
   <div className="assurance-grid">{['delivery','care'].map(kind=><article className={`assurance-card assurance-${kind}`} key={kind}><div className="assurance-visual"><div className="assurance-scene"><span className="assurance-halo" aria-hidden="true"/>{kind==='delivery'?<CourierArtwork/>:<CareArtwork/>}<span className="assurance-glint" aria-hidden="true"/></div></div><h3>{t(`${kind}Top`)}<span>{t(`${kind}Bottom`)}</span></h3></article>)}</div>
-  <button type="button" className="assurance-motion-control" aria-pressed={paused} onClick={()=>setPaused(!paused)}>{t(paused?'play':'pause')}</button>
  </section>;
 }
