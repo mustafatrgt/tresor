@@ -914,3 +914,16 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .order-workflow form>.button { justify-self:start; }
 .order-cancel-confirm { display:flex; align-items:flex-start; gap:12px; font-size:13px; line-height:1.7; }
 .order-cancel-confirm input { margin-top:5px; width:18px; height:18px; flex-shrink:0; }
+
+/* Matching controls and branded dropdowns for the order filters. */
+.order-filters { gap:20px; }
+.order-filters .field,.order-filters .order-filter-select { display:grid; gap:10px; width:100%; color:var(--color-bordo); font-size:14px; }
+.order-filters .field { align-self:end; }
+.order-filters .order-filter-select>span { font-weight:400; letter-spacing:normal; }
+.order-filters input:not([type=hidden]),.order-filters .sort-trigger,.order-filters>.button { height:54px; min-height:54px; box-sizing:border-box; font-size:14px; }
+.order-filters input:not([type=hidden]) { padding:14px 16px; border:1px solid var(--color-gold-deep); border-radius:8px; background:color-mix(in srgb,var(--color-cream-dark) 45%,var(--color-cream)); }
+.order-filters .sort-trigger { text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
+.order-filters .sort-options { max-height:320px; overflow-y:auto; }
+.order-filters>.button { border-radius:8px; padding-inline:28px; }
+.order-filters:has(.sort-trigger[aria-expanded=true]) { position:relative; z-index:15; }
+@media(min-width:768px) { .order-filters { grid-template-columns:repeat(3,minmax(0,1fr)) auto; } }
