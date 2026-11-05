@@ -28,7 +28,7 @@ export function CartProvider({children,catalogue}: {children: React.ReactNode;ca
     });
   }, []);
   const add = (item: Omit<CartItem, 'key'>) => commit(old => {
-    const key = JSON.stringify([item.productId, item.message, item.config ?? null]);
+    const key = JSON.stringify(item.occasion?[item.productId,item.message,item.config??null,item.occasion]:[item.productId,item.message,item.config??null]);
     const existing = old.find(i => i.key === key);
     return existing ? old.map(i => i.key === key ? {...i, quantity: Math.min(20, i.quantity + item.quantity)} : i) : [...old, {...item, key}];
   });

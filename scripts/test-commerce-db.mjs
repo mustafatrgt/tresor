@@ -222,5 +222,14 @@ try {
  await assert.rejects(db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify({...payload,key:randomUUID(),expectedTotal:130000,items:[{productId:'custom',quantity:1,message:'',config:{occasion:'unknown-day',color:'green',size:'medium',contents:['macarons'],message:''}}]})]));
  await db.exec('reset role;');
  console.log('All 23 builder occasions verified through guest checkout with stored selections and authoritative pricing; unknown occasion rejected.');
+ await db.exec(readFileSync('supabase/migrations/20261105161216_product_personalization.sql','utf8'));
+ const personalizedKey=randomUUID();await switchRole('anon');
+ const personalized=(await db.query('select public.store_create_test_order($1::jsonb) receipt',[JSON.stringify({...payload,key:personalizedKey,expectedTotal:83000,items:[{productId:'redHeartBalloon',quantity:2,message:'İyi ki varsınız',occasion:'doktorlar-gunu',price:1}]})])).rows[0].receipt;
+ assert.equal(personalized.total,83000);
+ await assert.rejects(db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify({...payload,key:randomUUID(),items:[{productId:'redHeartBalloon',quantity:2,message:'',occasion:'unknown'}]})]));
+ await db.exec('reset role;');
+ const personalLine=(await db.query("select i.configuration from public.store_order_items i join public.store_orders o on o.id=i.order_id where o.idempotency_key=$1::uuid",[personalizedKey])).rows[0].configuration;
+ assert.equal(personalLine.occasion,'doktorlar-gunu');assert.equal(personalLine.message,'İyi ki varsınız');
+ console.log('Product personalisation verified: catalogue prices, occasion and note snapshots, unknown occasion rejection.');
  console.log('Commerce SQL verified: schema + 30-product seed, anonymous draft protection, write denial, profile ownership, no self-promotion, admin update, cross-sell constraints, audit and RLS.');
 } finally {await db.close();}

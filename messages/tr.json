@@ -1403,4 +1403,33 @@
     "celebrations": "Kutlamalar ve bayramlar",
     "eyebrow": "Özel günler"
 }
+,
+  "Personalizer": {
+    "title": "Hediyeni kişiselleştir",
+    "intro": "Sevdiğiniz lezzeti seçin. Kendi kutusuyla sunulan ürününüzü, özel bir gün ve zarif ek hediyelerle tamamlayın.",
+    "product": "Ürün",
+    "occasion": "Özel gün",
+    "extras": "Ek hediyeler",
+    "note": "Hediye notu",
+    "review": "Son kontrol",
+    "productTitle": "Hangi lezzetle başlayalım?",
+    "occasionTitle": "Hangi özel an için?",
+    "extrasTitle": "Hediyeni tamamla",
+    "noteTitle": "Sizin kelimelerinizle",
+    "reviewTitle": "Son bir göz atalım",
+    "ownBox": "Ürün, kendi standart kutusunda sunulur.",
+    "extrasHint": "İsterseniz mevcut balon ve peluş seçenekleriyle hediyenizi tamamlayın. Ek ürün seçmeden de devam edebilirsiniz.",
+    "noExtras": "Şu anda ek hediye seçeneği bulunmuyor. Devam edebilirsiniz.",
+    "unavailable": "Kişiselleştirilebilecek ürün henüz bulunmuyor.",
+    "total": "Ürünler toplamı",
+    "pricing": "Ürün + seçtiğiniz ek hediyeler",
+    "separateItems": "Seçilen ürünler sepete ayrı kalemler olarak eklenir; adetlerini sepetten değiştirebilirsiniz.",
+    "add": "Seçimlerimi sepete ekle",
+    "added": "Seçimleriniz sepete eklendi.",
+    "goCart": "Sepete git",
+    "extraCount": "{count} ek hediye seçildi",
+    "demo": "Yeni ürün bazlı kişiselleştirme denemesi.",
+    "oldFlow": "Önceki kutu tasarımını görüntüle",
+    "tryNew": "Yeni akışı dene"
+}
 }

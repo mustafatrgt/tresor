@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 const folder = mkdtempSync(join(tmpdir(), 'tresor-tests-'));
-for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation']) {
+for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization']) {
  const code = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), 'utf8');
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -177,4 +177,20 @@ test('every builder occasion validates, restores and has a translated label and 
   assert.ok(configImage(box));
   for(const locale of ['tr','en']){const messages=JSON.parse(readFileSync(new URL(`../messages/${locale}.json`,import.meta.url),'utf8'));assert.ok(messages.Occasions[day]);const view=categoryPresentation('',day);assert.ok(view.theme);assert.ok(messages.CategoryHero.messages[view.copyKey]);}
  }
+});
+
+test('product personalisation charges only live products and preserves occasion and note',()=>{
+ const {personalizationPlan}=require(join(folder,'personalization.js'));
+ const {products}=require(join(folder,'catalog.js'));
+ const catalogue=products.map(product=>product.id==='redHeartBalloon'?{...product,categoryIds:['ucan-balon']}:product);
+ const plan=personalizationPlan(catalogue,'baseCheesecake',['redHeartBalloon'],'doktorlar-gunu','İyi ki varsınız');
+ assert.equal(plan.total,194500+41500);assert.equal(plan.items.length,2);
+ assert.equal(plan.items[0].message,'İyi ki varsınız');assert.equal(plan.items[1].message,'');
+ const restored=parseCart(JSON.stringify(plan.items.map((item,index)=>({...item,key:String(index)}))),catalogue);
+ assert.equal(restored.length,2);assert.equal(cartTotal(restored,catalogue),236000);assert.equal(restored[0].occasion,'doktorlar-gunu');
+ assert.equal(personalizationPlan(catalogue,'baseCheesecake',[],'birthday','').total,194500);
+ for(const extras of [['redHeartBalloon','redHeartBalloon'],['missing'],['teacher']])assert.equal(personalizationPlan(catalogue,'baseCheesecake',extras,'birthday',''),null);
+ assert.equal(personalizationPlan(catalogue,'teacher',[],'birthday',''),null);
+ assert.equal(personalizationPlan(catalogue,'baseCheesecake',[],'unknown',''),null);
+ assert.equal(parseCart(JSON.stringify([{key:'x',productId:'baseCheesecake',quantity:1,message:'',occasion:'unknown'}]),catalogue).length,0);
 });

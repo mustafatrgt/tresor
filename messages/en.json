@@ -1403,4 +1403,33 @@
     "celebrations": "Celebrations and holidays",
     "eyebrow": "Special occasions"
 }
+,
+  "Personalizer": {
+    "title": "Personalise your gift",
+    "intro": "Choose a favourite treat in its own box, then add an occasion and thoughtful extras.",
+    "product": "Product",
+    "occasion": "Occasion",
+    "extras": "Extra gifts",
+    "note": "Gift note",
+    "review": "Review",
+    "productTitle": "Which treat shall we start with?",
+    "occasionTitle": "What is the occasion?",
+    "extrasTitle": "Complete your gift",
+    "noteTitle": "In your own words",
+    "reviewTitle": "One last look",
+    "ownBox": "The product comes in its own standard box.",
+    "extrasHint": "Optionally add available balloons or plush toys. You can continue without extras.",
+    "noExtras": "No extra gifts are available right now. You can continue.",
+    "unavailable": "No products are available for personalisation yet.",
+    "total": "Products total",
+    "pricing": "Product + your selected extras",
+    "separateItems": "Selected products are added as separate cart items; you can adjust quantities in your cart.",
+    "add": "Add my selections",
+    "added": "Your selections have been added.",
+    "goCart": "Go to cart",
+    "extraCount": "{count} extra gifts selected",
+    "demo": "Try the new product-based personalisation flow.",
+    "oldFlow": "View the previous box designer",
+    "tryNew": "Try the new flow"
+}
 }
