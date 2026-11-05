@@ -958,3 +958,6 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .product-card .quick-add>.button:hover { background:var(--color-bordo); color:var(--color-cream); }
 .product-card .product-image:focus-visible,.product-title-row a:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:4px; }
 @media(prefers-reduced-motion:reduce) { .product-card .quick-add>.button { transition:none; } }
+
+.product-card-showcase .product-title-row { gap:8px; padding:16px 0 14px; }
+.product-card-showcase .product-title-row :is(h2,h3) { min-height:0; }
