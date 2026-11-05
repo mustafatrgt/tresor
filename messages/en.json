@@ -1295,5 +1295,34 @@
       "partially_refunded": "Partially refunded",
       "refunded": "Refunded"
     }
+  },
+  "Tracking": {
+    "title": "Track your order",
+    "intro": "Check the progress of your gift here.",
+    "myOrders": "My orders",
+    "account": "Back to my account",
+    "lastOrders": "Showing the latest 50 orders placed with this account.",
+    "empty": "No orders are linked to your account yet.",
+    "login": "Sign in to my account",
+    "loginHint": "Members can sign in to view their orders without entering a tracking code.",
+    "guestTitle": "Track with a private code",
+    "guestIntro": "For a guest order, enter its reference and the private tracking code provided on the confirmation screen.",
+    "reference": "Order reference",
+    "code": "Private tracking code",
+    "keepCode": "Keep your tracking code with your order reference and do not share it. The code grants access to order status. A reference or email address alone cannot retrieve an order.",
+    "submit": "Track my order",
+    "loading": "Checking…",
+    "error": "Unable to display this order. Check the reference and private tracking code, then try again.",
+    "loadError": "Unable to load your orders. Please try again.",
+    "created": "Order date",
+    "payment": "Payment",
+    "pickup": "Store collection",
+    "delivery": "Address delivery",
+    "preferredDate": "Preferred date",
+    "collected": "Collected",
+    "testNote": "Test order: no payment was taken and no real preparation or delivery started.",
+    "notStarted": "Test record created. Preparation and delivery have not started.",
+    "cancelled": "This order was cancelled.",
+    "waiting": "Your order record was received. Payment and confirmation are pending."
   }
 }

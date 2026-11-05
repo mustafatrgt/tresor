@@ -1295,5 +1295,34 @@
       "partially_refunded": "Kısmi iade",
       "refunded": "İade edildi"
     }
+  },
+  "Tracking": {
+    "title": "Sipariş takibi",
+    "intro": "Hediyenizin hangi aşamada olduğunu buradan kontrol edin.",
+    "myOrders": "Siparişlerim",
+    "account": "Hesabıma dön",
+    "lastOrders": "Bu hesapla verdiğiniz son 50 sipariş gösterilir.",
+    "empty": "Henüz hesabınıza bağlı sipariş bulunmuyor.",
+    "login": "Hesabıma giriş yap",
+    "loginHint": "Üyeyseniz giriş yaparak siparişlerinizi takip kodu girmeden görebilirsiniz.",
+    "guestTitle": "Takip koduyla sorgula",
+    "guestIntro": "Üye olmadan verdiğiniz siparişi, sipariş numarası ve sonuç ekranında size verilen özel takip koduyla sorgulayın.",
+    "reference": "Sipariş numarası",
+    "code": "Özel takip kodu",
+    "keepCode": "Takip kodunuzu sipariş numaranızla birlikte saklayın ve paylaşmayın. Bu kod, sipariş durumuna erişim sağlar. Yalnızca numarayla veya e-posta adresiyle sorgulama yapılamaz.",
+    "submit": "Siparişimi sorgula",
+    "loading": "Sorgulanıyor…",
+    "error": "Sipariş görüntülenemedi. Sipariş numarasını ve özel takip kodunu kontrol edip tekrar deneyin.",
+    "loadError": "Siparişleriniz yüklenemedi. Lütfen tekrar deneyin.",
+    "created": "Sipariş tarihi",
+    "payment": "Ödeme",
+    "pickup": "Mağazadan teslim",
+    "delivery": "Adrese teslim",
+    "preferredDate": "Tercih edilen tarih",
+    "collected": "Teslim alındı",
+    "testNote": "Test siparişi: ödeme alınmadı; gerçek hazırlık veya teslimat başlamadı.",
+    "notStarted": "Test kaydı oluşturuldu. Hazırlık ve teslimat aşamaları başlatılmadı.",
+    "cancelled": "Sipariş iptal edildi.",
+    "waiting": "Sipariş kaydınız alındı. Ödeme ve onay aşaması bekleniyor."
   }
 }

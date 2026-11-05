@@ -11,6 +11,10 @@ for (const name of ['catalog', 'cart', 'checkout','delivery']) {
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
 writeFileSync(join(folder, 'product-input.js'), ts.transpileModule(readFileSync(new URL('../src/lib/commerce/product-input.ts', import.meta.url), 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
+for(const name of ['order-display','tracking']) {
+ const code=readFileSync(new URL(`../src/lib/commerce/${name}.ts`,import.meta.url),'utf8');
+ writeFileSync(join(folder,`${name}.js`),ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText);
+}
 const require = createRequire(import.meta.url);
 const {configPrice, validConfig} = require(join(folder, 'catalog.js'));
 const {parseCart, cartTotal, itemImage} = require(join(folder, 'cart.js'));
@@ -126,4 +130,15 @@ test('pickup has one fixed discount per order and never a negative payable total
  assert.equal(pickupDiscount(83000,true),10000);assert.equal(payableTotal(83000,true),73000);
  assert.equal(payableTotal(83000,false),83000);assert.equal(payableTotal(5000,true),0);assert.equal(pickupDiscount(0,true),0);
  assert.equal(deliverySelection(JSON.stringify({fulfillment:'pickup'}),[]).fulfillment,'pickup');
+});
+
+test('tracking credentials require both a reference and a random private code',()=>{
+ const {trackingCredentials,isTrackedOrder}=require(join(folder,'tracking.js'));
+ const code='11111111-1111-4111-8111-111111111111';
+ assert.equal(trackingCredentials('TEST-12',code),true);
+ assert.equal(trackingCredentials('#12',code),true);
+ assert.equal(trackingCredentials('TEST-12',''),false);
+ assert.equal(trackingCredentials('customer@example.com',code),false);
+ assert.equal(trackingCredentials('TEST-12','guessable'),false);
+ assert.equal(isTrackedOrder({status:'delivered'}),false);
 });

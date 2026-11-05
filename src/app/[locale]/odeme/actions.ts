@@ -21,7 +21,7 @@ export async function createTestOrder(form:FormData) {
   saveAddress:Boolean(fulfillment==='delivery'&&user&&form.get('saveAddress')),
   address:{name:String(form.get('name')??'').trim(),phone:String(form.get('phone')??'').trim(),street,buildingNo:String(form.get('buildingNo')??'').trim(),floor:String(form.get('floor')??'').trim(),apartmentNo:String(form.get('apartmentNo')??'').trim(),city:String(form.get('city')??'').trim(),district:String(form.get('district')??'').trim(),date:String(form.get('date')??''),neighborhood:String(form.get('neighborhood')??''),areaId:String(form.get('areaId')??''),hidePrice:Boolean(form.get('gift'))}};
  const {data,error}=await client.rpc('store_create_test_order',{input});
- if(error||!data||typeof data!=='object'||Array.isArray(data)||typeof data.reference!=='string'||typeof data.total!=='number') return {error:t('saveError')};
- revalidatePath('/[locale]/hesabim','page');revalidatePath('/[locale]/panel','page');
- return {receipt:{reference:data.reference,total:data.total}};
+ if(error||!data||typeof data!=='object'||Array.isArray(data)||typeof data.reference!=='string'||typeof data.total!=='number'||typeof data.trackingCode!=='string') return {error:t('saveError')};
+ revalidatePath('/[locale]/hesabim','page');revalidatePath('/[locale]/panel','page');revalidatePath('/[locale]/siparis-takibi','page');revalidatePath('/[locale]/panel/siparisler','page');
+ return {receipt:{reference:data.reference,total:data.total,trackingCode:data.trackingCode}};
 }

@@ -547,6 +547,7 @@ export type Database = {
           status: string
           subtotal_cents: number
           total_cents: number | null
+          tracking_code: string
           user_id: string | null
         }
         Insert: {
@@ -569,6 +570,7 @@ export type Database = {
           status?: string
           subtotal_cents: number
           total_cents?: number | null
+          tracking_code?: string
           user_id?: string | null
         }
         Update: {
@@ -591,6 +593,7 @@ export type Database = {
           status?: string
           subtotal_cents?: number
           total_cents?: number | null
+          tracking_code?: string
           user_id?: string | null
         }
         Relationships: [
@@ -874,6 +877,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      store_track_order: { Args: { p_reference: string; p_code: string }; Returns: Json }
       store_product_reviews: { Args: { p_product: string }; Returns: Json }
       store_submit_review: { Args: { p_product: string; p_rating: number; p_body: string }; Returns: undefined }
       store_create_product: { Args: { input: Json }; Returns: string }

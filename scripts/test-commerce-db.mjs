@@ -15,6 +15,7 @@ try {
  await db.exec(readFileSync('supabase/migrations/20261031181909_delivery_areas.sql','utf8'));
  await db.exec(readFileSync('supabase/migrations/20261031183544_structured_delivery_address.sql','utf8'));
  await db.exec(readFileSync('supabase/migrations/20261031185623_store_pickup_discount.sql','utf8'));
+ await db.exec(readFileSync('supabase/migrations/20261105143153_customer_order_tracking.sql','utf8'));
  await db.exec(readFileSync('supabase/delivery-areas-seed.sql','utf8'));
  await db.exec(readFileSync('supabase/seed.sql','utf8'));
  const count=(await db.query('select count(*)::int n from public.store_products')).rows[0].n;
@@ -67,6 +68,14 @@ try {
  const payload={key:'11111111-1111-4111-8111-111111111111',locale:'tr',email:'guest@example.test',expectedTotal:83000,items:[{productId:'redHeartBalloon',quantity:2,message:'İyi ki varsın',price:1}],address:{name:'Test Alıcı',phone:'+90 555 000 00 00',street:'80. Sokak',buildingNo:'12/A',floor:'-1',apartmentNo:'7B',city:area.city,district:area.district,neighborhood:area.neighborhood,areaId:area.id,date:new Date().toISOString().slice(0,10)},user_id:'00000000-0000-0000-0000-000000000002',status:'confirmed',payment_status:'paid',saveAddress:true};
  await db.exec("set role anon; select set_config('request.jwt.claim.sub','',false)");
  const guest=(await db.query('select public.store_create_test_order($1::jsonb) receipt',[JSON.stringify(payload)])).rows[0].receipt;
+ assert.match(guest.trackingCode,/^[0-9a-f-]{36}$/);
+ const tracked=(await db.query('select public.store_track_order($1,$2::uuid) d',[guest.reference,guest.trackingCode])).rows[0].d;
+ assert.equal(tracked.reference,guest.reference);assert.equal(tracked.status,'draft');assert.equal(tracked.isTest,true);
+ assert.deepEqual(Object.keys(tracked).sort(),['createdAt','isTest','items','method','paymentStatus','preferredDate','reference','status','total']);
+ assert.equal((await db.query('select public.store_track_order($1,$2::uuid) d',[guest.reference,'99999999-9999-4999-8999-999999999999'])).rows[0].d,null);
+ assert.equal((await db.query('select public.store_track_order($1,$2::uuid) d',['TEST-999999999',guest.trackingCode])).rows[0].d,null);
+ assert.equal((await db.query('select public.store_track_order($1,$2::uuid) d',[guest.reference.replace('TEST-','#'),guest.trackingCode])).rows[0].d,null);
+ console.log('Guest tracking verified: random code plus matching reference required, no PII or internal notes returned.');
  await assert.rejects(db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify({...payload,key:'99999999-9999-4999-8999-999999999999',address:{...payload.address,street:'  '}})]));
  assert.match(guest.reference,/^TEST-/);assert.equal(guest.total,83000);
  assert.equal((await db.query('select count(*)::int n from public.store_delivery_areas')).rows[0].n,300);
