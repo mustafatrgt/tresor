@@ -979,3 +979,21 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .special-days-links>a:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:3px; }
 @media(min-width:700px) { .special-days-invitation { grid-template-columns:auto minmax(0,1fr); gap:24px; }.special-days-invitation>.text-link { grid-column:2; }.special-days-links { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(min-width:1000px) { .special-days-invitation { grid-template-columns:auto minmax(0,1fr) auto; padding-block:40px; }.special-days-invitation>.text-link { grid-column:auto; }.special-days-links { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+/* Box designer: equal compact cards and a bounded, searchable occasion library. */
+.builder-occasion-picker>.field-hint { margin:0 0 18px; line-height:1.7; }
+.builder-occasion-search input { width:100%; min-height:48px; border:1px solid var(--color-gold-deep); border-radius:6px; padding:12px 16px; background:var(--color-cream); color:var(--color-bordo); }
+.builder-occasion-list { max-height:480px; overflow-y:auto; overscroll-behavior:contain; scrollbar-color:var(--color-gold-deep) var(--color-cream-dark); scrollbar-gutter:stable; padding:4px 12px 4px 4px; }
+.builder-occasion-list fieldset { margin:0 0 22px; min-width:0; }
+.builder-occasion-list legend { font-family:inherit; font-size:12px; letter-spacing:.06em; color:var(--color-bordo-light); margin-bottom:12px; }
+.builder-occasion-list .occasion-choices { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.builder-occasion-choice { display:grid; grid-template-columns:20px minmax(0,1fr) 16px; align-items:center; gap:10px; padding:16px 12px; height:112px; box-sizing:border-box; border:1px solid var(--hairline); border-radius:6px; background:var(--color-cream); }
+.builder-occasion-choice strong { font-family:var(--font-display); font-size:19px; font-weight:500; line-height:1.25; margin:0; overflow-wrap:anywhere; }
+.builder-occasion-choice input { position:static; grid-column:3; grid-row:1; width:16px; height:16px; margin:0; }
+.builder-occasion-choice .occasion-choice-mark { grid-column:1; grid-row:1; color:var(--color-gold-deep); font-size:18px; }
+.builder-occasion-choice strong { grid-column:2; grid-row:1; }
+.builder-occasion-choice:has(input:checked) { border-color:var(--color-gold-deep); background:var(--color-bordo); color:var(--color-cream); }
+.builder-occasion-choice:has(input:checked) .occasion-choice-mark { color:var(--color-gold-bright); }
+.builder .choice:not(.builder-occasion-choice) strong { font-size:19px; line-height:1.25; overflow-wrap:anywhere; }
+.builder-preview .badge { max-width:calc(100% - 32px); white-space:normal; overflow-wrap:anywhere; background:var(--color-bordo-deep); color:var(--color-cream); line-height:1.5; }
+@media(max-width:479px) { .builder-occasion-list .occasion-choices { grid-template-columns:1fr; } }

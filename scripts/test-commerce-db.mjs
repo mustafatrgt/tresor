@@ -1,3 +1,4 @@
+import {randomUUID} from 'node:crypto';
 import {PGlite} from '@electric-sql/pglite';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -205,5 +206,21 @@ try {
  assert.equal((await db.query("select count(*)::int n from public.store_product_categories where category_id='ogretmenler-gunu' and product_id='teacher'")).rows[0].n,1);
  assert.equal((await db.query("select count(*)::int n from public.store_product_categories where category_id in ('doktorlar-gunu','hemsireler-gunu','babalar-gunu')")).rows[0].n,0);
  console.log('Special day category migration verified: repeatable, categories active, original themed products retained and no unrelated product assignments.');
+ await db.exec(readFileSync('supabase/migrations/20261105154823_custom_box_special_occasions.sql','utf8'));
+ const source=readFileSync('src/lib/catalog.ts','utf8');
+ const builderDays=[...source.split('as const;')[0].matchAll(/'([^']+)'/g)].map(match=>match[1]);
+ for(const occasion of builderDays){
+  const box={occasion,color:'green',size:'medium',contents:['macarons'],message:''};const key=randomUUID();
+  await switchRole('anon');
+  const receipt=(await db.query('select public.store_create_test_order($1::jsonb) receipt',[JSON.stringify({...payload,key,expectedTotal:130000,items:[{productId:'custom',quantity:1,message:'',config:box}]})])).rows[0].receipt;
+  assert.equal(receipt.total,130000);
+  await db.exec('reset role;');
+  const saved=(await db.query("select i.configuration->'box' as config from public.store_order_items i join public.store_orders o on o.id=i.order_id where o.idempotency_key=$1::uuid",[key])).rows[0];
+  assert.equal(saved.config.occasion,occasion);
+ }
+ await switchRole('anon');
+ await assert.rejects(db.query('select public.store_create_test_order($1::jsonb)',[JSON.stringify({...payload,key:randomUUID(),expectedTotal:130000,items:[{productId:'custom',quantity:1,message:'',config:{occasion:'unknown-day',color:'green',size:'medium',contents:['macarons'],message:''}}]})]));
+ await db.exec('reset role;');
+ console.log('All 23 builder occasions verified through guest checkout with stored selections and authoritative pricing; unknown occasion rejected.');
  console.log('Commerce SQL verified: schema + 30-product seed, anonymous draft protection, write denial, profile ownership, no self-promotion, admin update, cross-sell constraints, audit and RLS.');
 } finally {await db.close();}

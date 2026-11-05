@@ -1,4 +1,4 @@
-export const occasions = ['teachers', 'mothers', 'valentines', 'birthday', 'anniversary'] as const;
+export const occasions = ['teachers', 'mothers', 'valentines', 'birthday', 'anniversary', 'babalar-gunu', 'doktorlar-gunu', 'hemsireler-gunu', 'kadinlar-gunu', 'eczacilar-gunu', 'dis-hekimleri-gunu', 'muhendisler-gunu', 'avukatlar-gunu', 'polisler-gunu', 'veteriner-hekimler-gunu', 'yilbasi', 'ramazan-bayrami', 'kurban-bayrami', 'mezuniyet', 'soz-nisan', 'dugun-nikah', 'dostluk-gunu', 'buyuklerimize-ozel'] as const;
 export type Occasion = (typeof occasions)[number];
 export const cheesecakeFlavors = ['raspberry', 'lemon', 'chocolate', 'pistachio', 'lotus', 'oreo', 'saltedCaramel', 'blueberry'] as const;
 export const waffleTacoFlavors = ['classic', 'chocolateBanana', 'lotusDream', 'pistachioDream', 'bounty', 'forestFruits', 'snickers', 'appleCinnamon'] as const;
@@ -57,6 +57,7 @@ export const colors = ['green', 'pink', 'red', 'burgundy'] as const;
 export type BoxConfig = {occasion: Occasion; color: (typeof colors)[number]; size: keyof typeof boxSizes; contents: (keyof typeof contents)[]; message: string};
 export function configPrice(config: BoxConfig) { return boxSizes[config.size].price + config.contents.reduce((sum, id) => sum + contents[id], 0); }
 export function configImage(config: BoxConfig) {
+  if (!['teachers','mothers','valentines','birthday','anniversary'].includes(config.occasion)) return 'categories/gifts.webp';
   return config.color === 'pink' ? 'box-mothers.webp' : config.color === 'red' ? 'box-valentines.webp' : 'box-teachers.webp';
 }
 export function validConfig(value: unknown): value is BoxConfig {

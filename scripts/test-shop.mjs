@@ -166,3 +166,15 @@ test('special day navigation has unique, translated categories and valid banners
  }
  for(const id of ['doktorlar-gunu','hemsireler-gunu','babalar-gunu']) assert.ok(specialDayCategories.some(category=>category.id===id));
 });
+
+test('every builder occasion validates, restores and has a translated label and banner',()=>{
+ const {occasions,validConfig,configImage}=require(join(folder,'catalog.js'));
+ const {categoryPresentation}=require(join(folder,'category-presentation.js'));
+ assert.equal(occasions.length,23);
+ for(const day of occasions){
+  const box={...config,occasion:day};assert.equal(validConfig(box),true);
+  assert.equal(parseCart(JSON.stringify([{key:day,productId:'custom',quantity:1,message:'',config:box}]))[0].config.occasion,day);
+  assert.ok(configImage(box));
+  for(const locale of ['tr','en']){const messages=JSON.parse(readFileSync(new URL(`../messages/${locale}.json`,import.meta.url),'utf8'));assert.ok(messages.Occasions[day]);const view=categoryPresentation('',day);assert.ok(view.theme);assert.ok(messages.CategoryHero.messages[view.copyKey]);}
+ }
+});

@@ -12,7 +12,7 @@ export function categoryPresentation(category:string,occasion:string) {
  if(category==='cadeaux') return {theme:'gifts' as Theme,categoryKey:null,occasionKey:null,copyKey:'gifts'};
  if(occasions.includes(occasion as typeof occasions[number])){
   const themes:Record<string,Theme>={teachers:'patisserie',mothers:'flowers',valentines:'flowers',birthday:'celebration',anniversary:'flowers'};
-  return {theme:themes[occasion],categoryKey:null,occasionKey:occasion,copyKey:occasion};
+  return {theme:themes[occasion]??'gifts',categoryKey:null,occasionKey:occasion,copyKey:themes[occasion]?occasion:'specialDays'};
  }
  return {theme:'patisserie' as Theme,categoryKey:null,occasionKey:null,copyKey:'collection'};
 }
