@@ -948,3 +948,13 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .category-caption h2 { font-size:clamp(22px,2.2vw,30px); }
 }
 @media(prefers-reduced-motion:reduce) { .category-card img,.category-caption>svg { transition:none; } }
+
+/* Quiet catalogue cards: imagery, name and price; details live on the product page. */
+.product-card .product-title-row { display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:10px; margin:0; padding:20px 0 18px; border-bottom:1px solid var(--hairline); }
+.product-card .product-title-row :is(h2,h3) { color:var(--color-bordo-deep); font-size:clamp(23px,2.1vw,29px); line-height:1.2; min-height:2.4em; }
+.product-card .product-title-row>span { color:var(--color-bordo); font-size:15px; letter-spacing:.025em; font-variant-numeric:tabular-nums; }
+.product-card .quick-add { padding-top:16px; }
+.product-card .quick-add>.button { min-height:48px; background:transparent; border-color:var(--color-gold-deep); transition:background-color 180ms ease,color 180ms ease; }
+.product-card .quick-add>.button:hover { background:var(--color-bordo); color:var(--color-cream); }
+.product-card .product-image:focus-visible,.product-title-row a:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:4px; }
+@media(prefers-reduced-motion:reduce) { .product-card .quick-add>.button { transition:none; } }
