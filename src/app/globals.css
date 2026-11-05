@@ -961,3 +961,21 @@ legend { font-size: 13px; margin-bottom: 18px; }
 
 .product-card-showcase .product-title-row { gap:8px; padding:16px 0 14px; }
 .product-card-showcase .product-title-row :is(h2,h3) { min-height:0; }
+
+.special-days-invitation { display:grid; gap:22px; align-items:center; padding-block:32px; margin-block:32px; border-block:1px solid var(--color-gold-deep); }
+.special-days-emblem { color:var(--color-gold-deep); font-size:36px; }
+.special-days-invitation h2 { font-size:clamp(28px,3vw,40px); line-height:1.15; margin:10px 0; }
+.special-days-invitation p { color:var(--color-bordo-light); font-size:14px; line-height:1.7; margin:0; max-width:660px; }
+.special-days-invitation>.text-link { justify-self:start; white-space:nowrap; }
+.special-days-page>header { max-width:780px; margin-bottom:44px; }
+.special-days-page>header h1 { font-size:clamp(38px,5vw,64px); line-height:1.1; }
+.special-days-page>header p { color:var(--color-bordo-light); line-height:1.8; }
+.special-days-page>section { margin-block:36px; }
+.special-days-page>section h2 { font-size:28px; margin-bottom:20px; }
+.special-days-links { display:grid; gap:12px; }
+.special-days-links>a { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:76px; padding:20px; border:1px solid var(--hairline); background:var(--color-cream-dark); color:var(--color-bordo); }
+.special-days-links>a svg { width:20px; flex-shrink:0; color:var(--color-gold-deep); }
+.special-days-links>a:hover { border-color:var(--color-gold-deep); }
+.special-days-links>a:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:3px; }
+@media(min-width:700px) { .special-days-invitation { grid-template-columns:auto minmax(0,1fr); gap:24px; }.special-days-invitation>.text-link { grid-column:2; }.special-days-links { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(min-width:1000px) { .special-days-invitation { grid-template-columns:auto minmax(0,1fr) auto; padding-block:40px; }.special-days-invitation>.text-link { grid-column:auto; }.special-days-links { grid-template-columns:repeat(3,minmax(0,1fr)); } }

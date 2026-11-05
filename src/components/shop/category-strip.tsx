@@ -8,7 +8,6 @@ import {Icon} from '@/components/ui';
 export function CategoryStrip({category, occasion}: {category: string; occasion: string}) {
   const t = useTranslations('Shop');
   const c = useTranslations('CategoryMenu');
-  const o = useTranslations('Occasions');
   const n = useTranslations('Nav');
   const strip = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({start: true, end: false});
@@ -35,9 +34,9 @@ export function CategoryStrip({category, occasion}: {category: string; occasion:
     const element = strip.current;
     element?.scrollBy({left: direction * element.clientWidth * .75, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   }
-  const mappedOccasions: Record<string, string> = {'sevgiliye-ozel': 'valentines', 'dogum-gunu': 'birthday', 'yil-donumu': 'anniversary'};
+  const mappedOccasions: Record<string, string> = {'ogretmenler-gunu':'teachers','anneler-gunu':'mothers','sevgiliye-ozel': 'valentines', 'dogum-gunu': 'birthday', 'yil-donumu': 'anniversary'};
   return <div className="category-strip"><button className="strip-arrow strip-arrow-previous" onClick={() => scroll(-1)} disabled={edges.start} aria-label={t('previousCategories')} aria-controls="catalog-categories"><Icon name="arrow"/></button><div id="catalog-categories" className="filters" ref={strip} role="navigation" aria-label={n('categoriesTitle')}><Link href="/koleksiyonlar" className={!category && !occasion ? 'active' : ''} aria-current={!category && !occasion ? 'page' : undefined}>{t('all')}</Link>{menuCategories.filter(item => !item.href).map(item => {
     const active = category === item.id || (!category && mappedOccasions[item.id] === occasion);
     return <Link key={item.id} href={`/koleksiyonlar?category=${item.id}`} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>{c(item.key)}</Link>;
-  })}{['teachers', 'mothers'].map(day => <Link key={day} href={`/koleksiyonlar?occasion=${day}`} className={!category && occasion === day ? 'active' : ''} aria-current={!category && occasion === day ? 'page' : undefined}>{o(day)}</Link>)}</div><button className="strip-arrow" onClick={() => scroll(1)} disabled={edges.end} aria-label={t('nextCategories')} aria-controls="catalog-categories"><Icon name="arrow"/></button></div>;
+  })}</div><button className="strip-arrow" onClick={() => scroll(1)} disabled={edges.end} aria-label={t('nextCategories')} aria-controls="catalog-categories"><Icon name="arrow"/></button></div>;
 }

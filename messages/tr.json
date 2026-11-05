@@ -464,6 +464,26 @@
     "unexpected": "Bir şeyler yolunda gitmedi."
   },
   "CategoryMenu": {
+    "teachersDay": "Öğretmenler Günü",
+    "mothersDay": "Anneler Günü",
+    "fathersDay": "Babalar Günü",
+    "doctorsDay": "Doktorlar Günü",
+    "nursesDay": "Hemşireler Günü",
+    "womensDay": "Kadınlar Günü",
+    "pharmacistsDay": "Eczacılar Günü",
+    "dentistsDay": "Diş Hekimleri Günü",
+    "engineersDay": "Mühendisler Günü",
+    "lawyersDay": "Avukatlar Günü",
+    "policeDay": "Polisler Günü",
+    "vetsDay": "Veteriner Hekimler Günü",
+    "newYear": "Yılbaşı",
+    "eidFitr": "Ramazan Bayramı",
+    "eidAdha": "Kurban Bayramı",
+    "graduation": "Mezuniyet",
+    "engagement": "Söz ve Nişan",
+    "wedding": "Düğün ve Nikâh",
+    "friendshipDay": "Dostluk Günü",
+    "grandparents": "Büyüklerimize Özel",
     "forLove": "Sevgiliye Özel",
     "thanks": "Teşekkürler",
     "justBecause": "İçimden Geldi",
@@ -1092,6 +1112,7 @@
     "collectionTitle": "Trésor koleksiyonları",
     "giftsTitle": "Hediye koleksiyonları",
     "messages": {
+      "specialDays": "Değer verdiğiniz insanlara, onlara özel bir günde zarif bir Trésor dokunuşu.",
       "collection": "Küçük bir kutuda, söylemek istediğiniz her şey.",
       "forLove": "Sevginizi, açıldığında yüzünü güldüren bir sürprize dönüştürün.",
       "thanks": "İçten bir teşekkür, özenle seçilmiş bir hediyeyle tamamlanır.",
@@ -1350,4 +1371,14 @@
     "terminal": "Bu sipariş tamamlanmış veya iptal edilmiş; başka durum geçişi yapılamaz.",
     "noAction": "Bu sipariş için şu anda kullanabileceğiniz bir durum geçişi bulunmuyor."
   }
+,
+  "SpecialDays": {
+    "title": "Her özel ana bir Trésor",
+    "intro": "Bir doğum günü, mesleğinize duyulan saygı, ailece bir kutlama… Sevdiklerinize değer verdiğinizi söylemenin zarif bir yolunu keşfedin.",
+    "explore": "Tüm özel günleri keşfet",
+    "family": "Sevdiklerimize özel",
+    "professions": "Mesleklere özel günler",
+    "celebrations": "Kutlamalar ve bayramlar",
+    "eyebrow": "Özel günler"
+}
 }

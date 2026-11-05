@@ -464,6 +464,26 @@
     "unexpected": "Something went wrong."
   },
   "CategoryMenu": {
+    "teachersDay": "Teachers’ Day",
+    "mothersDay": "Mother’s Day",
+    "fathersDay": "Father’s Day",
+    "doctorsDay": "Doctors’ Day",
+    "nursesDay": "Nurses’ Day",
+    "womensDay": "Women’s Day",
+    "pharmacistsDay": "Pharmacists’ Day",
+    "dentistsDay": "Dentists’ Day",
+    "engineersDay": "Engineers’ Day",
+    "lawyersDay": "Lawyers’ Day",
+    "policeDay": "Police Day",
+    "vetsDay": "Veterinarians’ Day",
+    "newYear": "New Year",
+    "eidFitr": "Eid al-Fitr",
+    "eidAdha": "Eid al-Adha",
+    "graduation": "Graduation",
+    "engagement": "Engagement",
+    "wedding": "Wedding",
+    "friendshipDay": "Friendship Day",
+    "grandparents": "For Grandparents",
     "forLove": "For Your Loved One",
     "thanks": "Thank You",
     "justBecause": "Just Because",
@@ -1092,6 +1112,7 @@
     "collectionTitle": "The Trésor collections",
     "giftsTitle": "Gift collections",
     "messages": {
+      "specialDays": "A thoughtful Trésor touch for the people you cherish, on a day that celebrates them.",
       "collection": "Everything you want to say, in one little box.",
       "forLove": "Turn your love into a surprise that brings a smile.",
       "thanks": "A heartfelt thank you, completed with a thoughtful gift.",
@@ -1350,4 +1371,14 @@
     "terminal": "This order is completed or cancelled; no further transition is available.",
     "noAction": "There is no status action available to you for this order right now."
   }
+,
+  "SpecialDays": {
+    "title": "A Trésor for every special moment",
+    "intro": "A birthday, appreciation for a profession, a family celebration… Discover a thoughtful way to show someone how much they mean to you.",
+    "explore": "Explore all special occasions",
+    "family": "For our loved ones",
+    "professions": "Professional appreciation days",
+    "celebrations": "Celebrations and holidays",
+    "eyebrow": "Special occasions"
+}
 }

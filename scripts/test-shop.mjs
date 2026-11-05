@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 const folder = mkdtempSync(join(tmpdir(), 'tresor-tests-'));
-for (const name of ['catalog', 'cart', 'checkout','delivery']) {
+for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation']) {
  const code = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), 'utf8');
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -152,4 +152,17 @@ test('order action choices preserve payment gates and collection route',()=>{
  assert.deepEqual(nextOrderStatuses({...base,is_test:true},'operator'),[]);
  assert.deepEqual(nextOrderStatuses({...base,status:'delivered'},'admin'),[]);
  assert.deepEqual(nextOrderStatuses({...base,status:'cancelled'},'admin'),[]);
+});
+
+test('special day navigation has unique, translated categories and valid banners',()=>{
+ const {menuCategories,specialDayCategories,specialDayGroups}=require(join(folder,'menu-categories.js'));
+ const {categoryPresentation}=require(join(folder,'category-presentation.js'));
+ assert.equal(new Set(menuCategories.map(item=>item.id)).size,menuCategories.length);
+ assert.equal(new Set(specialDayCategories.map(item=>item.id)).size,specialDayCategories.length);
+ for(const locale of ['tr','en']){
+  const messages=JSON.parse(readFileSync(new URL(`../messages/${locale}.json`,import.meta.url),'utf8'));
+  for(const group of specialDayGroups)assert.ok(messages.SpecialDays[group.key]);
+  for(const category of specialDayCategories){assert.ok(messages.CategoryMenu[category.key]);const view=categoryPresentation(category.id,'');assert.ok(messages.CategoryHero.messages[view.copyKey]);}
+ }
+ for(const id of ['doktorlar-gunu','hemsireler-gunu','babalar-gunu']) assert.ok(specialDayCategories.some(category=>category.id===id));
 });

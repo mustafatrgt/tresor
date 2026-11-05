@@ -1,3 +1,109 @@
+const newSpecialDayCategories = [
+  {
+    "id": "ogretmenler-gunu",
+    "key": "teachersDay",
+    "productIds": [
+      "teacher"
+    ]
+  },
+  {
+    "id": "anneler-gunu",
+    "key": "mothersDay",
+    "productIds": [
+      "mother"
+    ]
+  },
+  {
+    "id": "babalar-gunu",
+    "key": "fathersDay",
+    "productIds": []
+  },
+  {
+    "id": "doktorlar-gunu",
+    "key": "doctorsDay",
+    "productIds": []
+  },
+  {
+    "id": "hemsireler-gunu",
+    "key": "nursesDay",
+    "productIds": []
+  },
+  {
+    "id": "kadinlar-gunu",
+    "key": "womensDay",
+    "productIds": []
+  },
+  {
+    "id": "eczacilar-gunu",
+    "key": "pharmacistsDay",
+    "productIds": []
+  },
+  {
+    "id": "dis-hekimleri-gunu",
+    "key": "dentistsDay",
+    "productIds": []
+  },
+  {
+    "id": "muhendisler-gunu",
+    "key": "engineersDay",
+    "productIds": []
+  },
+  {
+    "id": "avukatlar-gunu",
+    "key": "lawyersDay",
+    "productIds": []
+  },
+  {
+    "id": "polisler-gunu",
+    "key": "policeDay",
+    "productIds": []
+  },
+  {
+    "id": "veteriner-hekimler-gunu",
+    "key": "vetsDay",
+    "productIds": []
+  },
+  {
+    "id": "yilbasi",
+    "key": "newYear",
+    "productIds": []
+  },
+  {
+    "id": "ramazan-bayrami",
+    "key": "eidFitr",
+    "productIds": []
+  },
+  {
+    "id": "kurban-bayrami",
+    "key": "eidAdha",
+    "productIds": []
+  },
+  {
+    "id": "mezuniyet",
+    "key": "graduation",
+    "productIds": []
+  },
+  {
+    "id": "soz-nisan",
+    "key": "engagement",
+    "productIds": []
+  },
+  {
+    "id": "dugun-nikah",
+    "key": "wedding",
+    "productIds": []
+  },
+  {
+    "id": "dostluk-gunu",
+    "key": "friendshipDay",
+    "productIds": []
+  },
+  {
+    "id": "buyuklerimize-ozel",
+    "key": "grandparents",
+    "productIds": []
+  }
+];
 // Empty product lists remain explicit until products are assigned to a category.
 export const menuCategories: {id: string; key: string; productIds: readonly string[]; href?: string}[] = [
   {id: 'sevgiliye-ozel', key: 'forLove', productIds: ['valentine']},
@@ -16,5 +122,13 @@ export const menuCategories: {id: string; key: string; productIds: readonly stri
   {id: 'pelus-oyuncak', key: 'plush', productIds: ['plushPanda', 'plushKangarooBalloons']},
   {id: 'kurumsal', key: 'corporate', productIds: []},
   {id: 'mesleklere-ozel', key: 'professions', productIds: ['teacher']},
+  ...newSpecialDayCategories,
   {id: 'iletisim', key: 'contact', productIds: [], href: '/yardim#iletisim'}
 ];
+
+export const specialDayGroups = [
+ {key:'family',ids:['anneler-gunu','babalar-gunu','kadinlar-gunu','dostluk-gunu','buyuklerimize-ozel','sevgiliye-ozel']},
+ {key:'professions',ids:['ogretmenler-gunu','doktorlar-gunu','hemsireler-gunu','eczacilar-gunu','dis-hekimleri-gunu','muhendisler-gunu','avukatlar-gunu','polisler-gunu','veteriner-hekimler-gunu']},
+ {key:'celebrations',ids:['dogum-gunu','yil-donumu','mezuniyet','soz-nisan','dugun-nikah','yilbasi','ramazan-bayrami','kurban-bayrami']}
+] as const;
+export const specialDayCategories = specialDayGroups.flatMap(group=>group.ids.map(id=>menuCategories.find(category=>category.id===id)!));

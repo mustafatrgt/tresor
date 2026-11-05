@@ -199,5 +199,11 @@ try {
  assert.equal((await db.query('select count(*)::int n from public.store_order_events where order_id=$1',[liveOrder])).rows[0].n,0);
  await db.exec('reset role;');
  console.log('Order workflow verified: staff-only, unpaid/test fulfilment denied, sequential transitions, stale update rejection, pickup route, manager-only cancellation, atomic audit and unchanged payment.');
+ await db.exec(readFileSync('supabase/migrations/20261105153730_special_day_categories.sql','utf8'));
+ await db.exec(readFileSync('supabase/migrations/20261105153730_special_day_categories.sql','utf8'));
+ assert.equal((await db.query("select count(*)::int n from public.store_categories where id in ('doktorlar-gunu','hemsireler-gunu','babalar-gunu') and active")).rows[0].n,3);
+ assert.equal((await db.query("select count(*)::int n from public.store_product_categories where category_id='ogretmenler-gunu' and product_id='teacher'")).rows[0].n,1);
+ assert.equal((await db.query("select count(*)::int n from public.store_product_categories where category_id in ('doktorlar-gunu','hemsireler-gunu','babalar-gunu')")).rows[0].n,0);
+ console.log('Special day category migration verified: repeatable, categories active, original themed products retained and no unrelated product assignments.');
  console.log('Commerce SQL verified: schema + 30-product seed, anonymous draft protection, write denial, profile ownership, no self-promotion, admin update, cross-sell constraints, audit and RLS.');
 } finally {await db.close();}
