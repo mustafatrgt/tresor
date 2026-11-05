@@ -1324,5 +1324,27 @@
     "notStarted": "Test kaydı oluşturuldu. Hazırlık ve teslimat aşamaları başlatılmadı.",
     "cancelled": "Sipariş iptal edildi.",
     "waiting": "Sipariş kaydınız alındı. Ödeme ve onay aşaması bekleniyor."
+  },
+  "OrderWorkflow": {
+    "title": "Sipariş durumunu yönet",
+    "intro": "Yalnızca uygun sonraki aşamalar gösterilir. Her değişiklik personel bilgisi ve zamanıyla geçmişe kaydedilir.",
+    "test": "Test siparişlerinde gerçek hazırlık ve teslimat başlatılmaz. Ödeme bekliyor veya gerekçeli iptal işlemi kullanılabilir.",
+    "paymentRequired": "Hazırlık ve teslimat aşamalarına geçmek için doğrulanmış ödeme gerekir. Bu ekran ödeme durumunu değiştirmez.",
+    "refundSeparate": "Sipariş iptal edilmiş ancak ödeme iadesi tamamlanmış görünmüyor. İptal, para iadesinden ayrı bir işlemdir; bu ekrandan iade yapılmaz.",
+    "nextStatus": "Yeni durum",
+    "reason": "İptal gerekçesi (zorunlu)",
+    "note": "İç operasyon notu (isteğe bağlı)",
+    "collected": "Müşteri teslim aldı",
+    "cancelWarning": "İptal işlemi siparişi kapatır; bu ekrandan yeniden açılamaz. Tahsil edilmiş tutar otomatik iade edilmez. Notlar yalnızca yetkili personel tarafından görülür.",
+    "confirmCancel": "Siparişi iptal etmek istediğimi ve otomatik para iadesi yapılmayacağını anladım.",
+    "save": "Durumu güncelle",
+    "saving": "Kaydediliyor…",
+    "saved": "Sipariş durumu güncellendi ve geçmişe kaydedildi.",
+    "denied": "Bu işlem için yetkiniz bulunmuyor.",
+    "invalid": "Geçerli bir durum ve iptal için en az 5 karakter gerekçe ile onay girin.",
+    "stale": "Sipariş başka bir işlemle güncellendi. Sayfayı yenileyip son durumu kontrol edin.",
+    "saveError": "Durum güncellenemedi. Ödeme, test kaydı ve izin verilen geçiş koşullarını kontrol edin.",
+    "terminal": "Bu sipariş tamamlanmış veya iptal edilmiş; başka durum geçişi yapılamaz.",
+    "noAction": "Bu sipariş için şu anda kullanabileceğiniz bir durum geçişi bulunmuyor."
   }
 }

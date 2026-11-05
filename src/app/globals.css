@@ -904,3 +904,13 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .tracking-security-note { color:var(--color-bordo-light); font-size:12px!important; }
 .tracking-receipt-code { overflow-wrap:anywhere; user-select:all; }
 .tracking-receipt-code code { font-size:12px; }
+
+.order-workflow { background:color-mix(in srgb,var(--color-cream-dark) 35%,var(--color-cream)); border-top:2px solid var(--color-gold-deep); }
+.order-workflow>p { font-size:14px; line-height:1.8; }
+.order-workflow form { display:grid; gap:18px; max-width:660px; margin-top:20px; }
+.order-workflow .field { margin:0; }
+.order-workflow select,.order-workflow textarea { width:100%; padding:12px; border:1px solid var(--color-gold-deep); background:var(--color-cream); color:var(--color-ink); font:inherit; min-height:48px; }
+.order-workflow textarea { resize:vertical; }
+.order-workflow form>.button { justify-self:start; }
+.order-cancel-confirm { display:flex; align-items:flex-start; gap:12px; font-size:13px; line-height:1.7; }
+.order-cancel-confirm input { margin-top:5px; width:18px; height:18px; flex-shrink:0; }

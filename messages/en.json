@@ -1324,5 +1324,27 @@
     "notStarted": "Test record created. Preparation and delivery have not started.",
     "cancelled": "This order was cancelled.",
     "waiting": "Your order record was received. Payment and confirmation are pending."
+  },
+  "OrderWorkflow": {
+    "title": "Manage order status",
+    "intro": "Only valid next steps are shown. Every change is recorded with the staff account and timestamp.",
+    "test": "Test orders cannot enter real preparation or delivery. Awaiting payment or cancellation with a reason is available.",
+    "paymentRequired": "Verified payment is required before preparation and delivery. This screen cannot change payment status.",
+    "refundSeparate": "The order is cancelled but payment does not show a completed refund. Cancellation and refund are separate; this screen cannot issue refunds.",
+    "nextStatus": "New status",
+    "reason": "Cancellation reason (required)",
+    "note": "Internal operations note (optional)",
+    "collected": "Collected by customer",
+    "cancelWarning": "Cancellation closes the order and cannot be reversed here. Collected funds are not refunded automatically. Notes are visible only to authorised staff.",
+    "confirmCancel": "I confirm cancellation and understand that no automatic refund will occur.",
+    "save": "Update status",
+    "saving": "Saving…",
+    "saved": "Order status updated and recorded in history.",
+    "denied": "You are not authorised to perform this action.",
+    "invalid": "Provide a valid status and, for cancellation, a reason of at least 5 characters and confirmation.",
+    "stale": "This order was changed by another action. Refresh and check its latest status.",
+    "saveError": "Unable to update status. Check payment, test record and permitted transition conditions.",
+    "terminal": "This order is completed or cancelled; no further transition is available.",
+    "noAction": "There is no status action available to you for this order right now."
   }
 }

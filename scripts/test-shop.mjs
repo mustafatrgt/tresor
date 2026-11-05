@@ -11,7 +11,7 @@ for (const name of ['catalog', 'cart', 'checkout','delivery']) {
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
 writeFileSync(join(folder, 'product-input.js'), ts.transpileModule(readFileSync(new URL('../src/lib/commerce/product-input.ts', import.meta.url), 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
-for(const name of ['order-display','tracking']) {
+for(const name of ['order-display','tracking','order-workflow']) {
  const code=readFileSync(new URL(`../src/lib/commerce/${name}.ts`,import.meta.url),'utf8');
  writeFileSync(join(folder,`${name}.js`),ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -141,4 +141,15 @@ test('tracking credentials require both a reference and a random private code',(
  assert.equal(trackingCredentials('customer@example.com',code),false);
  assert.equal(trackingCredentials('TEST-12','guessable'),false);
  assert.equal(isTrackedOrder({status:'delivered'}),false);
+});
+
+test('order action choices preserve payment gates and collection route',()=>{
+ const {nextOrderStatuses}=require(join(folder,'order-workflow.js'));
+ const base={status:'preparing',payment_status:'paid',is_test:false,fulfillment_method:'delivery'};
+ assert.deepEqual(nextOrderStatuses(base,'operator'),['out_for_delivery']);
+ assert.deepEqual(nextOrderStatuses({...base,fulfillment_method:'pickup'},'operator'),['delivered']);
+ assert.deepEqual(nextOrderStatuses({...base,payment_status:'unpaid'},'admin'),['cancelled']);
+ assert.deepEqual(nextOrderStatuses({...base,is_test:true},'operator'),[]);
+ assert.deepEqual(nextOrderStatuses({...base,status:'delivered'},'admin'),[]);
+ assert.deepEqual(nextOrderStatuses({...base,status:'cancelled'},'admin'),[]);
 });
