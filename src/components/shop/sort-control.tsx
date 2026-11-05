@@ -15,10 +15,10 @@ export function SortControl({value,onChange}:{value:SortOrder;onChange:(value:So
   return ()=>document.removeEventListener('pointerdown',outside);
  },[open,value]);
  function close(){setOpen(false);trigger.current?.focus();}
- return <div className="sort-field" ref={root} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget)) setOpen(false);}}>
+ return <div className="sort-field" ref={root} onBlur={event=>{if(event.relatedTarget&&!event.currentTarget.contains(event.relatedTarget)) setOpen(false);}}>
   <span id={`${id}-label`}>{t('sort')}</span>
   <div className="sort-select-wrap">
-   <button ref={trigger} type="button" className="sort-trigger" aria-labelledby={`${id}-label ${id}-value`} aria-haspopup="menu" aria-expanded={open} aria-controls={`${id}-options`} onClick={()=>setOpen(!open)} onKeyDown={event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();setOpen(true);}}}>
+   <button ref={trigger} type="button" className="sort-trigger" aria-labelledby={`${id}-label ${id}-value`} aria-haspopup="menu" aria-expanded={open} aria-controls={`${id}-options`} onPointerDown={event=>{if(open&&event.button===0)event.preventDefault();}} onClick={()=>setOpen(current=>!current)} onKeyDown={event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();setOpen(true);}}}>
     <svg className="sort-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg><span id={`${id}-value`}>{t(value)}</span><svg className="sort-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
    </button>
    <div id={`${id}-options`} role="menu" aria-labelledby={`${id}-label`} className="sort-options" data-open={open} inert={!open} aria-hidden={!open}>
