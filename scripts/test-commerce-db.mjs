@@ -253,5 +253,23 @@ try {
  const edited=(await db.query('select price_cents,presentation from public.store_products where id=$1',[newProduct.id])).rows[0];assert.equal(edited.price_cents,222200);assert.equal(edited.presentation.galleryAspectRatio,'1200 / 900');
  await db.exec('reset role;');
  console.log('Product gallery verified: manager-only writes, ordered cover/gallery, stale update protection, invalid inputs preserve current photos, replacement leaves product price intact.');
+ await db.exec(readFileSync('supabase/migrations/20261130172323_product_name_editing.sql','utf8'));
+ const renamePayload={...edit,name:'Yeni Ürün Adı',name_en:'Updated Product Name'};
+ await switchRole('anon');await assert.rejects(db.query('select public.store_update_product($1::jsonb)',[JSON.stringify(renamePayload)]));
+ await switchRole('authenticated','00000000-0000-0000-0000-000000000001');await assert.rejects(db.query('select public.store_update_product($1::jsonb)',[JSON.stringify(renamePayload)]));
+ await switchRole('authenticated','00000000-0000-0000-0000-000000000005');await assert.rejects(db.query('select public.store_update_product($1::jsonb)',[JSON.stringify(renamePayload)]));
+ await switchRole('authenticated','00000000-0000-0000-0000-000000000002');
+ await db.query('select public.store_update_product($1::jsonb)',[JSON.stringify(renamePayload)]);
+ const renamed=(await db.query('select locale,name,description from public.store_product_translations where product_id=$1 order by locale',[newProduct.id])).rows;
+ assert.equal(renamed.find(row=>row.locale==='tr').name,'Yeni Ürün Adı');assert.equal(renamed.find(row=>row.locale==='en').name,'Updated Product Name');assert.equal(renamed.find(row=>row.locale==='tr').description,'Açıklama');
+ assert.equal((await db.query('select slug from public.store_products where id=$1',[newProduct.id])).rows[0].slug,'test-product');
+ assert.equal((await db.query('select alt from public.store_product_media where product_id=$1',[newProduct.id])).rows[0].alt.tr,'Yeni Ürün Adı');
+ for(const bad of [{name:''},{name:' '.repeat(5)},{name:'x'.repeat(161)},{name_en:''},{name_en:null}])await assert.rejects(db.query('select public.store_update_product($1::jsonb)',[JSON.stringify({...renamePayload,...bad,price_cents:1})]));
+ assert.equal((await db.query('select price_cents from public.store_products where id=$1',[newProduct.id])).rows[0].price_cents,222200);
+ assert.equal((await db.query("select name from public.store_product_translations where product_id=$1 and locale='tr'",[newProduct.id])).rows[0].name,'Yeni Ürün Adı');
+ await db.query('select public.store_update_product($1::jsonb)',[JSON.stringify(edit)]);
+ assert.equal((await db.query("select name from public.store_product_translations where product_id=$1 and locale='tr'",[newProduct.id])).rows[0].name,'Yeni Ürün Adı');
+ await db.exec('reset role;');
+ console.log('Product names verified: manager-only TR/EN edits, descriptions and slug retained, media alt updated, invalid names roll back price, legacy callers retain names.');
  console.log('Commerce SQL verified: schema + 30-product seed, anonymous draft protection, write denial, profile ownership, no self-promotion, admin update, cross-sell constraints, audit and RLS.');
 } finally {await db.close();}

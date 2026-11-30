@@ -917,6 +917,9 @@
     "allergenNote": "Product dimensions, materials and care details have not yet been specified."
   },
   "Admin": {
+    "productName": "Product name (Turkish)",
+    "productNameEn": "Product name (English)",
+    "nameEnHint": "Uses the Turkish name if left blank",
     "testOrder": "Test record · no payment collected",
     "categories": "Categories",
     "categoryHint": "Select multiple categories. Uncheck a category to remove the product.",

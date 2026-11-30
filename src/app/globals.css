@@ -1071,3 +1071,6 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .admin-product-identity>h3 { margin:0; }
 .admin-product-identity>small { display:block; color:var(--color-bordo-light); font-size:12px; line-height:1.5; }
 .admin-product-identity>.admin-product-media-link { display:flex; margin:4px 0 0; max-width:100%; line-height:1.5; letter-spacing:.04em; }
+
+.admin-product-names { grid-column:1/-1; display:grid; gap:12px; min-width:0; }
+@media(min-width:600px) { .admin-product-names { grid-template-columns:repeat(2,minmax(0,1fr)); } }

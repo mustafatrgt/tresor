@@ -22,9 +22,11 @@ export async function updateProduct(_previous: {message:string;ok:boolean}, form
  if(!session || !['owner','admin'].includes(session.role)) throw new Error(t('denied'));
  const id=String(form.get('id')??''), raw=String(form.get('price')??''), status=String(form.get('status')??'');
  if(!/^\d{1,7}(\.\d{1,2})?$/.test(raw) || !['draft','active','archived'].includes(status)) return {message:t('invalid'),ok:false};
+ const name=String(form.get('name')??'').trim(),nameEn=String(form.get('nameEn')??'').trim()||name;
+ if(!name||name.length>160||nameEn.length>160)return {message:t('invalid'),ok:false};
  const cents=Math.round(Number(raw)*100);
  const categories=[...new Set(form.getAll('categories').map(String))];
- const {error}=await session.client.rpc('store_update_product',{input:{id,price_cents:cents,status,categories}});
+ const {error}=await session.client.rpc('store_update_product',{input:{id,price_cents:cents,status,categories,name,name_en:nameEn}});
  if(error) return {message:t('saveError'),ok:false};
  updateTag('store-catalog');
  revalidatePath('/','layout');

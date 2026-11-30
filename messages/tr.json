@@ -917,6 +917,9 @@
     "allergenNote": "Ürün ölçüleri, malzeme ve bakım bilgileri henüz belirtilmemiştir."
   },
   "Admin": {
+    "productName": "Ürün adı (Türkçe)",
+    "productNameEn": "Ürün adı (İngilizce)",
+    "nameEnHint": "Boşsa Türkçe ad kullanılır",
     "testOrder": "Test kaydı · ödeme alınmadı",
     "categories": "Kategoriler",
     "categoryHint": "Birden fazla kategori seçebilirsiniz. Kategoriden çıkarmak için işaretini kaldırın.",
