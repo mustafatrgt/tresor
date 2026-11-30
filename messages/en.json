@@ -1470,6 +1470,8 @@
 }
 ,
   "DetailGallery": {
+    "zoomIn": "Zoom in on photo",
+    "zoomOut": "Close photo zoom",
     "title": "Product photos",
     "previous": "Previous photo",
     "next": "Next photo"

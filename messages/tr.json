@@ -1470,6 +1470,8 @@
 }
 ,
   "DetailGallery": {
+    "zoomIn": "Fotoğrafı yakınlaştır",
+    "zoomOut": "Yakınlaştırmayı kapat",
     "title": "Ürün fotoğrafları",
     "previous": "Önceki fotoğraf",
     "next": "Sonraki fotoğraf"
