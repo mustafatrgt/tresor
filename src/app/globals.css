@@ -1027,3 +1027,22 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .personalizer-review>p { font-size:13px; color:var(--color-bordo-light); }
 .personalizer-review>div strong { white-space:nowrap; }
 @media(max-width:399px) { .personalizer-products { grid-template-columns:1fr; } }
+
+/* Arched product cards, inspired by the Trésor reference. */
+.product-grid { align-items:stretch; }
+.product-card { background:var(--color-cream-dark); border:1px solid var(--color-gold-deep); border-radius:50% 50% 4px 4px / 150px 150px 4px 4px; overflow:hidden; transition:border-color 180ms ease,box-shadow 180ms ease; }
+.product-card:hover { border-color:var(--color-gold); box-shadow:0 8px 22px color-mix(in srgb,var(--color-bordo-deep) 7%,transparent); }
+.product-card .product-image { aspect-ratio:1; background:transparent; }
+.product-card .product-placeholder { min-height:0; padding:32px 18px 12px; gap:12px; background:transparent; }
+.product-card .product-placeholder>span { display:none; }
+.product-card .product-placeholder>svg { width:30px; height:30px; }
+.product-card .product-placeholder>small { font-size:10px; letter-spacing:.09em; line-height:1.6; }
+.product-card .product-title-row,.product-card-showcase .product-title-row { align-items:center; text-align:center; gap:12px; padding:20px 20px 24px; border:0; }
+.product-card .product-title-row :is(h2,h3) { width:100%; font-family:var(--font-display); font-size:clamp(20px,1.7vw,25px); font-weight:400; line-height:1.3; letter-spacing:.015em; text-wrap:balance; overflow-wrap:break-word; }
+.product-card .product-title-row>span { padding-top:4px; font-size:14px; letter-spacing:.03em; }
+.product-card .quick-add { margin:0; padding:0 18px 6px; }
+.product-card .quick-add>.button { min-height:44px; padding:12px; font-size:11px; letter-spacing:.08em; }
+.product-card .quick-add-feedback { text-align:center; font-size:11px; }
+.product-card .product-image:focus-visible { outline-offset:-5px; border-radius:50% 50% 0 0; }
+@media(min-width:1100px) { .product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; } }
+@media(prefers-reduced-motion:reduce) { .product-card { transition:none; } }
