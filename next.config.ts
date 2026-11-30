@@ -3,7 +3,8 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  experimental: {serverActions: {bodySizeLimit: '25mb'}},
+  // Both layers must accept the 20 MB photo selection plus multipart overhead.
+  experimental: {proxyClientMaxBodySize: '25mb', serverActions: {bodySizeLimit: '25mb'}},
   // Keep production builds from rewriting files used by the running dev server.
   distDir: process.env.NODE_ENV === 'development' ? '.next' : '.next-build',
   async headers() {

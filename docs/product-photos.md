@@ -9,3 +9,5 @@ Panel → Ürünler → Fotoğrafları düzenle bağlantısı `/panel/urunler/[i
 Başarıda katalog cache’i ve sayfalar yenilenir. Yeni fotoğraflar kart, sepet, kişiselleştirme ve ürün galerisine yansır. Fiyat, ürün içeriği, durum ve kategoriler değiştirilmez.
 
 Doğrulama: anonim/müşteri/operatör retleri; kapak sırası; stale ve geçersiz dosya kaydında mevcut galerinin korunması; değiştirme sonrası fiyatın korunması; TypeScript ve üretim derlemesi.
+
+Yükleme limitleri: Proxy tamponu ve Server Actions gövde limiti 25 MB olmalıdır (`experimental.proxyClientMaxBodySize` ve `experimental.serverActions.bodySizeLimit`). Böylece 20 MB dosya toplamı ve multipart ek yükü kesilmeden okunur. Yerel sunucuda `node scripts/test-upload-request.mjs` 12 MB ve 20 MB anonim multipart isteklerinin uygulama yetki kontrolüne kadar ulaştığını, Storage’a veya veritabanına yazmadığını doğrular.
