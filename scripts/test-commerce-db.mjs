@@ -231,5 +231,27 @@ try {
  const personalLine=(await db.query("select i.configuration from public.store_order_items i join public.store_orders o on o.id=i.order_id where o.idempotency_key=$1::uuid",[personalizedKey])).rows[0].configuration;
  assert.equal(personalLine.occasion,'doktorlar-gunu');assert.equal(personalLine.message,'İyi ki varsınız');
  console.log('Product personalisation verified: catalogue prices, occasion and note snapshots, unknown occasion rejection.');
+ await db.exec(readFileSync('supabase/migrations/20261130171549_product_media_editing.sql','utf8'));
+ const mediaPrefix=`https://liccbqsjmdqftwftxmbf.supabase.co/storage/v1/object/public/product-media/${newProduct.id}/`;
+ const firstMedia={path:mediaPrefix+randomUUID()+'.webp',width:900,height:1200};
+ const secondMedia={path:mediaPrefix+randomUUID()+'.webp',width:1200,height:900};
+ const updateMedia=input=>db.query('select public.store_update_product_media($1::jsonb)',[JSON.stringify(input)]);
+ const galleryPayload={id:newProduct.id,expected:[],media:[firstMedia,secondMedia]};
+ await switchRole('anon');await assert.rejects(updateMedia(galleryPayload));
+ await switchRole('authenticated','00000000-0000-0000-0000-000000000001');await assert.rejects(updateMedia(galleryPayload));
+ await switchRole('authenticated','00000000-0000-0000-0000-000000000005');await assert.rejects(updateMedia(galleryPayload));
+ await switchRole('authenticated','00000000-0000-0000-0000-000000000002');
+ await updateMedia(galleryPayload);
+ const savedMedia=(await db.query('select path,position,alt from public.store_product_media where product_id=$1 order by position',[newProduct.id])).rows;
+ assert.deepEqual(savedMedia.map(item=>item.path),[firstMedia.path,secondMedia.path]);assert.deepEqual(savedMedia.map(item=>item.position),[0,1]);assert.equal(savedMedia[0].alt.tr,'Yeni ürün');
+ await assert.rejects(updateMedia(galleryPayload));
+ const currentGallery={...galleryPayload,expected:[firstMedia.path,secondMedia.path]};
+ for(const media of [[],[firstMedia,firstMedia],[{...firstMedia,path:'https://example.com/image.webp'}],[{...firstMedia,width:0}],Array.from({length:6},()=>({...firstMedia,path:mediaPrefix+randomUUID()+'.webp'}))]) await assert.rejects(updateMedia({...currentGallery,media}));
+ assert.equal((await db.query('select count(*)::int n from public.store_product_media where product_id=$1',[newProduct.id])).rows[0].n,2);
+ await updateMedia({...currentGallery,media:[secondMedia]});
+ assert.equal((await db.query('select path from public.store_product_media where product_id=$1',[newProduct.id])).rows[0].path,secondMedia.path);
+ const edited=(await db.query('select price_cents,presentation from public.store_products where id=$1',[newProduct.id])).rows[0];assert.equal(edited.price_cents,222200);assert.equal(edited.presentation.galleryAspectRatio,'1200 / 900');
+ await db.exec('reset role;');
+ console.log('Product gallery verified: manager-only writes, ordered cover/gallery, stale update protection, invalid inputs preserve current photos, replacement leaves product price intact.');
  console.log('Commerce SQL verified: schema + 30-product seed, anonymous draft protection, write denial, profile ownership, no self-promotion, admin update, cross-sell constraints, audit and RLS.');
 } finally {await db.close();}

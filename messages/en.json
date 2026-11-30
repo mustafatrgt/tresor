@@ -1432,4 +1432,29 @@
     "oldFlow": "View the previous box designer",
     "tryNew": "Try the new flow"
 }
+,
+  "ProductMedia": {
+    "title": "Product photos",
+    "edit": "Edit photos",
+    "back": "Back to product management",
+    "current": "Current photos",
+    "empty": "No photos have been added to this product yet.",
+    "upload": "Upload new photos",
+    "hint": "The first selected photo becomes the cover. Saving replaces the current gallery with your new selection.",
+    "choose": "Choose photos",
+    "limits": "JPG, PNG or WebP · Up to 5 photos · Up to 10 MB each, 20 MB total.",
+    "cover": "Cover photo",
+    "photo": "Photo {number}",
+    "confirm": "I confirm that the selected photos will replace the current product photos.",
+    "confirmRequired": "Please confirm the photo change before saving.",
+    "save": "Save photos",
+    "saving": "Uploading photos…",
+    "saved": "Photos saved. The product page and cards are updated.",
+    "denied": "Only authorised managers can change photos.",
+    "invalid": "Invalid product or photo information.",
+    "saveError": "Photos could not be saved. Your current photos are preserved. Choose JPG, PNG or WebP and try again.",
+    "stale": "The gallery changed in another session. Refresh this page and try again.",
+    "loadError": "Product photos could not be loaded.",
+    "viewProduct": "View product page"
+}
 }

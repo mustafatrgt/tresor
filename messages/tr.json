@@ -1432,4 +1432,29 @@
     "oldFlow": "Önceki kutu tasarımını görüntüle",
     "tryNew": "Yeni akışı dene"
 }
+,
+  "ProductMedia": {
+    "title": "Ürün fotoğrafları",
+    "edit": "Fotoğrafları düzenle",
+    "back": "Ürün yönetimine dön",
+    "current": "Mevcut fotoğraflar",
+    "empty": "Bu ürüne henüz fotoğraf eklenmedi.",
+    "upload": "Yeni fotoğrafları yükle",
+    "hint": "İlk seçtiğiniz fotoğraf ürünün kapak görseli olur. Kaydettiğinizde yeni seçim mevcut fotoğrafların yerini alır.",
+    "choose": "Fotoğrafları seç",
+    "limits": "JPG, PNG veya WebP · En fazla 5 fotoğraf · Her biri en fazla 10 MB, toplam 20 MB.",
+    "cover": "Kapak fotoğrafı",
+    "photo": "Fotoğraf {number}",
+    "confirm": "Seçtiğim fotoğrafların ürünün mevcut fotoğraflarının yerine geçmesini onaylıyorum.",
+    "confirmRequired": "Kaydetmeden önce fotoğraf değişikliğini onaylayın.",
+    "save": "Fotoğrafları kaydet",
+    "saving": "Fotoğraflar yükleniyor…",
+    "saved": "Fotoğraflar kaydedildi. Ürün sayfası ve kartları güncellendi.",
+    "denied": "Fotoğrafları yalnızca yetkili yöneticiler değiştirebilir.",
+    "invalid": "Geçersiz ürün veya fotoğraf bilgisi.",
+    "saveError": "Fotoğraflar kaydedilemedi. Mevcut fotoğraflarınız korunuyor. JPG, PNG veya WebP seçip tekrar deneyin.",
+    "stale": "Bu ürünün fotoğrafları başka bir oturumda değişti. Sayfayı yenileyip tekrar deneyin.",
+    "loadError": "Ürün fotoğrafları yüklenemedi.",
+    "viewProduct": "Ürün sayfasını görüntüle"
+}
 }

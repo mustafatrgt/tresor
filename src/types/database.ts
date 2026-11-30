@@ -881,6 +881,7 @@ export type Database = {
       store_track_order: { Args: { p_reference: string; p_code: string }; Returns: Json }
       store_product_reviews: { Args: { p_product: string }; Returns: Json }
       store_submit_review: { Args: { p_product: string; p_rating: number; p_body: string }; Returns: undefined }
+      store_update_product_media: { Args: { input: Json }; Returns: undefined }
       store_create_product: { Args: { input: Json }; Returns: string }
       store_create_test_order: { Args: { input: Json }; Returns: Json }
       store_update_product: { Args: { input: Json }; Returns: undefined }
