@@ -1032,8 +1032,8 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .product-grid { align-items:stretch; }
 .product-card { background:var(--color-cream-dark); border:1px solid var(--color-gold-deep); border-radius:50% 50% 4px 4px / 95px 95px 4px 4px; overflow:hidden; transition:border-color 180ms ease,box-shadow 180ms ease; }
 .product-card:hover { border-color:var(--color-gold); box-shadow:0 8px 22px color-mix(in srgb,var(--color-bordo-deep) 7%,transparent); }
-.product-card .product-image { aspect-ratio:4/5; background:transparent; }
-.product-card .product-image>img { object-fit:contain; object-position:center; padding:76px 14px 12px; box-sizing:border-box; }
+.product-card .product-image { aspect-ratio:3/4; background:transparent; }
+.product-card .product-image>img { object-fit:cover; object-position:center; padding:0; }
 .product-card .product-image:hover img { transform:none; }
 .product-card .product-placeholder { min-height:0; padding:32px 18px 12px; gap:12px; background:transparent; }
 .product-card .product-placeholder>span { display:none; }
