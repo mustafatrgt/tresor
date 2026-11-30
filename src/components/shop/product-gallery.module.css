@@ -17,8 +17,4 @@
 
 .frame[data-zoomed=true] { cursor:crosshair; }
 .frame[data-zoomed=true] img { transform:scale(2.2); }
-.zoomButton { position:absolute; top:12px; right:12px; z-index:2; display:grid; place-items:center; width:42px; height:42px; border:1px solid var(--color-gold-deep); border-radius:50%; color:var(--color-bordo); background:var(--color-cream); cursor:zoom-in; }
-.zoomButton[aria-pressed=true] { cursor:zoom-out; }
-.zoomButton svg { width:23px; height:23px; }
-.zoomButton:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:3px; }
 @media(prefers-reduced-motion:reduce) { .frame img { transition:none; } }
