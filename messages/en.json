@@ -1463,4 +1463,9 @@
     "loadError": "Product photos could not be loaded.",
     "viewProduct": "View product page"
 }
+,
+  "CardGallery": {
+    "photos": "Photos of {name}",
+    "showPhoto": "{name}: show photo {number} of {count}"
+}
 }

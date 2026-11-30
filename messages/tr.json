@@ -1463,4 +1463,9 @@
     "loadError": "Ürün fotoğrafları yüklenemedi.",
     "viewProduct": "Ürün sayfasını görüntüle"
 }
+,
+  "CardGallery": {
+    "photos": "{name} fotoğrafları",
+    "showPhoto": "{name}: {count} fotoğraftan {number}. fotoğrafı göster"
+}
 }
