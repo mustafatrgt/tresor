@@ -1066,3 +1066,8 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .product-media-previews figcaption { color:var(--color-bordo); font-size:12px; margin-top:8px; }
 .product-media-confirm { display:flex; gap:12px; align-items:flex-start; margin-block:24px; font-size:13px; line-height:1.6; }
 .product-media-confirm input { flex-shrink:0; margin-top:4px; accent-color:var(--color-bordo); }
+
+.admin-product-row>.admin-product-identity { display:grid; gap:8px; justify-items:start; align-content:start; }
+.admin-product-identity>h3 { margin:0; }
+.admin-product-identity>small { display:block; color:var(--color-bordo-light); font-size:12px; line-height:1.5; }
+.admin-product-identity>.admin-product-media-link { display:flex; margin:4px 0 0; max-width:100%; line-height:1.5; letter-spacing:.04em; }
