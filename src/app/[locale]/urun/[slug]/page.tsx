@@ -4,7 +4,8 @@ import {notFound} from 'next/navigation';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {products as staticProducts, money,productImageUrl} from '@/lib/catalog';
 import {JsonLd, localizedPath, pageMetadata, siteUrl} from '@/lib/seo';
-import {ProductGallery, ProductOptions} from '@/components/shop/product-options';
+import {ProductOptions} from '@/components/shop/product-options';
+import {ProductGallery} from '@/components/shop/product-gallery';
 import {ProductReviews} from '@/components/shop/product-reviews';
 import {ProductAssurances} from '@/components/shop/product-assurances';
 import {ProductCard} from '@/components/shop/product-card';
@@ -43,7 +44,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
       <p>{delivery.rich('message',{deadline:chunks=><span className="product-delivery-deadline">{chunks}</span>,hour:chunks=><strong>{chunks}</strong>,promise:chunks=><span className="product-delivery-promise">{chunks}</span>})}</p>
     </aside>
     <div className="product-detail">
-      <ProductGallery product={product}/>
+      <ProductGallery key={product.id} product={product}/>
       <div className="product-info">
         <span className={`badge ${product.occasion ? `occasion-${product.occasion}` : 'standard-badge'}`}>{product.occasion ? o(product.occasion) : t(standard ? 'standardProducts' : 'collection')}</span>
         <h1>{name}</h1>

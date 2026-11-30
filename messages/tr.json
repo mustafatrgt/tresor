@@ -1468,4 +1468,10 @@
     "photos": "{name} fotoğrafları",
     "showPhoto": "{name}: {count} fotoğraftan {number}. fotoğrafı göster"
 }
+,
+  "DetailGallery": {
+    "title": "Ürün fotoğrafları",
+    "previous": "Önceki fotoğraf",
+    "next": "Sonraki fotoğraf"
+}
 }

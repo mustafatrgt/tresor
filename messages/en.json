@@ -1468,4 +1468,10 @@
     "photos": "Photos of {name}",
     "showPhoto": "{name}: show photo {number} of {count}"
 }
+,
+  "DetailGallery": {
+    "title": "Product photos",
+    "previous": "Previous photo",
+    "next": "Next photo"
+}
 }

@@ -1,0 +1,16 @@
+.gallery { width:100%; max-width:480px; min-width:0; margin-inline:auto; }
+.frame { position:relative; width:100%; height:clamp(240px,56svh,420px); overflow:hidden; border:1px solid var(--hairline); border-radius:10px; background:var(--color-cream-dark); touch-action:pan-y pinch-zoom; }
+.frame img { object-fit:contain; object-position:center; padding:10px; }
+.frame:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:3px; }
+.controls { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:8px; border:1px solid var(--hairline); border-radius:28px; padding:4px; background:color-mix(in srgb,var(--color-cream) 96%,transparent); }
+.controls button { display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--color-gold-deep); border-radius:50%; color:var(--color-bordo); background:var(--color-cream); }
+.controls button:hover { background:var(--color-bordo); color:var(--color-cream); }
+.controls button:focus-visible,.thumbnails button:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:2px; }
+.controls svg { width:18px; height:18px; }
+.controls button:first-child svg { transform:rotate(180deg); }
+.counter { min-width:42px; font-size:12px; text-align:center; color:var(--color-bordo); font-variant-numeric:tabular-nums; }
+.thumbnails { display:flex; justify-content:flex-start; gap:10px; overflow-x:auto; padding:4px 2px 8px; margin-top:12px; scrollbar-width:thin; }
+.thumbnails button { position:relative; flex:0 0 62px; width:62px; height:70px; padding:4px; border:1px solid var(--hairline); border-radius:5px; background:var(--color-cream-dark); }
+.thumbnails button[aria-pressed=true] { border-color:var(--color-gold-deep); box-shadow:inset 0 0 0 1px var(--color-gold-deep); }
+.thumbnails img { width:100%; height:100%; object-fit:contain; }
+@media(min-width:900px) { .gallery { position:sticky; top:calc(var(--sticky-header-offset) + 20px); }.frame { height:clamp(300px,calc(100svh - var(--sticky-header-offset) - 125px),520px); } }

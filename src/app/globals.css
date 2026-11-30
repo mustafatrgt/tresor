@@ -1087,3 +1087,6 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .card-gallery-dots button[aria-pressed=true]>span { background:var(--color-bordo); border-color:var(--color-bordo); }
 .card-gallery-dots button:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:-3px; }
 @media(prefers-reduced-motion:reduce) { .card-gallery .card-gallery-image { transition:none; } }
+
+.product-detail { max-width:1180px; margin-inline:auto; }
+@media(min-width:900px) { .product-detail { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(28px,4vw,56px); } }
