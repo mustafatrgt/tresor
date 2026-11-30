@@ -1090,3 +1090,19 @@ legend { font-size: 13px; margin-bottom: 18px; }
 
 .product-detail { max-width:1312px; margin-inline:auto; }
 @media(min-width:900px) { .product-detail { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(28px,4vw,56px); } }
+
+/* Two readable product cards per row on phones. */
+@media(max-width:599px) {
+ .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 12px; }
+ .product-card { border-radius:50% 50% 4px 4px / 60px 60px 4px 4px; }
+ .product-card .product-title-row,.product-card-showcase .product-title-row { gap:8px; padding:13px 10px 16px; }
+ .product-card .product-title-row :is(h2,h3) { font-size:18px; line-height:1.25; letter-spacing:0; }
+ .product-card .product-title-row>span { font-size:13px; }
+ .product-card .quick-add { padding:0 8px 6px; }
+ .product-card .quick-add>.button { padding:10px 5px; font-size:10px; letter-spacing:.02em; gap:5px; }
+ .product-card .quick-add>.button svg { width:16px; height:16px; flex-shrink:0; }
+ .card-gallery-dots { bottom:8px; padding:0 2px; }
+ .card-gallery-dots button { width:23px; height:32px; }
+ .card-gallery-dots button>span { width:6px; height:6px; }
+}
+@media(max-width:359px) { .product-card .product-title-row :is(h2,h3) { font-size:16px; } }

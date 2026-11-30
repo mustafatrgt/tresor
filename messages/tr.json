@@ -1470,6 +1470,8 @@
 }
 ,
   "DetailGallery": {
+    "touchZoomHint": "Çift dokun veya iki parmakla yakınlaştır.",
+    "touchHint": "Dokun: sonraki fotoğraf · Çift dokun veya iki parmakla yakınlaştır.",
     "zoomIn": "Fotoğrafı yakınlaştır",
     "zoomOut": "Yakınlaştırmayı kapat",
     "title": "Ürün fotoğrafları",

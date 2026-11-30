@@ -1470,6 +1470,8 @@
 }
 ,
   "DetailGallery": {
+    "touchZoomHint": "Double-tap or pinch to zoom.",
+    "touchHint": "Tap for next photo · Double-tap or pinch to zoom.",
     "zoomIn": "Zoom in on photo",
     "zoomOut": "Close photo zoom",
     "title": "Product photos",

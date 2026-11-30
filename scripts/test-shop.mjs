@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 const folder = mkdtempSync(join(tmpdir(), 'tresor-tests-'));
-for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization']) {
+for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures']) {
  const code = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), 'utf8');
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -193,4 +193,30 @@ test('product personalisation charges only live products and preserves occasion 
  assert.equal(personalizationPlan(catalogue,'teacher',[],'birthday',''),null);
  assert.equal(personalizationPlan(catalogue,'baseCheesecake',[],'unknown',''),null);
  assert.equal(parseCart(JSON.stringify([{key:'x',productId:'baseCheesecake',quantity:1,message:'',occasion:'unknown'}]),catalogue).length,0);
+});
+
+test('mobile gallery single taps advance once and double taps zoom without changing photos',t=>{
+ t.mock.timers.enable({apis:['setTimeout']});
+ const {createGalleryGestures}=require(join(folder,'gallery-gestures.js'));
+ let next=0,zoom=1;
+ const gestures=createGalleryGestures({next:()=>next++,previous:()=>{},zoom:value=>zoom=value,origin:()=>{},bounds:()=>({left:0,top:0,width:400,height:400})});
+ gestures.start([{x:100,y:100}],0);gestures.end([],30);t.mock.timers.tick(281);assert.equal(next,1);
+ gestures.start([{x:100,y:100}],500);gestures.end([],530);gestures.start([{x:102,y:101}],660);gestures.end([],690);t.mock.timers.tick(300);
+ assert.equal(next,1);assert.equal(zoom,2.4);
+ gestures.start([{x:100,y:100}],1200);gestures.end([],1230);gestures.start([{x:101,y:100}],1350);gestures.end([],1380);assert.equal(zoom,1);
+ gestures.start([{x:100,y:100}],1700);gestures.end([],1730);gestures.cancel();t.mock.timers.tick(500);assert.equal(next,1);gestures.dispose();
+});
+test('mobile gallery pinch and pan never advance photos; horizontal swipes advance once',t=>{
+ t.mock.timers.enable({apis:['setTimeout']});
+ const {createGalleryGestures}=require(join(folder,'gallery-gestures.js'));
+ let next=0,previous=0,zoom=1,origin={x:50,y:50};
+ const gestures=createGalleryGestures({next:()=>next++,previous:()=>previous++,zoom:value=>zoom=value,origin:(x,y)=>origin={x,y},bounds:()=>({left:0,top:0,width:400,height:400})});
+ assert.equal(gestures.start([{x:100,y:100},{x:200,y:100}],0),true);
+ gestures.move([{x:50,y:100},{x:250,y:100}]);assert.equal(zoom,2);
+ gestures.end([{x:250,y:100}],100);gestures.end([],120);t.mock.timers.tick(300);assert.equal(next,0);
+ const before=origin.x;gestures.start([{x:200,y:150}],500);gestures.move([{x:250,y:150}]);gestures.end([],550);assert.ok(origin.x<before);assert.equal(next,0);
+ gestures.zoomTo(99);assert.equal(zoom,4);gestures.reset();assert.equal(zoom,1);
+ gestures.start([{x:200,y:100}],900);gestures.move([{x:90,y:102}]);gestures.end([],950);gestures.end([],960);t.mock.timers.tick(300);assert.equal(next,1);
+ gestures.start([{x:90,y:100}],1300);gestures.move([{x:210,y:102}]);gestures.end([],1350);assert.equal(previous,1);
+ gestures.start([{x:100,y:100}],1700);assert.equal(gestures.move([{x:104,y:280}]),false);gestures.end([],1750);assert.equal(next,1);assert.equal(previous,1);gestures.dispose();
 });

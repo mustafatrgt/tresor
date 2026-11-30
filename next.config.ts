@@ -3,6 +3,8 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Allow this computer's LAN address for same-Wi-Fi phone development only.
+  allowedDevOrigins: ['192.168.1.36'],
   // Both layers must accept the 20 MB photo selection plus multipart overhead.
   experimental: {proxyClientMaxBodySize: '25mb', serverActions: {bodySizeLimit: '25mb'}},
   // Keep production builds from rewriting files used by the running dev server.
