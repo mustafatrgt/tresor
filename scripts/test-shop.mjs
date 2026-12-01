@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 const folder = mkdtempSync(join(tmpdir(), 'tresor-tests-'));
-for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures']) {
+for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures','password-recovery']) {
  const code = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), 'utf8');
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -219,4 +219,12 @@ test('mobile gallery pinch and pan never advance photos; horizontal swipes advan
  gestures.start([{x:200,y:100}],900);gestures.move([{x:90,y:102}]);gestures.end([],950);gestures.end([],960);t.mock.timers.tick(300);assert.equal(next,1);
  gestures.start([{x:90,y:100}],1300);gestures.move([{x:210,y:102}]);gestures.end([],1350);assert.equal(previous,1);
  gestures.start([{x:100,y:100}],1700);assert.equal(gestures.move([{x:104,y:280}]),false);gestures.end([],1750);assert.equal(next,1);assert.equal(previous,1);gestures.dispose();
+});
+
+test('password recovery uses fixed destinations and requires matching strong passwords',()=>{
+ const {recoveryCallback,recoveryDestination,validNewPassword}=require(join(folder,'password-recovery.js'));
+ assert.equal(recoveryDestination('https://evil.example'),'panel');assert.equal(recoveryDestination('account'),'account');
+ assert.equal(recoveryCallback('http://192.168.1.36:3001','tr','panel'),'http://192.168.1.36:3001/auth/callback?next=recovery&destination=panel');
+ assert.equal(new URL(recoveryCallback('https://example.com','en','//evil.example')).pathname,'/en/auth/callback');
+ assert.equal(validNewPassword('a'.repeat(12),'a'.repeat(12)),true);assert.equal(validNewPassword('a'.repeat(11),'a'.repeat(11)),false);assert.equal(validNewPassword('a'.repeat(129),'a'.repeat(129)),false);assert.equal(validNewPassword('a'.repeat(12),'b'.repeat(12)),false);
 });

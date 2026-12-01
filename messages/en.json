@@ -1485,5 +1485,30 @@
     "title": "Product photos",
     "previous": "Previous photo",
     "next": "Next photo"
-}
+},
+  "PasswordRecovery": {
+    "forgot": "Forgot password?",
+    "title": "Reset your password",
+    "intro": "Enter the email address registered to your account to request a password reset link.",
+    "email": "Email address",
+    "send": "Send reset link",
+    "pending": "Please wait…",
+    "sent": "If an account exists for this email address, a reset link has been sent. Check your inbox and spam folder. Open the link on the same device and browser where you requested it.",
+    "invalidEmail": "Enter a valid email address.",
+    "unavailable": "Password reset is currently unavailable. Please try again later.",
+    "rateLimit": "Too many attempts. Please wait a few minutes and try again.",
+    "sendError": "The email could not be sent. Please try again later.",
+    "back": "Back to sign in",
+    "resetTitle": "Choose a new password",
+    "resetIntro": "Create a new password for your account.",
+    "newPassword": "New password",
+    "confirmation": "Confirm new password",
+    "passwordHint": "Use 12–128 characters and a password you do not use for other accounts.",
+    "passwordInvalid": "Passwords must match and contain 12–128 characters.",
+    "save": "Save new password",
+    "saveError": "Your password could not be saved. Choose a different password or request a new reset link.",
+    "expired": "The reset link is invalid or expired. Request a new link and open it in the same browser.",
+    "requestAgain": "Request a new link",
+    "saved": "Your password has been updated. Sign in with your new password."
+  }
 }

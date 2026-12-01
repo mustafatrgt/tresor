@@ -12,12 +12,13 @@ export default async function AdminPage({params,searchParams}:PageProps<'/[local
  const {locale}=await params;setRequestLocale(locale);
  const pickupText=await getTranslations('Pickup');
  const mediaText=await getTranslations('ProductMedia');
+ const recoveryText=await getTranslations('PasswordRecovery');
  const deliveryText=await getTranslations('DeliveryAdmin');
  const t=await getTranslations('Admin'), p=await getTranslations('Products');
  const session=await staffSession();
  if(!session) {
   const client=await createStoreClient();const user=client?(await client.auth.getUser()).data.user:null;
-  return <main id="main" className="container page-section admin-login"><span className="eyebrow">Trésor Atelier</span><h1>{t('title')}</h1><p>{t('intro')}</p>{!configured()?<p className="notice">{t('unconfigured')}</p>:user?<><p className="notice">{t('denied')}</p><form action={signOut}><button className="text-link">{t('logout')}</button></form></>:<form action={signIn} className="admin-form">{(await searchParams).error && <p role="alert">{t('loginError')}</p>}<label className="field">{t('email')}<input name="email" type="email" autoComplete="username" required/></label><label className="field">{t('password')}<input name="password" type="password" autoComplete="current-password" minLength={8} required/></label><AdminSubmit label={t('login')} pendingLabel={t('pending')}/></form>}<p className="muted">{t('foundation')}</p></main>;
+  return <main id="main" className="container page-section admin-login"><span className="eyebrow">Trésor Atelier</span><h1>{t('title')}</h1><p>{t('intro')}</p>{!configured()?<p className="notice">{t('unconfigured')}</p>:user?<><p className="notice">{t('denied')}</p><form action={signOut}><button className="text-link">{t('logout')}</button></form></>:<form action={signIn} className="admin-form">{(await searchParams).passwordReset&&<p className="notice" role="status">{recoveryText('saved')}</p>}{(await searchParams).error && <p role="alert">{t('loginError')}</p>}<label className="field">{t('email')}<input name="email" type="email" autoComplete="username" required/></label><label className="field">{t('password')}<input name="password" type="password" autoComplete="current-password" minLength={8} required/></label><AdminSubmit label={t('login')} pendingLabel={t('pending')}/><Link className="text-link" href="/sifremi-unuttum">{recoveryText('forgot')}</Link></form>}<p className="muted">{t('foundation')}</p></main>;
  }
  const [productResult,orderResult,ruleResult,categoryResult,areaResult]=await Promise.all([
   session.client.from('store_products').select('id,slug,sku,status,price_cents,store_product_translations(locale,name,summary,description),store_product_categories(category_id)').order('created_at'),

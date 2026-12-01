@@ -1485,5 +1485,30 @@
     "title": "Ürün fotoğrafları",
     "previous": "Önceki fotoğraf",
     "next": "Sonraki fotoğraf"
-}
+},
+  "PasswordRecovery": {
+    "forgot": "Şifremi unuttum",
+    "title": "Şifrenizi yenileyin",
+    "intro": "Hesabınıza kayıtlı e-posta adresini yazın. Size şifrenizi yenilemek için bir bağlantı gönderelim.",
+    "email": "E-posta adresi",
+    "send": "Sıfırlama bağlantısı gönder",
+    "pending": "İşlem yapılıyor…",
+    "sent": "Bu e-posta adresine kayıtlı bir hesap varsa sıfırlama bağlantısı gönderildi. Gelen kutunuzu ve spam klasörünü kontrol edin. Bağlantıyı isteği yaptığınız cihazda ve aynı tarayıcıda açın.",
+    "invalidEmail": "Geçerli bir e-posta adresi girin.",
+    "unavailable": "Şifre yenileme şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+    "rateLimit": "Çok sık deneme yapıldı. Birkaç dakika sonra tekrar deneyin.",
+    "sendError": "E-posta gönderilemedi. Lütfen daha sonra tekrar deneyin.",
+    "back": "Giriş ekranına dön",
+    "resetTitle": "Yeni şifrenizi belirleyin",
+    "resetIntro": "Hesabınız için yeni bir şifre oluşturun.",
+    "newPassword": "Yeni şifre",
+    "confirmation": "Yeni şifreyi tekrar yazın",
+    "passwordHint": "12–128 karakter kullanın. Başka hesaplarda kullanmadığınız bir şifre seçin.",
+    "passwordInvalid": "Şifreler aynı olmalı ve 12–128 karakter içermelidir.",
+    "save": "Yeni şifreyi kaydet",
+    "saveError": "Şifre kaydedilemedi. Öncekinden farklı bir şifre seçin veya yeni bir sıfırlama bağlantısı isteyin.",
+    "expired": "Sıfırlama bağlantısı geçersiz veya süresi dolmuş. Yeni bir bağlantı isteyin ve aynı tarayıcıda açın.",
+    "requestAgain": "Yeni bağlantı iste",
+    "saved": "Şifreniz yenilendi. Yeni şifrenizle giriş yapabilirsiniz."
+  }
 }
