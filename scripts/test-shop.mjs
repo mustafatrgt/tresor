@@ -224,7 +224,7 @@ test('mobile gallery pinch and pan never advance photos; horizontal swipes advan
 test('password recovery uses fixed destinations and requires matching strong passwords',()=>{
  const {recoveryCallback,recoveryDestination,validNewPassword}=require(join(folder,'password-recovery.js'));
  assert.equal(recoveryDestination('https://evil.example'),'panel');assert.equal(recoveryDestination('account'),'account');
- assert.equal(recoveryCallback('http://192.168.1.36:3001','tr','panel'),'http://192.168.1.36:3001/auth/callback?next=recovery&destination=panel');
- assert.equal(new URL(recoveryCallback('https://example.com','en','//evil.example')).pathname,'/en/auth/callback');
+ assert.equal(recoveryCallback('http://192.168.1.29:3001','tr'),'http://192.168.1.29:3001/auth/recovery');
+ assert.equal(new URL(recoveryCallback('https://example.com','en')).pathname,'/en/auth/recovery');
  assert.equal(validNewPassword('a'.repeat(12),'a'.repeat(12)),true);assert.equal(validNewPassword('a'.repeat(11),'a'.repeat(11)),false);assert.equal(validNewPassword('a'.repeat(129),'a'.repeat(129)),false);assert.equal(validNewPassword('a'.repeat(12),'b'.repeat(12)),false);
 });
