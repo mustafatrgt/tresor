@@ -14,5 +14,6 @@ export async function GET(request:NextRequest,{params}:{params:Promise<{locale:s
   if(!error) target.search='?verified=1';
   if(!error&&recovery){target.pathname=`${prefix}/sifre-yenile`;target.search=`?destination=${destination}`;}
  }
- const response=NextResponse.redirect(target);response.headers.set('Cache-Control','private, no-store');return response;
+ // A relative Location preserves the public host behind Next's proxy/LAN listener.
+ const response=new NextResponse(null,{status:303,headers:{Location:target.pathname+target.search}});response.headers.set('Cache-Control','private, no-store');return response;
 }
