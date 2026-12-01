@@ -972,7 +972,15 @@
     },
     "addProduct": "Yeni ürün ekle",
     "created": "Ürün kaydedildi. Yayında olan ürünler mağazada görünür.",
-    "catalogueLive": "Yayındaki ürünler mağazada listelenir; fiyat değişiklikleri mağazaya ve sepete yansır."
+    "catalogueLive": "Yayındaki ürünler mağazada listelenir; fiyat değişiklikleri mağazaya ve sepete yansır.",
+    "productCode": "Ürün kodu (SKU)",
+    "productCodeHint": "Stok ve sipariş takibinde kullanılır. Ürün bağlantısını değiştirmez.",
+    "editContent": "Ürün içeriğini düzenle",
+    "contentTr": "Türkçe içerik",
+    "contentEn": "İngilizce içerik",
+    "productSummary": "Kutu içeriği / kısa açıklama",
+    "productDescription": "Ürün açıklaması",
+    "duplicateCode": "Bu ürün kodu başka bir üründe kullanılıyor. Farklı bir kod girin."
   },
   "Account": {
     "orders": "Siparişlerim",

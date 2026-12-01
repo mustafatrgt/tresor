@@ -271,5 +271,23 @@ try {
  assert.equal((await db.query("select name from public.store_product_translations where product_id=$1 and locale='tr'",[newProduct.id])).rows[0].name,'Yeni Ürün Adı');
  await db.exec('reset role;');
  console.log('Product names verified: manager-only TR/EN edits, descriptions and slug retained, media alt updated, invalid names roll back price, legacy callers retain names.');
+ await db.exec(readFileSync('supabase/migrations/20261201145006_product_content_editing.sql','utf8'));
+ const contentPayload={...renamePayload,sku:'TRESOR-EDIT-001',summary:'Kutu içeriği',summary_en:'Box contents',description:'Yeni açıklama\nİkinci satır',description_en:'Updated description'};
+ const updateContent=value=>db.query('select public.store_update_product($1::jsonb)',[JSON.stringify(value)]);
+ for(const [role,user] of [['anon',undefined],['authenticated','00000000-0000-0000-0000-000000000001'],['authenticated','00000000-0000-0000-0000-000000000005']]){await switchRole(role,user);await assert.rejects(updateContent(contentPayload));}
+ await switchRole('authenticated','00000000-0000-0000-0000-000000000002');
+ await updateContent(contentPayload);
+ const savedContent=(await db.query('select locale,summary,description from public.store_product_translations where product_id=$1',[newProduct.id])).rows;
+ assert.equal(savedContent.find(row=>row.locale==='tr').description,'Yeni açıklama\nİkinci satır');assert.equal(savedContent.find(row=>row.locale==='en').summary,'Box contents');
+ const identity=(await db.query('select sku,slug from public.store_products where id=$1',[newProduct.id])).rows[0];assert.equal(identity.sku,'TRESOR-EDIT-001');assert.equal(identity.slug,'test-product');
+ const duplicateSku=(await db.query('select sku from public.store_products where id<>$1 limit 1',[newProduct.id])).rows[0].sku;
+ for(const bad of [{sku:''},{sku:null},{sku:'x'.repeat(81)},{sku:duplicateSku},{summary:null},{description:'x'.repeat(10001)}])await assert.rejects(updateContent({...contentPayload,...bad,name:'Must roll back',price_cents:1}));
+ assert.equal((await db.query('select price_cents from public.store_products where id=$1',[newProduct.id])).rows[0].price_cents,222200);
+ assert.equal((await db.query("select name from public.store_product_translations where product_id=$1 and locale='tr'",[newProduct.id])).rows[0].name,contentPayload.name);
+ await updateContent(edit);assert.equal((await db.query('select sku from public.store_products where id=$1',[newProduct.id])).rows[0].sku,contentPayload.sku);
+ assert.equal((await db.query("select description from public.store_product_translations where product_id=$1 and locale='tr'",[newProduct.id])).rows[0].description,contentPayload.description);
+ await updateContent({...contentPayload,summary:'',summary_en:'',description:'',description_en:''});assert.equal((await db.query("select description from public.store_product_translations where product_id=$1 and locale='tr'",[newProduct.id])).rows[0].description,'');
+ await db.exec('reset role;');
+ console.log('Product content verified: staff-only edits, bilingual persistence, multiline text, unique SKU, atomic rollback, legacy compatibility and intentional clearing.');
  console.log('Commerce SQL verified: schema + 30-product seed, anonymous draft protection, write denial, profile ownership, no self-promotion, admin update, cross-sell constraints, audit and RLS.');
 } finally {await db.close();}

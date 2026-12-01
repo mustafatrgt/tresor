@@ -972,7 +972,15 @@
     },
     "addProduct": "Add product",
     "created": "Product saved. Published products are visible in the store.",
-    "catalogueLive": "Published products appear in the store; price changes are reflected in the store and cart."
+    "catalogueLive": "Published products appear in the store; price changes are reflected in the store and cart.",
+    "productCode": "Product code (SKU)",
+    "productCodeHint": "Used for stock and order tracking. Does not change the product link.",
+    "editContent": "Edit product content",
+    "contentTr": "Turkish content",
+    "contentEn": "English content",
+    "productSummary": "Box contents / short description",
+    "productDescription": "Product description",
+    "duplicateCode": "This product code is already in use. Enter a different code."
   },
   "Account": {
     "orders": "My orders",

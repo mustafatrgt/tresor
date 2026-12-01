@@ -24,10 +24,14 @@ export async function updateProduct(_previous: {message:string;ok:boolean}, form
  if(!/^\d{1,7}(\.\d{1,2})?$/.test(raw) || !['draft','active','archived'].includes(status)) return {message:t('invalid'),ok:false};
  const name=String(form.get('name')??'').trim(),nameEn=String(form.get('nameEn')??'').trim()||name;
  if(!name||name.length>160||nameEn.length>160)return {message:t('invalid'),ok:false};
+ const sku=String(form.get('sku')??'').trim();
+ const summary=String(form.get('summary')??'').trim(),summaryEn=String(form.get('summaryEn')??'').trim();
+ const description=String(form.get('description')??'').trim(),descriptionEn=String(form.get('descriptionEn')??'').trim();
+ if(!sku||sku.length>80||[summary,summaryEn,description,descriptionEn].some(value=>value.length>10000))return {message:t('invalid'),ok:false};
  const cents=Math.round(Number(raw)*100);
  const categories=[...new Set(form.getAll('categories').map(String))];
- const {error}=await session.client.rpc('store_update_product',{input:{id,price_cents:cents,status,categories,name,name_en:nameEn}});
- if(error) return {message:t('saveError'),ok:false};
+ const {error}=await session.client.rpc('store_update_product',{input:{id,price_cents:cents,status,categories,name,name_en:nameEn,sku,summary,summary_en:summaryEn,description,description_en:descriptionEn}});
+ if(error) return {message:t(error.code==='23505'?'duplicateCode':'saveError'),ok:false};
  updateTag('store-catalog');
  revalidatePath('/','layout');
  revalidatePath('/[locale]/urun/[slug]','page');
