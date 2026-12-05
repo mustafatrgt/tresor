@@ -538,12 +538,38 @@ legend { font-size: 13px; margin-bottom: 18px; }
   --velvet-shadow: color-mix(in oklab, var(--color-bordo-deep) 62%, black);
   --valance: clamp(52px, 7.6vw, 100px); }   /* üst perdenin (farbala) yüksekliği */
 .home-hero .hero-copy { z-index: 1; padding-top: calc(var(--valance) + 36px); }
-/* Masaüstünde sahne ilk ekrana tam sığar: yükseklik = görünür alan − üstteki başlık şeritleri (--hero-top'u
-   hero-stage.tsx ölçer). Böylece perdenin eteği ve saçağı ekranın altında kalmaz. İçeriğin dikey ölçüleri sahne
-   yüksekliğiyle (cqh) birlikte sıkışır; 840px ve üzerinde tam boydadır. */
+/* Sahne ilk ekrana tam sığar: yükseklik = görünür alan − üstteki başlık şeritleri (--hero-top'u hero-stage.tsx
+   ölçer). Böylece perdenin eteği ve saçağı ekranın altında kalmaz. İçeriğin dikey ölçüleri sahne yüksekliğiyle
+   (cqh) birlikte sıkışır; yeterince yüksek ekranda tam boydadır. */
+.home-hero { container: hero-stage / size; height: clamp(420px, calc(100svh - var(--hero-top, 142px)), 980px); min-height: 0;
+  --valance: min(clamp(52px, 7.6vw, 100px), 9cqh); }
+/* --fit: sahne 523px iken 0, 680px ve üzerinde 157px. Ölçüler bu aralıkta en sıkı hâlden tam boya doğrusal açılır;
+   523px'in altında cqh payı küçülmeyi sürdürür. */
+.home-hero .hero-copy { --fit: clamp(0px, calc(100cqh - 523px), 157px);
+  padding-block: calc(var(--valance) + min(36px, calc(2cqh + var(--fit) * .143))) min(48px, calc(3cqh + var(--fit) * .18)); }
+.home-hero .hero-copy h1 { font-size: min(clamp(34px, 6vw, 80px), calc(5.2cqh + var(--fit) * .05)); margin-top: min(22px, calc(2.4cqh + var(--fit) * .06)); }
+.home-hero .hero-copy .ornament { margin-block: min(24px, calc(1.5cqh + var(--fit) * .09)); }
+.home-hero .hero-copy > p { margin-bottom: min(28px, calc(2.4cqh + var(--fit) * .075)); }
+.home-hero .delivery-signature { margin-top: min(24px, calc(2.2cqh + var(--fit) * .06)); padding-block: min(17px, calc(2cqh + var(--fit) * .03)) min(20px, calc(2cqh + var(--fit) * .04)); }
+@media (max-width: 599px) {
+ .home-hero .hero-buttons { gap: min(12px, calc(1.2cqh + var(--fit) * .03)); }
+}
+@media (max-width: 899px) {
+ /* Kısa telefon ekranı: süs çizgisi kalkar, teslimat sözü küçülür. */
+ @container hero-stage (max-height: 500px) {
+  .home-hero .hero-copy .ornament { display: none; }
+  .home-hero .hero-copy h1 { margin-bottom: 2cqh; }
+  .home-hero .hero-copy > p { line-height: 1.7; }
+  .home-hero .hero-buttons .text-link { min-height: 40px; }
+  .home-hero .delivery-signature { padding-block: 1.5cqh; }
+  .home-hero .hero-copy .delivery-signature p { font-size: 11px; line-height: 1.6; }
+  .home-hero .delivery-time { font-size: 22px; }
+  .home-hero .delivery-promise { margin-top: 2px; font-size: 13px; }
+ }
+}
 @media (min-width: 900px) {
- .home-hero { container: hero-stage / size; height: clamp(500px, calc(100svh - var(--hero-top, 148px)), 980px); min-height: 0;
-   --valance: min(clamp(52px, 7.6vw, 100px), 12cqh); }
+ /* Masaüstü: ölçüler 840px ve üzerinde tam boydadır. */
+ .home-hero { height: clamp(500px, calc(100svh - var(--hero-top, 148px)), 980px); --valance: min(clamp(52px, 7.6vw, 100px), 12cqh); }
  .home-hero .hero-copy { padding-block: calc(var(--valance) + min(36px, 4.2cqh)) min(55px, 6cqh); }
  .home-hero .hero-copy h1 { font-size: min(clamp(34px, 6vw, 80px), 9.5cqh); margin-top: min(22px, 2.6cqh); }
  .home-hero .hero-copy .ornament { margin-block: min(24px, 2.8cqh); }
