@@ -24,6 +24,123 @@ npx serve design
 Ardından tarayıcıda `tresor-arayuz.dc.html` ya da `tresor-ambalaj.dc.html`
 dosyasını seçin.
 
+## Desen üretici
+
+`desen-uretici.html` — geometrik desen kompozisyonlarını (dama, şerit, puantiye,
+eşkenar dörtgen, dalga, pul, zikzak, güneş ışını, iç içe halka, çiçek ve 3B
+katlanmış formlar) **kodla, tamamen vektör** üretir. AI görsel üreticilerinin
+aksine şekiller bozulmaz; çıktı baskıya doğrudan gider.
+
+- Tarayıcıda açın (yukarıdaki gibi `npx serve design` ile de olur), ayarlarla
+  oynayın, **SVG** ya da 2400 px **PNG** indirin.
+- **Varyasyon numarası** aynı kaldıkça aynı görsel üretilir. Beğendiğiniz bir
+  sonucu tekrar elde etmek için adres çubuğundaki bağlantıyı saklamanız yeter
+  (`#s=42&p=tresor…`).
+- Paletler: referans pop paleti, Trésor bordo/altın ve üç özel gün paleti.
+  Yeni palet eklemek için dosyadaki `PALETTES` nesnesine bir satır ekleyin.
+- **Derinlik** ayarı kompozisyonu değiştirmez, yalnızca ışığı ekler: üstteki
+  parçaların düşen gölgesi, yüzlerde ışık geçişi, katlanan üçgenlerin gölgeli
+  yarısı, 3B formlarda aydınlık/karanlık yüzler.
+  - *Düz*: gölgesiz.
+  - *Vektör*: keskin gölge + ışık geçişleri. Tamamen vektör, **baskı için bunu kullanın.**
+  - *Yumuşak*: bulanık gölge (SVG filtresi). Ekran ve PNG için en gerçekçisi;
+    Illustrator'da açıldığında gölgeler piksele dönüşür.
+
+## Ana sayfa karşılama alanı (prototipler)
+
+Ana sayfadaki hero için iki animasyon denemesi. İkisi de tek dosyadır, yalnızca
+CSS + birkaç satır JS kullanır ve aynı hero içeriğini gösterir; sol alttaki
+**Tekrar oynat** düğmesi animasyonu baştan başlatır.
+
+| Dosya | Fikir |
+| --- | --- |
+| `hero-perde.html` | Bordo kadife sahne perdesi iki yana toplanır, spot ışığı yanar, içerik belirir. Perde kenarlarda ve üstte farbala olarak kalır. |
+| `hero-perde-kumas.html` | Aynı sahne, ama perde **gerçek zamanlı kumaş benzetimi**: parçacık ızgarası + yerçekimi + uzama kısıtları (WebGL, kütüphanesiz). Etek geriden gelir, sallanıp durulur; fare/parmak kumaşı iter. Kadife gölgelendirmesi ışığa göre hesaplanır, renkler CSS tokenlerinden okunur. **Sahne ışığı da hesaplanır** (ikinci, hafif bir WebGL tuvali): kıvrımlı fon perdesine düşen üç projektör, cilalı zemindeki yansıma, pus içinde belli belirsiz huzmeler; ışık perde aralanınca kehribar tonda yanıp beyaza döner. **Üst perde (farbala)** boyalı dilimler değil, askı noktaları arasında zincir eğrisiyle sarkan drape: üst üste binen kıvrımlar, ton üstü ton koyu bordo şerit ve bükümlü saçak (altın değil) ve birleşim yerlerinde pilili sarkıtlar; perde açılırken etekleri hafifçe salınır. WebGL yoksa perde ve ışık çizilmez, içerik sade bir zemin üzerinde doğrudan görünür. Kıvrımlar iki ölçeklidir: kapalıyken sık ince pililer, perde toplandıkça taşıyıcılar arasında az sayıda geniş kat (`pleatWidth`, `foldWidth`). **Ana sayfaya taşındı:** `src/components/home/` (`stage-curtain.ts` motor, `stage-shaders.ts` gölgelendiriciler, `hero-stage.tsx` bileşen); görünüm değişiklikleri önce burada denenip oraya aktarılır. Araç çubuğundaki "Görselli sahne" düğmesi arka duvara görsel koyar (ana sayfada `HeroStage` bileşeninin `image` özelliği). |
+| `hero-kurdele.html` | Altın saten fiyonk çözülür, şeritler kayıp gider, ambalaj kâğıdı dört kanat hâlinde açılır ve kutunun içi görünür. |
+
+Ortak davranış: "Geç" düğmesi, kaydırma, tuş ya da dokunma animasyonu hemen
+bitirir; `prefers-reduced-motion` açık olan ziyaretçi doğrudan bitmiş hâli
+görür. Renkler `globals.css` tokenleriyle aynıdır. Seçilen sürüm ana sayfaya
+taşınırken sayfa altındaki "Prototip araçları" bölümü alınmaz.
+
+## Kalemlik Kule
+
+`kalemlik-kule.html` — dikey duran, 5 kare pastalı, alt bölmesinde güne özel
+2B kâğıt sahnesi olan ve pastalar bitince kalemliğe dönüşen kutunun konsepti.
+Tek dosya, tamamen vektör; doğrudan tarayıcıda açılır. Gün seçiciyle
+Öğretmenler, Anneler, Sevgililer, Babalar Günü ve Yılbaşı colorway'leri
+arasında geçiş yapılır. Üç kullanım aşaması, sahne katmanları ve teknik
+kesit aynı sayfadadır. Yeni gün eklemek için `THEMES` ve `SCENES`
+nesnelerine birer giriş eklemek yeterli.
+
+Üretim çizimleri `teknik/` altında (SVG + PDF, gerçek mm ölçekli):
+
+- `pafta-1-genel` (A2) — ön/yan/üst görünüş 1:2, kesit A–A 1:1, pencere
+  detayı, parça listesi, mukavva kesim listesi
+- `pafta-2-acinimlar` (A1) — gıda gömleği, tepsi, yükseltici, sahne taşıyıcı
+  ve sahne katmanlarının 1:1 açınımları, montaj sırası
+
+Ölçüler `teknik/kalemlik-kule-teknik.mjs` başındaki sabitlerden gelir;
+değiştirip `node design/teknik/kalemlik-kule-teknik.mjs` ile yeniden üretin,
+PDF için `inkscape <dosya>.svg --export-type=pdf --export-text-to-path`.
+
+## Tatlı şehir
+
+`tatli-sehir.html` — `referans/tatli-sehir-ai.webp` illüstrasyonunun birebir
+vektör izi. Elle yeniden çizilmedi; görsel doğrudan vektöre izlendi, böylece
+bulutlar, nesneler ve çizgi kalınlıkları referansla aynıdır.
+
+- Tamamen vektör, filtre içermez; baskıya doğrudan gider. SVG'de her renk ayrı
+  bir katman (`<g id="sky-…">`, `cream-…` vb.), kontur (`line-…`) en üstte.
+- Renkler referanstan ölçüldü; AI görselindeki hafif renk geçişleri ve
+  lekeler her hücrede tek düz renge indirildi. İsteğe bağlı Trésor
+  (bordo/altın) renk seçeneği aynı katmanları marka renkleriyle boyar.
+- Yeniden üretmek için (`potrace`, Python + Pillow + NumPy gerekir):
+
+  ```bash
+  brew install potrace
+  python3 design/araclar/tatli-sehir-izle.py design/referans/tatli-sehir-ai.webp /tmp/izli.json
+  python3 design/araclar/tatli-sehir-yaz.py /tmp/izli.json design/tatli-sehir.html
+  ```
+
+  İzleme ayarları (renk listesi, leke temizleme, kontur eşiği)
+  `tatli-sehir-izle.py` başındadır.
+- **Rötuşlar** `araclar/tatli-sehir-duzeltmeler.json` içinde: otomatik izin
+  AI görselinden taşıdığı kusurlar elle düzeltilir. Dama tahtaları kusursuz
+  ızgaraya oturtulur (`grid`), yarım kalan konturlar tamamlanır (`ink`),
+  bozuk bölgeler ölçülmüş çokgenle yeniden boyanır (`paint`), bölmeler tek
+  renge boyanır (`fill`, `clean`), gölgeli küçük nesneler (sandalyeler, tente
+  şeritleri) yalnızca kendi renkleriyle yeniden ayrılır (`reseg`), gölgesi şekli bozan
+  nesneler (kafedeki sandalyeler ve masa) referanstaki şekilleriyle yeniden çizilip her
+  yerde aynı kalınlıkta konturlanır (`cizim`). Her girişte ne düzelttiğini anlatan bir
+  `aciklama` var; koordinatlar referansın 1254 px ızgarasındadır. Yeni bir
+  kusur görürseniz buraya bir satır ekleyip iki komutu yeniden çalıştırın. Aynı yöntemle başka bir illüstrasyon da
+  izlenebilir; yalnızca `COLORS` listesini o görselin ölçülmüş renkleriyle
+  değiştirin.
+
+## Yılbaşı girdabı
+
+`yilbasi-girdap.svg` — `referans/yilbasi-girdap-ai.webp` desenini piksel kopyalamadan
+**yeniden çizen** temiz vektör. Kompozisyon ve renkler referansla aynı; AI'nin titrek
+kenarları, yarım kalan altın çizgileri ve kayık kareleri düzeltilmiş halidir.
+
+- Altı düz renk + ince altın kontur; renkler referanstan ölçüldü.
+- İki renk arasındaki her sınır tek bir ortak eğridir: komşu alanlar arasında boşluk ya
+  da taşma olmaz. Sınırlar köşelerinden bölünüp yumuşatılır, düz kısımlar doğru, kalanı az
+  düğümlü Bézier eğrisi olur.
+- Altın kontur her yerde aynı kalınlıktadır; referansta silik kalan parçalar tamamlanır.
+- Düzenli nesneler ölçülmüş geometriyle çizilir (`araclar/yilbasi-girdap-geometri.json`):
+  dama tahtaları kusursuz ızgara, kemer elips üstlü U'lar, pasta dilimleri eğik bantlar,
+  alttaki kubbenin altın çizgisi tek parça eğri.
+- Yeniden üretmek için (Python + Pillow + NumPy; birkaç dakika sürer):
+
+  ```bash
+  python3 design/araclar/svg-ciz.py design/referans/yilbasi-girdap-ai.webp design/yilbasi-girdap.svg design/araclar/yilbasi-girdap-geometri.json
+  ```
+
+  Aynı yöntem başka düz renkli illüstrasyonlara da uygulanır: `araclar/svg_etiket.py`
+  başındaki `FILLS` / `LINE` renklerini o görselin ölçülmüş renkleriyle değiştirin.
+
 ## Klasörler
 
 - `assets/` — kanvasların kullandığı görseller (logo, mağaza render'ı, kutu

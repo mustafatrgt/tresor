@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trésor Desen Üretici</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500&display=swap">
+<style>
+  /* Tek tema: marka bordosu üzerinde altın. Açık/koyu ayrımı bilerek yok. */
+  :root {
+    --bordo-deep: #2e1520;
+    --bordo: #5b2639;
+    --gold: #c9a24a;
+    --gold-bright: #e4c376;
+    --ink-inverse: #f2e9dc;
+    --ink-soft: rgba(242, 233, 220, 0.6);
+    --line: rgba(201, 162, 74, 0.35);
+    --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+    --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bordo-deep);
+    color: var(--ink-inverse);
+    font: 14px/1.5 var(--font-ui);
+  }
+  header {
+    padding-block: 20px;
+    padding-left: var(--gutter-l);
+    padding-right: var(--gutter-r);
+    border-bottom: 1px solid var(--line);
+  }
+  header h1 {
+    margin: 0;
+    font: 500 22px/1.2 var(--font-display);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+  header p { margin: 4px 0 0; max-width: 65ch; font-size: 13px; color: var(--ink-soft); }
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-block: 24px;
+    padding-left: var(--gutter-l);
+    padding-right: var(--gutter-r);
+  }
+  #stage { aspect-ratio: 1; max-width: 100%; border: 1px solid var(--line); background: var(--bordo); }
+  #stage svg { display: block; width: 100%; height: 100%; }
+  aside { display: flex; flex-direction: column; gap: 18px; }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .val { float: right; letter-spacing: 0; text-transform: none; color: var(--ink-inverse); }
+  select, input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    font: inherit;
+    color: var(--ink-inverse);
+    background: var(--bordo-deep);
+    border: 1px solid rgba(201, 162, 74, 0.5);
+  }
+  input[type="range"] { width: 100%; accent-color: var(--gold); }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  button {
+    padding: 10px 14px;
+    font: inherit;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    color: var(--gold-bright);
+    background: transparent;
+    border: 1px solid var(--gold);
+  }
+  button.primary { color: var(--bordo-deep); background: var(--gold); }
+  button:hover { filter: brightness(1.12); }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+  .hint { margin: 0; font-size: 12px; color: var(--ink-soft); }
+  #notice:empty { display: none; }
+  #notice { color: var(--gold-bright); }
+  @media (max-width: 820px) {
+    main { grid-template-columns: 1fr; padding-block: 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trésor · Desen Üretici</h1>
+  <p>Geometrik desen kompozisyonları — tamamen vektör, kodla çizilir. Aynı varyasyon numarası her zaman aynı görseli üretir.</p>
+</header>
+
+<main>
+  <div id="stage"></div>
+
+  <aside>
+    <div>
+      <label for="seed">Varyasyon</label>
+      <div class="row">
+        <input id="seed" type="number" min="1" step="1">
+        <button id="next" class="primary" type="button">↻ Yeni</button>
+      </div>
+    </div>
+
+    <div>
+      <label for="palette">Palet</label>
+      <select id="palette"></select>
+    </div>
+
+    <div>
+      <label for="density">Parça yoğunluğu <span class="val" id="densityVal"></span></label>
+      <input id="density" type="range" min="1" max="3" step="1">
+    </div>
+
+    <div>
+      <label for="scale">Motif ölçeği <span class="val" id="scaleVal"></span></label>
+      <input id="scale" type="range" min="0.6" max="1.6" step="0.1">
+    </div>
+
+    <div>
+      <label for="shards">Işınlı üçgenler <span class="val" id="shardsVal"></span></label>
+      <input id="shards" type="range" min="0" max="8" step="1">
+    </div>
+
+    <div>
+      <label for="solids">3B formlar <span class="val" id="solidsVal"></span></label>
+      <input id="solids" type="range" min="0" max="4" step="1">
+    </div>
+
+    <div>
+      <label for="depth">Derinlik <span class="val" id="depthVal"></span></label>
+      <input id="depth" type="range" min="0" max="2" step="1">
+      <p class="hint">Vektör: sert gölge ve ışık geçişleri, baskıya tam uyumlu. Yumuşak: bulanık gölge; Illustrator'da gölgeler piksele dönüşür.</p>
+    </div>
+
+    <div class="row">
+      <button id="svg" type="button">SVG indir</button>
+      <button id="png" type="button">PNG indir</button>
+    </div>
+
+    <p class="hint" id="stats"></p>
+    <p class="hint" id="notice" role="status"></p>
+    <p class="hint">SVG baskıya doğrudan gidebilir; Illustrator'da açıldığında her parça ayrı düzenlenebilir. PNG 2400 px üretilir.</p>
+  </aside>
+</main>
+
+<script>
+'use strict';
+
+const SIZE = 1200;
+
+// A: güçlü vurgu · B: koyu · C: açık vurgu · D: açık zemin
+// shade/light: 3B yüzlerin gölge ve ışık tonları; verilmeyenler otomatik türetilir.
+// Pop paletinin bütün değerleri referans görselden k-means ile ölçüldü.
+const PALETTES = {
+  pop: {
+    name: 'Pop (referans)', A: '#eb1114', B: '#024725', C: '#6ec688', D: '#fde8c2',
+    shade: {A: '#b1120f', B: '#0c2e12'}, light: {C: '#8cd9a5', D: '#fdf0d6'}
+  },
+  tresor:      {name: 'Trésor — bordo & altın',  A: '#5b2639', B: '#2e1520', C: '#c9a24a', D: '#f7f1e6'},
+  anneler:     {name: 'Anneler Günü',            A: '#c9788a', B: '#5b2639', C: '#e9a8b4', D: '#f7f1e6'},
+  ogretmenler: {name: 'Öğretmenler Günü',        A: '#2e4636', B: '#1c2b22', C: '#c9a24a', D: '#f7f1e6'},
+  sevgililer:  {name: 'Sevgililer Günü',         A: '#a32530', B: '#2e1520', C: '#e9a8b4', D: '#f7f1e6'}
+};
+
+// Derinlik: gölge ve ışık geçişlerinin güçleri. 1 tamamen vektördür (baskıya uygun),
+// 2 bulanık gölge kullanır (SVG filtresi; Illustrator bunu piksele çevirir).
+const DEPTH = {
+  0: {label: 'Düz'},
+  1: {label: 'Vektör', shadow: 0.26, blur: 0, off: [6, 9], amb: [0.07, 0.08], lit: [0.16, 0.16]},
+  2: {label: 'Yumuşak', shadow: 0.42, blur: 7, off: [8, 12], amb: [0.1, 0.12], lit: [0.2, 0.2]}
+};
+
+// max: bu kenardan uzun parça bölünmeden kalamaz — tek dev parça kompozisyonu ezmesin
+const DENSITY = {
+  1: {label: 'Az',   maxDepth: 4, stop: 0.45, min: 150, max: 520},
+  2: {label: 'Orta', maxDepth: 5, stop: 0.3,  min: 120, max: 420},
+  3: {label: 'Çok',  maxDepth: 6, stop: 0.18, min: 95,  max: 340}
+};
+
+// ---------------------------------------------------------------------------
+// Rastgelelik: tohumlu, tekrarlanabilir
+// ---------------------------------------------------------------------------
+function mulberry32(a) {
+  return function () {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function makeRng(seed) {
+  const r = mulberry32(seed);
+  return {
+    range: (a, b) => a + (b - a) * r(),
+    pick: (arr) => arr[Math.floor(r() * arr.length)],
+    chance: (p) => r() < p,
+    weighted(items) {
+      const total = items.reduce((s, [, w]) => s + w, 0);
+      let x = r() * total;
+      for (const [v, w] of items) if ((x -= w) <= 0) return v;
+      return items[items.length - 1][0];
+    }
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Geometri yardımcıları
+// ---------------------------------------------------------------------------
+const f = (n) => String(Math.round(n * 10) / 10);
+const f4 = (n) => String(Math.round(n * 10000) / 10000);
+
+function bboxOf(poly) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of poly) {
+    x0 = Math.min(x0, x); y0 = Math.min(y0, y);
+    x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+  }
+  return {x0, y0, x1, y1, w: x1 - x0, h: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2};
+}
+
+const polyD = (poly) => 'M' + poly.map(([x, y]) => f(x) + ' ' + f(y)).join('L') + 'Z';
+const rectPoly = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+const circleD = (cx, cy, r) =>
+  `M${f(cx - r)} ${f(cy)}a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0Z`;
+
+function farthestCorner(b, x, y) {
+  return Math.hypot(Math.max(Math.abs(b.x0 - x), Math.abs(b.x1 - x)),
+                    Math.max(Math.abs(b.y0 - y), Math.abs(b.y1 - y)));
+}
+
+// Renk sırasından (seq) arka plan rengi hariç bantları renk başına tek path'te toplar
+function collect(layers, color, d) {
+  layers.set(color, (layers.get(color) || '') + d);
+}
+const toLayers = (map, bg) =>
+  [...map].filter(([c]) => c !== bg).map(([color, d]) => ({color, d}));
+
+// ---------------------------------------------------------------------------
+// Motifler: bölge kutusu (b) ve parametreler (o) → arka plan üstüne çizilecek katmanlar
+// ---------------------------------------------------------------------------
+const MOTIFS = {
+  solid: () => [],
+
+  checker(b, o) {
+    const s = o.s;
+    let d = '';
+    for (let i = Math.floor(b.x0 / s) - 1; i < Math.ceil(b.x1 / s) + 1; i++)
+      for (let j = Math.floor(b.y0 / s) - 1; j < Math.ceil(b.y1 / s) + 1; j++)
+        if ((((i + j) % 2) + 2) % 2 === 0) d += `M${f(i * s)} ${f(j * s)}h${f(s)}v${f(s)}h${f(-s)}Z`;
+    return [{color: o.fg, d}];
+  },
+
+  stripes(b, o) {
+    const s = o.s, ca = Math.cos(o.angle), sa = Math.sin(o.angle);
+    const R = Math.hypot(b.w, b.h) / 2 + s * 2;
+    const rot = (u, v) => [b.cx + u * ca - v * sa, b.cy + u * sa + v * ca];
+    const n = Math.ceil(R / s) + 1, layers = new Map();
+    for (let k = -n; k < n; k++) {
+      const color = o.seq[((k % o.seq.length) + o.seq.length) % o.seq.length];
+      const u0 = k * s, u1 = u0 + s;
+      collect(layers, color, polyD([rot(u0, -R), rot(u1, -R), rot(u1, R), rot(u0, R)]));
+    }
+    return toLayers(layers, o.bg);
+  },
+
+  dots(b, o) {
+    const s = o.s, r = o.r;
+    let d = '';
+    for (let j = Math.floor(b.y0 / s) - 1; j < Math.ceil(b.y1 / s) + 1; j++) {
+      const off = o.stagger && j % 2 ? s / 2 : 0;
+      for (let i = Math.floor(b.x0 / s) - 1; i < Math.ceil(b.x1 / s) + 1; i++)
+        d += circleD(i * s + s / 2 + off, j * s + s / 2, r);
+    }
+    return [{color: o.fg, d}];
+  },
+
+  // Birbirine değen eşkenar dörtgenler: aradaki boşluklar zıt renkte dörtgen oluşturur
+  harlequin(b, o) {
+    const sx = o.s, sy = o.s * o.stretch;
+    let d = '';
+    for (let i = Math.floor(b.x0 / sx) - 1; i < Math.ceil(b.x1 / sx) + 2; i++)
+      for (let j = Math.floor(b.y0 / sy) - 1; j < Math.ceil(b.y1 / sy) + 2; j++) {
+        const cx = i * sx, cy = j * sy;
+        d += `M${f(cx)} ${f(cy - sy / 2)}L${f(cx + sx / 2)} ${f(cy)}L${f(cx)} ${f(cy + sy / 2)}L${f(cx - sx / 2)} ${f(cy)}Z`;
+      }
+    return [{color: o.fg, d}];
+  },
+
+  // Ayrık küçük dörtgenler, çapraz ızgarada
+  lozenge(b, o) {
+    const s = o.s, k = s * 0.3;
+    let d = '';
+    for (let i = Math.floor(b.x0 / s) - 1; i < Math.ceil(b.x1 / s) + 1; i++)
+      for (let j = Math.floor(b.y0 / s) - 1; j < Math.ceil(b.y1 / s) + 1; j++)
+        for (const [cx, cy] of [[i * s, j * s], [i * s + s / 2, j * s + s / 2]])
+          d += `M${f(cx)} ${f(cy - k)}L${f(cx + k)} ${f(cy)}L${f(cx)} ${f(cy + k)}L${f(cx - k)} ${f(cy)}Z`;
+    return [{color: o.fg, d}];
+  },
+
+  waves(b, o) {
+    const s = o.s, lam = s * 2.4, amp = s * 0.28, th = s * 0.5;
+    const xs = Math.floor(b.x0 / lam) * lam - lam;
+    const segs = Math.ceil((b.x1 + lam - xs) / (lam / 2));
+    let d = '';
+    for (let y = Math.floor(b.y0 / s) * s - s; y < b.y1 + s; y += s) {
+      // Tepe noktası amp olan sinüs benzeri dalga: kontrol noktası 2*amp uzakta
+      const ctrl = [];
+      for (let k = 0; k < segs; k++) ctrl.push([xs + k * lam / 2 + lam / 4, y + (k % 2 ? 2 * amp : -2 * amp)]);
+      const xe = xs + segs * lam / 2;
+      let p = `M${f(xs)} ${f(y)}`;
+      ctrl.forEach(([cx, cy], k) => { p += `Q${f(cx)} ${f(cy)} ${f(xs + (k + 1) * lam / 2)} ${f(y)}`; });
+      p += `L${f(xe)} ${f(y + th)}`;
+      for (let k = segs - 1; k >= 0; k--) p += `Q${f(ctrl[k][0])} ${f(ctrl[k][1] + th)} ${f(xs + k * lam / 2)} ${f(y + th)}`;
+      d += p + 'Z';
+    }
+    return [{color: o.fg, d}];
+  },
+
+  // Pul deseni: her sıra bir sonrakiyle birebir tamamlanan bant
+  scallops(b, o) {
+    const s = o.s, r = s / 2, step = s * 0.6;
+    const xs = Math.floor(b.x0 / s) * s - 2 * s, xe = b.x1 + 2 * s;
+    const edge = (k) => {
+      const off = (((k % 2) + 2) % 2) * r, xs2 = xs - off, xsN = [];
+      for (let x = xs2; x <= xe; x += s) xsN.push(x);
+      return xsN;
+    };
+    let d = '';
+    for (let k = Math.floor(b.y0 / step) - 2; k < Math.ceil(b.y1 / step) + 2; k++) {
+      if (((k % 2) + 2) % 2) continue;
+      const y = k * step, y2 = y + step, top = edge(k), bot = edge(k + 1);
+      let p = `M${f(top[0])} ${f(y)}`;
+      for (let i = 1; i < top.length; i++) p += `A${f(r)} ${f(r)} 0 0 1 ${f(top[i])} ${f(y)}`;
+      p += `L${f(bot[bot.length - 1])} ${f(y2)}`;
+      for (let i = bot.length - 2; i >= 0; i--) p += `A${f(r)} ${f(r)} 0 0 0 ${f(bot[i])} ${f(y2)}`;
+      d += p + 'Z';
+    }
+    return [{color: o.fg, d}];
+  },
+
+  chevron(b, o) {
+    const s = o.s, half = s / 2, h = s * 0.5, step = s * 0.55;
+    const xs = Math.floor(b.x0 / s) * s - s, xe = b.x1 + s;
+    const edge = (y) => {
+      const pts = [];
+      for (let i = 0, x = xs; x <= xe + half; i++, x += half) pts.push([x, y + (i % 2 ? h : 0)]);
+      return pts;
+    };
+    let d = '';
+    for (let k = Math.floor(b.y0 / step) - 3; k < Math.ceil(b.y1 / step) + 2; k++) {
+      if (((k % 2) + 2) % 2) continue;
+      d += polyD([...edge(k * step), ...edge((k + 1) * step).reverse()]);
+    }
+    return [{color: o.fg, d}];
+  },
+
+  halfTri(b, o) {
+    const s = o.s;
+    let d = '';
+    for (let i = Math.floor(b.x0 / s) - 1; i < Math.ceil(b.x1 / s) + 1; i++)
+      for (let j = Math.floor(b.y0 / s) - 1; j < Math.ceil(b.y1 / s) + 1; j++) {
+        const x = i * s, y = j * s;
+        d += o.alt && (((i + j) % 2) + 2) % 2
+          ? polyD([[x, y], [x, y + s], [x + s, y + s]])
+          : polyD([[x, y + s], [x + s, y + s], [x + s, y]]);
+      }
+    return [{color: o.fg, d}];
+  },
+
+  // Bir odak noktasından yayılan dilimler
+  rays(b, o) {
+    const [fx, fy] = o.focal, n = o.n, R = farthestCorner(b, fx, fy) * 1.25 + 10;
+    const layers = new Map();
+    for (let k = 0; k < n; k++) {
+      const t0 = o.start + (k * 2 * Math.PI) / n, t1 = t0 + (2 * Math.PI) / n;
+      collect(layers, o.seq[k % o.seq.length],
+        polyD([[fx, fy], [fx + R * Math.cos(t0), fy + R * Math.sin(t0)], [fx + R * Math.cos(t1), fy + R * Math.sin(t1)]]));
+    }
+    return toLayers(layers, o.bg);
+  },
+
+  // İç içe halkalar; evenodd ile her halka tek path parçası
+  concentric(b, o) {
+    const [cx, cy] = o.center, st = o.s, maxR = farthestCorner(b, cx, cy) + st;
+    const layers = new Map();
+    for (let k = 0; k * st < maxR; k++) {
+      const r0 = k * st, r1 = r0 + st;
+      collect(layers, o.seq[k % o.seq.length], circleD(cx, cy, r1) + (r0 > 0 ? circleD(cx, cy, r0) : ''));
+    }
+    return toLayers(layers, o.bg).map((l) => ({...l, rule: 'evenodd'}));
+  },
+
+  // Katlanmış kâğıt dişler: her sırada ışık alan (fg) ve gölgede kalan (fg2) üçgenler
+  // dönüşümlü dizilir; sıralar arasında zemin boşluğu kalır
+  pleat(b, o) {
+    const s = o.s, h = s * 0.9, step = h * 1.6;
+    let up = '', down = '';
+    for (let k = Math.floor(b.y0 / step) - 1; k * step < b.y1 + step; k++) {
+      const y = k * step;
+      for (let i = Math.floor(b.x0 / s) - 1; i * s < b.x1 + s; i++) {
+        const x = i * s;
+        up += polyD([[x, y + h], [x + s / 2, y], [x + s, y + h]]);
+        down += polyD([[x + s / 2, y], [x + s, y + h], [x + 1.5 * s, y]]);
+      }
+    }
+    return [{color: o.fg, d: up}, {color: o.fg2, d: down}];
+  },
+
+  // Parlak tüpler: her bantta gölgeli kenar, gövde ve ışık çizgisi — silindir etkisi
+  tubes(b, o) {
+    const s = o.s, w = s * 0.6, ca = Math.cos(o.angle), sa = Math.sin(o.angle);
+    const R = Math.hypot(b.w, b.h) / 2 + s * 2;
+    const rot = (u, v) => [b.cx + u * ca - v * sa, b.cy + u * sa + v * ca];
+    const band = (u0, u1) => polyD([rot(u0, -R), rot(u1, -R), rot(u1, R), rot(u0, R)]);
+    let edge = '', body = '', hi = '';
+    for (let k = -Math.ceil(R / s) - 1; k * s < R + s; k++) {
+      const u = k * s;
+      edge += band(u, u + w);
+      body += band(u + w * 0.16, u + w * 0.84);
+      hi += band(u + w * 0.42, u + w * 0.6);
+    }
+    return [{color: o.fg2, d: edge}, {color: o.fg, d: body}, {color: o.hi, d: hi}];
+  },
+
+  flower(b, o) {
+    const R = Math.min(b.w, b.h) * 0.36, n = o.petals;
+    let petals = '';
+    for (let k = 0; k < n; k++) {
+      const t = (k * 2 * Math.PI) / n - Math.PI / 2;
+      petals += circleD(b.cx + R * 0.56 * Math.cos(t), b.cy + R * 0.56 * Math.sin(t), R * 0.46);
+    }
+    return [{color: o.fg, d: petals}, {color: o.accent, d: circleD(b.cx, b.cy, R * 0.3)}];
+  }
+};
+
+// ---------------------------------------------------------------------------
+// Bölge için desen seçimi
+// ---------------------------------------------------------------------------
+// Ağırlıklar referansın ölçülen renk oranlarına göre ayarlı:
+// krem ~%35 · A ~%29 · B ~%25 · C ~%11 (C yalnızca vurgu)
+function pickColors(rng, P) {
+  return rng.weighted([
+    [[P.D, P.A], 3], [[P.A, P.D], 4], [[P.D, P.B], 2], [[P.B, P.D], 2],
+    [[P.A, P.B], 0.8], [[P.C, P.D], 1], [[P.B, P.C], 0.7], [[P.C, P.B], 0.5]
+  ]);
+}
+
+function pickSeq(rng, P, bg, fg) {
+  return rng.chance(0.35)
+    ? rng.weighted([[[P.A, P.D, P.B, P.D], 3], [[P.B, P.D, P.A, P.D], 2], [[P.A, P.D, P.C, P.D], 1]])
+    : [bg, fg];
+}
+
+function pickFill(rng, P, b, ctx, opts = {}) {
+  const [bg, fg] = pickColors(rng, P);
+  const u = ctx.scale * rng.weighted([[24, 2], [32, 3], [40, 3], [52, 1.5]]);
+  const minSide = Math.min(b.w, b.h);
+  const squareish = Math.abs(b.w - b.h) < 0.25 * Math.max(b.w, b.h);
+
+  let types = opts.types || [
+    ['checker', 3], ['fineChecker', 1.2], ['stripes', 4], ['dots', 3], ['harlequin', 2],
+    ['lozenge', 2], ['waves', 2.5], ['scallops', 1.5], ['chevron', 2], ['halfTri', 2], ['solid', 0.5],
+    // Referanstaki katlı kâğıt ve tüp yüzeyleri. Derinlik ayarından bağımsız seçilir ki
+    // derinliği açıp kapatmak kompozisyonu değiştirmesin, yalnızca ışığı değiştirsin.
+    ['pleat', 1.6], ['tubes', 1.4]
+  ];
+  if (!opts.types && minSide > 230) types = types.concat([['rays', 3]]);
+  if (!opts.types && minSide > 170) types = types.concat([['concentric', 3]]);
+  if (!opts.types && opts.allowFlower && squareish && minSide > 130 && minSide < 380) types = types.concat([['flower', 2]]);
+
+  let type = rng.weighted(types);
+  if (type === ctx.lastType) type = rng.weighted(types); // aynı motifin art arda gelmesini azalt
+  ctx.lastType = type;
+
+  const corners = [[b.x0, b.y0], [b.x1, b.y0], [b.x1, b.y1], [b.x0, b.y1]];
+  const edgeMids = [[b.cx, b.y0], [b.x1, b.cy], [b.cx, b.y1], [b.x0, b.cy]];
+
+  switch (type) {
+    case 'fineChecker':
+      return {type: 'checker', bg, fg, s: u * 0.5};
+    case 'checker':
+      return {type, bg, fg, s: u};
+    case 'stripes': {
+      const seq = pickSeq(rng, P, bg, fg);
+      const angle = rng.weighted([[0, 2], [Math.PI / 2, 2], [Math.PI / 4, 1.5], [-Math.PI / 4, 1.5]]);
+      return {type, bg: seq[0], seq, angle, s: u * rng.range(0.65, 0.95)};
+    }
+    case 'dots':
+      return {type, bg, fg, s: u * 1.15, r: u * rng.range(0.3, 0.38), stagger: rng.chance(0.5)};
+    case 'harlequin':
+      return {type, bg, fg, s: u * 1.3, stretch: rng.chance(0.4) ? 1.6 : 1};
+    case 'lozenge':
+      return {type, bg, fg, s: u * 1.2};
+    case 'waves':
+      return {type, bg, fg, s: u * 1.1};
+    case 'scallops':
+      return {type, bg, fg, s: u * 1.2};
+    case 'chevron':
+      return {type, bg, fg, s: u};
+    case 'halfTri':
+      return {type, bg, fg, s: u * 1.2, alt: rng.chance(0.5)};
+    case 'pleat': {
+      // Dişin rengi koyu/doygun olmalı ki gölge tonu fark edilsin
+      const pf = rng.weighted([[P.A, 3], [P.B, 1.5], [P.C, 1]]);
+      return {type, bg: P.D, fg: pf, fg2: ctx.tones.shade[pf], s: u * 1.3};
+    }
+    case 'tubes': {
+      const tf = rng.weighted([[P.A, 3], [P.C, 1.5], [P.B, 1]]);
+      const tb = tf === P.B ? P.D : rng.pick([P.B, P.D]);
+      return {type, bg: tb, fg: tf, fg2: ctx.tones.shade[tf], hi: mixHex(tf, '#ffffff', 0.45),
+        s: u * 1.1, angle: rng.weighted([[0, 3], [Math.PI / 2, 1], [Math.PI / 4, 1]])};
+    }
+    case 'rays': {
+      const seq = pickSeq(rng, P, bg, fg);
+      const n0 = opts.focal ? rng.pick([40, 48, 56, 64]) : rng.pick([24, 28, 32, 36, 40]);
+      const n = Math.round(n0 / seq.length) * seq.length;
+      const focal = opts.focal || rng.pick([[b.cx, b.cy], ...corners, ...edgeMids]);
+      return {type, bg: seq[0], seq, n, focal, start: rng.range(0, Math.PI)};
+    }
+    case 'concentric': {
+      const seq = pickSeq(rng, P, bg, fg);
+      return {type, bg: seq[0], seq, s: u * 0.9, center: rng.pick([...corners, [b.cx, b.y1], [b.x0, b.cy]])};
+    }
+    case 'flower': {
+      const fb = rng.weighted([[P.A, 2], [P.B, 2], [P.C, 1]]);
+      return {type, bg: fb, fg: P.D, accent: fb === P.A ? P.B : P.A, petals: rng.pick([5, 6])};
+    }
+    default:
+      return {type: 'solid', bg};
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Bölge çizimi: taban + kırpılmış desen; isteğe bağlı afin dönüşümle (3B yüzler için)
+// ---------------------------------------------------------------------------
+// overlay: bölgenin üstüne ışık geçişi ('amb' zemin için hafif, 'lit' yüzler için güçlü)
+function region(ctx, poly, fill, matrix, overlay = null) {
+  const id = ctx.prefix + ctx.id++;
+  const d = polyD(poly);
+  const layers = MOTIFS[fill.type](bboxOf(poly), fill);
+  let s = matrix ? `<g transform="matrix(${matrix.map(f4).join(' ')})">` : '<g>';
+  s += `<clipPath id="${id}"><path d="${d}"/></clipPath>`;
+  // Taban kendi renginde 1px kenarla çizilir: komşu parçalar arasında saç teli boşluk kalmaz
+  s += `<path d="${d}" fill="${fill.bg}" stroke="${fill.bg}" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  if (layers.length) {
+    s += `<g clip-path="url(#${id})">`;
+    for (const l of layers) if (l.d) s += `<path d="${l.d}" fill="${l.color}"${l.rule ? ` fill-rule="${l.rule}"` : ''}/>`;
+    s += '</g>';
+  }
+  if (overlay && ctx.depth) s += `<path d="${d}" fill="url(#${ctx.prefix}${overlay})"/>`;
+  ctx.shapes++;
+  return s + '</g>';
+}
+
+// Düşen gölge: verilen ekran çokgenlerinin kaydırılmış koyu kopyası, nesneden önce çizilir.
+// Vektör modda keskin kenarlı; yumuşak modda SVG bulanıklık filtresiyle.
+function shadow(ctx, polys) {
+  const cfg = DEPTH[ctx.depth];
+  if (!cfg.shadow) return '';
+  const filter = cfg.blur ? ` filter="url(#${ctx.prefix}sh)"` : '';
+  return `<g opacity="${cfg.shadow}"${filter}><path transform="translate(${cfg.off[0]} ${cfg.off[1]})" d="${polys.map(polyD).join('')}" fill="${ctx.shadowColor}"/></g>`;
+}
+
+// Gölge filtresi ve ışık geçişleri. Geçişler nesnenin kendi kutusuna göre ölçeklenir
+// (objectBoundingBox), bu yüzden tek tanım her bölgeye ve döndürülmüş 3B yüze uyar.
+function defs(ctx) {
+  const cfg = DEPTH[ctx.depth];
+  if (!ctx.depth) return '';
+  const grad = (id, [lo, hi]) =>
+    `<linearGradient id="${ctx.prefix}${id}" x1="0" y1="0" x2="1" y2="1">` +
+    `<stop offset="0" stop-color="#fff" stop-opacity="${lo}"/>` +
+    `<stop offset="0.55" stop-color="#fff" stop-opacity="0"/>` +
+    `<stop offset="1" stop-color="#000" stop-opacity="${hi}"/></linearGradient>`;
+  return '<defs>' + grad('amb', cfg.amb) + grad('lit', cfg.lit) +
+    (cfg.blur ? `<filter id="${ctx.prefix}sh" x="-10%" y="-10%" width="130%" height="130%"><feGaussianBlur stdDeviation="${cfg.blur}"/></filter>` : '') +
+    '</defs>';
+}
+
+// ---------------------------------------------------------------------------
+// Zemin: alanı dikdörtgenlere bölen ikili ayrıştırma
+// ---------------------------------------------------------------------------
+function subdivide(rng, rect, depth, cfg, out) {
+  const {x, y, w, h} = rect;
+  const canV = w >= cfg.min * 2, canH = h >= cfg.min * 2;
+  const tooBig = w > cfg.max || h > cfg.max;
+  if ((!canV && !canH) || (!tooBig && (depth >= cfg.maxDepth || (depth >= 2 && rng.chance(cfg.stop))))) {
+    out.push(rect);
+    return;
+  }
+  const vertical = canV && canH ? (w > h * 1.25 ? true : h > w * 1.25 ? false : rng.chance(0.5)) : canV;
+  const len = vertical ? w : h;
+  let cut = Math.round((len * rng.range(0.3, 0.7)) / 20) * 20;
+  cut = Math.max(cfg.min, Math.min(len - cfg.min, cut));
+  if (vertical) {
+    subdivide(rng, {x, y, w: cut, h}, depth + 1, cfg, out);
+    subdivide(rng, {x: x + cut, y, w: w - cut, h}, depth + 1, cfg, out);
+  } else {
+    subdivide(rng, {x, y, w, h: cut}, depth + 1, cfg, out);
+    subdivide(rng, {x, y: y + cut, w, h: h - cut}, depth + 1, cfg, out);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 3B: ortografik izdüşüm. Dikdörtgen yüz paralelkenara, üçgen üçgene düşer —
+// ikisi de afin; desen yüzün yerel düzleminde çizilip matrix() ile yerine oturur.
+// ---------------------------------------------------------------------------
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const scale3 = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const norm = (a) => scale3(a, 1 / Math.hypot(a[0], a[1], a[2]));
+
+function rotation(rx, ry, rz) {
+  const [cx, sx, cy, sy, cz, sz] = [Math.cos(rx), Math.sin(rx), Math.cos(ry), Math.sin(ry), Math.cos(rz), Math.sin(rz)];
+  return ([x, y, z]) => {
+    [y, z] = [y * cx - z * sx, y * sx + z * cx];
+    [x, z] = [x * cy + z * sy, -x * sy + z * cy];
+    [x, y] = [x * cz - y * sz, x * sz + y * cz];
+    return [x, y, z];
+  };
+}
+
+function cuboid(L, H, W) {
+  const [x, y, z] = [L / 2, H / 2, W / 2];
+  return {
+    V: [[-x, -y, -z], [x, -y, -z], [x, y, -z], [-x, y, -z], [-x, -y, z], [x, -y, z], [x, y, z], [-x, y, z]],
+    F: [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [3, 2, 6, 7], [0, 3, 7, 4], [1, 2, 6, 5]]
+  };
+}
+
+// Yan yüzlerde tepe noktası her zaman üçüncü köşe: ışınların odağı oraya konur
+function pyramid(a, h) {
+  return {
+    V: [[-a, h / 3, -a], [a, h / 3, -a], [a, h / 3, a], [-a, h / 3, a], [0, (-2 * h) / 3, 0]],
+    F: [[0, 1, 2, 3], [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]]
+  };
+}
+
+// Üçgen kesitli uzun prizma (referanstaki "Toblerone" formları)
+function triPrism(L, h, w) {
+  const x = L / 2, top = (-2 * h) / 3, bot = h / 3;
+  return {
+    V: [[-x, top, 0], [-x, bot, -w / 2], [-x, bot, w / 2], [x, top, 0], [x, bot, -w / 2], [x, bot, w / 2]],
+    F: [[0, 3, 4, 1], [1, 4, 5, 2], [2, 5, 3, 0], [1, 2, 0], [4, 3, 5]]
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Işık–gölge: yüzün ışığa bakışına göre renkler açık/koyu tona eşlenir
+// ---------------------------------------------------------------------------
+const LIGHT = norm([-0.35, -0.8, -0.5]); // sol üstten, izleyici tarafından
+
+function mixHex(hex, target, t) {
+  const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [a, b] = [p(hex), p(target)];
+  return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+
+function toneMaps(P) {
+  const shadeAmt = {A: 0.25, B: 0.35, C: 0.22, D: 0.1};
+  const shade = {}, light = {};
+  for (const k of ['A', 'B', 'C', 'D']) {
+    shade[P[k]] = P.shade?.[k] || mixHex(P[k], '#000000', shadeAmt[k]);
+    // Işık yalnızca açık tonlara uygulanır; koyu renkler aydınlanınca bulanıklaşır
+    if (k === 'C' || k === 'D') light[P[k]] = P.light?.[k] || mixHex(P[k], '#ffffff', 0.18);
+  }
+  return {shade, light};
+}
+
+function retone(fill, map) {
+  const m = (c) => map[c] || c;
+  const g = {...fill};
+  for (const key of ['bg', 'fg', 'accent']) if (g[key]) g[key] = m(g[key]);
+  if (g.seq) g.seq = g.seq.map(m);
+  return g;
+}
+
+function renderSolid(ctx, rng, P, solid, pos, rot) {
+  const tones = ctx.tones;
+  const V = solid.V.map(rot);
+  const faces = solid.F.map((idx) => {
+    const pts = idx.map((i) => V[i]);
+    const c = scale3(pts.reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]), 1 / pts.length);
+    let n = cross(sub(pts[1], pts[0]), sub(pts[2], pts[0]));
+    if (dot(n, c) < 0) n = scale3(n, -1); // dışa bakan normal (cisim orijinde)
+    return {pts, n, zc: c[2]};
+  })
+    .filter((fc) => fc.n[2] < -1e-6) // izleyiciye bakan yüzler
+    .sort((a, b) => b.zc - a.zc);
+
+  // Formun gölgesi: görünen yüzlerin ekran izdüşümleri birlikte altına düşer
+  let s = shadow(ctx, faces.map(({pts}) => pts.map((p) => [p[0] + pos[0], p[1] + pos[1]])));
+  for (const {pts, n} of faces) {
+    const O = pts[0];
+    const u = norm(sub(pts[1], O));
+    const w = sub(pts[pts.length - 1], O);
+    const v = norm(sub(w, scale3(u, dot(w, u))));
+    const local = pts.map((p) => {
+      const q = sub(p, O);
+      return [dot(q, u), dot(q, v)];
+    });
+    const lb = bboxOf(local);
+    let fill = pts.length === 3 && rng.chance(0.65)
+      ? pickFill(rng, P, lb, ctx, {types: [['rays', 1]], focal: local[2]})
+      : pickFill(rng, P, lb, ctx, {
+          // Düz yüzler 3B'yi okunur kılar: desenli yüzün yanında ışık/gölge farkı net görünür.
+          // Referanstaki formlar gibi yüzlerin yaklaşık yarısı düz; ışık geçişi onları boş
+          // göstermez. Dar yüzlerde düz renk daha da olası.
+          types: [
+            ['solid', Math.min(lb.w, lb.h) < 170 ? 9 : 6],
+            ['stripes', 3], ['harlequin', 2], ['lozenge', 2], ['checker', 1.5], ['dots', 1], ['halfTri', 1], ['tubes', 1.5]
+          ]
+        });
+    // Düz yüzlerde doygun renk: krem geniş yüz boşluk gibi durur, renkli yüz form olarak okunur
+    if (fill.type === 'solid') fill = {...fill, bg: rng.weighted([[P.A, 3], [P.B, 2], [P.C, 1.5], [P.D, 0.8]])};
+    const lit = dot(norm(n), LIGHT);
+    if (lit < 0.1) fill = retone(fill, tones.shade);
+    else if (lit > 0.55) fill = retone(fill, tones.light);
+    s += region(ctx, local, fill, [u[0], u[1], v[0], v[1], O[0] + pos[0], O[1] + pos[1]], 'lit');
+  }
+  return s;
+}
+
+// İki uç aralığından birinde açı: formların yüzleri tam profilden görünmesin
+const tilt = (rng, a, b) => (rng.chance(0.5) ? 1 : -1) * rng.range(a, b);
+
+// ---------------------------------------------------------------------------
+// Kompozisyon
+// ---------------------------------------------------------------------------
+function generate(opts) {
+  const rng = makeRng(opts.seed);
+  const P = PALETTES[opts.palette];
+  // Kimlik öneki ayarlardan türetilir: aynı sayfaya gömülen farklı desenlerin
+  // kırpma maskeleri çakışmaz; aynı ayarlar zaten birebir aynı SVG'yi üretir.
+  const prefix = `td-${opts.seed}-${opts.palette}-${opts.density}-${opts.scale}-${opts.shards}-${opts.solids}-${opts.depth}-`.replace(/\./g, '_');
+  const ctx = {
+    id: 0, shapes: 0, scale: opts.scale, lastType: null, prefix,
+    depth: opts.depth, tones: toneMaps(P), shadowColor: mixHex(P.B, '#000000', 0.55)
+  };
+  const C = SIZE / 2;
+  let body = defs(ctx) + `<rect width="${SIZE}" height="${SIZE}" fill="${P.D}"/>`;
+
+  // 1) Zemin parçaları
+  const cells = [];
+  subdivide(rng, {x: 0, y: 0, w: SIZE, h: SIZE}, 0, DENSITY[opts.density], cells);
+  for (const {x, y, w, h} of cells) {
+    const poly = rectPoly(x, y, w, h);
+    if (Math.min(w, h) > 110 && rng.chance(0.22)) {
+      const [p0, p1, p2, p3] = poly;
+      const halves = rng.chance(0.5) ? [[p0, p1, p2], [p0, p2, p3]] : [[p0, p1, p3], [p1, p2, p3]];
+      for (const tri of halves) {
+        body += region(ctx, tri, pickFill(rng, P, bboxOf(tri), ctx, {
+          types: [['stripes', 3], ['dots', 2], ['checker', 2], ['halfTri', 1.5], ['harlequin', 1.5], ['solid', 1]]
+        }), null, 'amb');
+      }
+    } else {
+      body += region(ctx, poly, pickFill(rng, P, bboxOf(poly), ctx, {allowFlower: true}), null, 'amb');
+    }
+  }
+
+  // 2) Merkezden her yöne fırlayan büyük üçgenler — referanstaki patlama hissi
+  const span = (2 * Math.PI) / Math.max(opts.shards, 3), base0 = rng.range(0, 2 * Math.PI);
+  for (let i = 0; i < opts.shards; i++) {
+    const fx = C + rng.range(-90, 90), fy = C + rng.range(-90, 90);
+    // Dar açı: üçgenler zemini kapatmasın, aralarından parçalı desen görünsün
+    const t = base0 + i * span + rng.range(-0.15, 0.15) * span, dt = span * rng.range(0.28, 0.45);
+    const r1 = rng.range(460, 760), r2 = rng.range(460, 760);
+    const tri = [[fx, fy], [fx + r1 * Math.cos(t), fy + r1 * Math.sin(t)], [fx + r2 * Math.cos(t + dt), fy + r2 * Math.sin(t + dt)]];
+    const fill = rng.chance(0.6)
+      ? pickFill(rng, P, bboxOf(tri), ctx, {types: [['rays', 1]], focal: [fx, fy]})
+      : pickFill(rng, P, bboxOf(tri), ctx, {types: [['stripes', 2], ['harlequin', 1], ['dots', 1], ['checker', 1], ['pleat', 1]]});
+    body += shadow(ctx, [tri]);
+    body += region(ctx, tri, fill, null, 'lit');
+    // Katlanmış kâğıt: üçgen tepeden karşı kenarın ortasına katlanır, bir yarısı gölgede.
+    // Desen aynı kaldığı için çizgiler kat yerinden kesintisiz geçer. Zar her durumda
+    // atılır: derinlik kapalıyken de rastgele dizisi aynı kalır.
+    const folds = rng.chance(0.5);
+    if (ctx.depth && folds) {
+      const mid = [(tri[1][0] + tri[2][0]) / 2, (tri[1][1] + tri[2][1]) / 2];
+      body += region(ctx, [tri[0], mid, tri[2]], retone(fill, ctx.tones.shade), null, 'lit');
+    }
+  }
+
+  // 3) 3B formlar: kenarda piramitler/kutular, en üstte merkezde çapraz kesişen iki uzun form
+  const beams = Math.min(2, opts.solids), side = opts.solids - beams, base = rng.range(0, 2 * Math.PI);
+  for (let i = 0; i < side; i++) {
+    const shape = rng.chance(0.65)
+      ? pyramid(rng.range(170, 230), rng.range(320, 420))
+      : cuboid(rng.range(300, 420), rng.range(130, 170), rng.range(140, 190));
+    const ang = base + (i * 2 * Math.PI) / Math.max(side, 1) + rng.range(-0.4, 0.4), dist = rng.range(220, 300);
+    const rot = rotation(tilt(rng, 0.35, 0.75), tilt(rng, 0.35, 0.9), rng.range(-0.9, 0.9));
+    body += renderSolid(ctx, rng, P, shape, [C + dist * Math.cos(ang), C + dist * Math.sin(ang)], rot);
+  }
+  const rz0 = rng.range(-0.9, 0.9), crossAngle = tilt(rng, 0.9, 1.4);
+  for (let i = 0; i < beams; i++) {
+    const shape = rng.chance(0.5)
+      ? triPrism(rng.range(720, 880), rng.range(190, 240), rng.range(200, 250))
+      : cuboid(rng.range(720, 880), rng.range(150, 190), rng.range(170, 210));
+    const rot = rotation(tilt(rng, 0.35, 0.75), tilt(rng, 0.35, 0.9), rz0 + i * crossAngle);
+    body += renderSolid(ctx, rng, P, shape, [C + rng.range(-60, 60), C + rng.range(-60, 60)], rot);
+  }
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}" width="${SIZE}" height="${SIZE}">${body}</svg>`;
+  return {svg, shapes: ctx.shapes};
+}
+
+// ---------------------------------------------------------------------------
+// Arayüz
+// ---------------------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+const els = {seed: $('seed'), palette: $('palette'), density: $('density'), scale: $('scale'), shards: $('shards'), solids: $('solids'), depth: $('depth')};
+
+for (const [key, p] of Object.entries(PALETTES)) els.palette.add(new Option(p.name, key));
+
+function readHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  return {
+    seed: Number(q.get('s')) || 1,
+    palette: PALETTES[q.get('p')] ? q.get('p') : 'pop',
+    density: Number(q.get('d')) || 2,
+    scale: Number(q.get('m')) || 1,
+    shards: q.has('t') ? Number(q.get('t')) : 6,
+    solids: q.has('f') ? Number(q.get('f')) : 3,
+    depth: q.has('z') ? Number(q.get('z')) : 2
+  };
+}
+
+function current() {
+  return {
+    seed: Math.max(1, Math.floor(Number(els.seed.value) || 1)),
+    palette: els.palette.value,
+    density: Number(els.density.value),
+    scale: Number(els.scale.value),
+    shards: Number(els.shards.value),
+    solids: Number(els.solids.value),
+    depth: Number(els.depth.value)
+  };
+}
+
+let last = null;
+
+// Yayımlanmış sayfa (claude.ai) mı, yerel dosya mı? Yayımlanmış sayfada indirme yalnızca
+// `downloads` yetkisiyle, izleyicinin onayıyla olur; adres çubuğuna ayar yazılmaz.
+const hosted = typeof window.claude?.use === 'function';
+let downloadsApi = null;
+if (hosted) window.claude.use('downloads').then((d) => { downloadsApi = d; }).catch(() => {});
+
+function render() {
+  const o = current();
+  if (!hosted) history.replaceState(null, '', `#s=${o.seed}&p=${o.palette}&d=${o.density}&m=${o.scale}&t=${o.shards}&f=${o.solids}&z=${o.depth}`);
+  $('depthVal').textContent = DEPTH[o.depth].label;
+  $('densityVal').textContent = DENSITY[o.density].label;
+  $('scaleVal').textContent = o.scale.toFixed(1) + '×';
+  $('shardsVal').textContent = o.shards;
+  $('solidsVal').textContent = o.solids;
+  last = {...generate(o), o};
+  $('stage').innerHTML = last.svg;
+  const kb = new Blob([last.svg]).size / 1024;
+  $('stats').textContent = `${last.shapes} parça · ${kb.toFixed(0)} KB`;
+}
+
+const notice = (text) => { $('notice').textContent = text; };
+
+async function download(blob, name) {
+  if (!hosted) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    return;
+  }
+  if (!downloadsApi) {
+    notice('Kaydetme bu görünümde kullanılamıyor. Sayfayı claude.ai üzerinden açın.');
+    return;
+  }
+  try {
+    await downloadsApi.save({filename: name, data: blob});
+    notice(`${name} kaydedildi.`);
+  } catch (e) {
+    if (e?.code === 'declined') notice('Kaydetme iptal edildi.');
+    else if (e?.code === 'rate_limited') notice('Önceki kaydetme onayı hâlâ açık. Onu tamamlayıp tekrar deneyin.');
+    else notice('Bu dosya şu an kaydedilemedi.');
+  }
+}
+
+const fileBase = () => `tresor-desen-${last.o.palette}-${last.o.seed}`;
+
+$('svg').onclick = () => download(new Blob([last.svg], {type: 'image/svg+xml'}), fileBase() + '.svg');
+
+$('png').onclick = () => {
+  const img = new Image();
+  const url = URL.createObjectURL(new Blob([last.svg], {type: 'image/svg+xml'}));
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 2400;
+    c.getContext('2d').drawImage(img, 0, 0, 2400, 2400);
+    URL.revokeObjectURL(url);
+    c.toBlob((b) => download(b, fileBase() + '.png'), 'image/png');
+  };
+  img.src = url;
+};
+
+$('next').onclick = () => {
+  els.seed.value = Math.floor(Math.random() * 99999) + 1;
+  render();
+};
+
+for (const el of Object.values(els)) el.addEventListener('input', render);
+
+const init = readHash();
+for (const k of Object.keys(els)) els[k].value = init[k];
+render();
+</script>
+</body>
+</html>

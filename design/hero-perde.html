@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trésor — Karşılama alanı: Sahne perdesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Tokenler src/app/globals.css ile aynı. */
+:root {
+  --color-bordo-deep: #2e1520; --color-bordo: #5b2639; --color-bordo-light: #7a3a52;
+  --color-gold: #c9a24a; --color-gold-bright: #e4c376; --color-gold-deep: #9a7431;
+  --color-cream: #f7f1e6; --color-cream-dark: #ede3d2; --color-ink: #3a2a2e; --color-ink-inverse: #f2e9dc;
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --hairline: color-mix(in srgb, var(--color-gold) 35%, transparent);
+
+  /* Kadife: kıvrımların gölgesi ve ışık alan sırtı */
+  --velvet-shadow: color-mix(in oklab, var(--color-bordo-deep) 62%, black);
+  --velvet-deep: var(--color-bordo-deep);
+  --velvet: var(--color-bordo);
+  --velvet-light: color-mix(in oklab, var(--color-bordo-light) 86%, var(--color-cream));
+  --valance: clamp(46px, 7.2vw, 88px);   /* üst farbala yüksekliği */
+  --gather: .16;                          /* açık perdenin toplanma oranı */
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-gold-bright); outline-offset: 4px; }
+
+/* --- Sitenin üst kısmının sade bir maketi (yalnızca bağlam için) --- */
+.mock-header { background: var(--color-bordo-deep); color: var(--color-gold-bright); text-align: center; padding: 14px 16px 10px; border-bottom: 1px solid var(--hairline); }
+.mock-header strong { display: block; font-family: var(--font-display); font-weight: 500; font-size: 30px; letter-spacing: .2em; line-height: 1; }
+.mock-header span { font-size: 8px; letter-spacing: .34em; }
+.mock-ticker { background: var(--color-bordo); color: var(--color-cream); text-align: center; font-size: 11px; letter-spacing: .08em; padding: 9px 16px; border-bottom: 1px solid var(--hairline); }
+
+/* --- Hero --- */
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: 700px; display: flex; align-items: center; justify-content: center; background: var(--velvet-shadow); color: var(--color-cream); }
+
+/* Sahne: arka duvar, spot ışığı, zemin */
+.stage { position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 58% 52% at 50% 40%, color-mix(in srgb, var(--color-bordo-light) 46%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--velvet-shadow), var(--color-bordo-deep) 55%, var(--velvet-shadow)); }
+.stage-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 15%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-gold) 9%, transparent), transparent 70%);
+  border-top: 1px solid color-mix(in srgb, var(--color-gold) 28%, transparent); }
+.spot { position: absolute; left: 50%; top: -6%; width: min(980px, 150vw); height: 112%; translate: -50% 0;
+  background: radial-gradient(ellipse 50% 78% at 50% 0%, color-mix(in srgb, var(--color-gold-bright) 30%, transparent), transparent 72%);
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter: blur(22px); mix-blend-mode: screen; opacity: 0; }
+/* Işık huzmesinde süzülen altın tozu */
+.mote { position: absolute; left: var(--x); top: var(--y); width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%;
+  background: var(--color-gold-bright); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--color-gold-bright) 70%, transparent); opacity: 0; }
+
+/* İçerik */
+.hero-copy { position: relative; z-index: 1; width: min(100% - 32px, 1020px); text-align: center; padding: calc(var(--valance) + 36px) 0 56px; }
+.eyebrow { display: block; font-size: 11px; line-height: 1.8; letter-spacing: .22em; text-transform: uppercase; color: var(--color-gold-bright); }
+.hero-copy h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 6vw, 80px); letter-spacing: .07em; text-transform: uppercase; line-height: 1.1; margin: 22px auto 0; max-width: 1000px; text-wrap: balance; }
+.ornament { display: flex; align-items: center; justify-content: center; gap: 15px; width: 150px; color: var(--color-gold); font-size: 13px; margin: 24px auto; }
+.ornament span { height: 1px; flex: 1; background: var(--color-gold-deep); }
+.hero-copy > p { font-size: 15px; line-height: 1.9; max-width: 500px; margin: 0 auto 28px; color: var(--color-ink-inverse); }
+.hero-buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 30px; }
+.button { min-height: 50px; display: inline-flex; justify-content: center; align-items: center; gap: 18px; padding: 14px 25px; font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--color-cream); color: var(--color-bordo-deep); background: var(--color-cream); transition: background .2s, border-color .2s; }
+.button:hover { background: var(--color-cream-dark); border-color: var(--color-gold); }
+.button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 12px; font-size: 11px; letter-spacing: .1em; border-bottom: 1px solid var(--color-gold); }
+.text-link:hover { color: var(--color-gold-bright); }
+.delivery-signature { width: fit-content; max-width: 100%; margin: 28px auto 0; padding: 20px 36px 23px; background: color-mix(in srgb, var(--color-bordo-deep) 82%, transparent); border: 1px solid var(--hairline); }
+.delivery-signature p { margin: 0; font-size: 16px; line-height: 1.8; letter-spacing: .015em; }
+.delivery-line { display: block; }
+.delivery-time { font-size: 36px; line-height: 1.2; font-weight: 400; letter-spacing: -.045em; font-variant-numeric: lining-nums tabular-nums; color: var(--color-gold-bright); }
+.delivery-promise { margin-top: 8px; font-size: 17px; font-weight: 500; letter-spacing: .04em; }
+
+/* --- Perde --- */
+.curtain { position: absolute; top: 0; bottom: 0; width: 50.4%; z-index: 3; display: flex; pointer-events: none; transform-origin: 50% 0; }
+.curtain-left { left: 0; }
+.curtain-right { right: 0; flex-direction: row-reverse; }
+/* Her kıvrım, dış kenara doğru sıkışarak toplanır. --i: 0 en dıştaki kıvrım. */
+.pleat { position: relative; flex: 1 1 0; height: 100%; transform-origin: 0 50%; will-change: transform;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .9 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, var(--velvet-shadow) 0%, var(--velvet-deep) 12%, var(--velvet) 34%, var(--velvet-light) 50%, var(--velvet) 64%, var(--velvet-deep) 84%, var(--velvet-shadow) 100%); }
+.curtain-right .pleat { transform-origin: 100% 50%; }
+/* Kıvrımlar eşit genişlikte kalmalı: toplanma hesabı tek kıvrım genişliğine göre yapılır. Çeşitlilik ışıkla verilir. */
+.pleat:nth-child(3n) { filter: brightness(1.08); }
+.pleat:nth-child(4n + 1) { filter: brightness(.9); }
+/* Yukarıdan aşağı ışık düşüşü + saçak */
+.pleat::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--velvet-shadow) 78%, transparent) 0, transparent 26%, transparent 66%, color-mix(in srgb, var(--velvet-shadow) 62%, transparent) 100%); }
+.pleat::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 15px;
+  background: repeating-linear-gradient(90deg, var(--color-gold-bright) 0 1.5px, var(--color-gold-deep) 1.5px 4px);
+  border-top: 2px solid var(--color-gold); box-shadow: 0 -1px 0 color-mix(in srgb, var(--velvet-shadow) 60%, transparent); opacity: .92; }
+
+/* Kapalı perdede ortadaki ışık sızıntısı */
+.seam { position: absolute; z-index: 4; left: 50%; top: 0; bottom: 0; width: 3px; translate: -50% 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, transparent 4%, var(--color-gold-bright) 30%, var(--color-cream) 50%, var(--color-gold-bright) 70%, transparent 96%); filter: blur(1.2px); }
+
+/* Üst farbala: perdeler açılsa da yerinde kalır */
+.valance { position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: var(--valance); pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 90' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='v' x1='0' x2='0' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%231c0c13'/%3E%3Cstop offset='.55' stop-color='%236a2f45'/%3E%3Cstop offset='1' stop-color='%233a1725'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H200V32C170 32 150 80 100 80S30 32 0 32Z' fill='url(%23v)'/%3E%3Cpath d='M0 10C36 10 58 50 100 50S164 10 200 10M0 21C33 21 54 65 100 65S167 21 200 21' fill='none' stroke='%231c0c13' stroke-opacity='.45' stroke-width='2'/%3E%3Cpath d='M0 32C30 32 50 80 100 80S170 32 200 32' fill='none' stroke='%23c9a24a' stroke-width='3'/%3E%3Cpath d='M0 28V58M200 28V58' stroke='%23e4c376' stroke-width='3'/%3E%3Ccircle cx='0' cy='34' r='5.5' fill='%23e4c376'/%3E%3Ccircle cx='200' cy='34' r='5.5' fill='%23e4c376'/%3E%3C/svg%3E") top left / calc(var(--valance) * 2.25) 100% repeat-x;
+  filter: drop-shadow(0 10px 12px color-mix(in srgb, var(--velvet-shadow) 75%, transparent)); }
+.valance::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(180deg, var(--color-gold-deep), var(--color-gold-bright) 45%, var(--color-gold-deep)); }
+
+/* --- Hareket --- */
+.rise { opacity: 0; }
+.skip { position: absolute; z-index: 6; right: 16px; bottom: 16px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--hairline); background: color-mix(in srgb, var(--color-bordo-deep) 70%, transparent); color: var(--color-ink-inverse); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: 0; visibility: hidden; }
+
+.hero[data-state="play"] .seam { animation: seam 1s .1s ease-out both; }
+.hero[data-state="play"] .curtain-left { animation: sway-left 2.3s .45s cubic-bezier(.4, 0, .2, 1) both; }
+.hero[data-state="play"] .curtain-right { animation: sway-right 2.3s .45s cubic-bezier(.4, 0, .2, 1) both; }
+/* İç kıvrımlar önce yola çıkar, dıştakiler arkadan toplanır. */
+.hero[data-state="play"] .curtain-left .pleat { animation: gather-left 1.55s calc(.45s + (9 - var(--i)) * 38ms) cubic-bezier(.62, .02, .22, 1) both; }
+.hero[data-state="play"] .curtain-right .pleat { animation: gather-right 1.55s calc(.45s + (9 - var(--i)) * 38ms) cubic-bezier(.62, .02, .22, 1) both; }
+.hero[data-state="play"] .spot { animation: fade-in 1.4s 1s ease-out both; }
+/* Açık hâlde de sürer; "Geç" denildiğinde kesilmesin diye iki durum aynı kuralı paylaşır. */
+.hero:not([data-state="closed"]) .mote { animation: mote var(--t, 9s) calc(1.6s + var(--d, 0s)) ease-in-out infinite; }
+.hero[data-state="play"] .rise { animation: rise .9s calc(1.35s + var(--n) * .11s) cubic-bezier(.2, .7, .2, 1) both; }
+.hero[data-state="play"] h1.rise { animation-name: rise-title; animation-duration: 1.25s; }
+.hero[data-state="play"] .skip { animation: skip-hint 2.4s .2s linear both; }
+
+@keyframes seam { 0% { opacity: 0; scale: 1 .25; } 45% { opacity: .95; scale: 1 1; } 100% { opacity: 0; scale: 26 1; } }
+@keyframes gather-left { to { transform: translateX(calc(var(--i) * (var(--gather) - 1) * 100%)) scaleX(var(--gather)); } }
+@keyframes gather-right { to { transform: translateX(calc(var(--i) * (1 - var(--gather)) * 100%)) scaleX(var(--gather)); } }
+/* Alt uç geriden gelir, sonra yerine oturur. */
+@keyframes sway-left { 0% { transform: skewX(0); } 30% { transform: skewX(2.2deg); } 68% { transform: skewX(-.9deg); } 86% { transform: skewX(.35deg); } 100% { transform: skewX(0); } }
+@keyframes sway-right { 0% { transform: skewX(0); } 30% { transform: skewX(-2.2deg); } 68% { transform: skewX(.9deg); } 86% { transform: skewX(-.35deg); } 100% { transform: skewX(0); } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes rise-title { from { opacity: 0; transform: translateY(26px); letter-spacing: .16em; } to { opacity: 1; transform: none; letter-spacing: .07em; } }
+@keyframes mote { 0%, 100% { opacity: 0; transform: translate(0, 0); } 20% { opacity: .75; } 60% { opacity: .5; } 90% { opacity: 0; transform: translate(var(--dx, 14px), -90px); } }
+@keyframes skip-hint { 0% { opacity: 0; visibility: visible; } 12%, 85% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+
+/* Bitmiş hâl: animasyon atlandığında ya da hareket istemeyen ziyaretçide doğrudan bu görünür. */
+.hero[data-state="open"] .curtain-left .pleat { transform: translateX(calc(var(--i) * (var(--gather) - 1) * 100%)) scaleX(var(--gather)); }
+.hero[data-state="open"] .curtain-right .pleat { transform: translateX(calc(var(--i) * (1 - var(--gather)) * 100%)) scaleX(var(--gather)); }
+.hero[data-state="open"] .spot { opacity: 1; }
+.hero[data-state="open"] .rise { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero .mote { animation: none !important; } }
+
+@media (max-width: 699px) {
+  :root { --gather: .13; }
+  .hero { min-height: 680px; }
+  .hero-copy > p { font-size: 13px; }
+  .delivery-signature { padding: 17px 14px 20px; }
+  .delivery-signature p { font-size: 12px; letter-spacing: 0; }
+  .delivery-time { font-size: 29px; }
+  .delivery-promise { font-size: 14px; letter-spacing: .015em; }
+  .hero-copy { width: min(100% - 76px, 1020px); }
+}
+
+/* --- Prototip araçları (ana sayfaya taşınmayacak) --- */
+.proto-bar { position: fixed; z-index: 20; left: 16px; bottom: 16px; display: flex; gap: 8px; align-items: center; padding: 8px; background: var(--color-cream); border: 1px solid var(--color-gold-deep); box-shadow: 0 10px 30px color-mix(in srgb, var(--color-bordo-deep) 30%, transparent); font-size: 11px; }
+.proto-bar button, .proto-bar a { min-height: 36px; display: inline-flex; align-items: center; padding: 6px 14px; border: 1px solid var(--color-bordo); background: var(--color-bordo); color: var(--color-cream); letter-spacing: .08em; }
+.proto-bar a { background: transparent; color: var(--color-bordo); border-color: var(--color-gold-deep); }
+.after { padding: 56px 16px 120px; text-align: center; }
+.after h2 { font-family: var(--font-display); font-weight: 500; font-size: 34px; margin: 0 0 8px; color: var(--color-bordo); }
+.after p { margin: 0 auto; max-width: 46ch; font-size: 13px; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<div class="mock-header"><strong>TRÉSOR</strong><span>L’ART D’OFFRIR</span></div>
+<div class="mock-ticker">Kendi kuryemizle elden teslim&nbsp;&nbsp;✦&nbsp;&nbsp;Güvenli ödeme</div>
+
+<section class="hero" data-state="closed" aria-label="Karşılama">
+  <div class="stage" aria-hidden="true">
+    <div class="spot"></div>
+    <div class="stage-floor"></div>
+    <span class="mote" style="--x:38%;--y:34%;--t:9s;--d:0s;--dx:18px"></span>
+    <span class="mote" style="--x:46%;--y:58%;--t:11s;--d:1.4s;--dx:-12px;--s:2px"></span>
+    <span class="mote" style="--x:55%;--y:42%;--t:10s;--d:2.6s;--dx:22px"></span>
+    <span class="mote" style="--x:62%;--y:66%;--t:12s;--d:.8s;--dx:-18px;--s:2px"></span>
+    <span class="mote" style="--x:31%;--y:70%;--t:13s;--d:3.4s;--dx:10px;--s:2px"></span>
+    <span class="mote" style="--x:50%;--y:24%;--t:8s;--d:4.2s;--dx:-8px"></span>
+    <span class="mote" style="--x:68%;--y:30%;--t:11s;--d:5s;--dx:14px;--s:2px"></span>
+    <span class="mote" style="--x:42%;--y:80%;--t:10s;--d:6.1s;--dx:-16px"></span>
+  </div>
+
+  <div class="hero-copy">
+    <span class="eyebrow rise" style="--n:0">Özel günler için, özenle</span>
+    <h1 class="rise" style="--n:1">Açıldığında ortaya çıkan bir hazine</h1>
+    <div class="ornament rise" style="--n:2" aria-hidden="true"><span></span>✦<span></span></div>
+    <p class="rise" style="--n:3">El yapımı tatlılar, zarif çiçekler ve kapağı açıldığında bir hikâyenin canlandığı hediye kutuları.</p>
+    <div class="hero-buttons rise" style="--n:4">
+      <a href="#" class="button">Kutunu tasarla<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
+      <a href="#" class="text-link">Koleksiyonu keşfet</a>
+    </div>
+    <aside class="delivery-signature rise" style="--n:5" aria-label="Aynı gün teslimat">
+      <p><span class="delivery-line"><strong class="delivery-time">19:00</strong>’a kadar vereceğiniz siparişler</span><span class="delivery-line delivery-promise">aynı gün teslim edilir.</span></p>
+    </aside>
+  </div>
+
+  <div class="curtain curtain-left" aria-hidden="true"></div>
+  <div class="curtain curtain-right" aria-hidden="true"></div>
+  <div class="seam" aria-hidden="true"></div>
+  <div class="valance" aria-hidden="true"></div>
+  <button type="button" class="skip">Geç</button>
+</section>
+
+<section class="after">
+  <h2>Sayfanın devamı</h2>
+  <p>Perde açıldıktan sonra kenarlarda toplanmış hâliyle kalır; ziyaretçi sayfayı aşağı kaydırdığında koleksiyonlar buradan devam eder.</p>
+</section>
+
+<div class="proto-bar"><button type="button" id="replay">Tekrar oynat</button><a href="hero-perde-kumas.html">Gerçekçi perde</a><a href="hero-kurdele.html">Kurdele</a></div>
+
+<script>
+(() => {
+  const hero = document.querySelector('.hero');
+  const PLEATS = 10, TOTAL_MS = 3100;
+  for (const curtain of hero.querySelectorAll('.curtain')) {
+    for (let i = 0; i < PLEATS; i++) { const pleat = document.createElement('span'); pleat.className = 'pleat'; pleat.style.setProperty('--i', i); curtain.append(pleat); }
+  }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+  const finish = () => { clearTimeout(timer); hero.dataset.state = 'open'; };
+  const play = () => {
+    clearTimeout(timer);
+    hero.dataset.state = 'closed';
+    if (reduced.matches) return finish();
+    void hero.offsetWidth; // animasyonların baştan başlaması için
+    hero.dataset.state = 'play';
+    timer = setTimeout(finish, TOTAL_MS);
+  };
+  hero.querySelector('.skip').addEventListener('click', finish);
+  // Beklemek istemeyen ziyaretçi: kaydırma, tuş ya da dokunma perdeyi hemen açar.
+  addEventListener('keydown', event => { if (hero.dataset.state === 'play' && event.key !== 'Tab') finish(); });
+  addEventListener('wheel', () => { if (hero.dataset.state === 'play') finish(); }, {passive: true});
+  addEventListener('touchmove', () => { if (hero.dataset.state === 'play') finish(); }, {passive: true});
+  document.getElementById('replay').addEventListener('click', play);
+  requestAnimationFrame(() => requestAnimationFrame(play));
+})();
+</script>
+</body>
+</html>

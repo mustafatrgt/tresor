@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trésor — Kalemlik Kule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bordo-deep: #2e1520;
+    --bordo: #5b2639;
+    --gold: #c9a24a;
+    --gold-bright: #e4c376;
+    --gold-deep: #9a7431;
+    --cream: #f7f1e6;
+    --cream-dark: #ede3d2;
+    --ink: #3a2a2e;
+    --ink-soft: rgba(58, 42, 46, 0.68);
+    --ink-inverse: #f2e9dc;
+    --line: rgba(154, 116, 49, 0.35);
+    --display: "Cormorant Garamond", Georgia, serif;
+    --ui: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 15px/1.6 var(--ui); }
+  header.top {
+    background: var(--bordo-deep);
+    color: var(--ink-inverse);
+    padding: 28px 24px 24px;
+    border-bottom: 1px solid var(--gold-deep);
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header.top .eyebrow { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); }
+  header.top h1 {
+    margin: 6px 0 8px;
+    font: 500 40px/1.1 var(--display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+  header.top p { margin: 0; max-width: 760px; color: rgba(242, 233, 220, 0.75); }
+
+  section { padding: 44px 24px; border-bottom: 1px solid var(--line); }
+  h2 {
+    margin: 0 0 6px;
+    font: 500 28px/1.2 var(--display);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bordo);
+  }
+  .lede { margin: 0 0 28px; max-width: 760px; color: var(--ink-soft); }
+  .label { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); }
+
+  /* Gün seçici */
+  .days { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+  .days button {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px 8px 10px;
+    font: 500 13px/1 var(--ui);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .days button .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
+  .days button[aria-pressed="true"] { border-color: var(--gold-deep); background: #fff8ec; box-shadow: 0 0 0 3px rgba(201,162,74,.18); }
+
+  /* Kahraman */
+  .hero { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .hero-box {
+    display: flex; justify-content: center;
+    padding: 12px 0;
+    background: radial-gradient(closest-side, rgba(228,195,118,.28), rgba(228,195,118,0));
+  }
+  .hero-box svg { width: 100%; max-width: 300px; height: auto; display: block; }
+  .closeup { border: 1px solid var(--line); background: #fffaf2; padding: 14px; max-width: 520px; }
+  .closeup svg { display: block; width: 100%; height: auto; }
+  .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+  .meta .swatch { height: 34px; border: 1px solid rgba(0,0,0,.08); margin: 6px 0 4px; }
+  .meta code { font-size: 12px; color: var(--ink-soft); }
+  .note { margin-top: 20px; padding: 14px 16px; border-left: 2px solid var(--gold); background: #fffaf2; }
+  .note p { margin: 4px 0 0; }
+
+  /* Üç hayat */
+  .life { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .life figure { margin: 0; display: flex; flex-direction: column; }
+  .life .stage {
+    display: flex; align-items: flex-end; justify-content: center;
+    height: 440px; padding: 12px;
+    background: linear-gradient(#fffaf2, var(--cream-dark));
+    border: 1px solid var(--line);
+  }
+  .life .stage svg { height: 100%; width: auto; max-width: 100%; display: block; }
+  .life figcaption { padding-top: 12px; }
+  .life figcaption b { display: block; font: 500 20px/1.2 var(--display); letter-spacing: 0.06em; color: var(--bordo); }
+  .life figcaption span { color: var(--ink-soft); font-size: 14px; }
+
+  .panel { border: 1px solid var(--line); background: #fffaf2; padding: 16px; }
+  .panel svg { display: block; width: 100%; height: auto; }
+
+  .tech { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 500; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); }
+  td:first-child { white-space: nowrap; font-weight: 500; }
+
+  ol.q { margin: 0; padding-left: 20px; max-width: 820px; }
+  ol.q li { margin-bottom: 10px; }
+  ol.q b { color: var(--bordo); font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .hero, .tech { grid-template-columns: 1fr; }
+    .life { grid-template-columns: 1fr; }
+    .life .stage { height: 400px; }
+    .meta { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    section { padding: 32px 16px; }
+    header.top { padding: 22px 16px; }
+    header.top h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Trésor · Ambalaj konsepti</div>
+    <h1>Kalemlik Kule</h1>
+    <p>Dikey duran dikdörtgen kutu: üst kulede üst üste 5 kare pasta, alt bölmede güne özel 2B kâğıt sahne.
+      Pastalar bittiğinde kule masada kalemlik olarak kalır — teşekkür yıl boyu görünür.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Koleksiyon</h2>
+    <p class="lede">Gövde kalıbı, altın varak ve tepsi sistemi her günde aynı. Değişen yalnızca zemin baskısı (colorway),
+      kutu yüzündeki başlık ve alt bölmedeki sahne kartuşu.</p>
+
+    <div class="days" id="days" role="group" aria-label="Özel gün"></div>
+
+    <div class="hero">
+      <div class="hero-box" id="heroBox"></div>
+      <div>
+        <div class="label">Sahne — yakın plan</div>
+        <div class="closeup" id="closeup"></div>
+        <div class="meta" id="meta"></div>
+        <div class="note" id="sceneNote"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Kutunun üç hayatı</h2>
+    <p class="lede">Aynı kutu, üç farklı an. Seçili gün: <b id="lifeDay"></b>.</p>
+    <div class="life" id="life"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Sahne katmanları</h2>
+    <p class="lede">Sahne düz değil; arka arkaya dizilmiş, lazerle kesilmiş dört kâğıt katmandan oluşur.
+      Önden bakınca 2B bir illüstrasyon, hafif açıyla bakınca derinlik hissi verir. Dört katman tek bir
+      <b>sahne kartuşu</b> olarak arka yuvadan takılır — özel güne göre değişen tek fiziksel parça budur.</p>
+    <div class="panel" id="layers"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Teknik</h2>
+    <p class="lede">Pasta ölçüsü kesin: 70 × 70 × 28. Kutu ölçüleri buna göre çıkarıldı. Birim: mm.</p>
+    <div class="tech">
+      <div class="panel" id="techSvg"></div>
+      <div>
+        <table>
+          <thead><tr><th>Parça</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td>Gövde</td><td>90 × 90 × 300. 2 mm rijit mukavva, colorway kâğıt kaplı. Kule (203) ve sahne bölmesi (94) sabit bir tabla ile ayrılır.</td></tr>
+            <tr><td>Geçme kapak</td><td>50 mm, gövdeye geçmeli. Satin kurdele ve fiyonk. Kalemlik aşamasında ters çevrilince ataşlık olur.</td></tr>
+            <tr><td>Pasta tepsileri</td><td>5 adet, her pasta kendi tepsisinde. İki yan çekme şeridiyle yukarı alınır; tepsiler arası 5 mm boşluk pastanın ezilmesini önler.</td></tr>
+            <tr><td>Gıda gömleği</td><td>Kule içini kaplayan glassine kılıf. Pastalar bitince çıkarılıp atılır — kalemlik temiz kalır.</td></tr>
+            <tr><td>Yükseltici</td><td>2 geçmeli duvar + 1 platform (84 × 88). Düz hâlde sahne kartuşunun arkasında gelir; kuleye kurulunca kalemlik derinliği 203'ten 114 mm'ye iner.</td></tr>
+            <tr><td>Sahne kartuşu</td><td>4 katman lazer kesim kâğıt (fon, arka plan, ana figür, ön plan) bir taşıyıcı üzerinde. Arka yuvadan takılır/değiştirilir.</td></tr>
+            <tr><td>Pencere</td><td>Kemerli açıklık, arkasında asetat. Kemer, Trésor butik cephesine gönderme.</td></tr>
+            <tr><td>Varak</td><td>Line-art, çerçeve ve TRÉSOR logosu tek kalıp. Gün başlığı ayrı küçük kalıp. Kişisel mesaj dijital baskı.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Karar bekleyenler</h2>
+    <p class="lede">Kesinleşen: pasta ölçüsü 70 × 70 × 28 mm. Aşağıdakiler hâlâ açık.</p>
+    <ol class="q">
+      <li><b>Soğuk zincir.</b> Kremalı pastalar buzdolabı ister. 30 cm'lik dik kutu buzdolabı rafına sığar mı, kuryede dik taşınabilir mi? Alternatif: daha dayanıklı (kuru/glazürlü) pasta seçkisi.</li>
+      <li><b>Sahne kartuşu ayrı satılsın mı?</b> Aynı kalemlik, sonraki özel günde yalnızca kartuş değiştirilerek yeniden süslenebilir — tekrar satın alma sebebi.</li>
+      <li><b>Kişisel mesaj.</b> Kutu yüzüne dijital baskı mı, yoksa ön yüze takılan ayrı bir kart mı?</li>
+      <li><b>Babalar Günü ve Yılbaşı renkleri.</b> Taba ve gece mavisi burada öneri; brand-brief'te tanımlı değil.</li>
+    </ol>
+  </div>
+</section>
+
+<script>
+/* ------------------------------------------------------------------ *
+ *  Tema verisi — her özel gün yalnızca bunları değiştirir.            *
+ * ------------------------------------------------------------------ */
+const THEMES = {
+  ogretmen: {
+    name: 'Öğretmenler Günü', date: '24 Kasım',
+    base: '#2E4636', ribbon: '#1E3026', light: false,
+    line1: 'TEŞEKKÜRLER', line2: 'ÖĞRETMENİM',
+    msg: ['Sevgili Ayşe Hocam,', 'her şey için teşekkürler. — Deniz'],
+    scene: 'Kara tahta, kitap yığını, küre, kalem kupası ve elma. Kalemlik sahnesiyle aynı dili konuşur: masadaki yeni kalem kupası, sahnedeki kalem kupasının eşi olur.'
+  },
+  anne: {
+    name: 'Anneler Günü', date: 'Mayıs · 2. pazar',
+    base: '#E9A8B4', ribbon: '#C9788A', light: true,
+    line1: 'İYİ Kİ VARSIN', line2: 'CANIM ANNEM',
+    msg: ['Canım annem,', 'iyi ki benim annemsin. — Ece'],
+    scene: 'Vazoda buket, kalpli fincan, çerçevede anne–çocuk silüeti ve kalp çelengi. Sıcak, sabah ışığı tonları.'
+  },
+  sevgili: {
+    name: 'Sevgililer Günü', date: '14 Şubat',
+    base: '#A32530', ribbon: '#6E1720', light: false,
+    line1: 'SENİ ÇOK', line2: 'SEVİYORUM',
+    msg: ['Sevgilim,', 'her günüm seninle güzel. — M.'],
+    scene: 'Alacakaranlıkta iki kalp balon, ışık zinciri ve hilal; önde kalp mühürlü mektup ve tek gül.'
+  },
+  baba: {
+    name: 'Babalar Günü', date: 'Haziran · 3. pazar',
+    base: '#5E4330', ribbon: '#3B2A1E', light: false, proposal: true,
+    line1: 'İYİ Kİ VARSIN', line2: 'BABACIM',
+    msg: ['Babacığım,', 'kahramanım hep sen oldun. — Can'],
+    scene: 'Okuma köşesi: berjer, lambader, gazete, kahve kupası ve duvarda yelkenli tablosu.'
+  },
+  yilbasi: {
+    name: 'Yılbaşı', date: '31 Aralık',
+    base: '#1E2C4A', ribbon: '#A32530', light: false, proposal: true,
+    line1: '2027', line2: 'MUTLU YILLAR',
+    msg: ['Yeni yılın tatlı geçsin,', 'sevgiyle. — Zeynep'],
+    scene: 'Karlı gece: altın yıldızlı ağaç, altında hediyeler (biri bordo–altın Trésor kutusu), uzakta ışıkları yanan evler.'
+  }
+};
+
+const FLAVORS = [
+  { name: 'Frambuaz–Liçi',   glaze: '#B83A50', cream: '#F2C9D0', deco: 'rasp' },
+  { name: 'Antep Fıstığı',   glaze: '#93A85F', cream: '#E6EBC8', deco: 'pist' },
+  { name: 'Bitter Çikolata', glaze: '#4A2A22', cream: '#9A6A50', deco: 'choc' },
+  { name: 'Vanilya–Karamel', glaze: '#D9A85A', cream: '#F6E8CC', deco: 'cara' },
+  { name: 'Limon–Yuzu',      glaze: '#E8CB5A', cream: '#FBF2C8', deco: 'lemon' }
+];
+
+const DISPLAY = "'Cormorant Garamond', Georgia, serif";
+const UI = "Inter, system-ui, sans-serif";
+const INK = '#3A2A2E';
+
+/* ------------------------------------------------------------------ *
+ *  Yardımcılar                                                        *
+ * ------------------------------------------------------------------ */
+let _uid = 0;
+const uid = () => 'k' + (++_uid);
+
+function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const t = amt < 0 ? 0 : 255, a = Math.abs(amt);
+  r = Math.round(r + (t - r) * a); g = Math.round(g + (t - g) * a); b = Math.round(b + (t - b) * a);
+  return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
+}
+
+const poly = pts => pts.map(p => p.join(',')).join(' ');
+
+const heart = (x, y, s, fill, extra = '') =>
+  `<path d="M0,0.9 C-0.25,0.7 -1,0.25 -1,-0.3 C-1,-0.85 -0.4,-1.05 0,-0.55 C0.4,-1.05 1,-0.85 1,-0.3 C1,0.25 0.25,0.7 0,0.9Z" transform="translate(${x} ${y}) scale(${s})" fill="${fill}" ${extra}/>`;
+
+const sparkle = (x, y, r, fill) =>
+  `<path d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" transform="translate(${x} ${y}) scale(${r})" fill="${fill}"/>`;
+
+function star5(x, y, r, fill) {
+  const p = [];
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r;
+    p.push([(x + rr * Math.cos(a)).toFixed(2), (y + rr * Math.sin(a)).toFixed(2)]);
+  }
+  return `<polygon points="${poly(p)}" fill="${fill}"/>`;
+}
+
+function crescent(x, y, r, fill) {
+  return `<path d="M${x},${y - r} A${r},${r} 0 1 0 ${x},${y + r} A${r * 1.3},${r * 1.3} 0 0 1 ${x},${y - r}Z" fill="${fill}"/>`;
+}
+
+function sprig(x, y, len, ang, color, leaf = 10, n = 4) {
+  let s = `<g transform="translate(${x} ${y}) rotate(${ang})">`;
+  s += `<path d="M0,0 Q${len * 0.08},${-len * 0.5} 0,${-len}" stroke="${color}" stroke-width="${Math.max(1.2, leaf * 0.14)}" fill="none" stroke-linecap="round"/>`;
+  for (let i = 1; i <= n; i++) {
+    const ly = -len * i / (n + 0.6), k = 1 - i * 0.08;
+    const lx = -leaf * 0.55 * k, rx = leaf * 0.55 * k, ry2 = ly - leaf * 0.45;
+    s += `<ellipse cx="${lx}" cy="${ly}" rx="${leaf * 0.62 * k}" ry="${leaf * 0.27 * k}" transform="rotate(38 ${lx} ${ly})" fill="${color}"/>`;
+    s += `<ellipse cx="${rx}" cy="${ry2}" rx="${leaf * 0.62 * k}" ry="${leaf * 0.27 * k}" transform="rotate(-38 ${rx} ${ry2})" fill="${color}"/>`;
+  }
+  s += `<ellipse cx="0" cy="${-len - leaf * 0.3}" rx="${leaf * 0.25}" ry="${leaf * 0.55}" fill="${color}"/></g>`;
+  return s;
+}
+
+function flower(x, y, r, petal, center) {
+  let s = '';
+  for (let i = 0; i < 5; i++) {
+    const a = i * 72 * Math.PI / 180 - Math.PI / 2;
+    s += `<circle cx="${(x + Math.cos(a) * r * 0.58).toFixed(2)}" cy="${(y + Math.sin(a) * r * 0.58).toFixed(2)}" r="${r * 0.5}" fill="${petal}"/>`;
+  }
+  return s + `<circle cx="${x}" cy="${y}" r="${r * 0.32}" fill="${center}"/>`;
+}
+
+// quadratic bezier point
+const qpt = (p0, p1, p2, t) => [
+  (1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0],
+  (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]
+];
+
+function scallopRect(x1, y1, x2, y2, r) {
+  return `M${x1 + r},${y1} H${x2 - r} A${r},${r} 0 0 0 ${x2},${y1 + r} V${y2 - r} A${r},${r} 0 0 0 ${x2 - r},${y2} H${x1 + r} A${r},${r} 0 0 0 ${x1},${y2 - r} V${y1 + r} A${r},${r} 0 0 0 ${x1 + r},${y1}Z`;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Sahneler — 360 × 375 birimlik kemerli pencere, 4 katman           *
+ * ------------------------------------------------------------------ */
+const SW = 360, SH = 375;
+const ARCH = `M0,${SH} L0,180 A180,180 0 0 1 360,180 L360,${SH} Z`;
+const groundWave = (y, fill) =>
+  `<path d="M0,${y + 4} C60,${y - 8} 120,${y + 10} 180,${y} C240,${y - 10} 300,${y + 8} 360,${y - 2} L360,${SH} L0,${SH}Z" fill="${fill}"/>`;
+
+const SCENES = {
+  ogretmen() {
+    const bg = `<rect width="${SW}" height="${SH}" fill="#F2E8D5"/>
+      <rect y="292" width="${SW}" height="${SH - 292}" fill="#E8DBC2"/>
+      ${[[64, 118], [298, 108], [40, 200], [322, 206], [180, 34], [118, 66], [250, 60]].map(([x, y]) => sparkle(x, y, 5, '#C9A24A')).join('')}`;
+    const back = sprig(30, 320, 170, 8, '#7C9468', 14, 6) + sprig(330, 320, 170, -8, '#7C9468', 14, 6)
+      + sprig(64, 320, 110, 24, '#9AAE84', 11, 4) + sprig(296, 320, 110, -24, '#9AAE84', 11, 4);
+    const books = [[26, 300, 96, 16, '#B8573F'], [32, 284, 86, 16, '#3F5E4A'], [24, 268, 92, 16, '#D9B26A'], [34, 254, 78, 14, '#6E7FA0']]
+      .map(([x, y, w, h, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}"/><rect x="${x + w - 7}" y="${y + 2}" width="5" height="${h - 4}" fill="#F7EEDC"/>`).join('');
+    const mid = `
+      <g stroke="#8A5F33" stroke-width="6" stroke-linecap="round"><line x1="150" y1="200" x2="128" y2="316"/><line x1="210" y1="200" x2="232" y2="316"/><line x1="180" y1="200" x2="180" y2="300"/></g>
+      <rect x="102" y="104" width="156" height="104" rx="4" fill="#A9773F"/>
+      <rect x="110" y="112" width="140" height="88" rx="2" fill="#2F4A3A"/>
+      <text x="180" y="150" font-family="${DISPLAY}" font-style="italic" font-size="27" fill="#EFE9DA" text-anchor="middle">Teşekkürler</text>
+      <text x="180" y="178" font-family="${DISPLAY}" font-style="italic" font-size="23" fill="#EFE9DA" text-anchor="middle">Öğretmenim</text>
+      ${heart(180, 191, 5, '#E4C376')}
+      <rect x="104" y="206" width="152" height="6" rx="2" fill="#8A5F33"/>
+      ${books}
+      <ellipse cx="72" cy="252" rx="17" ry="4" fill="#8A5F33"/>
+      <rect x="70" y="232" width="4" height="20" fill="#8A5F33"/>
+      <circle cx="72" cy="208" r="22" fill="#7FA9BC"/>
+      <path d="M58,196 C64,190 72,194 70,202 C68,210 60,212 56,206Z M76,204 C84,200 92,206 88,214 C84,222 78,224 76,216Z M66,218 C70,216 74,222 70,226 C66,226 64,222 66,218Z" fill="#93B36F"/>
+      <path d="M46,208 A26,26 0 0 0 98,208" stroke="#C9A24A" stroke-width="2.5" fill="none"/>
+      <g transform="translate(243 266)">
+        <rect x="-5" y="-44" width="5" height="48" fill="#E0B04A" transform="rotate(-12)"/>
+        <rect x="2" y="-50" width="5" height="52" fill="#C55A4A" transform="rotate(4)"/>
+        <rect x="8" y="-40" width="5" height="44" fill="#5B7FA6" transform="rotate(16)"/>
+      </g>
+      <rect x="226" y="262" width="36" height="52" rx="4" fill="#4E6B57"/>
+      <rect x="226" y="270" width="36" height="3" fill="#C9A24A"/>
+      <circle cx="302" cy="296" r="20" fill="#B8473A"/>
+      <ellipse cx="295" cy="288" rx="5" ry="7" fill="#D46A5B" opacity=".7"/>
+      <path d="M302,277 C302,270 304,266 306,264" stroke="#6B4A33" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="312" cy="268" rx="9" ry="4" transform="rotate(-25 312 268)" fill="#7C9468"/>`;
+    const front = groundWave(318, '#E2D2B4') + `
+      <path d="M180,346 C160,336 140,336 118,341 L116,368 C140,363 160,364 180,372Z" fill="#FBF6EC" stroke="#C9B48A" stroke-width="1.2"/>
+      <path d="M180,346 C200,336 220,336 242,341 L244,368 C220,363 200,364 180,372Z" fill="#FBF6EC" stroke="#C9B48A" stroke-width="1.2"/>
+      <g stroke="#D8C7A3" stroke-width="1.2">${[349, 355, 361].map(y => `<line x1="128" y1="${y}" x2="170" y2="${y + 3}"/><line x1="190" y1="${y + 3}" x2="232" y2="${y}"/>`).join('')}</g>
+      ${sprig(14, SH, 70, 32, '#5F7A50', 10, 3)}${sprig(346, SH, 70, -32, '#5F7A50', 10, 3)}`;
+    return { bg, back, mid, front };
+  },
+
+  anne() {
+    const hearts = [[50, 120], [310, 110], [90, 60], [270, 58], [30, 230], [334, 236]].map(([x, y]) => heart(x, y, 7, '#EDB9C2')).join('');
+    const bg = `<rect width="${SW}" height="${SH}" fill="#FBEAE6"/><rect y="296" width="${SW}" height="${SH - 296}" fill="#F4D7D4"/>${hearts}`;
+    const g0 = [24, 86], g1 = [180, 172], g2 = [336, 86];
+    let garland = `<path d="M${g0} Q${g1} ${g2}" stroke="#C9788A" stroke-width="1.5" fill="none"/>`;
+    for (let i = 1; i < 8; i++) { const [x, y] = qpt(g0, g1, g2, i / 8); garland += heart(x.toFixed(1), (y + 8).toFixed(1), 8, i % 2 ? '#C9788A' : '#E39AA8'); }
+    const butterfly = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="-7" cy="-4" rx="8" ry="10" fill="#E39AA8"/><ellipse cx="7" cy="-4" rx="8" ry="10" fill="#E39AA8"/><ellipse cx="-5" cy="7" rx="5" ry="6" fill="#C9788A"/><ellipse cx="5" cy="7" rx="5" ry="6" fill="#C9788A"/><rect x="-1" y="-10" width="2" height="22" rx="1" fill="#7A3A52"/></g>`;
+    const back = garland + butterfly(300, 196, 1) + butterfly(54, 184, 0.8) + sprig(20, 310, 120, 14, '#A9B996', 11, 4) + sprig(342, 310, 100, -16, '#A9B996', 11, 4);
+    const stems = [[100, 190], [140, 168], [180, 196], [118, 222], [160, 226], [88, 238]];
+    const mid = `
+      <rect x="226" y="134" width="88" height="100" rx="3" fill="#C9A24A"/>
+      <rect x="233" y="141" width="74" height="86" fill="#FFF4EE"/>
+      <circle cx="260" cy="174" r="11" fill="#C9788A"/>
+      <path d="M244,227 C244,200 252,190 260,190 C268,190 276,200 276,227Z" fill="#C9788A"/>
+      <circle cx="287" cy="192" r="8" fill="#E39AA8"/>
+      <path d="M276,227 C276,212 281,204 287,204 C293,204 298,212 298,227Z" fill="#E39AA8"/>
+      ${heart(274, 156, 5, '#E39AA8')}
+      <g stroke="#7E9A6A" stroke-width="2.5" fill="none" stroke-linecap="round">${stems.map(([x, y]) => `<path d="M136,262 Q${(136 + x) / 2},${y + 30} ${x},${y}"/>`).join('')}</g>
+      <ellipse cx="112" cy="232" rx="11" ry="5" transform="rotate(-30 112 232)" fill="#7E9A6A"/>
+      <ellipse cx="164" cy="236" rx="11" ry="5" transform="rotate(30 164 236)" fill="#7E9A6A"/>
+      ${flower(100, 190, 22, '#E39AA8', '#F6D27A')}${flower(140, 166, 26, '#C9788A', '#F6D27A')}${flower(180, 196, 22, '#F0BCC6', '#F6D27A')}
+      ${flower(118, 222, 18, '#F0BCC6', '#F6D27A')}${flower(162, 228, 17, '#E39AA8', '#F6D27A')}${flower(86, 238, 14, '#C9788A', '#F6D27A')}
+      <path d="M116,316 C104,290 108,268 122,256 L150,256 C164,268 168,290 156,316Z" fill="#F7E3E0" stroke="#E0B7B8" stroke-width="2"/>
+      ${heart(136, 270, 6, '#C9788A')}
+      <path d="M240,280 L304,280 C302,304 290,314 272,314 C254,314 242,304 240,280Z" fill="#FFF6F2" stroke="#E0B7B8" stroke-width="2"/>
+      <path d="M303,286 C316,286 316,302 299,302" stroke="#E0B7B8" stroke-width="3" fill="none"/>
+      ${heart(272, 296, 7, '#C9788A')}
+      <path d="M262,272 C256,264 268,258 262,248 M282,272 C276,264 288,258 282,248" stroke="#E0B7B8" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    const front = groundWave(318, '#F0CACB') + `
+      <ellipse cx="272" cy="320" rx="46" ry="7" fill="#FFF6F2" stroke="#E0B7B8" stroke-width="1.5"/>
+      ${[[60, 344], [110, 356], [200, 350], [250, 360], [320, 346]].map(([x, y], i) => heart(x, y, 5, i % 2 ? '#E39AA8' : '#C9788A')).join('')}
+      ${sprig(10, SH, 64, 36, '#8FA67C', 10, 3)}${sprig(350, SH, 64, -36, '#8FA67C', 10, 3)}`;
+    return { bg, back, mid, front };
+  },
+
+  sevgili(u) {
+    const defs = `<linearGradient id="${u}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E4DC"/><stop offset="1" stop-color="#EBC2BC"/></linearGradient>`;
+    const bg = `<rect width="${SW}" height="${SH}" fill="url(#${u}-sky)"/>
+      ${crescent(286, 92, 24, '#FFF4DE')}
+      ${[[90, 70], [140, 40], [230, 50], [330, 150], [40, 160]].map(([x, y]) => sparkle(x, y, 4.5, '#F3D9A0')).join('')}`;
+    const l0 = [0, 66], l1 = [180, 150], l2 = [360, 66];
+    let lights = `<path d="M${l0} Q${l1} ${l2}" stroke="#7A3A52" stroke-width="1.5" fill="none"/>`;
+    for (let i = 1; i < 10; i++) { const [x, y] = qpt(l0, l1, l2, i / 10); lights += `<circle cx="${x.toFixed(1)}" cy="${(y + 6).toFixed(1)}" r="4.5" fill="#F3C969"/><circle cx="${x.toFixed(1)}" cy="${(y + 6).toFixed(1)}" r="9" fill="#F3C969" opacity=".25"/>`; }
+    const back = lights + sprig(20, 320, 110, 12, '#B2827F', 11, 4) + sprig(340, 320, 110, -12, '#B2827F', 11, 4);
+    const mid = `
+      <path d="M140,182 C150,230 170,262 180,300" stroke="#7A3A52" stroke-width="1.6" fill="none"/>
+      <path d="M220,200 C214,240 194,270 180,300" stroke="#7A3A52" stroke-width="1.6" fill="none"/>
+      ${heart(140, 146, 40, '#A32530')}
+      <ellipse cx="126" cy="128" rx="8" ry="13" transform="rotate(-30 126 128)" fill="#fff" opacity=".22"/>
+      ${heart(220, 170, 33, '#D9606C')}
+      <ellipse cx="208" cy="155" rx="6" ry="10" transform="rotate(-30 208 155)" fill="#fff" opacity=".25"/>
+      <rect x="282" y="268" width="22" height="48" rx="8" fill="#F4E6E0" stroke="#D8B9A8" stroke-width="1.5"/>
+      <path d="M293,268 C292,250 296,236 293,218" stroke="#6E8B5E" stroke-width="3" fill="none"/>
+      <ellipse cx="303" cy="246" rx="10" ry="4.5" transform="rotate(-30 303 246)" fill="#6E8B5E"/>
+      <circle cx="293" cy="210" r="14" fill="#A32530"/>
+      <path d="M287,206 C291,200 299,204 297,210 C295,216 287,215 288,209" stroke="#7E1A24" stroke-width="2" fill="none"/>`;
+    const front = groundWave(318, '#E3B4AF') + `
+      <rect x="128" y="290" width="104" height="66" rx="3" fill="#FFF7EE" stroke="#D8B9A8" stroke-width="1.5"/>
+      <path d="M128,292 L180,330 L232,292" stroke="#D8B9A8" stroke-width="1.5" fill="none"/>
+      <circle cx="180" cy="330" r="11" fill="#A32530"/>
+      ${heart(180, 330, 5, '#F3C969')}
+      ${[[40, 340], [86, 356], [270, 350], [320, 340]].map(([x, y]) => heart(x, y, 5, '#C04452')).join('')}`;
+    return { bg, back, mid, front, defs };
+  },
+
+  baba() {
+    const bg = `<rect width="${SW}" height="${SH}" fill="#EFE4D2"/>
+      <rect y="226" width="${SW}" height="70" fill="#E2D2B8"/>
+      <g stroke="#D4C2A4" stroke-width="2">${Array.from({ length: 12 }, (_, i) => `<line x1="${15 + i * 30}" y1="230" x2="${15 + i * 30}" y2="292"/>`).join('')}</g>
+      <rect y="224" width="${SW}" height="5" fill="#C9B28C"/>
+      <rect y="292" width="${SW}" height="${SH - 292}" fill="#D4BC97"/>`;
+    const back = `
+      <rect x="56" y="98" width="104" height="82" fill="#9A7431"/>
+      <rect x="63" y="105" width="90" height="68" fill="#DCE6EA"/>
+      <path d="M63,152 C78,146 92,156 108,150 C124,144 138,154 153,148 L153,173 L63,173Z" fill="#6E8FA6"/>
+      <path d="M104,112 L104,146 L84,146Z" fill="#FBF7EE"/>
+      <path d="M108,118 L108,146 L124,146Z" fill="#F3E3C3"/>
+      <path d="M80,148 L130,148 L124,156 L86,156Z" fill="#7A4A33"/>
+      <line x1="314" y1="296" x2="314" y2="150" stroke="#5E4330" stroke-width="4"/>
+      <ellipse cx="314" cy="298" rx="18" ry="5" fill="#5E4330"/>
+      <path d="M292,150 L336,150 L326,118 L302,118Z" fill="#E8C77E"/>
+      <ellipse cx="314" cy="170" rx="40" ry="34" fill="#F3D78F" opacity=".25"/>`;
+    const mid = `
+      <rect x="104" y="186" width="136" height="96" rx="32" fill="#3F566E"/>
+      <rect x="120" y="198" width="104" height="66" rx="22" fill="#48627D"/>
+      <rect x="100" y="262" width="144" height="36" rx="10" fill="#4C6782"/>
+      <rect x="84" y="228" width="38" height="72" rx="17" fill="#3A5068"/>
+      <rect x="222" y="228" width="38" height="72" rx="17" fill="#3A5068"/>
+      <rect x="98" y="298" width="8" height="16" fill="#5E4330"/><rect x="238" y="298" width="8" height="16" fill="#5E4330"/>
+      <g transform="rotate(-8 170 262)"><rect x="140" y="250" width="58" height="16" fill="#F7F1E6"/><g stroke="#C9B9A0" stroke-width="1.2"><line x1="145" y1="255" x2="192" y2="255"/><line x1="145" y1="260" x2="180" y2="260"/></g></g>
+      <rect x="266" y="262" width="62" height="6" rx="2" fill="#7A5638"/>
+      <rect x="294" y="268" width="6" height="46" fill="#7A5638"/>
+      <rect x="280" y="236" width="24" height="26" rx="3" fill="#F7F1E6"/>
+      <path d="M304,242 C314,242 314,256 304,256" stroke="#F7F1E6" stroke-width="3.5" fill="none"/>
+      ${heart(292, 249, 5, '#5B2639')}
+      <path d="M286,230 C282,222 292,218 288,208 M298,230 C294,222 304,218 300,208" stroke="#BFA88A" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    const front = groundWave(320, '#C9AD86') + `
+      <path d="M60,360 L300,360 L280,336 L80,336Z" fill="#8E3B46" opacity=".9"/>
+      <path d="M90,348 L270,348" stroke="#E4C376" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M14,330 L50,330 L46,370 L18,370Z" fill="#B8693F"/>
+      ${sprig(32, 332, 70, -10, '#5F7A50', 13, 4)}${sprig(26, 334, 50, -38, '#7C9468', 11, 3)}`;
+    return { bg, back, mid, front };
+  },
+
+  yilbasi(u) {
+    const defs = `<linearGradient id="${u}-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2744"/><stop offset="1" stop-color="#3A5079"/></linearGradient>`;
+    const stars = [[50, 120], [110, 60], [250, 40], [310, 110], [200, 80], [30, 200], [336, 196], [150, 30]].map(([x, y], i) => sparkle(x, y, i % 2 ? 4 : 6, '#F3DFA2')).join('');
+    const bg = `<rect width="${SW}" height="${SH}" fill="url(#${u}-night)"/>${stars}${crescent(90, 92, 20, '#F7E9C4')}`;
+    const house = (x, w, h) => `<rect x="${x}" y="${270 - h}" width="${w}" height="${h}" fill="#2B3C5E"/><path d="M${x - 4},${270 - h} L${x + w / 2},${270 - h - 18} L${x + w + 4},${270 - h}Z" fill="#2B3C5E"/><path d="M${x - 4},${270 - h} L${x + w / 2},${270 - h - 18} L${x + w + 4},${270 - h} L${x + w},${270 - h + 3} L${x + w / 2},${270 - h - 13} L${x},${270 - h + 3}Z" fill="#E6ECF4"/><rect x="${x + w / 2 - 4}" y="${270 - h + 10}" width="8" height="9" fill="#F3C969"/>`;
+    const back = `${house(24, 34, 36)}${house(70, 26, 28)}${house(286, 40, 40)}
+      <path d="M0,276 C60,256 120,268 180,262 C240,256 300,266 360,256 L360,${SH} L0,${SH}Z" fill="#C9D6E6"/>`;
+    const baubles = [[160, 180, '#A32530'], [200, 196, '#E4C376'], [146, 236, '#E4C376'], [214, 246, '#A32530'], [180, 224, '#F7F1E6'], [130, 282, '#A32530'], [232, 286, '#E4C376'], [178, 272, '#A32530']];
+    const mid = `
+      <rect x="171" y="296" width="18" height="30" fill="#6B4A33"/>
+      <path d="M180,196 L90,306 L270,306Z" fill="#264E3E"/>
+      <path d="M180,150 L106,252 L254,252Z" fill="#2F5D4A"/>
+      <path d="M180,106 L122,198 L238,198Z" fill="#376B55"/>
+      <path d="M134,190 Q180,214 226,184 M118,246 Q180,272 242,238 M104,298 Q180,322 256,290" stroke="#E4C376" stroke-width="2" fill="none" stroke-dasharray="1 6" stroke-linecap="round"/>
+      ${baubles.map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="6.5" fill="${c}"/>`).join('')}
+      ${star5(180, 100, 15, '#E4C376')}
+      <circle cx="180" cy="100" r="26" fill="#F3DFA2" opacity=".2"/>
+      <rect x="104" y="294" width="50" height="40" fill="#5B2639"/><rect x="126" y="294" width="6" height="40" fill="#C9A24A"/><rect x="104" y="310" width="50" height="5" fill="#C9A24A"/>
+      <path d="M129,294 C118,282 112,292 129,294 C140,282 146,292 129,294Z" stroke="#C9A24A" stroke-width="2.5" fill="none"/>
+      <rect x="204" y="304" width="40" height="30" fill="#F7F1E6"/><rect x="221" y="304" width="6" height="30" fill="#A32530"/>
+      <rect x="244" y="314" width="28" height="20" fill="#2F5D4A"/><rect x="255" y="314" width="5" height="20" fill="#E4C376"/>`;
+    const flakes = [[30, 140], [70, 230], [120, 110], [250, 140], [300, 230], [330, 80], [210, 130], [60, 300], [310, 310], [150, 60], [270, 200]]
+      .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 2.5 : 3.5}" fill="#FFFFFF" opacity=".85"/>`).join('');
+    const front = groundWave(322, '#F1F4F8') + `<path d="M0,346 C80,336 140,352 220,342 C280,336 320,348 360,340 L360,${SH} L0,${SH}Z" fill="#E1E8F1"/>` + flakes;
+    return { bg, back, mid, front, defs };
+  }
+};
+
+function sceneSVG(key, { layers = ['bg', 'back', 'mid', 'front'], x = 0, y = 0, w = 72, h = 75 } = {}) {
+  const v = uid();
+  const sc = SCENES[key](v);
+  const body = layers.map(l => l === 'bg' ? sc.bg : `<g filter="url(#${v}-paper)">${sc[l]}</g>`).join('');
+  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${SW} ${SH}" overflow="hidden">
+    <defs>
+      <clipPath id="${v}-arch"><path d="${ARCH}"/></clipPath>
+      <filter id="${v}-paper" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2E1520" flood-opacity=".3"/></filter>
+      ${sc.defs || ''}
+    </defs>
+    <g clip-path="url(#${v}-arch)">${body}</g>
+  </svg>`;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Kutu                                                               *
+ * ------------------------------------------------------------------ */
+const BW = 90, BH = 300, DX = 34, DY = -20;      // gövde ve eğik izdüşüm
+const proj = (x, z) => [+(x + z * DX / 90).toFixed(2), +(z * DY / 90).toFixed(2)];
+
+function defsFor(t, u) {
+  const stops = t.light
+    ? [['0', '#7E5A22'], ['.5', '#B48B3A'], ['1', '#8A6428']]
+    : [['0', '#9A7431'], ['.45', '#E4C376'], ['.7', '#C9A24A'], ['1', '#A8823A']];
+  return `<defs>
+    <linearGradient id="${u}-foil" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="26" spreadMethod="reflect">
+      ${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}
+    </linearGradient>
+    <linearGradient id="${u}-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="${u}-glare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="${u}-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E1520" stop-opacity=".35"/><stop offset="1" stop-color="#2E1520" stop-opacity="0"/>
+    </linearGradient>
+  </defs>`;
+}
+
+function titleSize(str) {
+  return Math.min(9.6, (72 / str.length - 0.8) / 0.68).toFixed(2);
+}
+
+function towerFace(t, u) {
+  const F = `url(#${u}-foil)`;
+  const msgInk = t.light ? '#5B2639' : '#F2E9DC';
+  let s = '';
+  // kapak altında kalan bölge — kalemlik aşamasında görünür
+  s += `<line x1="0" y1="2" x2="90" y2="2" stroke="${F}" stroke-width=".6"/>`;
+  s += `<text x="45" y="25" text-anchor="middle" font-family="${DISPLAY}" font-weight="500" font-size="4.2" letter-spacing="2" fill="${F}">TRÉSOR</text>`;
+  // çerçeve
+  s += `<path d="${scallopRect(5, 46, 85, 199, 4)}" fill="none" stroke="${F}" stroke-width=".5"/>`;
+  s += `<path d="${scallopRect(7, 48, 83, 197, 3)}" fill="none" stroke="${F}" stroke-width=".25"/>`;
+  s += sparkle(45, 62, 2.6, F);
+  s += `<text x="45" y="77" text-anchor="middle" font-family="${UI}" font-weight="500" font-size="3.6" letter-spacing="1.5" fill="${F}">${t.line1}</text>`;
+  s += `<text x="45.4" y="93" text-anchor="middle" font-family="${DISPLAY}" font-weight="500" font-size="${titleSize(t.line2)}" letter-spacing=".8" fill="${F}">${t.line2}</text>`;
+  s += `<line x1="26" y1="101" x2="40" y2="101" stroke="${F}" stroke-width=".35"/><line x1="50" y1="101" x2="64" y2="101" stroke="${F}" stroke-width=".35"/>`;
+  s += heart(45, 101, 2, F);
+  s += `<text x="45" y="116" text-anchor="middle" font-family="${DISPLAY}" font-style="italic" font-size="4.4" fill="${msgInk}">${t.msg[0]}</text>`;
+  s += `<text x="45" y="122.5" text-anchor="middle" font-family="${DISPLAY}" font-style="italic" font-size="4.4" fill="${msgInk}">${t.msg[1]}</text>`;
+  // line-art sarmaşık
+  s += `<path d="M45,193 C44,178 46,160 45,137" stroke="${F}" stroke-width=".45" fill="none"/>`;
+  [188, 178, 168, 158, 148].forEach((y, i) => {
+    const k = 1 - i * 0.1;
+    const leaf = (dir, yy) => `<path d="M45,${yy} C${45 + dir * 4 * k},${yy - 1} ${45 + dir * 9 * k},${yy - 4 * k} ${45 + dir * 11 * k},${yy - 9 * k} C${45 + dir * 6 * k},${yy - 8 * k} ${45 + dir * 2 * k},${yy - 5 * k} 45,${yy}Z" fill="none" stroke="${F}" stroke-width=".4"/>`;
+    s += leaf(-1, y) + leaf(1, y - 3);
+  });
+  s += sparkle(45, 132, 2.4, F);
+  s += `<circle cx="36" cy="138" r=".6" fill="${F}"/><circle cx="54" cy="138" r=".6" fill="${F}"/>`;
+  return s;
+}
+
+function stageFace(t, u, key) {
+  const F = `url(#${u}-foil)`;
+  let s = '';
+  s += `<line x1="5" y1="203.2" x2="85" y2="203.2" stroke="${F}" stroke-width=".4"/><line x1="5" y1="205.2" x2="85" y2="205.2" stroke="${F}" stroke-width=".25"/>`;
+  s += `<path d="${scallopRect(5, 209, 85, 296, 3)}" fill="none" stroke="${F}" stroke-width=".45"/>`;
+  s += sceneSVG(key, { x: 9, y: 213, w: 72, h: 75 });
+  const win = 'M9,288 L9,249 A36,36 0 0 1 81,249 L81,288 Z';
+  s += `<path d="${win}" fill="url(#${u}-glare)"/>`;
+  s += `<path d="${win}" fill="none" stroke="${shade(t.base, -0.45)}" stroke-width="1.2" opacity=".55"/>`;
+  s += `<path d="M7.5,289.5 L7.5,249 A37.5,37.5 0 0 1 82.5,249 L82.5,289.5 Z" fill="none" stroke="${F}" stroke-width=".5"/>`;
+  s += `<text x="45" y="293.6" text-anchor="middle" font-family="${UI}" font-size="2" letter-spacing=".9" fill="${F}">L'ART D'OFFRIR</text>`;
+  return s;
+}
+
+function sideFace(t, u, from, to) {
+  const F = `url(#${u}-foil)`;
+  const side = shade(t.base, -0.24);
+  let s = `<polygon points="${poly([[BW, from], [BW + DX, from + DY], [BW + DX, to + DY], [BW, to]])}" fill="${side}"/>`;
+  s += `<g transform="matrix(${DX / 90} ${DY / 90} 0 1 ${BW} 0)">
+    <rect x="6" y="${Math.max(from, 48)}" width="78" height="${to - Math.max(from, 48) - 6}" fill="none" stroke="${F}" stroke-width=".45"/>
+    <text transform="translate(47 ${(Math.max(from, 48) + to) / 2}) rotate(-90)" text-anchor="middle" font-family="${DISPLAY}" font-weight="600" font-size="9" letter-spacing="3" fill="${F}">TRÉSOR · L'ART D'OFFRIR</text>
+  </g>`;
+  return s;
+}
+
+function lid(t, u, oy = 0, { flipped = false, ox = 0 } = {}) {
+  const F = `url(#${u}-foil)`;
+  const k = 94 / 90, c = shade(t.base, -0.05), side = shade(t.base, -0.28), top = shade(t.base, 0.12);
+  let s = `<g transform="translate(${ox} ${oy})">`;
+  if (!flipped) {
+    s += `<polygon points="${poly([[92, -8], [92 + DX * k, -8 + DY * k], [92 + DX * k, 42 + DY * k], [92, 42]])}" fill="${side}"/>`;
+    s += `<polygon points="${poly([[-2, -8], [92, -8], [92 + DX * k, -8 + DY * k], [-2 + DX * k, -8 + DY * k]])}" fill="${top}"/>`;
+    s += `<rect x="-2" y="-8" width="94" height="50" fill="${c}"/>`;
+    s += `<rect x="-2" y="-8" width="94" height="50" fill="url(#${u}-light)"/>`;
+    s += `<line x1="-2" y1="40.6" x2="92" y2="40.6" stroke="${F}" stroke-width=".5"/>`;
+    // kurdele
+    s += `<g transform="translate(0 -9)">`;
+    s += `<polygon points="${poly([[92, 9], [92 + DX * k, 9 + DY * k], [92 + DX * k, 17 + DY * k], [92, 17]])}" fill="${shade(t.ribbon, -0.15)}"/>`;
+    s += `<rect x="-2" y="9" width="94" height="8" fill="${t.ribbon}"/>`;
+    s += `<rect x="-2" y="9.6" width="94" height="1.2" fill="#fff" opacity=".12"/>`;
+    s += `<path d="M45,13 L36,36 L39.5,35 L41.5,38.5 L46.5,14Z M45,13 L54,36 L50.5,35 L48.5,38.5 L43.5,14Z" fill="${shade(t.ribbon, -0.1)}"/>`;
+    s += `<path d="M45,13 C32,1 18,5 22,14 C26,23 38,18 45,13Z M45,13 C58,1 72,5 68,14 C64,23 52,18 45,13Z" fill="${t.ribbon}"/>`;
+    s += `<path d="M44,12 C34,5 25,7 26,13 M46,12 C56,5 65,7 64,13" stroke="#fff" stroke-opacity=".15" stroke-width=".8" fill="none"/>`;
+    s += `<rect x="41.5" y="9.5" width="7" height="7.5" rx="2" fill="${shade(t.ribbon, 0.08)}"/>`;
+    s += `</g>`;
+    s += `<text x="45" y="35" text-anchor="middle" font-family="${DISPLAY}" font-weight="500" font-size="6" letter-spacing="2.6" fill="${F}">TRÉSOR</text>`;
+  } else {
+    // ters çevrilmiş kapak = ataşlık (yere oturuyor, açık yüzü yukarıda)
+    const rim = [[-2, -8], [92, -8], [92 + DX * k, -8 + DY * k], [-2 + DX * k, -8 + DY * k]];
+    const inner = [[1, -8 + DY * 0.03], [89, -8 + DY * 0.03], [89 + DX * k * 0.94, -8 + DY * k * 0.95], [1 + DX * k * 0.94, -8 + DY * k * 0.95]];
+    s += `<polygon points="${poly([[92, -8], [92 + DX * k, -8 + DY * k], [92 + DX * k, 42 + DY * k], [92, 42]])}" fill="${side}"/>`;
+    s += `<polygon points="${poly(rim)}" fill="${top}"/>`;
+    s += `<polygon points="${poly(inner)}" fill="${shade(t.base, -0.5)}"/>`;
+    const clip = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0,0 H10 A2.2,2.2 0 0 1 10,4.4 H1.5 A1.5,1.5 0 0 1 1.5,1.4 H8.5" fill="none" stroke="#E4C376" stroke-width=".8"/></g>`;
+    s += clip(12, -14, -8) + clip(30, -18, 12) + clip(52, -16, -20) + clip(72, -22, 4) + clip(40, -24, 30) + clip(84, -16, -12);
+    s += `<rect x="-2" y="-8" width="94" height="50" fill="${c}"/>`;
+    s += `<rect x="-2" y="-8" width="94" height="50" fill="url(#${u}-light)"/>`;
+    s += `<line x1="-2" y1="-6.6" x2="92" y2="-6.6" stroke="${F}" stroke-width=".5"/>`;
+    s += `<text transform="translate(45 11) rotate(180)" text-anchor="middle" font-family="${DISPLAY}" font-weight="500" font-size="6" letter-spacing="2.6" fill="${F}">TRÉSOR</text>`;
+  }
+  return s + '</g>';
+}
+
+function cake(x, yb, f) {
+  const w = 70; let y = yb, s = '';
+  const layer = (h, c) => { y -= h; s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`; };
+  layer(4, '#C99A5E'); layer(6, f.cream); layer(6, '#EBC890'); layer(6, f.cream);
+  y -= 6;
+  let p = `M${x},${y} H${x + w} V${y + 5}`;
+  for (let i = w; i > 0; i -= 10) p += ` Q${x + i - 5},${y + 8.5} ${x + i - 10},${y + 5}`;
+  s += `<path d="${p}Z" fill="${f.glaze}"/>`;
+  s += `<rect x="${x + 2}" y="${y + 0.8}" width="${w - 20}" height="1" rx=".5" fill="#fff" opacity=".22"/>`;
+  const top = y, cx = x + w / 2;
+  if (f.deco === 'rasp') s += [cx - 12, cx, cx + 12].map(c => `<circle cx="${c}" cy="${top - 3}" r="3.2" fill="#C0304A"/><circle cx="${c - 1}" cy="${top - 4}" r=".6" fill="#F2A0B0"/>`).join('');
+  if (f.deco === 'pist') s += [-16, -9, -3, 4, 10, 16].map((d, i) => `<circle cx="${cx + d}" cy="${top - 1.2 - (i % 2)}" r="1.4" fill="#6E8B3D"/>`).join('') + `<circle cx="${cx}" cy="${top - 4}" r="3.6" fill="#B5C97F"/>`;
+  if (f.deco === 'choc') s += `<rect x="${cx - 11}" y="${top - 4.5}" width="22" height="4.5" rx="2.2" fill="#2E1812"/><path d="M${cx - 7},${top - 4.5} V${top} M${cx - 1},${top - 4.5} V${top} M${cx + 5},${top - 4.5} V${top}" stroke="#5A3528" stroke-width=".5"/>`;
+  if (f.deco === 'cara') s += `<path d="M${x + 6},${top + 2.5} l6,-2 l6,2 l6,-2 l6,2 l6,-2 l6,2 l6,-2 l6,2 l6,-2" stroke="#F3D9A8" stroke-width=".8" fill="none"/><circle cx="${cx}" cy="${top - 3.5}" r="3.8" fill="#B87A30"/>`;
+  if (f.deco === 'lemon') s += `<path d="M${cx - 6},${top} A6,6 0 0 1 ${cx + 6},${top}Z" fill="#F2D45C" stroke="#E0A93A" stroke-width=".6"/><path d="M${cx - 16},${top} q2,-6 4,0Z M${cx + 12},${top} q2,-6 4,0Z" fill="#FFF8E8"/>`;
+  s += sparkle(x + w - 12, top - 2.5, 2.2, '#E4C376');
+  return s;
+}
+
+function tray(yTop, ribbon, i) {
+  const tabTop = yTop - 38;
+  return `<rect x="5" y="${yTop}" width="80" height="2" fill="#E6D3AE"/>
+    <rect x="4.6" y="${tabTop}" width="1.6" height="38" fill="#E6D3AE"/>
+    <rect x="83.8" y="${tabTop}" width="1.6" height="38" fill="#E6D3AE"/>
+    <path d="M5.4,${tabTop} C3,${tabTop - 4} 8.4,${tabTop - 5} 6.2,${tabTop}" stroke="${ribbon}" stroke-width=".9" fill="none"/>
+    <path d="M84.6,${tabTop} C82.4,${tabTop - 5} 87.8,${tabTop - 4} 85.4,${tabTop}" stroke="${ribbon}" stroke-width=".9" fill="none"/>`;
+}
+
+function pens() {
+  const pencil = (len, c) => `<rect x="-2.6" y="${-len + 12}" width="5.2" height="${len - 12}" fill="${c}"/><rect x="-.4" y="${-len + 12}" width=".8" height="${len - 12}" fill="#000" opacity=".12"/><path d="M-2.6,${-len + 12} L0,${-len} L2.6,${-len + 12}Z" fill="#EAD2AC"/><path d="M-.9,${-len + 4} L0,${-len} L.9,${-len + 4}Z" fill="${INK}"/>`;
+  const ruler = len => `<rect x="-4.5" y="${-len}" width="9" height="${len}" fill="#F3E6C6" stroke="#C9A24A" stroke-width=".3"/>` + Array.from({ length: Math.floor(len / 5) }, (_, i) => `<line x1="-4.5" y1="${-len + 3 + i * 5}" x2="${i % 2 ? -2.5 : -1}" y2="${-len + 3 + i * 5}" stroke="${INK}" stroke-width=".25"/>`).join('');
+  const fountain = len => `<rect x="-3" y="${-len + 40}" width="6" height="${len - 40}" fill="#5B2639"/><rect x="-3.4" y="${-len}" width="6.8" height="42" rx="2" fill="#2E1520"/><rect x="2" y="${-len + 4}" width="1.1" height="26" fill="#E4C376"/><rect x="-3.4" y="${-len + 38}" width="6.8" height="2" fill="#E4C376"/><circle cx="0" cy="${-len + 1}" r="1.6" fill="#E4C376"/>`;
+  const scissors = len => `<path d="M-1.5,${-len + 14} L-1,0 L1,0 L1.5,${-len + 14}Z" fill="#C8C2B8"/><ellipse cx="-4.2" cy="${-len + 7}" rx="4.6" ry="6.6" fill="none" stroke="#A32530" stroke-width="2.2"/><ellipse cx="4.2" cy="${-len + 7}" rx="4.6" ry="6.6" fill="none" stroke="#A32530" stroke-width="2.2"/>`;
+  const brush = len => `<rect x="-1.8" y="${-len + 22}" width="3.6" height="${len - 22}" fill="#2E1520"/><rect x="-2" y="${-len + 12}" width="4" height="10" fill="#C9C2B5"/><path d="M-2,${-len + 12} Q-2.6,${-len + 4} 0,${-len} Q2.6,${-len + 4} 2,${-len + 12}Z" fill="#7A4A33"/>`;
+  const items = [
+    [20, -7, ruler(200)], [30, -13, pencil(178, '#2E4636')], [40, -3, pencil(172, '#A32530')],
+    [52, 4, fountain(148)], [62, 9, scissors(168)], [72, 15, brush(190)], [46, -1, pencil(176, '#E4C376')]
+  ];
+  return items.map(([x, a, g]) => { const [px, py] = proj(x, 45); return `<g transform="translate(${px} ${113 + py}) rotate(${a})">${g}</g>`; }).join('');
+}
+
+function boxSVG(t, key, state) {
+  const u = uid();
+  const F = `url(#${u}-foil)`;
+  let s = defsFor(t, u);
+  const deskY = BH;
+  s += `<ellipse cx="${BW / 2 + DX / 2}" cy="${deskY + 1}" rx="${state === 'kalemlik' ? 150 : 75}" ry="5" fill="${INK}" opacity=".10"/>`;
+
+  // açık üst ağız
+  if (state !== 'kapali') {
+    s += `<polygon points="${poly([proj(0, 0), proj(90, 0), proj(90, 90), proj(0, 90)])}" fill="${shade(t.base, 0.12)}"/>`;
+    s += `<polygon points="${poly([proj(3, 3), proj(87, 3), proj(87, 87), proj(3, 87)])}" fill="${state === 'acilis' ? '#D9CBB0' : shade(t.base, -0.55)}"/>`;
+    s += `<polyline points="${poly([proj(0, 0), proj(90, 0), proj(90, 90)])}" fill="none" stroke="${F}" stroke-width=".5"/>`;
+  }
+  if (state === 'kalemlik') s += pens();
+
+  s += sideFace(t, u, 0, BH);
+
+  if (state === 'acilis') {
+    s += `<rect x="3" y="0" width="84" height="203" fill="#F0E5D1"/>`;
+    s += `<rect x="3" y="0" width="84" height="30" fill="url(#${u}-shade)"/>`;
+    s += `<rect x="3" y="0" width="5" height="203" fill="#000" opacity=".06"/>`;
+    for (let i = 1; i < 5; i++) {
+      const yt = 40 * (i + 1);
+      s += cake(10, yt, FLAVORS[i]) + tray(yt, t.ribbon, i);
+    }
+    s += `<rect x="3" y="202" width="84" height="1.5" fill="${shade(t.base, -0.3)}"/>`;
+    s += `<path d="M0,0 H3 V203 H87 V0 H90 V${BH} H0Z" fill="${t.base}"/>`;
+    s += `<path d="M0,0 H3 V203 H87 V0 H90 V${BH} H0Z" fill="url(#${u}-light)"/>`;
+    s += `<path d="M3,0 V203 H87 V0" fill="none" stroke="${F}" stroke-width=".4" stroke-dasharray="2 1.5"/>`;
+  } else {
+    s += `<rect x="0" y="0" width="${BW}" height="${BH}" fill="${t.base}"/>`;
+    s += `<rect x="0" y="0" width="${BW}" height="${BH}" fill="url(#${u}-light)"/>`;
+    s += towerFace(t, u);
+  }
+  s += stageFace(t, u, key);
+
+  if (state === 'kapali') {
+    s += `<rect x="0" y="42" width="90" height="2.5" fill="#000" opacity=".14"/>`;
+    s += lid(t, u, 0);
+  }
+  if (state === 'acilis') {
+    // en üstteki pasta tepsisiyle birlikte çekiliyor
+    s += `<g transform="translate(0 -64)">${cake(10, 40, FLAVORS[0])}${tray(40, t.ribbon, 0)}</g>`;
+    s += `<path d="M-9,26 V-22 M-13,-16 L-9,-22 L-5,-16" stroke="${F}" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+    s += lid(t, u, -132);
+    s += `<path d="M-9,-96 V-118 M-13,-112 L-9,-118 L-5,-112" stroke="${F}" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+  }
+  if (state === 'kalemlik') {
+    s += `<rect x="6" y="113" width="78" height="89" fill="none" stroke="#F2E9DC" stroke-opacity=".55" stroke-width=".5" stroke-dasharray="2 2"/>`;
+    s += lid(t, u, 258, { flipped: true, ox: 150 });
+  }
+  return s;
+}
+
+function wrapSVG(inner, vb, label) {
+  return `<svg viewBox="${vb.join(' ')}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">${inner}</svg>`;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Sahne katmanları                                                   *
+ * ------------------------------------------------------------------ */
+function layersSVG(t, key) {
+  const u = uid();
+  const F = `url(#${u}-foil)`;
+  let s = defsFor(t, u);
+  const L = [['bg', '1 · Fon', 'arka duvar, baskı'], ['back', '2 · Arka plan', '55 mm derinlik'], ['mid', '3 · Ana figür', '35 mm derinlik'], ['front', '4 · Ön plan', '15 mm derinlik'], ['face', '5 · Kutu yüzü', 'kemerli pencere + asetat']];
+  const PW = 128, PH = 133.3, R = PW / 2;
+  const archP = `M0,${PH} L0,${R} A${R},${R} 0 0 1 ${PW},${R} L${PW},${PH}Z`;
+  L.forEach(([k, n, d], i) => {
+    const x = 26 + i * 148, y = 50;
+    s += `<g transform="translate(${x} ${y}) skewY(-9)">`;
+    if (k === 'face') {
+      s += `<path d="M-10,-12 H${PW + 10} V${PH + 12} H-10Z ${archP}" fill="${t.base}" fill-rule="evenodd"/>`;
+      s += `<path d="M-3,${PH + 3} L-3,${R} A${R + 3},${R + 3} 0 0 1 ${PW + 3},${R} L${PW + 3},${PH + 3}Z" fill="none" stroke="${F}" stroke-width="1"/>`;
+      s += `<path d="${archP}" fill="none" stroke="${F}" stroke-width=".6" stroke-dasharray="3 3"/>`;
+    } else {
+      s += `<path d="${archP}" fill="#fff" fill-opacity=".5" stroke="#C9A24A" stroke-width=".8" stroke-dasharray="4 3"/>`;
+      s += sceneSVG(key, { layers: [k], x: 0, y: 0, w: PW, h: PH });
+    }
+    s += '</g>';
+    s += `<text x="${x + R}" y="236" text-anchor="middle" font-family="${DISPLAY}" font-weight="500" font-size="17" fill="#5B2639">${n}</text>`;
+    s += `<text x="${x + R}" y="254" text-anchor="middle" font-family="${UI}" font-size="11" fill="${INK}" fill-opacity=".65">${d}</text>`;
+  });
+  s += `<path d="M30,282 H730" stroke="#C9A24A" stroke-width="1"/><path d="M720,277 L730,282 L720,287" fill="none" stroke="#C9A24A" stroke-width="1"/>`;
+  s += `<text x="30" y="300" font-family="${UI}" font-size="11" fill="${INK}" fill-opacity=".6">arkadan</text><text x="730" y="300" text-anchor="end" font-family="${UI}" font-size="11" fill="${INK}" fill-opacity=".6">öne → izleyici</text>`;
+  return `<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sahne katmanları">${s}</svg>`;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Teknik kesit                                                       *
+ * ------------------------------------------------------------------ */
+function techSVG(t) {
+  const u = uid();
+  const wall = '#BFA88A', ink = INK;
+  let s = defsFor(t, u);
+  const txt = (x, y, str, anchor = 'start', size = 6, extra = '') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${UI}" font-size="${size}" fill="${ink}" ${extra}>${str}</text>`;
+  const dimV = (x, y1, y2, label) => `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${ink}" stroke-width=".4"/><line x1="${x - 3}" y1="${y1}" x2="${x + 3}" y2="${y1}" stroke="${ink}" stroke-width=".4"/><line x1="${x - 3}" y1="${y2}" x2="${x + 3}" y2="${y2}" stroke="${ink}" stroke-width=".4"/>${txt(x - 3, (y1 + y2) / 2, label, 'middle', 6, `transform="rotate(-90 ${x - 3} ${(y1 + y2) / 2})"`)}`;
+  // kapak (kesikli)
+  s += `<rect x="-2" y="-8" width="94" height="50" fill="none" stroke="${ink}" stroke-width=".5" stroke-dasharray="3 2"/>`;
+  // duvarlar
+  s += `<rect x="0" y="0" width="3" height="213" fill="${wall}"/><rect x="0" y="288" width="3" height="12" fill="${wall}"/>`;
+  s += `<line x1="1.5" y1="213" x2="1.5" y2="288" stroke="#7FA9BC" stroke-width="1"/>`;
+  s += `<rect x="87" y="0" width="3" height="218" fill="${wall}"/><rect x="87" y="292" width="3" height="8" fill="${wall}"/>`;
+  s += `<rect x="0" y="297" width="90" height="3" fill="${wall}"/><rect x="3" y="203" width="84" height="3" fill="${wall}"/>`;
+  // gıda gömleği
+  s += `<rect x="3.6" y="0" width="82.8" height="202.4" fill="none" stroke="#C9A24A" stroke-width=".5" stroke-dasharray="1.5 1.5"/>`;
+  // tepsiler + pastalar
+  for (let i = 0; i < 5; i++) {
+    const yt = 40 * (i + 1);
+    s += `<rect x="10" y="${yt - 28}" width="70" height="28" fill="${FLAVORS[i].cream}" stroke="${ink}" stroke-width=".3"/><rect x="10" y="${yt - 28}" width="70" height="6" fill="${FLAVORS[i].glaze}"/>`;
+    s += `<rect x="5" y="${yt}" width="80" height="2" fill="#E6D3AE" stroke="${ink}" stroke-width=".2"/>`;
+  }
+  // sahne katmanları
+  const lay = [[15, 255, '#9AAE84'], [35, 226, '#B8573F'], [55, 214, '#7C9468'], [76, 207, '#F2E8D5']];
+  lay.forEach(([x, y, c]) => { s += `<rect x="${x}" y="${y}" width="2" height="${297 - y}" fill="${c}" stroke="${ink}" stroke-width=".2"/>`; });
+  s += `<rect x="13" y="295" width="66" height="2" fill="#E6D3AE"/>`;
+  // yükseltici kartları
+  s += `<rect x="80" y="207" width="1" height="90" fill="#5B2639"/><rect x="82" y="207" width="1" height="90" fill="#5B2639"/><rect x="84" y="210" width="1" height="84" fill="#5B2639"/>`;
+  // kalemlik derinliği (altın)
+  s += `<line x1="100" y1="0" x2="100" y2="113" stroke="#C9A24A" stroke-width=".8"/><line x1="96" y1="0" x2="104" y2="0" stroke="#C9A24A" stroke-width=".8"/><line x1="96" y1="113" x2="104" y2="113" stroke="#C9A24A" stroke-width=".8"/>`;
+  s += txt(106, 52, 'kalemlik derinliği 114', 'start', 6, 'fill="#9A7431"') + txt(106, 60, '(yükseltici kurulunca,', 'start', 5.4, 'fill="#9A7431"') + txt(106, 67, 'kesikli altın alan)', 'start', 5.4, 'fill="#9A7431"');
+  s += `<rect x="6" y="113" width="78" height="89" fill="none" stroke="#C9A24A" stroke-width=".6" stroke-dasharray="3 2"/>`;
+  // ölçüler
+  s += dimV(-28, -8, 300, '302 (kapakla)');
+  s += dimV(-14, 0, 203, 'kule 203');
+  s += dimV(-14, 206, 300, 'sahne 94');
+  s += `<line x1="0" y1="316" x2="90" y2="316" stroke="${ink}" stroke-width=".4"/><line x1="0" y1="312" x2="0" y2="320" stroke="${ink}" stroke-width=".4"/><line x1="90" y1="312" x2="90" y2="320" stroke="${ink}" stroke-width=".4"/>`;
+  s += txt(45, 327, 'derinlik 90 · genişlik 90', 'middle');
+  // açıklamalar
+  const call = (x1, y1, y2, label) => `<line x1="${x1}" y1="${y1}" x2="120" y2="${y2}" stroke="${ink}" stroke-width=".3"/>${txt(123, y2 + 2, label)}`;
+  s += call(92, 17, 17, 'geçme kapak 50');
+  s += call(70, 80, 100, 'pasta 70×70×28 + tepsi');
+  s += call(86.4, 150, 135, 'gıda gömleği');
+  s += call(56, 230, 222, 'sahne katmanları');
+  s += call(1.5, 250, 240, 'pencere (asetat)');
+  s += call(84, 260, 262, 'yükseltici (düz)');
+  s += call(90, 286, 282, 'arka yuva: kartuş çıkar');
+  s += `<text x="-6" y="-16" font-family="${UI}" font-size="5" fill="${ink}" fill-opacity=".6">← ön yüz</text>`;
+  return `<svg viewBox="-50 -30 260 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yan kesit">${s}</svg>`;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Sayfa                                                              *
+ * ------------------------------------------------------------------ */
+const $ = id => document.getElementById(id);
+let current = location.hash.slice(1) in THEMES ? location.hash.slice(1) : 'ogretmen';
+
+function render() {
+  const t = THEMES[current];
+  [...$('days').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.key === current));
+
+  $('heroBox').innerHTML = wrapSVG(boxSVG(t, current, 'kapali'), [-16, -36, 160, 344], `${t.name} kutusu, kapalı`);
+
+  const u = uid();
+  $('closeup').innerHTML = `<svg viewBox="2 199 86 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${t.name} sahnesi">${defsFor(t, u)}<rect x="0" y="198" width="90" height="102" fill="${t.base}"/>${stageFace(t, u, current)}</svg>`;
+
+  $('meta').innerHTML = [
+    ['Zemin (colorway)', t.base], ['Kurdele', t.ribbon], ['Varak', t.light ? '#9A7431' : '#C9A24A']
+  ].map(([n, c]) => `<div><div class="label">${n}</div><div class="swatch" style="background:${c}"></div><code>${c.toUpperCase()}</code></div>`).join('');
+
+  $('sceneNote').innerHTML = `<div class="label">${t.name} · ${t.date}${t.proposal ? ' · renk önerisi' : ''}</div><p>${t.scene}</p>`;
+
+  $('lifeDay').textContent = t.name;
+  const life = [
+    ['kapali', 'Hediye', 'Geçme kapak ve kurdele kapalı. Kule yüzünde gün başlığı ve kişisel mesaj, altta sahne penceresi.', [-16, -168, 160, 488]],
+    ['acilis', 'Açılış', 'Kapak kalkar; her pasta kendi tepsisinde, iki yan şeritten tutularak tek tek çekilir. Ön yüz burada kesit olarak çizildi.', [-16, -168, 160, 488]],
+    ['kalemlik', 'Kalemlik', 'Gıda gömleği atılır, yükseltici kurulur (114 mm derinlik). Kapak ters çevrilip ataşlık olur. Sahne masada kalır.', [-16, -168, 300, 488]]
+  ];
+  $('life').innerHTML = life.map(([st, title, cap, vb]) =>
+    `<figure><div class="stage">${wrapSVG(boxSVG(t, current, st), vb, title)}</div><figcaption><b>${title}</b><span>${cap}</span></figcaption></figure>`).join('');
+
+  $('layers').innerHTML = layersSVG(t, current);
+  $('techSvg').innerHTML = techSVG(t);
+}
+
+$('days').innerHTML = Object.entries(THEMES).map(([k, t]) =>
+  `<button type="button" data-key="${k}" aria-pressed="false"><span class="dot" style="background:${t.base}"></span>${t.name}</button>`).join('');
+$('days').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  current = b.dataset.key; history.replaceState(null, '', '#' + current); render();
+});
+render();
+</script>
+</body>
+</html>

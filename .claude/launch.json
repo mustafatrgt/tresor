@@ -4,8 +4,25 @@
     {
       "name": "tresor-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3000
+    },
+    {
+      "name": "tresor-design",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4173",
+        "--directory",
+        "design",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 4173
     }
   ]
 }
