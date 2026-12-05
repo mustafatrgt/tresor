@@ -8,6 +8,12 @@ import {routing} from '@/i18n/routing';
 import '../globals.css';
 import {DeliveryProvider} from '@/components/shop/delivery-provider';
 import {CartProvider} from '@/components/shop/cart-provider';
+import {CartDrawer} from '@/components/shop/cart-drawer';
+import {FavoritesProvider} from '@/components/shop/favorites-provider';
+import {BackToTop} from '@/components/layout/back-to-top';
+import {ToastProvider} from '@/components/ui/toast-provider';
+import {Toaster} from '@/components/shop/toaster';
+import {QuickViewProvider} from '@/components/shop/quick-view';
 import {Header} from '@/components/layout/header';
 import {Footer} from '@/components/layout/footer';
 import {canIndex, siteUrl} from '@/lib/seo';
@@ -66,7 +72,7 @@ export default async function LocaleLayout({
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider><DeliveryProvider areas={catalogue.areas}><CartProvider catalogue={catalogue.products}><Header/>{children}<Footer/></CartProvider></DeliveryProvider></NextIntlClientProvider>
+        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas}><CartProvider catalogue={catalogue.products}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><Header/>{children}<Footer/><CartDrawer/><Toaster/><BackToTop/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
       </body>
     </html>
   );

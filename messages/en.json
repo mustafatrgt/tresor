@@ -23,7 +23,11 @@
     "close": "Close",
     "skip": "Skip to content",
     "language": "Change language",
-    "announcement": "A little box. An unforgettable moment.",
+    "languageTitle": "Language",
+    "languages": {
+      "tr": "Türkçe",
+      "en": "English"
+    },
     "all": "All collections",
     "sweets": "Sweets",
     "flowers": "Flowers",
@@ -34,11 +38,14 @@
     "tracking": "Order tracking",
     "categoriesTitle": "Categories",
     "membershipNotice": "Member accounts are not yet enabled in this test store.",
-    "favoritesNotice": "Favourite products are not yet enabled in this test store.",
     "trackingNotice": "Order tracking is not yet available because this environment does not create real orders.",
+    "tickerCourier": "Hand-delivered by our own couriers",
+    "tickerSameDay": "Order by 19:00 today and we deliver today",
+    "tickerSecure": "Secure payment",
     "tickerMessage": "Those who want an unforgettable moment send Trésor.",
     "tickerPause": "Pause scrolling message",
-    "tickerPlay": "Resume scrolling message"
+    "tickerPlay": "Resume scrolling message",
+    "backToTop": "Back to top"
   },
   "Home": {
     "eyebrow": "For your special moments",
@@ -66,6 +73,7 @@
     "customText": "Choose the occasion, fill it with their favourite things and add a few words from the heart.",
     "faqTitle": "A little more to know",
     "heroAlt": "Trésor gift boxes for Teachers’ Day, Mother’s Day and Valentine’s Day",
+    "skipIntro": "Skip",
     "deliveryLabel": "Same-day delivery",
     "sameDayDelivery": "<line>Orders placed before <hour>19:00</hour></line><strong>are delivered the same day.</strong>",
     "categorySweets": "Sweets",
@@ -300,7 +308,18 @@
     "pricePending": "Price coming soon",
     "photoPending": "Product image not yet available",
     "notForSale": "The selling price has not been set yet.",
-    "crossSellTitle": "Complete your gift"
+    "crossSellTitle": "Complete your gift",
+    "recentlyViewed": "Recently viewed",
+    "share": "Share",
+    "linkCopied": "Link copied.",
+    "linkFailed": "Could not copy the link; you can copy it from the address bar.",
+    "bestsellers": "Best sellers",
+    "newest": "Newest",
+    "discount": "Biggest discount",
+    "discountBadge": "{percent}% off",
+    "bestsellerBadge": "Best seller",
+    "newBadge": "New",
+    "wasPrice": "Price before discount: {price}"
   },
   "Builder": {
     "allOccasions": "All special occasions",
@@ -426,7 +445,8 @@
     "dateError": "Please choose today or a future date.",
     "phoneError": "Please enter a valid phone number.",
     "paid": "Test total",
-    "testShipping": "No delivery fee is added in this test."
+    "testShipping": "No delivery fee is added in this test.",
+    "tooManyOrders": "Too many orders were placed with this email address recently. Please try again in an hour."
   },
   "Footer": {
     "description": "Big feelings in a little box. A thoughtful take on the art of giving, from Adana.",
@@ -980,7 +1000,12 @@
     "contentEn": "English content",
     "productSummary": "Box contents / short description",
     "productDescription": "Product description",
-    "duplicateCode": "This product code is already in use. Enter a different code."
+    "duplicateCode": "This product code is already in use. Enter a different code.",
+    "compareAtPrice": "Price before discount (TL)",
+    "compareAtPlaceholder": "Leave empty when there is no discount",
+    "compareAtHint": "Must be higher than the selling price. Shown struck through on cards; the discount percentage is worked out automatically.",
+    "compareInvalid": "The price before discount must be higher than the selling price.",
+    "bestsellerPinned": "Show with the \"Best seller\" label"
   },
   "Account": {
     "orders": "My orders",
@@ -1510,5 +1535,39 @@
     "expired": "The reset link is invalid or expired. Request a new link and open it in the same browser.",
     "requestAgain": "Request a new link",
     "saved": "Your password has been updated. Sign in with your new password."
+  },
+  "CartDrawer": {
+    "title": "Your bag",
+    "close": "Close bag",
+    "viewCart": "View bag"
+  },
+  "Favorites": {
+    "label": "My favourites",
+    "title": "The ones that stole your heart.",
+    "load": "Preparing your favourites…",
+    "emptyTitle": "No favourites yet.",
+    "emptyText": "Tap the heart on any product you love and it will wait for you here.",
+    "browse": "Explore the collection",
+    "count": "{count, plural, one {# product} other {# products}}",
+    "saved": "Your favourites are saved on this device.",
+    "toggle": "{name} — add to favourites",
+    "saveLabel": "Add to favourites",
+    "savedLabel": "In favourites"
+  },
+  "Toast": {
+    "added": "Added to your bag",
+    "favoriteAdded": "Added to favourites",
+    "favoriteRemoved": "Removed from favourites",
+    "items": "{count} items added",
+    "viewBag": "View bag",
+    "viewFavorites": "Go to favourites",
+    "close": "Close notification"
+  },
+  "QuickView": {
+    "open": "{name} — quick view",
+    "close": "Close quick view",
+    "deliveryFirst": "Choose how you want it delivered before adding it to your bag.",
+    "added": "Added",
+    "details": "Product details"
   }
 }

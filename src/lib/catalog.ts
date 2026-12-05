@@ -13,6 +13,14 @@ export type Product = {
   galleryAspectRatio?: string;
   galleryFit?: 'contain' | 'backdrop';
   details?: {namespace: string; specs: readonly string[]; flavors: readonly string[]; candleNote?: boolean; seasonalNote?: boolean};
+  /** Struck-through "was" price; shown only while higher than price. */
+  compareAtPrice?: number | null;
+  /** Position in the best-seller ranking (1 = most popular), or null when unranked. */
+  bestsellerRank?: number | null;
+  /** When the product was added; used by "newest first". */
+  createdAt?: string;
+  /** Added in the last weeks; worked out on the server so every visitor sees the same label. */
+  isNew?: boolean;
 };
 export const products: readonly Product[] = [
   {id: 'teacher', kind: 'gift', slug: 'iyi-ki-varsiniz-ogretmenim', price: 145000, occasion: 'teachers', image: 'box-teachers.webp', gallery: ['box-teacher-open.webp', 'box-teacher-closed.webp', 'scene-teachers.webp', 'box-teachers.webp'], size: 'medium'},

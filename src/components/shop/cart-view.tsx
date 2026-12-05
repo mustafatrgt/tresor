@@ -10,7 +10,7 @@ import {cartTotal, itemImage, itemPrice} from '@/lib/cart';
 import {money, productImageUrl,type Product} from '@/lib/catalog';
 import type {CartItem} from '@/types/shop';
 import {Icon} from '@/components/ui';
-function CartThumbnail({item,catalogue,compact=false}:{item:CartItem;catalogue:readonly Product[];compact?:boolean}) {
+export function CartThumbnail({item,catalogue,compact=false}:{item:CartItem;catalogue:readonly Product[];compact?:boolean}) {
  const image=itemImage(item,catalogue),t=useTranslations('Shop');
  return image?<Image src={productImageUrl(image)} alt="" fill sizes={compact?'64px':'(max-width: 600px) 100px, 140px'}/>:<span className="cart-photo-pending"><Icon name="gift"/><small className={compact?'sr-only':undefined}>{t('photoPending')}</small></span>;
 }

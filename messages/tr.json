@@ -23,7 +23,11 @@
     "close": "Kapat",
     "skip": "İçeriğe geç",
     "language": "Dili değiştir",
-    "announcement": "Küçük bir kutu. Unutulmayacak bir an.",
+    "languageTitle": "Dil",
+    "languages": {
+      "tr": "Türkçe",
+      "en": "English"
+    },
     "all": "Tüm koleksiyon",
     "sweets": "Tatlılar",
     "flowers": "Çiçekler",
@@ -34,11 +38,14 @@
     "tracking": "Sipariş Takibi",
     "categoriesTitle": "Kategoriler",
     "membershipNotice": "Üyelik işlemleri test mağazasında henüz etkin değil.",
-    "favoritesNotice": "Favori ürünler özelliği test mağazasında henüz etkin değil.",
     "trackingNotice": "Bu ortamda gerçek sipariş oluşturulmadığı için sipariş takibi henüz etkin değil.",
+    "tickerCourier": "Kendi kuryemizle elden teslim",
+    "tickerSameDay": "Bugün 19:00’a kadar sipariş verin, bugün teslim edelim",
+    "tickerSecure": "Güvenli ödeme",
     "tickerMessage": "Unutulmayacak bir an isteyenler Trésor gönderiyor.",
     "tickerPause": "Kayan yazıyı duraklat",
-    "tickerPlay": "Kayan yazıyı devam ettir"
+    "tickerPlay": "Kayan yazıyı devam ettir",
+    "backToTop": "Sayfanın başına dön"
   },
   "Home": {
     "eyebrow": "Özel günler için, özenle",
@@ -66,6 +73,7 @@
     "customText": "Özel günü seçin, içini sevdiği şeylerle doldurun ve kalbinizden geçenleri ekleyin.",
     "faqTitle": "Merak ettikleriniz",
     "heroAlt": "Öğretmenler, Anneler ve Sevgililer Günü için hazırlanmış Trésor hediye kutuları",
+    "skipIntro": "Geç",
     "deliveryLabel": "Aynı gün teslimat",
     "sameDayDelivery": "<line><hour>19:00</hour>’a kadar vereceğiniz siparişler</line><strong>aynı gün teslim edilir.</strong>",
     "categorySweets": "Tatlılar",
@@ -300,7 +308,18 @@
     "pricePending": "Fiyat yakında",
     "photoPending": "Ürün görseli henüz eklenmedi",
     "notForSale": "Satış fiyatı henüz belirlenmedi.",
-    "crossSellTitle": "Hediyenizi tamamlayın"
+    "crossSellTitle": "Hediyenizi tamamlayın",
+    "recentlyViewed": "Son baktıklarınız",
+    "share": "Paylaş",
+    "linkCopied": "Bağlantı kopyalandı.",
+    "linkFailed": "Bağlantı kopyalanamadı; adres çubuğundan kopyalayabilirsiniz.",
+    "bestsellers": "Çok satanlar",
+    "newest": "En yeniler",
+    "discount": "En yüksek indirim",
+    "discountBadge": "%{percent} indirim",
+    "bestsellerBadge": "Çok satan",
+    "newBadge": "Yeni",
+    "wasPrice": "İndirimden önceki fiyat: {price}"
   },
   "Builder": {
     "allOccasions": "Tüm özel günler",
@@ -426,7 +445,8 @@
     "dateError": "Bugünden önce bir tarih seçemezsiniz.",
     "phoneError": "Geçerli bir telefon numarası girin.",
     "paid": "Test toplamı",
-    "testShipping": "Testte teslimat ücreti eklenmez."
+    "testShipping": "Testte teslimat ücreti eklenmez.",
+    "tooManyOrders": "Bu e-posta adresiyle kısa sürede çok fazla sipariş oluşturuldu. Lütfen bir saat sonra yeniden deneyin."
   },
   "Footer": {
     "description": "Küçük bir kutuda büyük duygular. Adana’dan, hediye etme sanatına zarif bir yorum.",
@@ -980,7 +1000,12 @@
     "contentEn": "İngilizce içerik",
     "productSummary": "Kutu içeriği / kısa açıklama",
     "productDescription": "Ürün açıklaması",
-    "duplicateCode": "Bu ürün kodu başka bir üründe kullanılıyor. Farklı bir kod girin."
+    "duplicateCode": "Bu ürün kodu başka bir üründe kullanılıyor. Farklı bir kod girin.",
+    "compareAtPrice": "İndirimden önceki fiyat (TL)",
+    "compareAtPlaceholder": "İndirim yoksa boş bırakın",
+    "compareAtHint": "Satış fiyatından yüksek olmalı. Kartlarda üstü çizili görünür ve indirim yüzdesi otomatik hesaplanır.",
+    "compareInvalid": "İndirimden önceki fiyat, satış fiyatından yüksek olmalı.",
+    "bestsellerPinned": "\"Çok satan\" etiketiyle göster"
   },
   "Account": {
     "orders": "Siparişlerim",
@@ -1510,5 +1535,39 @@
     "expired": "Sıfırlama bağlantısı geçersiz veya süresi dolmuş. Yeni bir bağlantı isteyin ve aynı tarayıcıda açın.",
     "requestAgain": "Yeni bağlantı iste",
     "saved": "Şifreniz yenilendi. Yeni şifrenizle giriş yapabilirsiniz."
+  },
+  "CartDrawer": {
+    "title": "Sepetiniz",
+    "close": "Sepeti kapat",
+    "viewCart": "Sepeti görüntüle"
+  },
+  "Favorites": {
+    "label": "Favorilerim",
+    "title": "Kalbinizi çalanlar.",
+    "load": "Favorileriniz hazırlanıyor…",
+    "emptyTitle": "Henüz bir favoriniz yok.",
+    "emptyText": "Beğendiğiniz ürünlerdeki kalbe dokunun; burada sizi beklesinler.",
+    "browse": "Koleksiyonu keşfet",
+    "count": "{count, plural, one {# ürün} other {# ürün}}",
+    "saved": "Favorileriniz bu cihazda saklanır.",
+    "toggle": "{name} — favorilere ekle",
+    "saveLabel": "Favorilere ekle",
+    "savedLabel": "Favorilerde"
+  },
+  "Toast": {
+    "added": "Sepete eklendi",
+    "favoriteAdded": "Favorilere eklendi",
+    "favoriteRemoved": "Favorilerden çıkarıldı",
+    "items": "{count} ürün eklendi",
+    "viewBag": "Sepeti görüntüle",
+    "viewFavorites": "Favorilerime git",
+    "close": "Bildirimi kapat"
+  },
+  "QuickView": {
+    "open": "{name} — hızlı bak",
+    "close": "Hızlı bakışı kapat",
+    "deliveryFirst": "Sepete eklemeden önce teslimat şeklini seçin.",
+    "added": "Eklendi",
+    "details": "Ürün detayları"
   }
 }

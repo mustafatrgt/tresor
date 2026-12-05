@@ -1,8 +1,8 @@
 'use client';
 import {useEffect,useId,useRef,useState} from 'react';
 import {useTranslations} from 'next-intl';
-const options=['featured','priceAsc','priceDesc'] as const;
-export type SortOrder=typeof options[number];
+import {sortOrders as options,type SortOrder} from '@/lib/merchandising';
+export type {SortOrder};
 export function SortControl({value,onChange}:{value:SortOrder;onChange:(value:SortOrder)=>void}) {
  const t=useTranslations('Shop'),id=useId();
  const [open,setOpen]=useState(false);

@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 const folder = mkdtempSync(join(tmpdir(), 'tresor-tests-'));
-for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures','password-recovery']) {
+for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures','password-recovery','product-lists','merchandising']) {
  const code = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), 'utf8');
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -227,4 +227,24 @@ test('password recovery uses fixed destinations and requires matching strong pas
  assert.equal(recoveryCallback('http://192.168.1.29:3001','tr'),'http://192.168.1.29:3001/auth/recovery');
  assert.equal(new URL(recoveryCallback('https://example.com','en')).pathname,'/en/auth/recovery');
  assert.equal(validNewPassword('a'.repeat(12),'a'.repeat(12)),true);assert.equal(validNewPassword('a'.repeat(11),'a'.repeat(11)),false);assert.equal(validNewPassword('a'.repeat(129),'a'.repeat(129)),false);assert.equal(validNewPassword('a'.repeat(12),'b'.repeat(12)),false);
+});
+test('favourite and recently viewed lists keep only unique, purchasable products',()=>{
+ const {parseProductIds,pushRecent}=require(join(folder,'product-lists.js'));
+ const catalogue=[{id:'a',price:100},{id:'b',price:200},{id:'draft',price:null}];
+ assert.deepEqual(parseProductIds(JSON.stringify(['a','a','gone','draft',7,'b']),catalogue),['a','b']);
+ assert.deepEqual(parseProductIds('{bad',catalogue),[]);assert.deepEqual(parseProductIds('{"a":1}',catalogue),[]);assert.deepEqual(parseProductIds(null,catalogue),[]);
+ assert.deepEqual(pushRecent(['a','b','c'],'b'),['b','a','c']);
+ assert.equal(pushRecent(Array.from({length:8},(_,i)=>`p${i}`),'new').length,8);
+});
+test('discount labels, best-seller labels and every sort order behave like a shop catalogue',()=>{
+ const {discountPercent,productBadges,sortProducts,isRecent}=require(join(folder,'merchandising.js'));
+ assert.equal(discountPercent({price:129900,compareAtPrice:149385}),13);
+ assert.equal(discountPercent({price:100,compareAtPrice:100}),0);assert.equal(discountPercent({price:100,compareAtPrice:90}),0);assert.equal(discountPercent({price:null,compareAtPrice:500}),0);assert.equal(discountPercent({price:999,compareAtPrice:1000}),1);
+ assert.deepEqual(productBadges({price:100,compareAtPrice:200,bestsellerRank:1,isNew:true}),[{kind:'discount',percent:50},{kind:'bestseller'}]);
+ assert.deepEqual(productBadges({price:100,bestsellerRank:5,isNew:true}),[{kind:'new'}]);
+ const now=Date.parse('2026-12-05T12:00:00Z');assert.equal(isRecent('2026-11-20T00:00:00Z',now),true);assert.equal(isRecent('2026-10-01T00:00:00Z',now),false);assert.equal(isRecent('bad',now),false);assert.equal(isRecent('2026-12-10T00:00:00Z',now),false);
+ const list=[{id:'a',price:300,compareAtPrice:null,bestsellerRank:null,createdAt:'2026-10-01'},{id:'b',price:100,compareAtPrice:200,bestsellerRank:2,createdAt:'2026-12-01'},{id:'c',price:null,bestsellerRank:1,createdAt:'2026-12-04'},{id:'d',price:200,compareAtPrice:250,bestsellerRank:1,createdAt:'2026-11-01'}];
+ const ids=order=>sortProducts(list,order).map(p=>p.id).join('');
+ assert.equal(ids('featured'),'abdc');assert.equal(ids('bestsellers'),'dbac');assert.equal(ids('priceAsc'),'bdac');assert.equal(ids('priceDesc'),'adbc');assert.equal(ids('newest'),'bdac');assert.equal(ids('discount'),'bdac');
+ assert.equal(list[0].id,'a');
 });

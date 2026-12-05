@@ -29,9 +29,16 @@ export async function updateProduct(_previous: {message:string;ok:boolean}, form
  const description=String(form.get('description')??'').trim(),descriptionEn=String(form.get('descriptionEn')??'').trim();
  if(!sku||sku.length>80||[summary,summaryEn,description,descriptionEn].some(value=>value.length>10000))return {message:t('invalid'),ok:false};
  const cents=Math.round(Number(raw)*100);
+ // Optional "was" price: empty clears the discount; otherwise it must be above the selling price.
+ const merch=form.get('merch')==='1',rawCompare=String(form.get('compareAt')??'').trim();
+ if(merch&&rawCompare&&(!/^\d{1,7}(\.\d{1,2})?$/.test(rawCompare)||Math.round(Number(rawCompare)*100)<=cents))return {message:t('compareInvalid'),ok:false};
  const categories=[...new Set(form.getAll('categories').map(String))];
  const {error}=await session.client.rpc('store_update_product',{input:{id,price_cents:cents,status,categories,name,name_en:nameEn,sku,summary,summary_en:summaryEn,description,description_en:descriptionEn}});
  if(error) return {message:t(error.code==='23505'?'duplicateCode':'saveError'),ok:false};
+ if(merch){
+  const {error:merchError}=await session.client.from('store_products').update({compare_at_price_cents:rawCompare?Math.round(Number(rawCompare)*100):null,bestseller_pinned:form.get('pinned')==='on'}).eq('id',id);
+  if(merchError) return {message:t('saveError'),ok:false};
+ }
  updateTag('store-catalog');
  revalidatePath('/','layout');
  revalidatePath('/[locale]/urun/[slug]','page');
