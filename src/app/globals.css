@@ -2381,7 +2381,6 @@ body:has(.admin-app, .admin-auth) :is(.site-footer, .back-to-top) { display: non
     radial-gradient(520px circle at var(--mx) var(--my), color-mix(in srgb, var(--color-gold-bright) 13%, transparent), transparent 62%) padding-box,
     var(--admin-grain) padding-box,
     radial-gradient(70% 90% at 88% -20%, color-mix(in srgb, var(--color-gold) 18%, transparent), transparent 60%) padding-box,
-    repeating-linear-gradient(90deg, transparent 0, color-mix(in srgb, var(--color-bordo-deep) 32%, transparent) 34px, transparent 68px) padding-box,
     linear-gradient(180deg, var(--color-bordo), var(--color-bordo-deep) 78%) padding-box,
     conic-gradient(from var(--admin-angle), color-mix(in srgb, var(--color-gold) 30%, transparent) 0deg, var(--color-gold-bright) 40deg, color-mix(in srgb, var(--color-gold) 30%, transparent) 90deg, color-mix(in srgb, var(--color-gold) 22%, transparent) 360deg) border-box;
   animation: admin-rise .7s var(--admin-ease) backwards, admin-rim 16s linear infinite;

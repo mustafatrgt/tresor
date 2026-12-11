@@ -129,7 +129,7 @@ export function TrendChart({points, format, title, currentLabel, previousLabel, 
           <line x1={left} x2={width - right} y1={y(v)} y2={y(v)}/>
           <text x={left - 8} y={y(v)} dy="0.32em" textAnchor="end">{f.tick(v, format, max)}</text>
         </g>)}
-        {points.map((p, i) => i % every === 0 || i === points.length - 1 ? <text key={p.full} className="admin-chart-x" x={x(i)} y={height - 6} textAnchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'}>{(i === points.length - 1 || (points.length - 1 - i) >= every * 0.6) ? p.label : ''}</text> : null)}
+        {points.map((p, i) => i % every === 0 || i === points.length - 1 ? <text key={p.full} className="admin-chart-x" x={x(i)} y={height - 6} textAnchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'}>{(i === points.length - 1 || (points.length - 1 - i) >= every) ? p.label : ''}</text> : null)}
         <path d={area} className="admin-chart-area" fill={`url(#${gradient})`}/>
         {hasPrevious && <path d={line('previous')} className="admin-chart-previous"/>}
         <path d={line('value')} className="admin-chart-line" pathLength={1}/>
