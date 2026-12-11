@@ -1,5 +1,5 @@
-import {FormSkeleton} from '@/components/admin/skeletons';
+import {NewProductSkeleton} from '@/components/admin/skeletons';
 
 export default function Loading() {
-  return <FormSkeleton cards={3}/>;
+  return <NewProductSkeleton/>;
 }

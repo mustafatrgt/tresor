@@ -1,5 +1,5 @@
-import {ListSkeleton} from '@/components/admin/skeletons';
+import {OrdersSkeleton} from '@/components/admin/skeletons';
 
 export default function Loading() {
-  return <ListSkeleton columns={['text', 'money', 'pill', 'text']}/>;
+  return <OrdersSkeleton/>;
 }

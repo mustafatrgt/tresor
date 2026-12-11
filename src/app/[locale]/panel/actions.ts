@@ -76,15 +76,23 @@ export async function saveCrossSell(form: FormData) {
  revalidatePath('/','layout');
  revalidatePath('/[locale]/urun/[slug]','page');
 }
-export async function saveDeliveryDistrict(_previous:{message:string;ok:boolean},form:FormData) {
- const session=await staffSession(),t=await getTranslations('Admin');
- if(!session||!session.can('delivery.manage'))throw new Error(t('denied'));
- const city=String(form.get('city')??''),district=String(form.get('district')??''),active=String(form.get('active')??'');
- if(!city||city.length>80||!district||district.length>80||!['true','false'].includes(active))return {message:t('invalid'),ok:false};
- const {data,error}=await session.client.from('store_delivery_areas').update({active:active==='true'}).eq('city',city).eq('district',district).select('id');
- if(error||!data?.length)return {message:t('saveError'),ok:false};
+export type DeliveryChange = {city: string; district: string; ids?: string[]; active: boolean};
+/**
+ * Opens or closes delivery for a whole district, or only for the listed neighbourhoods in it.
+ * Returns how many neighbourhoods changed so the panel can confirm the right count.
+ */
+export async function setDeliveryAreas(change: DeliveryChange): Promise<{ok: boolean; count: number}> {
+ const session=await staffSession();
+ if(!session||!session.can('delivery.manage')) return {ok:false,count:0};
+ const {city,district,ids,active}=change??{};
+ if(typeof city!=='string'||!city||city.length>80||typeof district!=='string'||!district||district.length>80||typeof active!=='boolean') return {ok:false,count:0};
+ if(ids!==undefined&&(!Array.isArray(ids)||!ids.length||ids.length>500||ids.some(id=>typeof id!=='string'||!/^[a-z0-9-]{1,40}$/.test(id)))) return {ok:false,count:0};
+ let query=session.client.from('store_delivery_areas').update({active}).eq('city',city).eq('district',district);
+ if(ids) query=query.in('id',ids);
+ const {data,error}=await query.select('id');
+ if(error||!data?.length) return {ok:false,count:0};
  updateTag('store-catalog');revalidatePath('/','layout');
- return {message:t('saved'),ok:true};
+ return {ok:true,count:data.length};
 }
 
 // ---- Coupons ----

@@ -1666,11 +1666,41 @@
   },
   "DeliveryAdmin": {
     "title": "Teslimat bölgeleri",
-    "intro": "Bir ilçeyi açtığınızda kayıtlı tüm mahalleleri müşterilere sunulur. Kapalı bölgeler seçilemez. Şimdilik Seyhan, Çukurova, Yüreğir ve Sarıçam açık.",
-    "active": "Teslimata açık",
-    "inactive": "Teslimata kapalı",
+    "intro": "Siparişin adrese teslim edilebileceği ilçe ve mahalleleri seçin. Kapalı bölgeler ödeme sayfasında listelenmez. Değişiklikler hemen kaydedilir.",
     "neighborhoods": "{count} mahalle",
-    "readOnly": "Bölge ayarlarını yalnızca yönetici değiştirebilir."
+    "matches": "{count} mahalle eşleşti",
+    "readOnly": "Bölgeleri görüntüleyebilirsiniz; açıp kapatma yetkisi yalnızca mağaza sahibi ve yöneticilerdedir.",
+    "tileDistricts": "Teslimata açık ilçe",
+    "tileNeighborhoods": "Teslimata açık mahalle",
+    "tileCities": "Kapsanan şehir",
+    "filterLabel": "İlçeleri süz",
+    "filter": {
+      "all": "Tümü",
+      "open": "Açık",
+      "closed": "Kapalı"
+    },
+    "searchLabel": "İlçe veya mahalle ara",
+    "searchPlaceholder": "İlçe veya mahalle ara",
+    "state": {
+      "on": "Teslimata açık",
+      "some": "Kısmen açık",
+      "off": "Kapalı"
+    },
+    "districtSwitch": "{district} ilçesinde teslimat",
+    "expand": "{district} mahallelerini göster",
+    "collapse": "{district} mahallelerini gizle",
+    "panelHint": "Bir mahalleye dokunarak teslimata açın veya kapatın.",
+    "openAll": "Tümünü aç",
+    "closeAll": "Tümünü kapat",
+    "districtOpened": "{district} teslimata açıldı ({count} mahalle).",
+    "districtClosed": "{district} teslimata kapatıldı ({count} mahalle).",
+    "hoodOpened": "{name} teslimata açıldı.",
+    "hoodClosed": "{name} teslimata kapatıldı.",
+    "undo": "Geri al",
+    "undone": "Değişiklik geri alındı.",
+    "dismiss": "Bildirimi kapat",
+    "saveFailed": "Değişiklik kaydedilemedi; önceki durum geri yüklendi. Bağlantınızı kontrol edip yeniden deneyin.",
+    "noResults": "Aramanızla eşleşen ilçe veya mahalle yok."
   },
   "CartAddress": {
     "title": "Teslimat adresi",

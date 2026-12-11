@@ -1666,11 +1666,41 @@
   },
   "DeliveryAdmin": {
     "title": "Delivery areas",
-    "intro": "Enabling a district makes all its registered neighborhoods available to customers. Disabled areas cannot be selected. Seyhan, Çukurova, Yüreğir and Sarıçam are initially enabled.",
-    "active": "Delivery enabled",
-    "inactive": "Delivery disabled",
-    "neighborhoods": "{count} neighborhoods",
-    "readOnly": "Only administrators can change delivery areas."
+    "intro": "Choose the districts and neighbourhoods orders can be delivered to. Closed areas are not offered at checkout. Changes are saved straight away.",
+    "neighborhoods": "{count} neighbourhoods",
+    "matches": "{count} neighbourhoods match",
+    "readOnly": "You can view the areas; only the shop owner and admins can open or close them.",
+    "tileDistricts": "Districts open for delivery",
+    "tileNeighborhoods": "Neighbourhoods open for delivery",
+    "tileCities": "Cities covered",
+    "filterLabel": "Filter districts",
+    "filter": {
+      "all": "All",
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "searchLabel": "Search districts or neighbourhoods",
+    "searchPlaceholder": "Search districts or neighbourhoods",
+    "state": {
+      "on": "Open for delivery",
+      "some": "Partly open",
+      "off": "Closed"
+    },
+    "districtSwitch": "Delivery in {district}",
+    "expand": "Show neighbourhoods in {district}",
+    "collapse": "Hide neighbourhoods in {district}",
+    "panelHint": "Tap a neighbourhood to open or close it for delivery.",
+    "openAll": "Open all",
+    "closeAll": "Close all",
+    "districtOpened": "{district} is open for delivery ({count} neighbourhoods).",
+    "districtClosed": "{district} is closed for delivery ({count} neighbourhoods).",
+    "hoodOpened": "{name} is open for delivery.",
+    "hoodClosed": "{name} is closed for delivery.",
+    "undo": "Undo",
+    "undone": "Change undone.",
+    "dismiss": "Dismiss",
+    "saveFailed": "The change could not be saved, so the previous state is back. Check your connection and try again.",
+    "noResults": "No district or neighbourhood matches your search."
   },
   "CartAddress": {
     "title": "Delivery address",
