@@ -11,7 +11,7 @@ for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
 writeFileSync(join(folder, 'product-input.js'), ts.transpileModule(readFileSync(new URL('../src/lib/commerce/product-input.ts', import.meta.url), 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
-for(const name of ['order-display','tracking','order-workflow','payment','product-facts']) {
+for(const name of ['order-display','tracking','order-workflow','payment','product-facts','delivery-windows']) {
  const code=readFileSync(new URL(`../src/lib/commerce/${name}.ts`,import.meta.url),'utf8');
  writeFileSync(join(folder,`${name}.js`),ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -286,4 +286,22 @@ test('product facts accept only measured values and a confirmed allergen list',(
  assert.equal(formatSize({w:24,l:24,h:9.5},'tr'),'24 × 24 × 9,5 cm');
  assert.equal(formatWeight(1250,'tr'),'1,25 kg');
  assert.equal(formatWeight(850,'en'),'850 g');
+});
+test('delivery windows are checked, sorted and close before same-day start',()=>{
+ const {checkWindows,readWindows,windowsFromForm,windowOpen,firstDeliveryDate,defaultWindows}=require(join(folder,'delivery-windows.js'));
+ assert.deepEqual(checkWindows([{start:'18:00',end:'20:00'},{start:'12:00',end:'15:00'}]).windows.map(w=>w.start),['12:00','18:00']);
+ assert.equal(checkWindows([{start:'12:00',end:'15:00'},{start:'14:00',end:'16:00'}]).error,'overlap');
+ assert.equal(checkWindows([{start:'15:00',end:'12:00'}]).error,'order');
+ assert.equal(checkWindows([{start:'9:00',end:'12:00'}]).error,'format');
+ assert.deepEqual(readWindows('x'),defaultWindows);
+ assert.deepEqual(readWindows([]),[]);
+ const form=new FormData();form.append('windowStart','18:00');form.append('windowEnd','20:00');form.append('windowStart','12:00');form.append('windowEnd','15:00');form.append('windowStart','');form.append('windowEnd','');form.set('cutoff','60');
+ assert.deepEqual(windowsFromForm(form),{windows:[{start:'12:00',end:'15:00'},{start:'18:00',end:'20:00'}],cutoff:60});
+ // 10:30 in Istanbul (UTC+3) is 07:30 UTC.
+ const morning=new Date('2026-12-12T07:30:00Z'),evening=new Date('2026-12-12T16:30:00Z');
+ assert.equal(windowOpen({start:'12:00',end:'15:00'},'2026-12-12',60,morning),true);
+ assert.equal(windowOpen({start:'12:00',end:'15:00'},'2026-12-12',120,morning),false);
+ assert.equal(windowOpen({start:'12:00',end:'15:00'},'2026-12-13',600,evening),true);
+ assert.equal(firstDeliveryDate(defaultWindows,60,morning),'2026-12-12');
+ assert.equal(firstDeliveryDate(defaultWindows,60,evening),'2026-12-13');
 });

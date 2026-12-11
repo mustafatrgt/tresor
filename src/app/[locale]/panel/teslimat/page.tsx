@@ -3,6 +3,8 @@ import {redirect} from '@/i18n/navigation';
 import {staffSession} from '@/lib/supabase/server';
 import {DeliveryAreas, type DeliveryArea} from '@/components/admin/delivery-areas';
 import {AdminPageHeader} from '@/components/admin/page-header';
+import {DeliveryHours} from '@/components/admin/delivery-hours';
+import {readCutoff, readWindows} from '@/lib/commerce/delivery-windows';
 export const dynamic = 'force-dynamic';
 export const metadata = {robots: {index: false, follow: false}};
 
@@ -22,5 +24,12 @@ export default async function DeliveryAreasPage({params}: PageProps<'/[locale]/p
     areas.push(...data);
     if (data.length < 1000 || from > 20000) break;
   }
-  return <>{header}<DeliveryAreas areas={areas} canEdit={session.can('delivery.manage')}/></>;
+  // select('*') keeps the page working before the delivery hours migration is applied.
+  const {data: settings} = await session.client.from('store_settings').select('*').maybeSingle();
+  const canEdit = session.can('delivery.manage');
+  return <>{header}
+    <DeliveryHours windows={readWindows(settings && 'delivery_windows' in settings ? settings.delivery_windows : undefined)}
+      cutoff={readCutoff(settings && 'delivery_cutoff_minutes' in settings ? settings.delivery_cutoff_minutes : undefined)} canEdit={canEdit}/>
+    <DeliveryAreas areas={areas} canEdit={canEdit}/>
+  </>;
 }

@@ -18,6 +18,8 @@ import {ProductShare} from '@/components/shop/product-share';
 import {RecentlyViewed} from '@/components/shop/recently-viewed';
 import {formatSize, formatWeight, hasMeasures} from '@/lib/commerce/product-facts';
 import {FactIcon} from '@/components/fact-icons';
+import {storeSettings} from '@/lib/settings';
+import {readCutoff, readWindows, sameDayDeadline} from '@/lib/commerce/delivery-windows';
 
 export function generateStaticParams() {return staticProducts.map(p => ({slug: p.slug}));}
 export async function generateMetadata({params}: PageProps<'/[locale]/urun/[slug]'>) {
@@ -36,6 +38,8 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   if (!product) notFound();
   const sets = allSets.filter(set => set.productId === product.id);
   const delivery = await getTranslations('ProductDelivery');
+  const hours = await storeSettings();
+  const deadline = sameDayDeadline(readWindows(hours.delivery_windows), readCutoff(hours.delivery_cutoff_minutes));
   const t = await getTranslations('Shop');
   const p = await getTranslations('Products');
   const o = await getTranslations('Occasions');
@@ -51,10 +55,10 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const related = products.filter(p => p.id !== product.id && p.kind === product.kind);
   return <main id="main" className="container page-section" data-product-id={product.id}>
     <nav className="breadcrumbs" aria-label={t('collection')}><Link href="/">{n('home')}</Link><span>/</span><Link href={standard ? '/koleksiyonlar?category=douceurs' : '/koleksiyonlar'}>{standard ? t('standardProducts') : t('collection')}</Link><span>/</span><span aria-current="page">{name}</span></nav>
-    <aside className="product-delivery-signature" aria-label={delivery('label')}>
+{deadline &&     <aside className="product-delivery-signature" aria-label={delivery('label')}>
       <span className="product-delivery-eyebrow">{delivery('label')}</span>
-      <p>{delivery.rich('message',{deadline:chunks=><span className="product-delivery-deadline">{chunks}</span>,hour:chunks=><strong>{chunks}</strong>,promise:chunks=><span className="product-delivery-promise">{chunks}</span>})}</p>
-    </aside>
+      <p>{delivery.rich('message',{time:deadline,deadline:chunks=><span className="product-delivery-deadline">{chunks}</span>,hour:chunks=><strong>{chunks}</strong>,promise:chunks=><span className="product-delivery-promise">{chunks}</span>})}</p>
+    </aside>}
     <div className="product-detail">
       <ProductGallery key={product.id} product={product}/>
       <div className="product-info">

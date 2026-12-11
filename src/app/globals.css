@@ -3141,3 +3141,44 @@ a.admin-product-link:hover .admin-row-arrow { transform: translateX(3px); }
 .product-storage { display: flex; align-items: flex-start; gap: 9px; }
 .product-storage svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--color-gold-deep); }
 .product-facts-note { font-size: 12px; color: var(--color-bordo-light); }
+
+/* Ödeme: teslimat saati seçimi */
+.checkout-form .window-picker { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.checkout-form .window-picker legend { margin: 0 0 9px; padding: 0; font-family: inherit; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-bordo-light); }
+.window-picker > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.window-option { position: relative; cursor: pointer; }
+.window-option input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.window-option > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 52px; padding: 10px 16px; border: 1px solid var(--color-cream-dark); font-size: 15px; transition: border-color .2s, background-color .2s, color .2s; }
+.window-option svg { width: 18px; height: 18px; color: var(--color-gold-deep); }
+.window-option strong { font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.window-option small { flex-basis: 100%; font-size: 11px; color: var(--color-bordo-light); }
+.window-option:hover > span { border-color: var(--color-gold-deep); }
+.window-option input:checked + span { border-color: var(--color-bordo); background: var(--color-bordo); color: var(--color-cream); }
+.window-option input:checked + span svg { color: var(--color-gold); }
+.window-option input:focus-visible + span { outline: 2px solid var(--color-gold-deep); outline-offset: 2px; }
+.window-option[data-closed] { cursor: not-allowed; }
+.window-option[data-closed] input { cursor: not-allowed; }
+.window-option[data-closed] > span { opacity: .55; border-style: dashed; }
+
+/* Panel: teslimat saatleri */
+.dh-card { display: grid; gap: 18px; margin-bottom: 24px; }
+.dh-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 12px; font-size: 13px; background: color-mix(in srgb, var(--color-gold) 10%, var(--color-paper)); }
+.dh-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; border-radius: 999px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--color-paper); background: var(--color-bordo); }
+.dh-chip svg { width: 15px; height: 15px; }
+.dh-none { color: var(--color-bordo-deep); }
+.dh-rows { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.dh-rows ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.dh-rows li { display: grid; grid-template-columns: auto minmax(0, 160px) auto minmax(0, 160px) auto; justify-content: start; align-items: end; gap: 10px; }
+.dh-rows li .pay-account-number { align-self: center; margin-top: 22px; }
+.dh-rows li .admin-icon-button { margin-bottom: 3px; }
+.dh-dash { padding-bottom: 11px; color: var(--admin-muted); }
+.dh-rows input[type=time] { font-variant-numeric: tabular-nums; }
+.dh-empty { display: flex; align-items: center; gap: 8px; margin: 0; }
+.dh-rows .pay-add { justify-self: start; }
+.dh-rows .pay-window { max-width: 360px; }
+.dh-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 14px; padding-top: 16px; border-top: 1px solid var(--admin-line); }
+.dh-actions p { margin: 0 auto 0 0; }
+@media (max-width: 640px) {
+  .dh-rows li { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; }
+  .dh-rows li .pay-account-number { display: none; }
+}

@@ -2,6 +2,7 @@ import 'server-only';
 import {cache} from 'react';
 import {createClient} from '@supabase/supabase-js';
 import type {Database} from '@/types/database';
+import {defaultCutoff, defaultWindows} from '@/lib/commerce/delivery-windows';
 
 export type StoreSettings = Omit<Database['public']['Tables']['store_settings']['Row'], 'id' | 'updated_by'>;
 
@@ -11,7 +12,8 @@ export const defaultSettings: StoreSettings = {
  orders_open:true,orders_closed_message_tr:'',orders_closed_message_en:'',announcement_tr:'',announcement_en:'',
  contact_phone:'',contact_email:'',whatsapp:'',instagram:'',address:'',updated_at:'',
  vat_rate:20,transfer_enabled:false,transfer_accounts:[],transfer_hours:24,transfer_note_tr:'',transfer_note_en:'',
- cod_enabled:false,cod_note_tr:'',cod_note_en:''
+ cod_enabled:false,cod_note_tr:'',cod_note_en:'',
+ delivery_windows:defaultWindows,delivery_cutoff_minutes:defaultCutoff
 };
 
 /** Store-wide settings, cached with the catalogue and refreshed when an owner saves them. */
@@ -21,7 +23,8 @@ export const storeSettings = cache(async (): Promise<StoreSettings> => {
  const client=createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,next:{revalidate:60,tags:['store-settings']}})}});
  const {data,error}=await client.from('store_settings').select('*').maybeSingle();
  if(error||!data) return defaultSettings;
- return Object.fromEntries(Object.keys(defaultSettings).map(field=>[field,data[field as keyof StoreSettings]])) as StoreSettings;
+ // Columns added by a migration not yet applied keep their defaults.
+ return Object.fromEntries(Object.keys(defaultSettings).map(field=>[field,data[field as keyof StoreSettings]??defaultSettings[field as keyof StoreSettings]])) as StoreSettings;
 });
 
 /** Picks the Turkish or English copy of a setting, falling back to the other language when one is blank. */

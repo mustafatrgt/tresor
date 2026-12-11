@@ -40,7 +40,7 @@
     "membershipNotice": "Üyelik işlemleri test mağazasında henüz etkin değil.",
     "trackingNotice": "Bu ortamda gerçek sipariş oluşturulmadığı için sipariş takibi henüz etkin değil.",
     "tickerCourier": "Kendi kuryemizle elden teslim",
-    "tickerSameDay": "Bugün 19:00’a kadar sipariş verin, bugün teslim edelim",
+    "tickerSameDay": "Aynı gün teslimat için son sipariş saati {time}",
     "tickerSecure": "Güvenli ödeme",
     "tickerMessage": "Unutulmayacak bir an isteyenler Trésor gönderiyor.",
     "tickerPause": "Kayan yazıyı duraklat",
@@ -472,7 +472,12 @@
     "transferInstruction": "{amount} tutarını gönderirken açıklamaya {reference} yazın.",
     "transferDue": "Son ödeme zamanı: {date}",
     "copyIban": "IBAN’ı kopyala",
-    "copied": "Kopyalandı"
+    "copied": "Kopyalandı",
+    "window": "Teslimat saati",
+    "windowClosed": "Bugün için kapandı",
+    "windowHint": "Aynı gün teslimat için sipariş, saat aralığı başlamadan en az {minutes} dakika önce verilmelidir.",
+    "windowRequired": "Lütfen bir teslimat saati seçin.",
+    "windowUnavailable": "Seçtiğiniz teslimat saati artık uygun değil. Lütfen başka bir saat ya da tarih seçin."
   },
   "Footer": {
     "description": "Küçük bir kutuda büyük duygular. Adana’dan, hediye etme sanatına zarif bir yorum.",
@@ -1739,7 +1744,7 @@
   },
   "ProductDelivery": {
     "label": "Aynı gün teslimat",
-    "message": "<deadline><hour>19:00’a</hour> kadar sipariş verin.</deadline><promise>Siparişiniz aynı gün teslim edilsin.</promise>"
+    "message": "<deadline>Son sipariş saati <hour>{time}</hour>.</deadline><promise>Siparişiniz aynı gün teslim edilsin.</promise>"
   },
   "Pickup": {
     "method": "Teslim alma yöntemi",
@@ -1908,7 +1913,7 @@
           },
           {
             "title": "Aynı gün ve mağazadan teslim",
-            "text": "Aynı gün teslimat için sitede belirtilen sipariş sınırı 19:00’dır. Ancak test ortamında gerçek teslimat yapılmaz. Canlı satış öncesinde bölge, kapasite ve teslimat saatleriyle birlikte bu koşul kesinleştirilecektir. Mağazadan teslim seçiminde sipariş başına 100 TL indirim hesaplanır; mağaza adresi ve teslim alma saatleri henüz açıklanmamıştır."
+            "text": "Teslimat her gün ödeme sayfasında gösterilen saat aralıklarında yapılır; aynı gün teslimat için sipariş, seçilen aralık başlamadan önce verilmelidir. Ancak test ortamında gerçek teslimat yapılmaz. Canlı satış öncesinde bölge ve kapasite koşulları kesinleştirilecektir. Mağazadan teslim seçiminde sipariş başına 100 TL indirim hesaplanır; mağaza adresi ve teslim alma saatleri henüz açıklanmamıştır."
           },
           {
             "title": "Eksik, hasarlı veya yanlış ürün",
@@ -1999,7 +2004,8 @@
       "paid": "Ödendi",
       "partially_refunded": "Kısmi iade",
       "refunded": "İade edildi"
-    }
+    },
+    "window": "Teslimat saati"
   },
   "Tracking": {
     "title": "Sipariş takibi",
@@ -2571,5 +2577,33 @@
     "note": "Ürünlerimiz alerjen içeren ürünlerin de hazırlandığı bir mutfakta üretilir. Ciddi bir alerjiniz varsa sipariş öncesinde bize yazın.",
     "boxWeight": "Kutu ağırlığı",
     "size": "Ürün boyutu"
+  },
+  "DeliveryHours": {
+    "title": "Teslimat saatleri",
+    "intro": "Müşteriler ödeme sayfasında bu saat aralıklarından birini seçer. Aralıklar her gün için geçerlidir; mağazadan teslim alma siparişlerini etkilemez.",
+    "preview": "Müşterinin göreceği:",
+    "none": "Saat seçimi yok, yalnızca tarih sorulur",
+    "start": "Başlangıç",
+    "end": "Bitiş",
+    "remove": "{n}. aralığı kaldır",
+    "add": "Saat aralığı ekle",
+    "emptyHint": "Hiç aralık yoksa ödeme sayfasında saat sorulmaz.",
+    "cutoff": "Aynı gün son sipariş",
+    "cutoffMinutes": "Aralık başlamadan {count} dakika önce",
+    "cutoffNone": "Aralık başlayana kadar",
+    "cutoffHint": "Örneğin 60 dakika seçiliyse 12:00–15:00 aralığı bugün için 11:00'de kapanır; ertesi günler için açık kalır.",
+    "save": "Teslimat saatlerini kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "Teslimat saatleri kaydedildi.",
+    "failed": "Kaydedilemedi. Lütfen tekrar deneyin.",
+    "pending": "Veritabanı güncellemesi henüz uygulanmamış; teslimat saatleri kaydedilemedi.",
+    "denied": "Teslimat ayarlarını değiştirme yetkiniz yok.",
+    "invalid": {
+      "format": "Saatleri SS:DD biçiminde girin.",
+      "order": "Her aralığın bitişi başlangıcından sonra olmalı.",
+      "overlap": "Saat aralıkları birbiriyle çakışmamalı.",
+      "count": "En fazla 6 saat aralığı ekleyebilirsiniz.",
+      "cutoff": "Son sipariş süresi geçersiz."
+    }
   }
 }

@@ -40,7 +40,7 @@
     "membershipNotice": "Member accounts are not yet enabled in this test store.",
     "trackingNotice": "Order tracking is not yet available because this environment does not create real orders.",
     "tickerCourier": "Hand-delivered by our own couriers",
-    "tickerSameDay": "Order by 19:00 today and we deliver today",
+    "tickerSameDay": "Order by {time} for same-day delivery",
     "tickerSecure": "Secure payment",
     "tickerMessage": "Those who want an unforgettable moment send Trésor.",
     "tickerPause": "Pause scrolling message",
@@ -472,7 +472,12 @@
     "transferInstruction": "When you send {amount}, write {reference} in the description.",
     "transferDue": "Pay by: {date}",
     "copyIban": "Copy IBAN",
-    "copied": "Copied"
+    "copied": "Copied",
+    "window": "Delivery time",
+    "windowClosed": "Closed for today",
+    "windowHint": "For same-day delivery, order at least {minutes} minutes before the window starts.",
+    "windowRequired": "Please choose a delivery time.",
+    "windowUnavailable": "The delivery time you chose is no longer available. Please choose another time or date."
   },
   "Footer": {
     "description": "Big feelings in a little box. A thoughtful take on the art of giving, from Adana.",
@@ -1739,7 +1744,7 @@
   },
   "ProductDelivery": {
     "label": "Same-day delivery",
-    "message": "<deadline>Order by <hour>19:00</hour>.</deadline><promise>Get same-day delivery.</promise>"
+    "message": "<deadline>Order by <hour>{time}</hour>.</deadline><promise>Get same-day delivery.</promise>"
   },
   "Pickup": {
     "method": "How would you like to receive your order?",
@@ -1908,7 +1913,7 @@
           },
           {
             "title": "Same-day and store collection",
-            "text": "The displayed same-day cutoff is 19:00. No real deliveries take place in the test environment. Capacity, area and delivery times need confirmation before launch. Store collection deducts TRY 100 once per order; the store address and collection hours remain unpublished."
+            "text": "Deliveries are made every day in the time windows shown at checkout; for same-day delivery, order before the chosen window starts. No real deliveries take place in the test environment. Area and capacity need confirmation before launch. Store collection deducts TRY 100 once per order; the store address and collection hours remain unpublished."
           },
           {
             "title": "Missing, damaged or wrong goods",
@@ -1999,7 +2004,8 @@
       "paid": "Paid",
       "partially_refunded": "Partially refunded",
       "refunded": "Refunded"
-    }
+    },
+    "window": "Delivery time"
   },
   "Tracking": {
     "title": "Track your order",
@@ -2571,5 +2577,33 @@
     "note": "Our kitchen also prepares products with allergens. If you have a serious allergy, write to us before ordering.",
     "boxWeight": "Boxed weight",
     "size": "Product size"
+  },
+  "DeliveryHours": {
+    "title": "Delivery hours",
+    "intro": "Customers choose one of these windows at checkout. The windows apply every day; pickup orders are not affected.",
+    "preview": "Customers see:",
+    "none": "No time choice, date only",
+    "start": "From",
+    "end": "To",
+    "remove": "Remove window {n}",
+    "add": "Add a time window",
+    "emptyHint": "With no windows, checkout asks for a date only.",
+    "cutoff": "Same-day orders close",
+    "cutoffMinutes": "{count} minutes before the window",
+    "cutoffNone": "When the window starts",
+    "cutoffHint": "With 60 minutes, the 12:00–15:00 window closes at 11:00 for today and stays open for later days.",
+    "save": "Save delivery hours",
+    "saving": "Saving…",
+    "saved": "Delivery hours saved.",
+    "failed": "Could not save. Please try again.",
+    "pending": "The database update is not applied yet; delivery hours could not be saved.",
+    "denied": "You are not allowed to change delivery settings.",
+    "invalid": {
+      "format": "Enter times as HH:MM.",
+      "order": "Each window must end after it starts.",
+      "overlap": "Time windows must not overlap.",
+      "count": "You can add up to 6 time windows.",
+      "cutoff": "The same-day cut-off is not valid."
+    }
   }
 }

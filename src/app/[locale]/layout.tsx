@@ -20,6 +20,8 @@ import {Footer} from '@/components/layout/footer';
 import {Announcement} from '@/components/layout/announcement';
 import {PreviewBar} from '@/components/layout/preview-bar';
 import {canIndex, siteUrl} from '@/lib/seo';
+import {storeSettings} from '@/lib/settings';
+import {readCutoff, readWindows, sameDayDeadline} from '@/lib/commerce/delivery-windows';
 
 // latin-ext, Türkçe karakterler (ğ ı ş ç ö ü İ) için zorunludur
 const cormorant = Cormorant_Garamond({
@@ -69,6 +71,8 @@ export default async function LocaleLayout({
 
   const catalogue = await storeCatalogue();
   const bag = await bagCatalogue();
+  const settings = await storeSettings();
+  const deadline = sameDayDeadline(readWindows(settings.delivery_windows), readCutoff(settings.delivery_cutoff_minutes));
   return (
     <html
       lang={locale}
@@ -76,7 +80,7 @@ export default async function LocaleLayout({
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas}><CartProvider catalogue={catalogue.products} bag={bag}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><PreviewBar/><Announcement/><Header/>{children}<Footer/><CartDrawer/><Toaster/><BackToTop/><AnalyticsBeacon/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
+        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas}><CartProvider catalogue={catalogue.products} bag={bag}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><PreviewBar/><Announcement/><Header deadline={deadline}/>{children}<Footer/><CartDrawer/><Toaster/><BackToTop/><AnalyticsBeacon/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
       </body>
     </html>
   );
