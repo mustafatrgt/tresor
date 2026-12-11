@@ -7,8 +7,9 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ['192.168.1.36'],
   // Both layers must accept the 20 MB photo selection plus multipart overhead.
   experimental: {proxyClientMaxBodySize: '25mb', serverActions: {bodySizeLimit: '25mb'}},
-  // Keep production builds from rewriting files used by the running dev server.
-  distDir: process.env.NODE_ENV === 'development' ? '.next' : '.next-build',
+  // Keep local production builds from rewriting files used by the running dev server.
+  // Vercel reads the build from .next, so its builds keep the default folder.
+  distDir: process.env.NODE_ENV === 'development' || process.env.VERCEL ? '.next' : '.next-build',
   async headers() {
     return [{source: "/:path*", headers: [
       {key: "X-Content-Type-Options", value: "nosniff"},
