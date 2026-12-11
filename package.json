@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "node --test scripts/test-shop.mjs",
     "test:db": "node scripts/test-commerce-db.mjs",
+    "test:security": "node scripts/test-security-db.mjs",
     "db:seed:generate": "node scripts/seed-commerce.mjs"
   },
   "dependencies": {

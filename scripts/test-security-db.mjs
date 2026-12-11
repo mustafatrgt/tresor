@@ -1,0 +1,166 @@
+// Applies every migration in order to an in-memory Postgres and checks the security review fixes:
+// staff MFA (aal2), the server key, coupon and order limits, card on delivery, staff invitations and profile photos.
+import {PGlite} from '@electric-sql/pglite';
+import {readFileSync, readdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+
+const db = new PGlite();
+const ids = {customer: '00000000-0000-0000-0000-0000000000c1', owner: '00000000-0000-0000-0000-0000000000a1', invitee: '00000000-0000-0000-0000-0000000000b1', instant: '00000000-0000-0000-0000-0000000000b2'};
+const KEY = 'k'.repeat(40);
+
+/** Acts as a PostgREST request: role, signed-in user, session level and request headers. */
+async function as(role, {user = '', aal = 'aal1', headers = {}} = {}) {
+  await db.exec('reset role');
+  await db.query(`select set_config('request.jwt.claim.sub',$1,false), set_config('request.jwt.claims',$2,false), set_config('request.headers',$3,false)`,
+    [user, user ? JSON.stringify({sub: user, aal}) : '', JSON.stringify(headers)]);
+  await db.exec(`set role ${role}`);
+}
+const one = async (sql, params) => (await db.query(sql, params)).rows[0];
+
+try {
+  await db.exec(`
+   create role anon; create role authenticated; create role service_role;
+   create schema auth;
+   create table auth.users(id uuid primary key, email text, email_confirmed_at timestamptz, last_sign_in_at timestamptz);
+   create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+   create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb $$;
+   grant usage on schema auth to anon,authenticated; grant execute on all functions in schema auth to anon,authenticated;
+   create schema storage;
+   create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
+   create table storage.objects(id uuid primary key default gen_random_uuid(),bucket_id text references storage.buckets(id),name text);
+   alter table storage.objects enable row level security;
+   create function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name,'/'))[1:array_length(string_to_array(name,'/'),1)-1] $$;
+   grant usage on schema storage to anon,authenticated; grant all on storage.objects to anon,authenticated; grant execute on all functions in schema storage to anon,authenticated;
+   grant usage on schema public to anon,authenticated;
+   alter default privileges in schema public grant all on tables to anon,authenticated;
+   alter default privileges in schema public grant all on sequences to anon,authenticated;
+   alter default privileges in schema public grant all on functions to anon,authenticated;`);
+  for (const file of readdirSync('supabase/migrations').filter(f => f.endsWith('.sql')).sort()) {
+    try { await db.exec(readFileSync(`supabase/migrations/${file}`, 'utf8')); }
+    catch (error) { throw new Error(`${file}: ${error.message}`); }
+  }
+  await db.exec(readFileSync('supabase/delivery-areas-seed.sql', 'utf8'));
+  await db.exec(readFileSync('supabase/seed.sql', 'utf8'));
+  console.log('All migrations applied in order.');
+
+  // ---- Staff need aal2 -----------------------------------------------------------------------------------------
+  await db.query(`insert into auth.users(id,email,email_confirmed_at) values ($1,'owner@example.test',now()),($2,'customer@example.test',now())`, [ids.owner, ids.customer]);
+  await db.query(`insert into public.store_staff(user_id,role) values ($1,'owner')`, [ids.owner]);
+  await as('authenticated', {user: ids.owner, aal: 'aal1'});
+  assert.equal((await one('select store_private.is_owner() v')).v, false);
+  assert.equal((await one(`select store_private.can('orders.view') v`)).v, false);
+  assert.equal((await one('select public.store_my_access() v')).v.role, 'owner', 'the panel still learns the role at aal1');
+  await assert.rejects(db.query('select public.store_team()'), /Owner required/);
+  await assert.rejects(db.query(`select public.store_payment_settings_save('{}'::jsonb)`), /Owner required/);
+  assert.equal((await db.query('select id from public.store_coupons')).rows.length, 0);
+  const aal1Write = await db.query(`update public.store_products set price_cents=1 where id='baseCheesecake' returning id`);
+  assert.equal(aal1Write.rows.length, 0, 'catalogue writes need aal2');
+  await as('authenticated', {user: ids.owner, aal: 'aal2'});
+  assert.equal((await one('select store_private.is_owner() v')).v, true);
+  assert.ok((await one('select public.store_team() v')).v.members.length === 1);
+  await db.exec(`insert into public.store_coupons(code,kind,value,active) values ('WELCOME10','percent',10,true),('SECRET50','percent',50,false),('ONCE20','percent',20,true)`);
+  await db.exec(`update public.store_coupons set once_per_customer=true where code='ONCE20'`);
+  await db.exec(`insert into public.store_coupons(code,kind,value,active,starts_at) values ('NEXTYEAR','fixed',5000,true,now()+interval '30 days')`);
+  console.log('Staff MFA verified: every staff check needs aal2; store_my_access still answers at aal1.');
+
+  // ---- Coupons: unpublished codes look unknown, once-per-customer needs an account ----------------------------
+  await as('anon');
+  const check = async code => (await one('select public.store_check_coupon($1,100000) v', [code])).v;
+  assert.equal((await check('WELCOME10')).ok, true);
+  assert.equal((await check('SECRET50')).reason, 'unknown');
+  assert.equal((await check('NEXTYEAR')).reason, 'unknown');
+  assert.equal((await check('NOPE1')).reason, 'unknown');
+  assert.equal((await check('ONCE20')).reason, 'sign_in');
+  await as('authenticated', {user: ids.customer});
+  assert.equal((await check('ONCE20')).ok, true);
+  console.log('Coupons verified: switched-off and future codes answer "unknown"; once-per-customer needs a signed-in account.');
+
+  // ---- Orders: card on delivery for accounts only ---------------------------------------------------------------
+  await db.exec(`reset role; update public.store_settings set cod_enabled=true where id`);
+  const area = await one('select id,city,district,neighborhood from public.store_delivery_areas where active order by id limit 1');
+  const today = (await one(`select (now() at time zone 'Europe/Istanbul')::date::text d`)).d;
+  const price = (await one(`select price_cents p from public.store_products where id='redHeartBalloon'`)).p;
+  let n = 0;
+  const order = (extra = {}) => ({key: `11111111-1111-4111-8111-${String(++n).padStart(12, '0')}`, locale: 'tr', email: `guest${n}@example.test`,
+    expectedTotal: price, payment: 'cod', items: [{productId: 'redHeartBalloon', quantity: 1}],
+    address: {name: 'Test Alıcı', phone: '+90 555 000 00 00', street: '80. Sokak', city: area.city, district: area.district, neighborhood: area.neighborhood, areaId: area.id, date: today}, ...extra});
+  const place = input => db.query('select public.store_create_test_order($1::jsonb) v', [JSON.stringify(input)]);
+  await as('anon');
+  await assert.rejects(place(order()), error => error.code === 'TR005');
+  await as('authenticated', {user: ids.customer});
+  assert.equal((await place(order())).rows[0].v.payment, 'cod');
+  await db.exec(`reset role; update public.store_settings set cod_enabled=false where id`);
+  console.log('Card on delivery verified: guests are refused (TR005), signed-in customers can choose it.');
+
+  // ---- Server key: direct API calls are refused once a key is set ------------------------------------------------
+  await db.exec('reset role');
+  await db.query('select store_private.set_server_key($1)', [KEY]);
+  await assert.rejects(db.query(`select store_private.set_server_key('short')`), /32 random/);
+  const shop = (ip = '203.0.113.7') => ({'x-tresor-server': KEY, 'x-tresor-client-ip': ip});
+  await as('anon');
+  await assert.rejects(check('WELCOME10'), /Shop requests only/);
+  await assert.rejects(place(order({payment: undefined})), /through the shop/);
+  await as('anon', {headers: {'x-tresor-server': 'wrong'.repeat(8)}});
+  await assert.rejects(check('WELCOME10'), /Shop requests only/);
+  const before = (await (async () => { await db.exec('reset role'); return one('select count(*)::int c from public.store_analytics_events'); })()).c;
+  await as('anon');
+  await db.query(`select public.store_track('view','/','baseCheesecake',null,'desktop','tr','198.51.100.1','Mozilla/5.0')`);
+  await as('anon', {headers: shop()});
+  await db.query(`select public.store_track('view','/','baseCheesecake',null,'desktop','tr','198.51.100.1','Mozilla/5.0')`);
+  await db.exec('reset role');
+  assert.equal((await one('select count(*)::int c from public.store_analytics_events')).c, before + 1, 'only the shop server records visits');
+  assert.equal((await one(`select count(*)::int c from store_private.rate_hits where bucket like '%198.51%' or bucket like '%203.0.113%'`)).c, 0, 'raw IPs are never stored');
+  console.log('Server key verified: direct calls to checkout, coupon checks and analytics are refused; the shop server is accepted.');
+
+  // ---- Per-visitor limits ---------------------------------------------------------------------------------------
+  await as('anon', {headers: shop('203.0.113.7')});
+  for (let i = 0; i < 10; i++) assert.equal((await check(`GUESS${i}`)).reason, 'unknown');
+  assert.equal((await check('WELCOME10')).reason, 'rate_limited', 'the 11th check after 10 wrong guesses is refused');
+  await as('anon', {headers: shop('203.0.113.8')});
+  assert.equal((await check('WELCOME10')).ok, true, 'another visitor is not affected');
+  for (let i = 0; i < 9; i++) assert.equal((await check(`MISS${i}`)).reason, 'unknown');
+  const refused = (await place(order({payment: undefined, coupon: 'MISS99'}))).rows[0].v;
+  assert.deepEqual(refused, {error: 'coupon', reason: 'unknown'}, 'a refused coupon at checkout is an answer, not an exception');
+  assert.equal((await check('WELCOME10')).reason, 'rate_limited', 'wrong guesses at checkout count too');
+  // Orders: transfer/no method is allowed for guests, 10 per visitor per hour.
+  await as('anon', {headers: shop('203.0.113.9')});
+  for (let i = 0; i < 10; i++) assert.match((await place(order({payment: undefined}))).rows[0].v.reference, /^TEST-/);
+  await assert.rejects(place(order({payment: undefined})), error => error.code === 'PT429');
+  console.log('Limits verified: 10 wrong coupon guesses per visitor per 15 minutes (bag and checkout), 10 orders per visitor per hour.');
+
+  // ---- Staff invitations -----------------------------------------------------------------------------------------
+  await as('authenticated', {user: ids.owner, aal: 'aal2'});
+  assert.equal((await one(`select public.store_team_invite('invitee@example.test','admin') v`)).v, 'invited');
+  assert.equal((await one(`select public.store_team_invite('instant@example.test','owner') v`)).v, 'invited');
+  await db.exec('reset role');
+  // An account that arrives already confirmed (auto-confirm, OAuth) does not take the waiting role.
+  await db.query(`insert into auth.users(id,email,email_confirmed_at) values ($1,'instant@example.test',now())`, [ids.instant]);
+  assert.equal((await one('select count(*)::int c from public.store_staff where user_id=$1', [ids.instant])).c, 0);
+  // A normal sign-up confirms later and claims it.
+  await db.query(`insert into auth.users(id,email) values ($1,'invitee@example.test')`, [ids.invitee]);
+  assert.equal((await one('select count(*)::int c from public.store_staff where user_id=$1', [ids.invitee])).c, 0);
+  await db.query('update auth.users set email_confirmed_at=now() where id=$1', [ids.invitee]);
+  assert.equal((await one('select role from public.store_staff where user_id=$1', [ids.invitee])).role, 'admin');
+  // Expired invitations are shown as such and no longer claimed.
+  await db.query(`insert into public.store_staff_invites(email,role,created_at) values ('late@example.test','admin',now()-interval '15 days')`);
+  await as('authenticated', {user: ids.owner, aal: 'aal2'});
+  const invites = (await one('select public.store_team() v')).v.invites;
+  assert.equal(invites.find(i => i.email === 'late@example.test').expired, true);
+  assert.equal(invites.find(i => i.email === 'instant@example.test').expired, false);
+  await db.exec('reset role');
+  await db.query(`insert into auth.users(id,email) values ('00000000-0000-0000-0000-0000000000b3','late@example.test')`);
+  await db.query(`update auth.users set email_confirmed_at=now() where email='late@example.test'`);
+  assert.equal((await one(`select count(*)::int c from public.store_staff where user_id='00000000-0000-0000-0000-0000000000b3'`)).c, 0);
+  console.log('Invitations verified: claimed only on confirmation, never by an already-confirmed account; expire after 14 days.');
+
+  // ---- Profile photos ----------------------------------------------------------------------------------------------
+  await as('authenticated', {user: ids.customer});
+  const photo = () => db.query(`insert into storage.objects(bucket_id,name) values ('avatars',$1)`, [`${ids.customer}/${crypto.randomUUID()}.webp`]);
+  await photo(); await photo(); await photo();
+  await assert.rejects(photo(), /row-level security/);
+  await assert.rejects(db.query(`insert into storage.objects(bucket_id,name) values ('avatars',$1)`, [`${ids.owner}/${crypto.randomUUID()}.webp`]), /row-level security/);
+  console.log('Profile photos verified: at most three files, only in your own folder.');
+  console.log('Security review fixes verified.');
+} finally {
+  await db.close();
+}
