@@ -4,9 +4,9 @@ import {useLocale, useTranslations} from 'next-intl';
 import {useCart} from './cart-provider';
 import {EmptyBag, OrderSummary} from './cart-view';
 import {Link} from '@/i18n/navigation';
-import {cartTotal} from '@/lib/cart';
+import {cartTotal, couponDiscount} from '@/lib/cart';
 import {money} from '@/lib/catalog';
-import {payableTotal} from '@/lib/delivery';
+import {payableTotal, pickupDiscount} from '@/lib/delivery';
 import {localDate, validPhone, type TestReceipt} from '@/lib/checkout';
 import {Divider, Icon} from '@/components/ui';
 import {DeliverySelector} from './delivery-selector';
@@ -17,7 +17,7 @@ export function Checkout({customer}:{customer:CheckoutCustomer}) {
  const track=useTranslations('Tracking');
  const pickupText=useTranslations('Pickup');
  const delivery=useDelivery(),d=useTranslations('Delivery');
- const {items, ready, clear,catalogue} = useCart(); const t = useTranslations('Checkout'); const c = useTranslations('Cart'); const locale = useLocale();
+ const {items, ready, clear,bag:catalogue,coupon} = useCart(); const t = useTranslations('Checkout'); const c = useTranslations('Cart'); const locale = useLocale();
  const formRef=useRef<HTMLFormElement>(null); const attempt=useRef<{body:string;key:string}|null>(null);
  const [scenario, setScenario] = useState('approved'); const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [receipt, setReceipt] = useState<TestReceipt | null>(null); const submitLock = useRef(false); const result = useRef<HTMLDivElement>(null); const today = localDate();
  async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -31,7 +31,8 @@ export function Checkout({customer}:{customer:CheckoutCustomer}) {
    submitLock.current = true; setBusy(true);
    try {
     if (scenario === 'declined') {setError(t('failed'));return;}
-    data.set('items',JSON.stringify(items));data.set('expectedTotal',String(payableTotal(cartTotal(items,catalogue),delivery.pickup)));
+    const subtotal=cartTotal(items,catalogue),cut=couponDiscount(coupon,subtotal,pickupDiscount(subtotal,delivery.pickup));
+    data.set('items',JSON.stringify(items));data.set('coupon',cut>0&&coupon?coupon.code:'');data.set('expectedTotal',String(payableTotal(subtotal,delivery.pickup)-cut));
     const body=JSON.stringify([...data.entries()]);
     if(!attempt.current||attempt.current.body!==body) attempt.current={body,key:crypto.randomUUID()};
     data.set('key',attempt.current.key);

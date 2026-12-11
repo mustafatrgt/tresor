@@ -1,0 +1,61 @@
+import Image from 'next/image';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {Link} from '@/i18n/navigation';
+import {staffSession} from '@/lib/supabase/server';
+import {cookies} from 'next/headers';
+import {isSystemRole} from '@/lib/admin/permissions';
+import {allowedNav} from '@/lib/admin/nav';
+import {AdminNav, AdminIcon, RailToggle} from '@/components/admin/admin-nav';
+import {CommandPalette, CommandTrigger, type Command} from '@/components/admin/command-palette';
+import {AdminEffects} from '@/components/admin/effects';
+import {AdminTopbar} from '@/components/admin/topbar';
+import {signOut} from './actions';
+
+/**
+ * Yönetim panelinin iskeleti. Mağazanın üst bilgisi ve alt bilgisi panelde gösterilmez (Header kendini gizler,
+ * alt bilgiyi globals.css gizler). Oturum yoksa yalnızca giriş ekranının zemini çizilir.
+ */
+export default async function PanelLayout({children, params}: LayoutProps<'/[locale]/panel'>) {
+  const {locale} = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations('AdminShell'), session = await staffSession();
+  if (!session) return <main id="main" className="admin-auth">{children}</main>;
+  const email = session.user.email ?? '', canEdit = session.can('catalog.edit');
+  const roleName = isSystemRole(session.role) ? t(`roles.${session.role}`) : session.roleName ?? session.role;
+  const rail = (await cookies()).get('tresor-rail')?.value === '1';
+  const commands: Command[] = [
+    ...allowedNav(session.permissions, session.owner).flatMap(group => group.items.map(item => ({id: item.key, group: 'pages' as const, label: t(item.key), icon: item.key, href: item.href, words: t(group.key)}))),
+    ...(session.can('coupons.manage') ? [{id: 'new-coupon', group: 'actions' as const, label: t('newCoupon'), icon: 'coupons' as const, href: '/panel/kuponlar'}] : []),
+    ...(session.owner ? [{id: 'invite', group: 'actions' as const, label: t('invitePerson'), icon: 'team' as const, href: '/panel/ekip'}] : []),
+    {id: 'store', group: 'actions', label: t('viewStore'), icon: 'store', href: '/', external: true},
+    {id: 'logout', group: 'actions', label: t('logout'), icon: 'logout', run: 'logout'}
+  ];
+  return <div className="admin-app" data-rail={rail ? '' : undefined}>
+    <a href="#main" className="skip-link">{t('skip')}</a>
+    <aside className="admin-sidebar">
+      <div className="admin-sidebar-top">
+        <Link href="/panel" className="admin-brand" aria-label={t('overview')}>
+          <Image src="/images/logo.webp" alt="Trésor — L’art d’offrir" width={852} height={371} sizes="150px"/>
+          <span>{t('brandTag')}</span>
+        </Link>
+        <RailToggle narrow={rail}/>
+      </div>
+      <AdminNav permissions={session.permissions} owner={session.owner}/>
+      <div className="admin-sidebar-foot">
+        <CommandTrigger compact/>
+        <Link href="/" className="admin-store-link" target="_blank" data-tip={t('viewStore')}><AdminIcon name="store"/><span>{t('viewStore')}</span></Link>
+        <div className="admin-user">
+          <span className="admin-avatar" aria-hidden="true">{(email[0] ?? 'T').toUpperCase()}</span>
+          <div><strong>{email}</strong><small>{roleName}</small></div>
+          <form action={signOut}><button className="admin-icon-button" aria-label={t('logout')} title={t('logout')}><AdminIcon name="logout"/></button></form>
+        </div>
+      </div>
+    </aside>
+    <div className="admin-workspace">
+      <AdminTopbar locale={locale} canEdit={canEdit}/>
+      <main id="main" className="admin-main">{children}</main>
+    </div>
+    <CommandPalette commands={commands} lookups={{orders: session.can('orders.view'), customers: session.can('customers.view')}} logout={signOut}/>
+    <AdminEffects/>
+  </div>;
+}

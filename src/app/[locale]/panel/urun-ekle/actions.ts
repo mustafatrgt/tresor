@@ -10,11 +10,11 @@ import type {Json} from '@/types/database';
 export type CreateProductState={error:string};
 export async function createProduct(_state:CreateProductState,form:FormData):Promise<CreateProductState> {
  const t=await getTranslations('ProductEditor'),tTr=await getTranslations({locale:'tr',namespace:'ProductEditor'}),tEn=await getTranslations({locale:'en',namespace:'ProductEditor'}),locale=await getLocale(),session=await staffSession();
- if(!session || !['owner','admin'].includes(session.role)) return {error:t('denied')};
+ if(!session || !session.can('catalog.edit')) return {error:t('denied')};
  const text=(key:string)=>String(form.get(key)??'').trim();
  const name=text('name'),nameEn=text('nameEn')||name,description=text('description'),descriptionEn=text('descriptionEn')||description;
  const price=productPrice(text('price')), slug=productSlug(text('slug')||name), kind=text('kind'),status=text('status');
- if(!name || name.length>160 || nameEn.length>160 || description.length>10000 || descriptionEn.length>10000 || price===null || !slug || !['gift','standard'].includes(kind) || !['draft','active'].includes(status)) return {error:t('invalid')};
+ if(!name || name.length>160 || nameEn.length>160 || description.length>10000 || descriptionEn.length>10000 || price===null || !slug || !['gift','standard','addon'].includes(kind) || !['draft','active'].includes(status)) return {error:t('invalid')};
  const files=form.getAll('images').filter((value):value is File=>value instanceof File&&value.size>0);
  if(files.length>5||files.some(f=>f.size>10*1024*1024)||files.reduce((sum,f)=>sum+f.size,0)>20*1024*1024) return {error:t('imageLimit')};
  const categories=[...new Set(form.getAll('categories').map(String))];

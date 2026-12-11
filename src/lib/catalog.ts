@@ -6,7 +6,8 @@ export const sanSebastianFlavors = ['classicMilk', 'darkOrange', 'pistachio', 'l
 export const anadoluFlavors = ['strawberryFraisier', 'lemonPoppy', 'lotus', 'blackForest', 'darkChocolate', 'pistachioDream', 'redVelvet', 'classic'] as const;
 export const tiramisuFlavors = ['classicItalian', 'lotus', 'pistachio', 'strawberry', 'lemon', 'caramelWalnut'] as const;
 export type Product = {
-  id: string; slug: string; kind: 'gift' | 'standard'; price: number | null;
+  /** `addon`: plush toy, balloon, candle… sold only next to a main product, never listed on its own. */
+  id: string; slug: string; kind: 'gift' | 'standard' | 'addon'; price: number | null;
   occasion: Occasion | null; image: string | null; gallery: readonly string[];
   size: 'small' | 'medium' | 'large' | null;
   categoryIds?: readonly string[];

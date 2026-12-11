@@ -4,6 +4,7 @@ import {useTranslations} from 'next-intl';
 import {RECENT_KEY,parseProductIds,pushRecent} from '@/lib/product-lists';
 import {useCart} from './cart-provider';
 import {ProductCard} from './product-card';
+import {ProductGrid} from './product-grid';
 
 const changeEvent='tresor-recent-change';
 function snapshot(){try{return localStorage.getItem(RECENT_KEY);}catch{return null;}}
@@ -20,5 +21,5 @@ export function RecentlyViewed({productId}:{productId:string}){
  },[productId,catalogue]);
  const products=ids.filter(id=>id!==productId).slice(0,4).map(id=>catalogue.find(p=>p.id===id)).filter(p=>p!==undefined);
  if(!products.length)return null;
- return <section className="section" aria-labelledby="recently-viewed-title"><div className="section-heading"><h2 id="recently-viewed-title">{t('recentlyViewed')}</h2></div><div className="product-grid related-grid">{products.map(product=><ProductCard key={product.id} product={product}/>)}</div></section>;
+ return <section className="section" aria-labelledby="recently-viewed-title"><div className="section-heading"><h2 id="recently-viewed-title">{t('recentlyViewed')}</h2></div><ProductGrid className="related-grid">{products.map(product=><ProductCard key={product.id} product={product}/>)}</ProductGrid></section>;
 }

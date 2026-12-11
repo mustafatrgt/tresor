@@ -4,6 +4,30 @@ import {revalidatePath} from 'next/cache';
 import {createStoreClient} from '@/lib/supabase/server';
 import {validStreet} from '@/lib/delivery';
 import type {Json} from '@/types/database';
+import type {AppliedCoupon} from '@/types/shop';
+import {storeCatalogue} from '@/lib/commerce/catalogue';
+import {setIdOf} from '@/lib/sets';
+import {money} from '@/lib/catalog';
+
+const couponReasons=['unknown','inactive','not_started','expired','minimum','used_up','already_used'] as const;
+async function couponMessage(reason:unknown,minimum?:unknown) {
+ const t=await getTranslations('Coupon'),locale=await getLocale();
+ const key=couponReasons.find(r=>r===reason)??'unknown';
+ if(key==='minimum') return typeof minimum==='number'?t('minimum',{amount:money(minimum,locale)}):t('minimumGeneric');
+ return t(key);
+}
+/** Checks a discount code for the bag. The order action checks it again with the shopper's e-mail. */
+export async function checkCoupon(code:string,subtotal:number):Promise<{coupon:AppliedCoupon}|{error:string}> {
+ const t=await getTranslations('Coupon'),client=await createStoreClient();
+ const clean=String(code??'').trim().toUpperCase();
+ if(!client||!Number.isInteger(subtotal)||subtotal<0) return {error:t('failed')};
+ if(!/^[A-Z0-9_-]{3,32}$/.test(clean)) return {error:t('unknown')};
+ const {data:{user}}=await client.auth.getUser();
+ const {data,error}=await client.rpc('store_check_coupon',{p_code:clean,p_subtotal:subtotal,p_email:user?.email??null});
+ if(error||!data||typeof data!=='object'||Array.isArray(data)) return {error:t('failed')};
+ if(data.ok!==true||typeof data.code!=='string'||(data.kind!=='percent'&&data.kind!=='fixed')||typeof data.value!=='number') return {error:await couponMessage(data.reason,data.minimum)};
+ return {coupon:{code:data.code,kind:data.kind,value:data.value,minimum:typeof data.minimum==='number'?data.minimum:0}};
+}
 export async function createTestOrder(form:FormData) {
  const t=await getTranslations('Checkout'),client=await createStoreClient();
  if(!client) return {error:t('saveError')};
@@ -11,18 +35,34 @@ export async function createTestOrder(form:FormData) {
  if(raw.length>100000) return {error:t('required')};
  let items:Json;
  try {items=JSON.parse(raw);} catch {return {error:t('required')};}
+ // A set travels in the bag as `set:<id>`; the database wants the main product and the set id.
+ if(Array.isArray(items)&&items.some(item=>item&&typeof item==='object'&&!Array.isArray(item)&&typeof item.productId==='string'&&setIdOf(item.productId))){
+  const {sets}=await storeCatalogue();
+  const mapped:Json[]=[];
+  for(const item of items){
+   const setId=item&&typeof item==='object'&&!Array.isArray(item)&&typeof item.productId==='string'?setIdOf(item.productId):null;
+   if(!setId||!item||typeof item!=='object'||Array.isArray(item)){mapped.push(item);continue;}
+   const set=sets.find(s=>s.id===setId);
+   if(!set) return {error:(await getTranslations('Purchase'))('setUnavailable')};
+   mapped.push({...item,productId:set.productId,setId:set.id});
+  }
+  items=mapped;
+ }
  const fulfillment=String(form.get('fulfillment')??'delivery');
  if(!['delivery','pickup'].includes(fulfillment))return {error:t('saveError')};
  const street=String(form.get('address')??'').trim();
  if(fulfillment==='delivery'&&!validStreet(street))return {error:t('streetRequired')};
  const {data:{user}}=await client.auth.getUser();
- const input={fulfillment,key:String(form.get('key')??''),locale:await getLocale(),items,
+ const coupon=String(form.get('coupon')??'').trim().toUpperCase().slice(0,32);
+ const input={fulfillment,key:String(form.get('key')??''),locale:await getLocale(),items,coupon,
   email:user?.email??String(form.get('email')??'').trim(),expectedTotal:String(form.get('expectedTotal')??''),
   saveAddress:Boolean(fulfillment==='delivery'&&user&&form.get('saveAddress')),
   address:{name:String(form.get('name')??'').trim(),phone:String(form.get('phone')??'').trim(),street,buildingNo:String(form.get('buildingNo')??'').trim(),floor:String(form.get('floor')??'').trim(),apartmentNo:String(form.get('apartmentNo')??'').trim(),city:String(form.get('city')??'').trim(),district:String(form.get('district')??'').trim(),date:String(form.get('date')??''),neighborhood:String(form.get('neighborhood')??''),areaId:String(form.get('areaId')??''),hidePrice:Boolean(form.get('gift'))}};
  const {data,error}=await client.rpc('store_create_test_order',{input});
  // The database limits orders per email per hour (PT429); tell the shopper instead of a generic error.
  if(error?.code==='PT429') return {error:t('tooManyOrders')};
+ if(error?.code==='TR001') return {error:await couponMessage(error.details)};
+ if(error?.code==='TR002') return {error:(await getTranslations('Purchase'))('addonsOnly')};
  if(error||!data||typeof data!=='object'||Array.isArray(data)||typeof data.reference!=='string'||typeof data.total!=='number'||typeof data.trackingCode!=='string') return {error:t('saveError')};
  revalidatePath('/[locale]/hesabim','page');revalidatePath('/[locale]/panel','page');revalidatePath('/[locale]/siparis-takibi','page');revalidatePath('/[locale]/panel/siparisler','page');
  return {receipt:{reference:data.reference,total:data.total,trackingCode:data.trackingCode}};

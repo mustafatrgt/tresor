@@ -5,7 +5,7 @@ import {updateProduct} from '@/app/[locale]/panel/actions';
 import {AdminSubmit} from './submit';
 
 type Props={
- product:{id:string;sku:string;price_cents:number;status:string;compare_at_price_cents?:number|null;bestseller_pinned?:boolean;store_product_translations:{locale:string;name:string;summary:string;description:string}[];store_product_categories:{category_id:string}[]};
+ product:{id:string;sku:string;kind:string;price_cents:number;status:string;compare_at_price_cents?:number|null;bestseller_pinned?:boolean;store_product_translations:{locale:string;name:string;summary:string;description:string}[];store_product_categories:{category_id:string}[]};
  categories:{id:string;name:string}[];
 };
 export function ProductRowForm({product,categories}:Props) {
@@ -21,6 +21,7 @@ export function ProductRowForm({product,categories}:Props) {
   <label>{t('price')}<input name="price" type="number" min="0" max="9999999" step="0.01" defaultValue={product.price_cents/100} required/></label>
   {/* Shown only once the merchandising migration has added these columns. */}
   {'compare_at_price_cents' in product&&<><input type="hidden" name="merch" value="1"/><label>{t('compareAtPrice')}<input name="compareAt" type="number" min="0" max="9999999" step="0.01" defaultValue={product.compare_at_price_cents?product.compare_at_price_cents/100:''} placeholder={t('compareAtPlaceholder')}/><small>{t('compareAtHint')}</small></label><label className="admin-check"><input type="checkbox" name="pinned" defaultChecked={product.bestseller_pinned??false}/>{t('bestsellerPinned')}</label></>}
+  <label>{t('kind')}<select name="kind" defaultValue={product.kind}>{(['standard','gift','addon'] as const).map(k=><option key={k} value={k}>{t(k)}</option>)}</select></label>
   <label>{t('status')}<select name="status" defaultValue={product.status}>{['draft','active','archived'].map(s=><option key={s} value={s}>{t(s)}</option>)}</select></label>
   <AdminSubmit label={t('save')} pendingLabel={t('pending')}/>
   <details className="admin-product-categories">

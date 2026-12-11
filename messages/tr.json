@@ -74,8 +74,7 @@
     "faqTitle": "Merak ettikleriniz",
     "heroAlt": "Öğretmenler, Anneler ve Sevgililer Günü için hazırlanmış Trésor hediye kutuları",
     "skipIntro": "Geç",
-    "deliveryLabel": "Aynı gün teslimat",
-    "sameDayDelivery": "<line><hour>19:00</hour>’a kadar vereceğiniz siparişler</line><strong>aynı gün teslim edilir.</strong>",
+    "showpieceAlt": "Bordo mermer kaide üzerinde, saray cephesi gibi kademeli Votre Palais hediye kutusu ve tatlıları",
     "categorySweets": "Tatlılar",
     "categoryFlowers": "Çiçekler",
     "categoryGifts": "Hediye Kutuları"
@@ -936,6 +935,477 @@
     "careTitle": "Ürün bilgileri",
     "allergenNote": "Ürün ölçüleri, malzeme ve bakım bilgileri henüz belirtilmemiştir."
   },
+  "Purchase": {
+    "packageTitle": "Paket",
+    "packageOnly": "Yalnızca kutu",
+    "packageSaving": "%{percent} avantaj",
+    "addonsTitle": "Yanına ekle",
+    "addonsHint": "Peluş, balon veya mum kutuyla birlikte hazırlanır ve aynı teslimatla gelir.",
+    "setUnavailable": "Sepetinizdeki setlerden biri artık satışta değil. Seti sepetten çıkarıp yeniden seçin.",
+    "addonsOnly": "Peluş, balon ve mum gibi ekstralar yalnızca bir kutuyla birlikte satılır. Sepetinize bir kutu ekleyin."
+  },
+  "Coupon": {
+    "toggle": "İndirim kodunuz var mı?",
+    "label": "İndirim kodu",
+    "placeholder": "KOD",
+    "apply": "Uygula",
+    "checking": "Kontrol ediliyor…",
+    "remove": "Kaldır",
+    "applied": "{code} uygulandı",
+    "row": "İndirim kodu ({code})",
+    "belowMinimum": "Bu kod {amount} ve üzeri sepetlerde geçerli; sepet tutarı altında kaldığı için şu an uygulanmıyor.",
+    "unknown": "Bu kod geçerli değil. Yazımını kontrol edin.",
+    "inactive": "Bu kod şu an kullanılamıyor.",
+    "not_started": "Bu kodun kampanyası henüz başlamadı.",
+    "expired": "Bu kodun süresi doldu.",
+    "minimum": "Bu kod {amount} ve üzeri sepetlerde geçerli.",
+    "minimumGeneric": "Sepet tutarı bu kodun alt sınırının altında.",
+    "used_up": "Bu kodun kullanım hakkı doldu.",
+    "already_used": "Bu kodu daha önce kullandınız.",
+    "failed": "Kod şu an kontrol edilemedi. Biraz sonra yeniden deneyin."
+  },
+  "Sets": {
+    "eyebrow": "Avantajlı setler",
+    "title": "Kutu, peluş, balon ve mum bir arada",
+    "intro": "Ekstralarla birlikte seçilen setler, parçaları ayrı ayrı almaktan daha uygun.",
+    "saving": "%{percent} avantaj",
+    "view": "Seti incele"
+  },
+  "Team": {
+    "title": "Ekip ve roller",
+    "intro": "Mağazayı kimlerin yöneteceğini ve her rolün neleri yapabileceğini buradan belirleyin.",
+    "setup": "Rol sistemi için veritabanı güncellemesi bekleniyor. Güncelleme uygulandığında ekip burada görünecek.",
+    "membersTitle": "Ekip üyeleri",
+    "membersCount": "{count, plural, other {# kişi}}",
+    "you": "Sen",
+    "founder": "Kurucu sahip",
+    "founderHint": "Kurucu sahiplerin erişimi panelden değiştirilemez.",
+    "selfHint": "Kendi erişiminizi siz değiştiremezsiniz; başka bir sahip değiştirebilir.",
+    "lastSeen": "Son giriş {date}",
+    "neverSeen": "Henüz giriş yapmadı",
+    "role": "Rol",
+    "roleOf": "{email} için rol",
+    "access": "Panele erişim",
+    "accessOf": "{email} panele girebilsin",
+    "paused": "Erişim durduruldu",
+    "remove": "Ekipten çıkar",
+    "removeConfirm": "{email} ekipten çıkarılsın mı?",
+    "confirmRemove": "Evet, çıkar",
+    "cancel": "Vazgeç",
+    "saved": "Kaydedildi",
+    "removed": "Ekipten çıkarıldı",
+    "inviteTitle": "Ekibe kişi ekle",
+    "inviteIntro": "Kişinin mağazada hesabı varsa hemen eklenir. Yoksa bu e-postayla hesap açıp adresini doğruladığında rolü kendiliğinden tanımlanır.",
+    "email": "E-posta",
+    "emailPlaceholder": "ornek@eposta.com",
+    "add": "Ekibe ekle",
+    "adding": "Ekleniyor…",
+    "added": "{email} ekibe eklendi.",
+    "invited": "{email} için davet kaydedildi. Hesabını açıp e-postasını doğruladığında ekibe katılacak.",
+    "pendingTitle": "Bekleyen davetler",
+    "pending": "Hesap açması bekleniyor",
+    "revoke": "Daveti geri al",
+    "revokeOf": "{email} davetini geri al",
+    "revoked": "Davet geri alındı",
+    "error": {
+      "invalidEmail": "Geçerli bir e-posta adresi yazın.",
+      "alreadyMember": "Bu kişi zaten ekipte.",
+      "denied": "Ekibi yalnızca mağaza sahipleri yönetebilir.",
+      "protected": "Kurucu sahiplerin erişimi panelden değiştirilemez.",
+      "self": "Kendi erişiminizi değiştiremezsiniz.",
+      "roleInUse": "Bu rolde kişi veya bekleyen davet var. Önce onları başka bir role alın.",
+      "nameTaken": "Bu adda bir rol zaten var.",
+      "invalid": "Rol adı 2–60 karakter olmalı.",
+      "generic": "Kaydedilemedi. Sayfayı yenileyip yeniden deneyin."
+    },
+    "rolesTitle": "Roller ve yetkiler",
+    "rolesIntro": "Bir rolün yetkisini değiştirdiğinizde o roldeki herkes için hemen geçerli olur.",
+    "viewNote": "Her ekip üyesi ürünleri ve teslimat bölgelerini görebilir; değiştirmek için ilgili yetki gerekir.",
+    "memberCount": "{count, plural, =0 {Bu rolde kimse yok} other {# kişi}}",
+    "permissionCount": "{count}/{total} yetki",
+    "allPermissions": "Tüm yetkiler",
+    "ownerLocked": "Sahipler her şeyi yapabilir ve ekibi yalnızca onlar yönetir. Bu rol değiştirilemez.",
+    "builtIn": "Hazır rol",
+    "custom": "Özel rol",
+    "editRole": "Yetkileri düzenle",
+    "newRole": "Yeni rol oluştur",
+    "newRoleIntro": "Örneğin yalnızca ürün içeriklerini düzenleyen bir editör ya da yalnızca siparişleri hazırlayan bir ekip arkadaşı için.",
+    "roleName": "Rol adı",
+    "roleNamePlaceholder": "Örn. İçerik editörü",
+    "roleDescription": "Açıklama (isteğe bağlı)",
+    "roleDescriptionPlaceholder": "Bu rol kimler için?",
+    "saveRole": "Yetkileri kaydet",
+    "createRole": "Rolü oluştur",
+    "saving": "Kaydediliyor…",
+    "roleSaved": "Rol kaydedildi.",
+    "roleCreated": "Rol oluşturuldu. Artık ekip üyelerine atayabilirsiniz.",
+    "deleteRole": "Rolü sil",
+    "deleteRoleConfirm": "“{name}” rolü silinsin mi?",
+    "confirmDelete": "Evet, sil",
+    "needsNote": "“{needs}” yetkisiyle birlikte açılır.",
+    "group": {
+      "sales": "Satış",
+      "catalog": "Katalog",
+      "insight": "Raporlar",
+      "operations": "Operasyon"
+    },
+    "perm": {
+      "orders_view": {
+        "title": "Siparişleri görme",
+        "hint": "Sipariş listesi ve sipariş ayrıntıları."
+      },
+      "orders_manage": {
+        "title": "Sipariş durumunu güncelleme",
+        "hint": "Onaylama, hazırlama ve teslim adımlarını ilerletir."
+      },
+      "orders_cancel": {
+        "title": "Sipariş iptal etme",
+        "hint": "İptal geri alınamaz; gerekçe yazmak zorunludur."
+      },
+      "customers_view": {
+        "title": "Müşteri bilgilerini görme",
+        "hint": "Müşteri listesi, iletişim bilgileri ve harcama özeti."
+      },
+      "coupons_manage": {
+        "title": "Kuponları yönetme",
+        "hint": "İndirim kuponu oluşturma, durdurma ve silme."
+      },
+      "catalog_edit": {
+        "title": "Ürün ve içerik düzenleme",
+        "hint": "Ürün, fiyat, görsel, set, ekstra ve çapraz satış."
+      },
+      "analytics_view": {
+        "title": "Satış ve ziyaretçi raporları",
+        "hint": "Ciro, sipariş sayısı, ziyaretçi ve ürün ilgisi."
+      },
+      "delivery_manage": {
+        "title": "Teslimat bölgelerini düzenleme",
+        "hint": "Teslimat yapılan ilçeler ve ücretleri."
+      }
+    }
+  },
+  "AdminShell": {
+    "skip": "İçeriğe geç",
+    "brandTag": "Atelier · Yönetim",
+    "navLabel": "Yönetim menüsü",
+    "groupStore": "Genel",
+    "groupCatalog": "Katalog",
+    "groupOperations": "Operasyon",
+    "overview": "Genel bakış",
+    "orders": "Siparişler",
+    "products": "Ürünler",
+    "newProduct": "Yeni ürün",
+    "crossSells": "Çapraz satış",
+    "delivery": "Teslimat bölgeleri",
+    "viewStore": "Mağazayı görüntüle",
+    "logout": "Çıkış yap",
+    "roles": {
+      "owner": "Mağaza sahibi",
+      "admin": "Yönetici",
+      "operator": "Operasyon"
+    },
+    "loginTag": "Yönetim paneli",
+    "loginTitle": "Tekrar hoş geldiniz",
+    "loginIntro": "Siparişleri, ürünleri ve teslimatı tek yerden yönetmek için giriş yapın.",
+    "overviewIntro": "Mağazanın satışları, ziyaretçileri ve bekleyen işler.",
+    "recentOrders": "Son siparişler",
+    "viewAll": "Tümünü gör",
+    "draftsTitle": "Yayına hazırlanan ürünler",
+    "draftsEmpty": "Taslakta bekleyen ürün yok.",
+    "edit": "Düzenle",
+    "colOrder": "Sipariş",
+    "colStatus": "Durum",
+    "colTotal": "Tutar",
+    "colDate": "Tarih",
+    "productsIntro": "Fiyat, durum, kategori ve içerikleri düzenleyin. Yayındaki ürünler mağazada listelenir.",
+    "filterAll": "Tümü",
+    "filterLabel": "Duruma göre filtrele",
+    "search": "Ara",
+    "searchLabel": "Ürün ara",
+    "searchPlaceholder": "Ürün adı veya kodu",
+    "clear": "Temizle",
+    "noResults": "Bu filtreye uyan ürün yok.",
+    "photos": "Fotoğraflar",
+    "categoryCount": "{count, plural, =0 {Kategorisiz} other {# kategori}}",
+    "newRule": "Yeni öneri",
+    "rules": "Kayıtlı öneriler",
+    "noRules": "Henüz öneri yok.",
+    "groupSales": "Satış",
+    "analytics": "Analitik",
+    "customers": "Müşteriler",
+    "coupons": "Kuponlar",
+    "sets": "Setler ve ekstralar",
+    "saving": "Kaydediliyor…",
+    "rangeLabel": "{from} – {to}",
+    "periodLabel": "Dönem",
+    "periodDays": "{days} gün",
+    "includeTests": "Test siparişlerini dahil et",
+    "deltaNone": "Karşılaştırma yok",
+    "deltaFlat": "Değişmedi",
+    "deltaUp": "Arttı",
+    "deltaDown": "Azaldı",
+    "chartKeys": "Günler arasında gezinmek için sol ve sağ ok tuşlarını kullanın.",
+    "showTable": "Tablo olarak göster",
+    "funnelStep": "Önceki adımın {rate} kadarı",
+    "heatCell": "{day} {from}:00–{to}:00 · {views} görüntüleme",
+    "heatPeak": "En yoğun saat: {cell}",
+    "salesTitle": "Son {days} günün satışı",
+    "salesChart": "Son {days} günün günlük satış tutarı",
+    "vsPrevious": "önceki {days} güne göre",
+    "discountsGiven": "{amount} indirim verildi",
+    "testsIncluded": "Test siparişleri dahil",
+    "thisPeriod": "Bu dönem",
+    "previousPeriod": "Önceki dönem",
+    "stat": {
+      "orders": "Siparişler",
+      "aov": "Ortalama sepet",
+      "visitors": "Ziyaretçiler",
+      "conversion": "Dönüşüm oranı"
+    },
+    "setupTitle": "Veritabanı güncellemesi bekleniyor",
+    "setupText": "Satış grafikleri, ziyaretçi sayıları, setler ve kuponlar için yeni veritabanı güncellemesinin canlı veritabanına uygulanması gerekiyor. Uygulandığında bu alan kendiliğinden dolacak.",
+    "todoTitle": "Yapılacaklar",
+    "todoClear": "Bekleyen iş yok, her şey yolunda.",
+    "todo": {
+      "pending_payment": "{count, plural, one {# sipariş ödeme bekliyor} other {# sipariş ödeme bekliyor}}",
+      "confirmed": "{count, plural, one {# sipariş hazırlanmayı bekliyor} other {# sipariş hazırlanmayı bekliyor}}",
+      "preparing": "{count, plural, one {# sipariş hazırlanıyor} other {# sipariş hazırlanıyor}}",
+      "out_for_delivery": "{count, plural, one {# sipariş yolda} other {# sipariş yolda}}",
+      "drafts": "{count, plural, one {# ürün taslakta} other {# ürün taslakta}}",
+      "photos": "{count, plural, one {Yayındaki # ürünün fotoğrafı yok} other {Yayındaki # ürünün fotoğrafı yok}}",
+      "coupons": "{count, plural, one {# kuponun süresi bu hafta bitiyor} other {# kuponun süresi bu hafta bitiyor}}"
+    },
+    "interestTitle": "En çok ilgi gören ürünler",
+    "details": "Ayrıntılar",
+    "interestEmpty": "Bu dönemde ürün görüntülemesi yok.",
+    "interestNote": "{carts} sepete ekleme · {units} adet satış",
+    "funnelTitle": "Satın alma hunisi",
+    "funnelEmpty": "Bu dönemde ziyaret yok.",
+    "funnel": {
+      "visitors": "Siteyi ziyaret etti",
+      "product": "Ürün inceledi",
+      "cart": "Sepete ekledi",
+      "checkout": "Ödemeye geçti",
+      "orders": "Sipariş verdi"
+    },
+    "colCustomer": "Müşteri",
+    "liveCount": "{total} üründen {live} tanesi yayında",
+    "analyticsIntro": "Ziyaretçiler, ilgi gören ürünler ve trafik kaynakları.",
+    "tile": {
+      "visitors": "Ziyaretçi",
+      "views": "Sayfa görüntüleme",
+      "productViewers": "Ürün inceleyen",
+      "carts": "Sepete ekleme",
+      "orders": "Sipariş",
+      "conversion": "Dönüşüm",
+      "customers": "Müşteri",
+      "returning": "Tekrar alanlar",
+      "lifetime": "Müşteri başına harcama"
+    },
+    "visitorsTitle": "Günlük ziyaretçi",
+    "visitorsNote": "Çerez kullanılmadan, günlük anonim sayım.",
+    "heatTitle": "Haftanın günü ve saate göre trafik",
+    "noVisits": "Bu dönemde ziyaret kaydı yok.",
+    "sourcesTitle": "Ziyaretçiler nereden geliyor",
+    "sourceDirect": "Doğrudan / bilinmiyor",
+    "devicesTitle": "Cihazlar",
+    "devices": {
+      "mobile": "Telefon",
+      "desktop": "Bilgisayar",
+      "tablet": "Tablet"
+    },
+    "localesTitle": "Dil",
+    "locales": {
+      "tr": "Türkçe",
+      "en": "İngilizce"
+    },
+    "fulfilmentTitle": "Teslimat şekli",
+    "fulfilment": {
+      "delivery": "Adrese teslim",
+      "pickup": "Mağazadan teslim"
+    },
+    "noOrdersPeriod": "Bu dönemde sipariş yok.",
+    "productTableTitle": "Ürün performansı",
+    "productTableNote": "İnceleme, sepet ve satışlar seçili dönem için.",
+    "colProduct": "Ürün",
+    "colViews": "Görüntüleme",
+    "colViewers": "Ziyaretçi",
+    "colCarts": "Sepete ekleme",
+    "colCartRate": "Sepete ekleme oranı",
+    "colUnits": "Satılan adet",
+    "colRevenue": "Satış tutarı",
+    "kinds": {
+      "standard": "Ana ürün",
+      "gift": "Hediye kutusu",
+      "addon": "Ekstra"
+    },
+    "pagesTitle": "En çok görüntülenen sayfalar",
+    "pageVisitors": "{count} ziyaretçi",
+    "couponUseTitle": "Kupon kullanımı",
+    "colCode": "Kod",
+    "colOrders": "Sipariş",
+    "colDiscount": "İndirim",
+    "couponUseEmpty": "Bu dönemde kupon kullanılmadı.",
+    "customersIntro": "Sipariş veren herkes, e-posta adresine göre. İptal edilen siparişler sayılmaz.",
+    "returningCount": "{count, plural, one {# müşteri} other {# müşteri}}",
+    "sortLabel": "Sıralama",
+    "sort": {
+      "spent": "En çok harcayan",
+      "orders": "En çok sipariş",
+      "recent": "En yeni"
+    },
+    "customerSearch": "Ad veya e-posta ara",
+    "colAccount": "Hesap",
+    "colSpent": "Toplam harcama",
+    "colAverage": "Ortalama sepet",
+    "colFirst": "İlk sipariş",
+    "colLast": "Son sipariş",
+    "member": "Üye",
+    "guest": "Misafir",
+    "customersEmpty": "Henüz sipariş veren müşteri yok.",
+    "customersWithTests": "Test siparişleri dahil gösteriliyor.",
+    "customersShowTests": "Test siparişlerini de göster",
+    "couponsIntro": "İndirim kodları oluşturun; müşteriler kodu sepette ve ödeme adımında girer.",
+    "coupon": {
+      "loadError": "Kuponlar yüklenemedi. Veritabanı güncellemesi uygulanmamış olabilir.",
+      "new": "Yeni kupon",
+      "list": "Kuponlar",
+      "liveCount": "{count, plural, =0 {Şu an geçerli kupon yok} one {# kupon şu an geçerli} other {# kupon şu an geçerli}}",
+      "percentOff": "%{value} indirim",
+      "amountOff": "{amount} indirim",
+      "minimumShort": "En az {amount} sepet",
+      "noMinimum": "Alt limit yok",
+      "onceShort": "Kişi başı bir kez",
+      "usedOf": "{used} / {limit} kullanım",
+      "used": "{used} kullanım",
+      "range": "{from} – {to}",
+      "from": "{from} itibarıyla",
+      "states": {
+        "active": "Geçerli",
+        "scheduled": "Planlandı",
+        "expired": "Süresi doldu",
+        "paused": "Durduruldu",
+        "used_up": "Tükendi"
+      },
+      "pause": "Durdur",
+      "resume": "Yeniden başlat",
+      "archive": "Kaldır (kullanımlar saklanır)",
+      "delete": "Kuponu sil",
+      "empty": "Henüz kupon yok. “Yeni kupon” formuyla ilk kuponu oluşturun.",
+      "code": "Kupon kodu",
+      "generate": "Kod üret",
+      "codeHint": "3–32 karakter: büyük harf, rakam, - ve _.",
+      "kind": "İndirim türü",
+      "kinds": {
+        "percent": "Yüzde",
+        "fixed": "Sabit tutar"
+      },
+      "percent": "İndirim oranı",
+      "amount": "İndirim tutarı",
+      "minimum": "En az sepet tutarı",
+      "starts": "Başlangıç",
+      "ends": "Bitiş",
+      "endsHint": "Boş bırakılırsa süresiz.",
+      "limit": "Toplam kullanım hakkı",
+      "unlimited": "Sınırsız",
+      "note": "İç not",
+      "notePlaceholder": "Örn. Anneler Günü kampanyası",
+      "once": "Her müşteri bir kez kullanabilsin",
+      "active": "Kupon aktif",
+      "save": "Değişiklikleri kaydet",
+      "create": "Kuponu oluştur",
+      "denied": "Kuponları yalnızca yöneticiler düzenleyebilir.",
+      "codeInvalid": "Kod 3–32 karakter olmalı; büyük harf, rakam, - ve _ kullanılabilir.",
+      "invalid": "Lütfen alanları kontrol edin.",
+      "percentInvalid": "İndirim oranı 1 ile 100 arasında olmalı.",
+      "amountInvalid": "Geçerli bir indirim tutarı girin.",
+      "datesInvalid": "Bitiş tarihi başlangıçtan sonra olmalı.",
+      "duplicate": "Bu kod zaten kullanılıyor.",
+      "saveError": "Kupon kaydedilemedi.",
+      "updated": "{code} güncellendi.",
+      "created": "{code} oluşturuldu."
+    },
+    "setsIntro": "Ekstralar (peluş, balon, mum) yalnızca bir ana ürünle satılır. Setler ana ürünü ekstralarla birlikte indirimli fiyata sunar.",
+    "addonsTitle": "Ekstralar",
+    "addonsIntro": "Bu ürünler tek başına listelenmez; ürün sayfasında ana ürünün yanına eklenir.",
+    "makeMain": "Ana ürün yap",
+    "addonsEmpty": "Henüz ekstra yok. Ürünler sayfasında bir ürünün türünü “Ekstra” yapın.",
+    "addonCandidates": "Bu ürünler ekstra gibi görünüyor ama ana ürün olarak listeleniyor:",
+    "makeAddon": "Ekstra yap",
+    "set": {
+      "new": "Yeni set",
+      "list": "Setler",
+      "saving": "%{percent} avantaj",
+      "live": "Satışta",
+      "hidden": "Gizli",
+      "onHome": "Ana sayfada",
+      "preview": "Mağazada gör",
+      "delete": "Seti sil",
+      "empty": "Henüz set yok. Bir ana ürün ve ekstralar seçerek ilk seti oluşturun.",
+      "main": "Ana ürün",
+      "choose": "Ana ürünü seçin",
+      "notLive": "taslak",
+      "addons": "Sete dahil ekstralar",
+      "quantityOf": "{name} adedi",
+      "noAddons": "Önce en az bir ürünü ekstra yapın.",
+      "nameTr": "Set adı (Türkçe)",
+      "nameSuggestion": "{name} Kutlama Seti",
+      "nameEn": "Set adı (İngilizce)",
+      "nameEnHint": "Boşsa Türkçe ad kullanılır",
+      "price": "Set fiyatı",
+      "separately": "Ayrı ayrı",
+      "setPrice": "Set fiyatı",
+      "noSaving": "Set fiyatı parçaların toplamından düşük olmalı",
+      "enterPrice": "Set fiyatını girin",
+      "active": "Satışta",
+      "featured": "Ana sayfada öne çıkar",
+      "save": "Değişiklikleri kaydet",
+      "create": "Seti oluştur",
+      "denied": "Setleri yalnızca yöneticiler düzenleyebilir.",
+      "productRequired": "Bir ana ürün seçin.",
+      "nameInvalid": "Set adı 2–160 karakter olmalı.",
+      "priceInvalid": "Geçerli bir set fiyatı girin.",
+      "addonsRequired": "En az bir ekstra seçin.",
+      "saveError": "Set kaydedilemedi.",
+      "updated": "Set güncellendi.",
+      "created": "Set oluşturuldu."
+    },
+    "greetMorning": "Günaydın",
+    "greetAfternoon": "İyi günler",
+    "greetEvening": "İyi akşamlar",
+    "greetNight": "İyi geceler",
+    "loading": "Sayfa yükleniyor",
+    "noSalesYet": "Henüz satış yok; ilk sipariş geldiğinde grafik dolacak",
+    "team": "Ekip ve roller",
+    "groupSettings": "Ayarlar",
+    "railCollapse": "Menüyü daralt",
+    "railExpand": "Menüyü genişlet",
+    "commandOpen": "Ara veya komut çalıştır",
+    "commandTitle": "Komut paleti",
+    "commandPlaceholder": "Sayfa, işlem veya sipariş numarası yazın",
+    "commandEmpty": "“{query}” için sonuç yok",
+    "commandPages": "Sayfalar",
+    "commandActions": "İşlemler",
+    "commandSearch": "Arama",
+    "commandOrder": "{number} numaralı siparişi bul",
+    "commandProducts": "Ürünlerde “{query}” ara",
+    "commandCustomers": "Müşterilerde “{query}” ara",
+    "commandHintMove": "gezin",
+    "commandHintOpen": "aç",
+    "commandHintClose": "kapat",
+    "newCoupon": "Yeni kupon oluştur",
+    "invitePerson": "Ekibe kişi ekle",
+    "todayTitle": "Bugün",
+    "todayRevenue": "Ciro",
+    "todayOrders": "Sipariş",
+    "todayVisitors": "Ziyaretçi",
+    "todayPace": "Günlük ortalamanın {percent} kadarı",
+    "todayPaceEmpty": "Karşılaştırma için henüz yeterli veri yok",
+    "todayOpen": "{count, plural, =0 {Bekleyen sipariş yok} other {# sipariş işlem bekliyor}}",
+    "welcomeTitle": "Hoş geldiniz",
+    "welcomeText": "Rolünüz: {role}. Sizi bekleyen işler aşağıda; menüde yalnızca yetkiniz olan bölümler görünür.",
+    "rank": "{rank}. sıra"
+  },
   "Admin": {
     "productName": "Ürün adı (Türkçe)",
     "productNameEn": "Ürün adı (İngilizce)",
@@ -1005,7 +1475,12 @@
     "compareAtPlaceholder": "İndirim yoksa boş bırakın",
     "compareAtHint": "Satış fiyatından yüksek olmalı. Kartlarda üstü çizili görünür ve indirim yüzdesi otomatik hesaplanır.",
     "compareInvalid": "İndirimden önceki fiyat, satış fiyatından yüksek olmalı.",
-    "bestsellerPinned": "\"Çok satan\" etiketiyle göster"
+    "bestsellerPinned": "\"Çok satan\" etiketiyle göster",
+    "kind": "Ürün türü",
+    "standard": "Ana ürün",
+    "gift": "Hediye kutusu",
+    "addon": "Ekstra (yalnızca ana ürünle)",
+    "kindPending": "Ürün türü kaydedilemedi. “Ekstra” için veritabanı güncellemesi gerekiyor."
   },
   "Account": {
     "orders": "Siparişlerim",
@@ -1080,7 +1555,8 @@
     "saveError": "Ürün kaydedilemedi. Görsellerin geçerli JPG, PNG veya WebP olduğundan emin olun ve tekrar deneyin.",
     "loadError": "Kategoriler okunamadı. Daha sonra tekrar deneyin.",
     "information": "Ürün bilgileri",
-    "carePending": "Ürünle ilgili ayrıntılı bilgiler henüz eklenmemiştir."
+    "carePending": "Ürünle ilgili ayrıntılı bilgiler henüz eklenmemiştir.",
+    "addon": "Ekstra (peluş, balon, mum…)"
   },
   "Delivery": {
     "title": "Teslimat bölgenizi seçin",
@@ -1569,5 +2045,133 @@
     "deliveryFirst": "Sepete eklemeden önce teslimat şeklini seçin.",
     "added": "Eklendi",
     "details": "Ürün detayları"
+  }
+,
+  "Showcase": {
+    "tiramisu": {
+      "name": "Dolce",
+      "summary": "6 lezzet · kare dilimler",
+      "description": "Dolce, altı lezzeti kare dilimler hâlinde tek kutuda buluşturur: bitter çikolata, tiramisu, Antep fıstığı, tuzlu karamel, çilek ve orman meyveleri. Kapağın içindeki alana dilediğiniz ismi ya da kısa bir notu yazdırabilirsiniz."
+    },
+    "baseCheesecake": {
+      "name": "Kaleido",
+      "summary": "8 lezzet · bar dilimler",
+      "description": "Kaleido, sekiz bar tatlıyı bir kaleydoskop gibi yıldız düzeninde dizer: çilek, mango, Antep fıstığı, yaban mersini, limon, tuzlu karamel, vanilya ve bitter çikolata. Kapağın içindeki alana dilediğiniz ismi ya da kısa bir notu yazdırabilirsiniz."
+    },
+    "anadolu": {
+      "name": "Fiesta",
+      "summary": "8 lezzet · üçgen dilimler",
+      "description": "Fiesta, sekiz üçgen dilimi bir kutlama çarkı gibi bir araya getirir: limon, bitter çikolata, crumble, çilek, Antep fıstığı, karamel & fındık, ahududu ve tiramisu. Kapağın içindeki alana dilediğiniz ismi ya da kısa bir notu yazdırabilirsiniz."
+    },
+    "sanSebastianMagnum": {
+      "name": "Votre Palais",
+      "summary": "5 lezzet · saray biçimli kutu",
+      "description": "Votre Palais, kademeli bir saray cephesi biçimindeki kutuda beş lezzeti sunar: çilekli krema, tiramisu, yaban mersini, Antep fıstığı ve bitter çikolata. Ön paneldeki alana dilediğiniz yazıyı yazdırabilirsiniz."
+    }
+  },
+  "ShowcaseDolce": {
+    "flavorsTitle": "Lezzetler",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
+    "flavors": {
+      "darkChocolate": {
+        "name": "Bitter Çikolata"
+      },
+      "tiramisu": {
+        "name": "Tiramisu"
+      },
+      "pistachio": {
+        "name": "Antep Fıstığı"
+      },
+      "saltedCaramel": {
+        "name": "Tuzlu Karamel"
+      },
+      "strawberry": {
+        "name": "Çilek"
+      },
+      "forestFruits": {
+        "name": "Orman Meyveleri"
+      }
+    }
+  },
+  "ShowcaseKaleido": {
+    "flavorsTitle": "Lezzetler",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
+    "flavors": {
+      "strawberry": {
+        "name": "Çilek"
+      },
+      "mango": {
+        "name": "Mango"
+      },
+      "pistachio": {
+        "name": "Antep Fıstığı"
+      },
+      "blueberry": {
+        "name": "Yaban Mersini"
+      },
+      "lemon": {
+        "name": "Limon"
+      },
+      "saltedCaramel": {
+        "name": "Tuzlu Karamel"
+      },
+      "vanilla": {
+        "name": "Vanilya"
+      },
+      "darkChocolate": {
+        "name": "Bitter Çikolata"
+      }
+    }
+  },
+  "ShowcaseFiesta": {
+    "flavorsTitle": "Lezzetler",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
+    "flavors": {
+      "lemon": {
+        "name": "Limon"
+      },
+      "darkChocolate": {
+        "name": "Bitter Çikolata"
+      },
+      "crumble": {
+        "name": "Crumble"
+      },
+      "strawberry": {
+        "name": "Çilek"
+      },
+      "pistachio": {
+        "name": "Antep Fıstığı"
+      },
+      "caramelHazelnut": {
+        "name": "Karamel & Fındık"
+      },
+      "raspberry": {
+        "name": "Ahududu"
+      },
+      "tiramisu": {
+        "name": "Tiramisu"
+      }
+    }
+  },
+  "ShowcaseVotrePalais": {
+    "flavorsTitle": "Lezzetler",
+    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
+    "flavors": {
+      "strawberryCream": {
+        "name": "Çilekli Krema"
+      },
+      "tiramisu": {
+        "name": "Tiramisu"
+      },
+      "blueberry": {
+        "name": "Yaban Mersini"
+      },
+      "pistachio": {
+        "name": "Antep Fıstığı"
+      },
+      "darkChocolate": {
+        "name": "Bitter Çikolata"
+      }
+    }
   }
 }

@@ -29,6 +29,7 @@ const CFG = {
   iterations: 4,
   openDelay: 0.7,      // perde karanlıktan belirdikten sonra açılmaya başlar
   openDuration: 2.0,
+  breeze: 0.02,        // açık perdenin sürekli salınımı: etekteki genlik, sahne yüksekliğinin %2'si
   cameraDistance: 3.2
 } as const;
 
@@ -348,8 +349,8 @@ function tokenReader(root: HTMLElement): {read: (token: string) => Rgb; done: ()
 const mix = (a: Rgb, b: Rgb, t: number): Rgb => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const scaled = (a: Rgb, k: number): Rgb => [a[0] * k, a[1] * k, a[2] * k];
 
-const CLOTH_UNIFORMS = ['uAspect', 'uDist', 'uCam', 'uOpen', 'uKind', 'uValance', 'uLength', 'uPx', 'uTime', 'uSway', 'cBase', 'cDeep', 'cSheen', 'cTrim', 'cTrimBright', 'cTrimDeep', 'cLamp'] as const;
-const LIGHT_UNIFORMS = ['uAspect', 'uLight', 'uTime', 'uImage', 'uImageOn', 'uImageAspect', 'uFocus', 'cDeep', 'cBordo', 'cRose', 'cGold', 'cCream'] as const;
+const CLOTH_UNIFORMS = ['uAspect', 'uDist', 'uCam', 'uOpen', 'uKind', 'uValance', 'uLength', 'uPx', 'uTime', 'uSway', 'uBreeze', 'cBase', 'cDeep', 'cSheen', 'cTrim', 'cTrimBright', 'cTrimDeep', 'cLamp'] as const;
+const LIGHT_UNIFORMS = ['uAspect', 'uLight', 'uTime', 'uImage', 'uImageOn', 'uImageAspect', 'uFocus', 'uSpot', 'cDeep', 'cBordo', 'cRose', 'cGold', 'cCream'] as const;
 
 /** Sahneyi kurar. WebGL kullanılamıyorsa null döner; içerik o zaman perdesiz gösterilmelidir. */
 export function createStageCurtain({root, cloth, light, valance, image, onReady, onLost}: StageCurtainOptions): StageCurtain | null {
@@ -412,6 +413,12 @@ export function createStageCurtain({root, cloth, light, valance, image, onReady,
   let raw = 0, rate = 0, startAt = Infinity, openGlow = 0;      // raw: açılma ilerlemesi (0–1)
   let stageLight = 0, sway = 0, wind = 0;                       // ışık ayarı, farbalanın salınım genliği, hava akımı
   let simTime = 0, lastFrame = 0, budget = 0, frame = 0, quiet = 0, lastTouch = -1e9;
+  // Sürekli salınım fizikle değil, köşe gölgelendiricisinde hesaplanır: benzetim uyurken işlemciye yük bindirmez,
+  // yalnızca çizim sürer. clock duvar saatidir (benzetim uyurken de ilerler); dirty, kumaş konumları değişti mi.
+  // Dokunmatik cihazlarda boştaki çizim saniyede 30 kareyle sınırlıdır; yavaş salınımda fark görünmez.
+  let clock = 0, breeze = 0, dirty = true;
+  const idleStep = matchMedia('(pointer: coarse)').matches ? 1 / 30 : 1 / 60;
+  const breezeTarget = () => (reduced.matches ? 0 : ease(raw));
   let visible = true, alive = true, ready = false, resizeTimer = 0;
   const leadOf = (P: Panel) => P.span * (1 - (1 - CFG.gather) * glide(raw));
 
@@ -424,6 +431,13 @@ export function createStageCurtain({root, cloth, light, valance, image, onReady,
     if (lg && lightUniforms) {
       light.width = Math.round(rect.width); light.height = Math.round(rect.height);   // ışık yumuşaktır; CSS pikseli çözünürlüğü yeter
       lg.viewport(0, 0, light.width, light.height); lg.uniform1f(lightUniforms.uAspect, aspect);
+      // Spotun hedefi: sahnedeki [data-stage-spot] öğesi. Konumu sahne birimlerine çevrilir (x: merkez, y: taban,
+      // w: yarı genişlik); öğe yoksa spot kapalıdır.
+      const target = root.querySelector<HTMLElement>('[data-stage-spot]')?.getBoundingClientRect();
+      if (target && target.width > 0) {
+        lg.uniform4f(lightUniforms.uSpot, ((target.left + target.width / 2 - rect.left) / rect.width - 0.5) * aspect,
+          1 - (target.bottom - rect.top) / rect.height, 0, target.width / 2 / rect.height);
+      } else lg.uniform4f(lightUniforms.uSpot, 0, 0, 0, 0);
     }
     const valanceHeight = valance.offsetHeight / rect.height, px = 1 / rect.height;
     gl.uniform1f(uniforms.uValance, valanceHeight); gl.uniform1f(uniforms.uPx, px);
@@ -445,18 +459,24 @@ export function createStageCurtain({root, cloth, light, valance, image, onReady,
     valanceIndexCount = top.indices.length;
     gl.bindBuffer(gl.ARRAY_BUFFER, valanceVbo); gl.bufferData(gl.ARRAY_BUFFER, top.vertices, gl.STATIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, valanceIbo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, top.indices, gl.STATIC_DRAW);
+    dirty = true;
   }
 
   function draw(): void {
     if (!alive) return;
     if (lg && lightUniforms) {
-      lg.uniform1f(lightUniforms.uLight, stageLight); lg.uniform1f(lightUniforms.uTime, simTime);
+      lg.uniform1f(lightUniforms.uLight, stageLight); lg.uniform1f(lightUniforms.uTime, clock);
       lg.drawArrays(lg.TRIANGLE_STRIP, 0, 4);
     }
-    for (const P of panels) writeVertices(P.pos, P.nx, P.ny, P.side, P.rh, P.dy, clothVertices, P.base * 8);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniform1f(uniforms.uOpen, openGlow); gl.uniform1f(uniforms.uTime, simTime); gl.uniform1f(uniforms.uSway, sway);
-    gl.bindBuffer(gl.ARRAY_BUFFER, clothVbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, clothVertices); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, clothIbo); bindLayout();
+    gl.uniform1f(uniforms.uOpen, openGlow); gl.uniform1f(uniforms.uTime, clock); gl.uniform1f(uniforms.uSway, sway);
+    gl.uniform1f(uniforms.uBreeze, breeze * CFG.breeze);
+    gl.bindBuffer(gl.ARRAY_BUFFER, clothVbo);
+    if (dirty) {   // benzetim uyurken kumaş konumları değişmez; yalnızca salınım saati ilerler
+      for (const P of panels) writeVertices(P.pos, P.nx, P.ny, P.side, P.rh, P.dy, clothVertices, P.base * 8);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, clothVertices); dirty = false;
+    }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, clothIbo); bindLayout();
     gl.uniform1f(uniforms.uKind, 0); gl.drawElements(gl.TRIANGLES, clothIndexCount, gl.UNSIGNED_SHORT, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, valanceVbo); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, valanceIbo); bindLayout();
     gl.uniform1f(uniforms.uKind, 1); gl.drawElements(gl.TRIANGLES, valanceIndexCount, gl.UNSIGNED_SHORT, 0);
@@ -467,27 +487,38 @@ export function createStageCurtain({root, cloth, light, valance, image, onReady,
     simTime += dt;
     if (simTime >= startAt && raw < 1) raw = Math.min(1, raw + rate * dt);
     openGlow += (ease(raw) - openGlow) * Math.min(1, dt * 3);
-    // Işıklar perde aralanınca yanmaya başlar ve lamba gibi gecikmeyle açılır.
+    // Gerçek sahnedeki gibi ışıklar perde aralanmadan hemen önce yanar: ilk aralıktan sızan ışık arkadaki
+    // sahnenin kendisidir (huzme ve pus dahil). Perde açıldıkça tam güce çıkar; lamba gibi gecikmeyle.
+    const warm = simTime >= startAt - 0.6 ? 0.85 : 0;
     const dimmer = Math.min(1, Math.max(0, (ease(raw) - 0.1) / 0.8));
-    stageLight += (dimmer * dimmer * (3 - 2 * dimmer) - stageLight) * Math.min(1, dt * 1.7);
+    stageLight += (Math.max(warm, dimmer * dimmer * (3 - 2 * dimmer)) - stageLight) * Math.min(1, dt * (raw > 0.3 ? 1.7 : 2.6));
     // Açıldıktan / dokunulduktan sonra bir süre hafif hava akımı; sonra o da diner.
     const lively = raw > 0 && simTime - Math.max(lastTouch, startAt) < 14;
     wind += ((lively ? 0.15 : 0) - wind) * Math.min(1, dt * 0.8);
     sway += ((wind * 0.008 + (raw > 0 && raw < 1 ? 0.003 : 0)) - sway) * Math.min(1, dt * 1.5);
     for (const P of panels) { if (raw > 0) placeTop(P, leadOf(P)); step(P, dt, simTime, wind, pointer); }
+    dirty = true;
   }
 
   function loop(now: number): void {
     frame = 0;
     if (!alive || !visible || document.hidden) return;
-    budget = Math.min(budget + ((now - lastFrame) / 1000 || 0), CFG.step * 2); lastFrame = now;
+    const physics = quiet < 90, elapsed = (now - lastFrame) / 1000 || 0;
+    // Benzetim uyurken yalnızca salınım çizilir; dokunmatikte her ikinci kare atlanır.
+    if (!physics && elapsed < idleStep * 0.9) { frame = requestAnimationFrame(loop); return; }
+    lastFrame = now;
+    clock += Math.min(elapsed, 0.1);
+    breeze += (breezeTarget() - breeze) * Math.min(1, Math.min(elapsed, 0.1) * 0.6);
     let stepped = false;
-    while (budget >= CFG.step * 0.999) { advance(CFG.step); budget -= CFG.step; stepped = true; }
-    if (stepped) draw();
-    // Her şey durulduğunda döngü uyur; fare hareketi yeniden uyandırır.
+    if (physics) {
+      budget = Math.min(budget + elapsed, CFG.step * 2);
+      while (budget >= CFG.step * 0.999) { advance(CFG.step); budget -= CFG.step; stepped = true; }
+    }
+    if (stepped || !physics) draw();
+    // Her şey durulduğunda benzetim uyur; fare hareketi yeniden uyandırır. Salınım varsa çizim döngüsü sürer.
     const moving = Math.max(panels[0].maxV2, panels[1].maxV2) > 2e-5 || wind > 0.01 || (stageLight < 0.985 && raw >= 1) || (raw > 0 && raw < 1) || simTime < startAt + 0.1;
     if (stepped) quiet = moving ? 0 : quiet + 1;
-    if (quiet < 90) frame = requestAnimationFrame(loop);
+    if (quiet < 90 || breeze > 1e-3 || breezeTarget() > 0) frame = requestAnimationFrame(loop);
   }
   const wake = () => { quiet = 0; if (alive && !frame) { lastFrame = performance.now(); budget = CFG.step; frame = requestAnimationFrame(loop); } };
 
@@ -567,7 +598,7 @@ export function createStageCurtain({root, cloth, light, valance, image, onReady,
       if (!alive) return;
       reset(true);
       startAt = 0; rate = 0;
-      draw();
+      draw(); wake();
     },
     finish() {
       if (!alive || raw >= 1) return;

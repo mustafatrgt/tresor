@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trésor — Ürün kartları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Tokenler src/app/globals.css ile aynı. Siteye taşırken hex değil token kullanılır. */
+:root {
+  --bordo-deep: #2e1520; --bordo: #5b2639; --bordo-light: #7a3a52;
+  --gold: #c9a24a; --gold-bright: #e4c376; --gold-deep: #9a7431;
+  --cream: #f7f1e6; --cream-dark: #ede3d2; --ink: #3a2a2e;
+  --hairline: color-mix(in srgb, var(--gold) 45%, transparent);
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--cream));
+  --display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--bordo); outline-offset: 2px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ── Sayfa iskeleti ─────────────────────────────────────────── */
+.bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 10px 24px; flex-wrap: wrap; padding: 10px max(20px, calc((100vw - 1240px) / 2)); background: var(--cream); border-bottom: 1px solid var(--hairline); }
+.bar-title { font: 500 21px/1 var(--display); color: var(--bordo-deep); }
+.bar-nav { display: flex; gap: 4px; margin-right: auto; overflow-x: auto; scrollbar-width: none; }
+.bar-nav a { padding: 7px 10px; font-size: 13px; text-decoration: none; white-space: nowrap; color: var(--muted); }
+.bar-nav a:hover { color: var(--bordo); }
+.bar-tools { display: flex; gap: 10px; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--hairline); }
+.seg button { padding: 7px 12px; font-size: 12.5px; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--hairline); }
+.seg button[aria-pressed="true"] { background: var(--bordo); color: var(--cream); }
+.cart-count { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--bordo); font-variant-numeric: tabular-nums; }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left, 0px)); }
+.intro { padding-block: clamp(40px, 7vw, 88px) clamp(32px, 5vw, 56px); display: grid; gap: clamp(28px, 4vw, 48px); }
+.intro h1 { font: 500 clamp(36px, 5vw, 62px)/1.02 var(--display); color: var(--bordo-deep); letter-spacing: -.005em; max-width: 16ch; text-wrap: balance; }
+.intro .lead { max-width: 62ch; font-size: 16px; line-height: 1.7; margin-top: 18px; }
+.intro .lead + .lead { margin-top: 10px; }
+.intro > * { min-width: 0; }
+
+.scale { border-top: 1px solid var(--hairline); padding-top: 22px; }
+.scale figcaption { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+.scale-row { display: flex; align-items: flex-start; gap: clamp(18px, 3.4vw, 46px); overflow-x: auto; padding-bottom: 6px; }
+.sil { flex: none; display: grid; gap: 10px; justify-items: start; }
+.sil-box { position: relative; outline: 1px dashed color-mix(in srgb, var(--gold-deep) 55%, transparent); outline-offset: 0; }
+.sil-media { position: absolute; background: var(--cream-dark); border: 1px solid var(--gold-deep); }
+.sil b { display: block; font: 500 17px/1.1 var(--display); color: var(--bordo-deep); }
+.sil span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sil[data-k="0"] b { color: var(--muted); }
+
+.concept { padding-block: clamp(36px, 5vw, 64px); border-top: 1px solid var(--hairline); scroll-margin-top: 64px; }
+.concept-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 22px; align-items: start; margin-bottom: 26px; }
+.concept-no { font: 400 64px/.8 var(--display); color: var(--gold-deep); min-width: 34px; font-variant-numeric: lining-nums; }
+.concept h2 { font: 500 clamp(30px, 3.4vw, 42px)/1.05 var(--display); color: var(--bordo-deep); }
+.concept .idea { max-width: 58ch; margin-top: 8px; font-size: 15.5px; }
+.stats { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 12px; }
+.stats div { display: flex; align-items: baseline; gap: 8px; }
+.stats dt { font-size: 12.5px; color: var(--muted); }
+.stats dd { font: 500 20px/1 var(--display); color: var(--bordo); font-variant-numeric: lining-nums tabular-nums; }
+@media (max-width: 640px) { .concept-head { grid-template-columns: minmax(0, 1fr); } .concept-no { font-size: 44px; } .stats { grid-column: 1; } }
+
+.stage { container: stage / inline-size; max-width: var(--stage-w, 100%); margin-inline: auto; border: 1px solid var(--hairline); background: var(--cream); transition: max-width .45s cubic-bezier(.3, .7, .2, 1), border-radius .45s; }
+body[data-stage="390"] .stage { border-radius: 26px; border-color: color-mix(in srgb, var(--gold-deep) 60%, transparent); }
+.stage-in { padding: clamp(14px, 3.2cqi, 30px); }
+.stage-title { font: 500 clamp(24px, 3.4cqi, 34px)/1.1 var(--display); color: var(--bordo-deep); margin-bottom: clamp(16px, 2.6cqi, 26px); }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px 36px; margin-top: 26px; max-width: 1080px; }
+.notes li { font-size: 14px; line-height: 1.6; padding-top: 12px; border-top: 1px solid var(--hairline); }
+.notes b { display: block; font: 500 18px/1.2 var(--display); color: var(--bordo-deep); margin-bottom: 3px; }
+
+.verdict { padding-block: clamp(40px, 6vw, 80px) clamp(64px, 8vw, 120px); border-top: 1px solid var(--hairline); display: grid; gap: 28px 64px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.verdict h2 { font: 500 clamp(30px, 3.4vw, 42px)/1.05 var(--display); color: var(--bordo-deep); margin-bottom: 14px; }
+.verdict p { max-width: 60ch; }
+.verdict p + p { margin-top: 12px; }
+.verdict li { padding: 11px 0; border-top: 1px solid var(--hairline); font-size: 14.5px; max-width: 60ch; }
+.verdict li:last-child { border-bottom: 1px solid var(--hairline); }
+
+.toast { position: fixed; left: 50%; bottom: 22px; translate: -50% 16px; z-index: 40; padding: 10px 16px; background: var(--bordo-deep); color: var(--cream); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; max-width: calc(100vw - 32px); }
+.toast[data-on] { opacity: 1; translate: -50% 0; }
+
+/* ── Kartların ortak parçaları ──────────────────────────────── */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@container stage (min-width: 600px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container stage (min-width: 900px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.card { position: relative; min-width: 0; }
+.media { display: block; overflow: hidden; background: var(--cream-dark); touch-action: pan-y; }
+.media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .16s ease; }
+.media img[data-on] { opacity: 1; }
+/* Fotoğraf göstergesi: nokta yerine kısa çizgiler. Fareyle görselin üstünde gezinmek ve dokunmatik ekranda kaydırmak da fotoğrafı değiştirir. */
+.pips { position: absolute; z-index: 2; left: 50%; translate: -50% 0; display: flex; }
+.pips button { width: 22px; height: 22px; display: grid; place-items: center; }
+.pips span { display: block; width: 14px; height: 2px; background: color-mix(in srgb, var(--gold-deep) 50%, transparent); transition: background .2s; }
+.pips button[aria-pressed="true"] span { background: var(--bordo); }
+.pips.on-photo { bottom: 9px; align-items: center; height: 18px; padding: 0 3px; border-radius: 999px; background: color-mix(in srgb, var(--cream) 92%, transparent); }
+.pips.on-photo button { width: 18px; height: 18px; }
+.pips.on-photo span { width: 10px; }
+.media img.is-contain { object-fit: contain; padding: 7% 5% 5%; mix-blend-mode: multiply; }
+.media:has(.is-contain) { background: #ececec; } /* stüdyo çekiminin kendi zemini */
+.art { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse 70% 60% at 50% 42%, var(--cream) 0%, var(--cream-dark) 100%); }
+.art svg { width: 40%; max-width: 132px; aspect-ratio: 1; fill: none; stroke: var(--gold-deep); stroke-width: 1.1px; stroke-linecap: round; stroke-linejoin: round; }
+.name { font: 500 22px/1.12 var(--display); color: var(--bordo-deep); text-wrap: balance; }
+.name a { text-decoration: none; }
+.name a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.sum { font-size: 12.5px; line-height: 1.5; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; max-width: 100%; }
+.c0 .sum, .c4 .sum, .c5 .feature .sum { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.price { white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.price b { font-weight: 500; font-size: 15px; color: var(--bordo-deep); }
+.price s { font-size: 12px; color: var(--muted); }
+.c0 .price s, .c5 .price s { margin-right: 6px; }
+.fav, .quick { display: grid; place-items: center; }
+.fav[aria-pressed="true"] svg { fill: currentColor; }
+.add .ic-check, .add[data-added] .ic-bag { display: none; }
+.add[data-added] .ic-check { display: block; }
+.plate { position: absolute; left: 50%; bottom: -1px; translate: -50% 0; z-index: 2; padding: 3px 11px 2px; background: var(--cream); border: 1px solid var(--gold-deep); border-bottom-color: var(--cream); border-radius: 2px 2px 0 0; font: 500 11px/1.45 var(--sans); color: var(--bordo); white-space: nowrap; }
+
+/* ── 0 · Mevcut kart (karşılaştırma) ────────────────────────── */
+.c0 { gap: 24px; }
+.c0 .card { display: flex; flex-direction: column; overflow: hidden; background: var(--cream-dark); border: 1px solid var(--gold-deep); border-radius: 50% 50% 4px 4px / 95px 95px 4px 4px; }
+.c0 .shotbox { position: relative; flex: none; }
+.c0 .media { position: relative; aspect-ratio: 3 / 4; background: transparent; }
+.c0 .pips { bottom: 12px; padding: 0 4px; border: 1px solid var(--gold-deep); border-radius: 24px; background: color-mix(in srgb, var(--cream) 94%, transparent); }
+.c0 .pips button { width: 26px; height: 32px; }
+.c0 .pips span { width: 7px; height: 7px; border: 1px solid var(--gold-deep); border-radius: 50%; background: transparent; }
+.c0 .pips button[aria-pressed="true"] span { background: var(--bordo); border-color: var(--bordo); }
+.c0 .art { background: none; align-content: center; gap: 10px; padding: 32px 18px 12px; text-align: center; color: var(--bordo); }
+.c0 .art svg { width: 30px; stroke: var(--gold-deep); stroke-width: 1.4px; }
+.c0 .art b { font: 400 30px/1 var(--display); letter-spacing: .13em; }
+.c0 .art small { font-size: 10px; letter-spacing: .09em; line-height: 1.6; color: var(--bordo-light); }
+.c0 .badge { position: absolute; left: 14px; top: clamp(64px, 22%, 92px); padding: 5px 9px; background: var(--bordo); color: var(--cream); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; }
+.c0 .stack { position: absolute; right: 12px; top: clamp(64px, 22%, 92px); display: grid; gap: 8px; }
+.c0 .fav, .c0 .quick { width: 36px; height: 36px; border-radius: 50%; background: var(--cream); color: var(--bordo); border: 1px solid var(--hairline); }
+.c0 .body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 20px; }
+.c0 .occ { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); }
+.c0 .name { font-size: clamp(22px, 2.3cqi, 26px); }
+.c0 .sum { font-size: 12px; line-height: 1.6; -webkit-line-clamp: 2; }
+.c0 .acts { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--hairline); }
+.c0 .add { display: inline-flex; align-items: center; gap: 7px; padding: 11px 13px; background: var(--bordo); color: var(--cream); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.c0 .add svg { width: 15px; height: 15px; }
+@container stage (max-width: 599px) {
+  .c0 { gap: 12px; }
+  .c0 .card { border-radius: 50% 50% 4px 4px / 60px 60px 4px 4px; }
+  .c0 .body { padding: 14px 12px; }
+  .c0 .acts { flex-direction: column; align-items: stretch; }
+  .c0 .add { justify-content: center; }
+  .c0 .art b { font-size: 20px; }
+}
+
+/* ── 1 · Niş ────────────────────────────────────────────────── */
+/* Satır aralığı kartın alt boşluğudur: alt ızgara (subgrid) satırları ana ızgaranın aralığından kısa olabilsin diye. */
+.c1 { --rg: 30px; gap: 0 14px; margin-bottom: calc(var(--rg) * -1); }
+@container stage (min-width: 600px) { .c1 { --rg: 38px; column-gap: 22px; } }
+@container stage (min-width: 900px) { .c1 { --rg: 42px; column-gap: 24px; } }
+.c1 .card { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding-bottom: var(--rg); }
+.c1 .well { grid-area: 1 / 1 / 2 / -1; position: relative; aspect-ratio: 1 / 1.05; }
+.c1 .media { position: absolute; inset: 0; border: 1px solid var(--gold-deep); border-radius: 50% 50% 2px 2px / 36% 36% 2px 2px; }
+.c1 .media::after { content: ""; position: absolute; inset: 5px; border: 1px solid color-mix(in srgb, var(--gold-bright) 88%, transparent); border-radius: inherit; pointer-events: none; }
+.c1 .fav, .c1 .quick { position: absolute; top: -8px; width: 40px; height: 40px; color: var(--gold-deep); transition: color .2s; }
+.c1 .fav { right: -9px; }
+.c1 .quick { left: -9px; }
+.c1 .fav:hover, .c1 .quick:hover, .c1 .fav[aria-pressed="true"] { color: var(--bordo); }
+.c1 .fav svg, .c1 .quick svg { width: 17px; height: 17px; }
+.c1 .pips { bottom: -17px; }
+.c1 .name { grid-area: 2 / 1; padding: 14px 0 0 2px; }
+.c1 .price { grid-area: 2 / 2; display: grid; justify-items: end; align-content: start; padding: 17px 2px 0 0; line-height: 1.25; }
+.c1 .sum { grid-area: 3 / 1; align-self: center; padding-left: 2px; }
+.c1 .add { grid-area: 3 / 2; justify-self: end; margin-top: 4px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--bordo); border-radius: 50%; color: var(--bordo); transition: background .2s, color .2s; }
+.c1 .add:hover, .c1 .add[data-added] { background: var(--bordo); color: var(--cream); }
+.c1 .add-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@container stage (max-width: 599px) {
+  .c1 .name { grid-area: 2 / 1 / 3 / -1; font-size: 19px; padding-top: 13px; }
+  .c1 .sum { display: none; }
+  .c1 .price { grid-area: 3 / 1; display: flex; align-items: baseline; gap: 6px; align-self: center; justify-self: start; padding: 4px 0 0 2px; }
+  .c1 .add { width: 40px; height: 40px; }
+  .c1 .fav svg, .c1 .quick svg { width: 15px; height: 15px; }
+  .c1 .fav { right: -11px; top: -11px; } .c1 .quick { left: -11px; top: -11px; }
+}
+
+/* ── 2 · Revak ──────────────────────────────────────────────── */
+/* Her ürün kemerli bir pencere: fotoğraf ve yazı aynı pencerenin içinde, arada çizgi yok.
+   İki uçtaki İyon sütunları bütün sıraları kesintisiz taşır; üstte arşitrav, altta basamak. */
+.c2 { --colw: 26px; --proj: 3px; --ent: 14px; --stb: 10px; position: relative; gap: 40px 0;
+  padding: calc(var(--ent) + 26px) calc(var(--colw) + var(--proj)) var(--stb) calc(var(--colw) + var(--proj) + 1px); }
+@container stage (min-width: 600px) { .c2 { --colw: 50px; --proj: 4px; gap: 48px 0; } }
+@container stage (min-width: 900px) { .c2 { --colw: 70px; --proj: 5px; gap: 54px 0; } }
+.c2::before, .c2::after { content: ""; position: absolute; left: 0; right: 0; border-block: 1px solid var(--gold-deep); pointer-events: none; }
+.c2::before { top: 0; height: var(--ent); background: linear-gradient(var(--gold-deep), var(--gold-deep)) 0 3px / 100% 1px no-repeat, linear-gradient(var(--gold-deep), var(--gold-deep)) 0 7px / 100% 1px no-repeat; }
+.c2::after { bottom: 0; height: var(--stb); background: linear-gradient(var(--gold-deep), var(--gold-deep)) 0 3px / 100% 1px no-repeat; }
+.c2 > .col { position: absolute; top: var(--ent); bottom: var(--stb); width: var(--colw); display: flex; flex-direction: column; color: var(--gold-deep); pointer-events: none; }
+.c2 > .col.l { left: var(--proj); }
+.c2 > .col.r { right: var(--proj); }
+
+.c2 .card { --win: color-mix(in srgb, var(--cream-dark) 62%, var(--cream)); position: relative; display: flex; flex-direction: column; margin-left: -1px; padding: 6px 6px 13px; border: 1px solid var(--gold-deep); border-bottom: 0; border-radius: 999px 999px 0 0; text-align: center; }
+/* Kat silmesi: sütunların arasında kalır, sütunu bölmez. */
+.c2 .card::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: 0; height: 7px; border-block: 1px solid var(--gold-deep); background: linear-gradient(var(--gold-deep), var(--gold-deep)) 0 2px / 100% 1px no-repeat, var(--cream); }
+.c2 .win { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--gold-deep) 45%, transparent); border-radius: 999px 999px 0 0; background: var(--win); }
+.c2 .bay { position: relative; aspect-ratio: 4 / 5; flex: none; }
+.c2 .bay::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(color-mix(in srgb, var(--win) 0%, transparent), var(--win)); pointer-events: none; }
+.c2 .media { position: absolute; inset: 0; }
+.c2 .media img.is-contain { padding: 24% 5% 12%; }
+.c2 .pips.on-photo { bottom: 8px; z-index: 2; }
+.c2 .quick { z-index: 2; }
+.c2 .text { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 2px 12px 16px; }
+.c2 .flag { min-height: 21px; font: italic 500 16px/21px var(--display); color: var(--bordo-light); }
+.c2 .name { font-size: clamp(21px, 2.3cqi, 25px); }
+.c2 .sum { max-width: 100%; margin-bottom: 12px; }
+.c2 .text .buy { margin-top: auto; }
+.c2 .fav { position: absolute; top: -22px; left: 50%; translate: -50% 0; z-index: 3; width: 44px; height: 44px; }
+.c2 .hex { --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); position: relative; width: 32px; height: 36px; display: grid; place-items: center; background: var(--gold-deep); clip-path: var(--hex); color: var(--bordo); transition: color .2s; }
+.c2 .hex::before { content: ""; position: absolute; inset: 1px; background: var(--cream); clip-path: var(--hex); transition: background .2s; }
+.c2 .hex svg { position: relative; width: 15px; height: 15px; }
+.c2 .fav:hover .hex::before { background: var(--cream-dark); }
+.c2 .fav[aria-pressed="true"] .hex { color: var(--cream); }
+.c2 .fav[aria-pressed="true"] .hex::before { background: var(--bordo); }
+@container stage (max-width: 599px) {
+  .c2 .card { padding: 4px 4px 11px; }
+  .c2 .text { padding: 0 6px 12px; }
+  .c2 .flag { font-size: 14px; }
+  .c2 .name { font-size: 18px; }
+  .c2 .buy .price s { display: none; }
+}
+
+:is(.c2, .c6) .quick { position: absolute; right: 16px; bottom: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: var(--cream); color: var(--bordo); opacity: 0; transition: opacity .2s; }
+:is(.c2, .c6) .card:hover .quick, :is(.c2, .c6) .quick:focus-visible { opacity: 1; }
+@media (hover: none) { :is(.c2, .c6) .quick { opacity: 1; } }
+:is(.c2, .c6) .buy { display: inline-flex; align-items: stretch; height: 38px; margin-top: 9px; border: 1px solid var(--bordo); border-radius: 999px; overflow: hidden; }
+:is(.c2, .c6) .buy .price { display: flex; align-items: center; gap: 6px; padding: 0 12px 0 16px; background: var(--cream); }
+:is(.c2, .c6) .add { display: flex; align-items: center; gap: 7px; padding: 0 16px 0 14px; background: var(--bordo); color: var(--cream); font-size: 12.5px; font-weight: 500; white-space: nowrap; transition: background .2s; }
+:is(.c2, .c6) .add:hover { background: var(--bordo-deep); }
+:is(.c2, .c6) .add svg { width: 16px; height: 16px; }
+:is(.c2, .c6) .add:not([data-added]) .ic-bag { display: none; }
+@container stage (max-width: 899px) {
+  :is(.c2, .c6) .buy .price { padding: 0 9px 0 13px; gap: 5px; }
+  :is(.c2, .c6) .add { padding: 0 12px 0 10px; }
+  :is(.c2, .c6) .add-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :is(.c2, .c6) .add:not([data-added]) .ic-bag { display: block; }
+}
+@container stage (max-width: 599px) {
+  :is(.c2, .c6) .quick { right: 12px; bottom: 8px; width: 32px; height: 32px; }
+}
+
+/* ── 3 · Vitrin ─────────────────────────────────────────────── */
+.c3 .card, .c3 .in, .c3 .media, .c3 .add { clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
+.c3 { gap: 16px 12px; }
+@container stage (min-width: 600px) { .c3 { gap: 24px 20px; } }
+.c3 .card { --c: 18px; padding: 1px; background: var(--gold-deep); transition: background .25s; }
+.c3 .card:hover, .c3 .card:focus-within { background: var(--gold-bright); }
+.c3 .in { --c: 17.4px; height: 100%; display: flex; flex-direction: column; padding: 6px; background: var(--cream); }
+.c3 .shot { position: relative; flex: none; }
+.c3 .media { --c: 12.5px; position: relative; aspect-ratio: 1 / 1.08; }
+.c3 .tag { position: absolute; left: 7px; top: 26px; z-index: 2; padding: 4px 15px 4px 9px; background: var(--bordo); color: var(--cream); font: 500 11px/1.45 var(--sans); clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%); }
+.c3 .stack { position: absolute; right: 14px; top: 22px; z-index: 2; display: grid; gap: 7px; }
+.c3 .fav, .c3 .quick { width: 34px; height: 34px; border-radius: 50%; background: var(--cream); color: var(--bordo); }
+.c3 .fav svg, .c3 .quick svg { width: 16px; height: 16px; }
+.c3 .quick { opacity: 0; transition: opacity .2s; }
+.c3 .card:hover .quick, .c3 .quick:focus-visible { opacity: 1; }
+@media (hover: none) { .c3 .quick { opacity: 1; } }
+.c3 .plinth { display: flex; flex-direction: column; gap: 3px; flex: 1; padding: 12px 7px 6px; }
+.c3 .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; }
+.c3 .price { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.c3 .price b { font-size: 16px; }
+.c3 .add { --c: 5px; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px; background: var(--bordo); color: var(--cream); font-size: 12.5px; font-weight: 500; white-space: nowrap; transition: background .2s; }
+.c3 .add:hover { background: var(--bordo-deep); }
+.c3 .add svg { width: 16px; height: 16px; }
+@container stage (max-width: 599px) {
+  .c3 .card { --c: 13px; } .c3 .in { --c: 12.4px; padding: 5px; } .c3 .media { --c: 8.5px; }
+  .c3 .name { font-size: 19px; }
+  .c3 .add { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .c3 .add-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .c3 .stack { right: 10px; top: 16px; }
+  .c3 .tag { left: 6px; top: 20px; }
+  .c3 .price { flex-direction: column; gap: 0; line-height: 1.25; }
+}
+
+/* ── 4 · Menü ───────────────────────────────────────────────── */
+.c4, .c4.grid { grid-template-columns: minmax(0, 1fr); column-gap: 64px; position: relative; border-top: 1px solid var(--hairline); }
+@container stage (min-width: 760px) {
+  .c4.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c4::before { content: ""; position: absolute; left: 50%; top: 14px; bottom: 14px; width: 1px; background: var(--hairline); }
+}
+.c4 .card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--hairline); }
+.c4 .media { position: relative; width: 82px; aspect-ratio: 5 / 6; border: 1px solid var(--gold-deep); border-radius: 999px 999px 2px 2px; }
+.c4 .media img.is-contain { padding: 22% 4% 6%; }
+.c4 .thumb { position: relative; }
+.c4 .pips { bottom: -12px; height: 10px; }
+.c4 .pips button { width: 12px; height: 10px; }
+.c4 .pips span { width: 8px; }
+.c4 .art svg { width: 52%; }
+.c4 .line { display: flex; align-items: baseline; align-items: last baseline; gap: 9px; }
+.c4 .name { font-size: 23px; }
+.c4 .lead { flex: 1; min-width: 14px; border-bottom: 1px dotted var(--gold-deep); translate: 0 -5px; }
+.c4 .price { display: flex; align-items: baseline; gap: 7px; }
+.c4 .price b { font: 500 22px/1.12 var(--display); }
+.c4 .sum { -webkit-line-clamp: 2; margin-top: 3px; max-width: 54ch; font-size: 13px; }
+.c4 .acts { display: flex; align-items: center; gap: 2px; margin-top: 5px; min-height: 36px; }
+.c4 .tagline { margin-right: auto; font: italic 500 16px/1 var(--display); color: var(--bordo-light); }
+.c4 .fav, .c4 .quick { width: 36px; height: 36px; color: var(--gold-deep); transition: color .2s; }
+.c4 .fav:hover, .c4 .quick:hover, .c4 .fav[aria-pressed="true"] { color: var(--bordo); }
+.c4 .fav svg, .c4 .quick svg { width: 17px; height: 17px; }
+.c4 .add { display: inline-flex; align-items: center; gap: 7px; height: 36px; margin-left: 8px; padding: 0 0 0 4px; color: var(--bordo); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.c4 .add-t { border-bottom: 1px solid var(--gold-deep); padding-bottom: 1px; transition: border-color .2s; }
+.c4 .add:hover .add-t { border-color: var(--bordo); }
+.c4 .add svg { width: 16px; height: 16px; }
+@container stage (max-width: 599px) {
+  .c4 .card { gap: 14px; align-items: start; }
+  .c4 .media { width: 68px; margin-top: 3px; }
+  .c4 .name { font-size: 20px; } .c4 .price b { font-size: 19px; }
+  .c4 .price s { display: none; }
+}
+
+/* ── 5 · Sade ───────────────────────────────────────────────── */
+.c5 { gap: 26px 14px; }
+@container stage (min-width: 600px) { .c5 { gap: 34px 22px; } }
+@container stage (min-width: 900px) { .c5 { gap: 38px 24px; } }
+.c5 .card { display: flex; flex-direction: column; }
+.c5 .tile { position: relative; aspect-ratio: 1; flex: none; }
+.c5 .media { position: absolute; inset: 0; }
+.c5 .chip { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 3px 8px; background: var(--cream); color: var(--bordo); font: 500 11px/1.45 var(--sans); }
+.c5 .fav, .c5 .quick, .c5 .media-add { position: absolute; z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: var(--cream); color: var(--bordo); }
+.c5 .pips.on-photo { bottom: 21px; }
+.c5 .feature .pips.on-photo { bottom: 14px; }
+.c5 .fav { right: 10px; top: 10px; }
+.c5 .quick { left: 10px; bottom: 10px; }
+.c5 .media-add { right: 10px; bottom: 10px; width: 40px; height: 40px; display: grid; place-items: center; transition: background .2s, color .2s; }
+.c5 .media-add:hover, .c5 .media-add[data-added] { background: var(--bordo); color: var(--cream); }
+.c5 .fav svg, .c5 .quick svg { width: 16px; height: 16px; }
+.c5 .fav, .c5 .quick { opacity: 0; transition: opacity .2s; }
+.c5 .card:hover .fav, .c5 .card:hover .quick, .c5 .fav:focus-visible, .c5 .quick:focus-visible, .c5 .fav[aria-pressed="true"] { opacity: 1; }
+@media (hover: none) { .c5 .fav, .c5 .quick { opacity: 1; } }
+.c5 .cap { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 10px; }
+.c5 .name { font-size: 20px; }
+.c5 .media-add .add-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.c5 .feature { grid-column: span 2; }
+.c5 .feature .tile { aspect-ratio: 5 / 4; }
+.c5 .feature .cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: end; padding-top: 14px; }
+.c5 .feature .name { font-size: clamp(26px, 3.6cqi, 38px); line-height: 1.05; }
+.c5 .feature .sum { -webkit-line-clamp: 2; font-size: 13.5px; }
+.c5 .feature .side { grid-row: 1 / span 2; grid-column: 2; display: flex; align-items: center; gap: 14px; }
+.c5 .feature .price b { font: 500 24px/1 var(--display); }
+.c5 .feature .add { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; background: var(--bordo); color: var(--cream); font-size: 13px; font-weight: 500; white-space: nowrap; transition: background .2s; }
+.c5 .feature .add:hover { background: var(--bordo-deep); }
+@container stage (min-width: 600px) {
+  .c5 .feature { grid-row: span 2; }
+  .c5 .feature .tile { aspect-ratio: auto; flex: 1 1 0; min-height: 0; }
+}
+@container stage (max-width: 599px) {
+  .c5 .name { font-size: 18px; }
+  .c5 .cap { flex-direction: column; gap: 1px; padding-top: 8px; }
+  .c5 .feature .cap { grid-template-columns: minmax(0, 1fr); }
+  .c5 .feature .side { grid-row: auto; grid-column: 1; justify-content: space-between; margin-top: 8px; }
+}
+
+/* ── 6 · Stoa ───────────────────────────────────────────────── */
+/* Her kart sol ve sağ sütununu kendi çizer; komşu kartların sütunları tam üst üste biner. */
+.c6 { --colw: 24px; --ent: 30px; --rg: 34px; gap: 0; padding-right: var(--colw); margin-bottom: calc(var(--rg) * -1); }
+@container stage (min-width: 600px) { .c6 { --colw: 32px; --ent: 34px; --rg: 40px; } }
+@container stage (min-width: 900px) { .c6 { --colw: 38px; } }
+.c6 .card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; justify-items: center; text-align: center; padding-bottom: var(--rg); }
+.c6 .front { position: relative; width: 100%; padding: var(--ent) 0 0 var(--colw); }
+.c6 .ent { position: absolute; inset: 0 calc(var(--colw) * -1) auto 0; height: var(--ent); border-block: 1px solid var(--gold-deep); }
+.c6 .ent::before, .c6 .ent::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--gold-deep); }
+.c6 .ent::before { top: 3px; }
+.c6 .ent::after { bottom: 4px; }
+.c6 .col { position: absolute; top: var(--ent); bottom: 9px; width: var(--colw); display: flex; flex-direction: column; color: var(--gold-deep); pointer-events: none; }
+.c6 .col.l { left: 0; }
+.c6 .col.r { left: 100%; }
+:is(.c2, .c6) .col svg { display: block; width: 100%; flex: none; fill: none; stroke: currentColor; stroke-width: 1px; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+:is(.c2, .c6) .col .shaft { flex: 1 1 0; height: 0; min-height: 0; }
+.c6 .shot { position: relative; margin: 8px 4px 0; }
+.c6 .media { position: relative; aspect-ratio: 4 / 5; }
+.c6 .stylo { position: relative; height: 9px; margin-inline: calc(var(--colw) * -1); border-block: 1px solid var(--gold-deep); }
+.c6 .stylo::after { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 1px; background: var(--gold-deep); }
+.c6 .stylo .pips { top: 50%; translate: -50% -50%; }
+.c6 .fav { position: absolute; z-index: 2; top: calc((var(--ent) - 40px) / 2); left: calc(var(--colw) + (100% - var(--colw)) / 2); translate: -50% 0; width: 40px; height: 40px; color: var(--gold-deep); transition: color .2s; }
+.c6 .fav svg { width: 15px; height: 15px; }
+.c6 .fav:hover, .c6 .fav[aria-pressed="true"] { color: var(--bordo); }
+.c6 .name { padding: 16px 8px 0 calc(var(--colw) + 8px); }
+.c6 .sum { align-self: start; padding: 3px 8px 0 calc(var(--colw) + 8px); }
+.c6 .buy { margin-left: var(--colw); }
+@container stage (min-width: 600px) { .c6 .shot { margin: 10px 7px 0; } }
+@container stage (max-width: 599px) {
+  .c6 .name { font-size: 18px; padding-inline: calc(var(--colw) + 2px) 2px; }
+  .c6 .sum { padding-inline: calc(var(--colw) + 2px) 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="st-cyl"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold-deep) 46%,var(--cream-dark))"/><stop offset="0.1" style="stop-color:color-mix(in srgb,var(--gold-deep) 20%,var(--cream-dark))"/><stop offset="0.3" style="stop-color:var(--cream)"/><stop offset="0.42" style="stop-color:var(--cream)"/><stop offset="0.66" style="stop-color:var(--cream-dark)"/><stop offset="0.88" style="stop-color:color-mix(in srgb,var(--gold-deep) 26%,var(--cream-dark))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold-deep) 48%,var(--cream-dark))"/></linearGradient>
+    <linearGradient id="st-deep"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold-deep) 60%,var(--cream-dark))"/><stop offset="0.35" style="stop-color:color-mix(in srgb,var(--gold-deep) 30%,var(--cream-dark))"/><stop offset="0.6" style="stop-color:color-mix(in srgb,var(--gold-deep) 36%,var(--cream-dark))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold-deep) 62%,var(--cream-dark))"/></linearGradient>
+    <linearGradient id="st-block"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold-deep) 28%,var(--cream-dark))"/><stop offset="0.1" style="stop-color:var(--cream-dark)"/><stop offset="0.45" style="stop-color:var(--cream)"/><stop offset="0.85" style="stop-color:var(--cream-dark)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold-deep) 32%,var(--cream-dark))"/></linearGradient>
+    <linearGradient id="st-flute"><stop offset="0" style="stop-color:var(--gold-deep);stop-opacity:.42"/><stop offset=".45" style="stop-color:var(--gold-deep);stop-opacity:.1"/><stop offset=".8" style="stop-color:var(--cream);stop-opacity:0"/><stop offset="1" style="stop-color:var(--cream);stop-opacity:.75"/></linearGradient>
+    <radialGradient id="st-ball" cx=".38" cy=".34" r=".7"><stop offset="0" style="stop-color:var(--cream)"/><stop offset="0.55" style="stop-color:var(--cream-dark)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold-deep) 42%,var(--cream-dark))"/></radialGradient>
+  </defs>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.2-4.4-7.2-9.7a4.1 4.1 0 0 1 7.2-2.7 4.1 4.1 0 0 1 7.2 2.7c0 5.3-7.2 9.7-7.2 9.7Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12s3.4-6.2 9.2-6.2 9.2 6.2 9.2 6.2-3.4 6.2-9.2 6.2S2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.5h-11l-1-11.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/><path d="M12 12v4.5M9.75 14.25h4.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9.4"/></symbol>
+  <!-- Görseli olmayan ürünler için tek çizgi motifler -->
+  <symbol id="a-slice" viewBox="0 0 48 48"><g vector-effect="non-scaling-stroke"><path vector-effect="non-scaling-stroke" d="M6 28.5 31 15.5l11 7.5v9.5L6 37v-8.5Z"/><path vector-effect="non-scaling-stroke" d="M6 28.5 42 23M6 32.8l36-5.2"/><circle vector-effect="non-scaling-stroke" cx="27.5" cy="21.2" r="2.3"/><path vector-effect="non-scaling-stroke" d="M27.5 18.9c.4-1.8 1.6-2.8 3.4-3"/></g></symbol>
+  <symbol id="a-glass" viewBox="0 0 48 48"><path vector-effect="non-scaling-stroke" d="M15 15h18l-2.2 19.4a3 3 0 0 1-3 2.6h-7.6a3 3 0 0 1-3-2.6L15 15Z"/><path vector-effect="non-scaling-stroke" d="M15.7 21.5c3-1.8 5.6 1.8 8.3 0s5.3 1.8 8.3 0M16.5 28.5h15"/><path vector-effect="non-scaling-stroke" d="M16.5 15c.4-4.6 3.6-7 7.5-7s7.1 2.4 7.5 7M20.5 11.6c2 1.4 5 1.4 7 0"/></symbol>
+  <symbol id="a-layers" viewBox="0 0 48 48"><path vector-effect="non-scaling-stroke" d="M9 20.5h30v15H9z"/><path vector-effect="non-scaling-stroke" d="M9 25.5h30M9 30.5h30"/><path vector-effect="non-scaling-stroke" d="M9 20.5q3.75-5.5 7.5 0q3.75-5.5 7.5 0q3.75-5.5 7.5 0q3.75-5.5 7.5 0"/><path vector-effect="non-scaling-stroke" d="M24 12.5v-3"/></symbol>
+  <symbol id="a-box" viewBox="0 0 48 48"><rect vector-effect="non-scaling-stroke" x="7" y="13" width="34" height="22" rx="1"/><path vector-effect="non-scaling-stroke" d="M15.5 13v22M24 13v22M32.5 13v22M7 24h34"/><g><circle vector-effect="non-scaling-stroke" cx="11.25" cy="18.5" r="2.2"/><circle vector-effect="non-scaling-stroke" cx="19.75" cy="18.5" r="2.2"/><circle vector-effect="non-scaling-stroke" cx="28.25" cy="18.5" r="2.2"/><circle vector-effect="non-scaling-stroke" cx="36.75" cy="18.5" r="2.2"/><circle vector-effect="non-scaling-stroke" cx="11.25" cy="29.5" r="2.2"/><circle vector-effect="non-scaling-stroke" cx="19.75" cy="29.5" r="2.2"/><circle vector-effect="non-scaling-stroke" cx="28.25" cy="29.5" r="2.2"/><circle vector-effect="non-scaling-stroke" cx="36.75" cy="29.5" r="2.2"/></g></symbol>
+  <symbol id="a-gift" viewBox="0 0 48 48"><path vector-effect="non-scaling-stroke" d="M9 21h30v17H9zM7 15h34v6H7zM24 15v23"/><path vector-effect="non-scaling-stroke" d="M24 15c-2-5-9-6-9-2.5S21 15 24 15Zm0 0c2-5 9-6 9-2.5S27 15 24 15Z"/></symbol>
+  <symbol id="a-balloon" viewBox="0 0 48 48"><path vector-effect="non-scaling-stroke" d="M24 29c-6-1-9.5-6-9.5-11a9.5 9.5 0 0 1 19 0c0 5-3.500 10-9.5 11Zm-1.800 0h3.600L24 31.500 22.200 29Z"/><path vector-effect="non-scaling-stroke" d="M24 31.500c-2 3 2 5 0 9"/></symbol>
+</svg>
+
+<header class="bar">
+  <span class="bar-title">Ürün kartları</span>
+  <nav class="bar-nav" aria-label="Öneriler">
+    <a href="#mevcut">Mevcut</a><a href="#nis">1 Niş</a><a href="#revak">2 Revak</a><a href="#vitrin">3 Vitrin</a><a href="#menu">4 Menü</a><a href="#sade">5 Sade</a><a href="#stoa">6 Stoa</a><a href="#oneri">Önerim</a>
+  </nav>
+  <div class="bar-tools">
+    <span class="cart-count" aria-hidden="true"><svg class="i"><use href="#i-bag"/></svg><span id="cart-n">0</span></span>
+    <div class="seg" role="group" aria-label="Önizleme genişliği">
+      <button type="button" data-w="" aria-pressed="true">Masaüstü</button><button type="button" data-w="768" aria-pressed="false">Tablet</button><button type="button" data-w="390" aria-pressed="false">Mobil</button>
+    </div>
+    <div class="seg" role="group" aria-label="Ürün görselleri">
+      <button type="button" data-img="1" aria-pressed="true">Görselli</button><button type="button" data-img="0" aria-pressed="false">Görselsiz</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <h1>Ürün kartı için beş yaklaşım</h1>
+      <p class="lead">Evet, mevcut kart uzun: genişliğinin yaklaşık iki katı. Kemer bütün kartı sardığı için görsel dar ve yüksek kalıyor; altına kategori, ad, açıklama ve ayrı bir eylem bandı ekleniyor. Aşağıdaki beş öneri aynı ürünleri, aynı genişlikte ve sitedeki gerçek metinlerle gösterir. Kalp, hızlı bakış ve sepete ekle çalışır; üstteki düğmelerle mobil genişliği ve görselsiz hâli deneyebilirsiniz.</p>
+      <p class="lead">Birden fazla fotoğrafı olan ürünlerde galeri sitedeki gibi çalışır: fareyle görselin üzerinde gezinin, dokunmatik ekranda yana kaydırın ya da çizgilere basın.</p>
+    </div>
+    <figure class="scale">
+      <figcaption>Aynı ölçekte kart boyları. Kesikli çizgi kartın tamamı, dolu alan görsel.</figcaption>
+      <div class="scale-row" id="scale-row"></div>
+    </figure>
+  </section>
+
+  <section class="concept" id="mevcut">
+    <header class="concept-head">
+      <p class="concept-no" aria-hidden="true">0</p>
+      <div>
+        <h2>Mevcut kart</h2>
+        <p class="idea">Karşılaştırma için sitedeki kartın bir kopyası.</p>
+      </div>
+      <dl class="stats" data-stats="0"></dl>
+    </header>
+    <div class="stage"><div class="stage-in"><div class="grid c0" data-grid="0"></div></div></div>
+    <ul class="notes">
+      <li><b>Görsel 3:4, kemer kartın tamamında</b>Kemer üst köşeleri kestiği için görsel alanı olduğundan da dar görünüyor.</li>
+      <li><b>Kategori her kartta tekrar ediyor</b>Bölüm başlığı zaten “Standart Ürünler” diyor; etiket yalnızca yükseklik ekliyor.</li>
+      <li><b>Görselsiz ürünlerde büyük boşluk</b>Katalogdaki ürünlerin çoğunun görseli henüz yok; kartın üçte ikisi boş kalıyor.</li>
+    </ul>
+  </section>
+
+  <section class="concept" id="nis">
+    <header class="concept-head">
+      <p class="concept-no" aria-hidden="true">1</p>
+      <div>
+        <h2>Niş</h2>
+        <p class="idea">Kemer karttan görsele iner. Kart çerçevesi kalkar, yazı doğrudan krem zemine oturur.</p>
+      </div>
+      <dl class="stats" data-stats="1"></dl>
+    </header>
+    <div class="stage"><div class="stage-in"><div class="grid c1" data-grid="1"></div></div></div>
+    <ul class="notes">
+      <li><b>Köşeler boş kalmıyor</b>Kalp ve hızlı bakış kemerin dışında kalan iki köşede durur; fotoğrafın üstüne hiçbir şey binmez.</li>
+      <li><b>Eylem bandı yok</b>Fiyat adın yanında, sepet düğmesi açıklama satırında. Rozet, nişin tabanından yükselen küçük bir plaka.</li>
+      <li><b>Dikkat</b>Açıklama tek satıra iner; Anadolu gibi uzun lezzet listeleri kesilir.</li>
+    </ul>
+  </section>
+
+  <section class="concept" id="revak">
+    <header class="concept-head">
+      <p class="concept-no" aria-hidden="true">2</p>
+      <div>
+        <h2>Revak</h2>
+        <p class="idea">Kartlar birleşir, sıra tek bir revak olur: komşu kemerler aynı sütun çizgisini paylaşır.</p>
+      </div>
+      <dl class="stats" data-stats="2"></dl>
+    </header>
+    <div class="stage"><div class="stage-in"><div class="grid c2" data-grid="2"></div></div></div>
+    <ul class="notes">
+      <li><b>Bezeme dilinin doğrudan karşılığı</b>Çift niş ve pilastr, ürün sırasının kendisi oluyor. Beşi içinde markaya en özgü olan bu.</li>
+      <li><b>Kilit taşında madalyon</b>Favori, kemerin tepesindeki altıgen. Fiyat ve sepete ekle tek bir kapsülde birleşir.</li>
+      <li><b>Kesintisiz sütunlar</b>İki uçtaki sade İyon sütunu bütün sıraları tek parça taşır; sıraları ayıran kat silmesi sütunların arasında kalır.</li>
+      <li><b>Ürün tek pencere</b>Ad, açıklama ve sepete ekle kemerli pencerenin içinde, fotoğrafın devamında durur; fotoğraf alt kenarda pencerenin tonuna yumuşakça geçer.</li>
+      <li><b>Dikkat</b>Yazı pencerenin içine alınınca kart, mevcut kart kadar uzun. Yarım daire kemer fotoğrafın üst köşelerini keser. Ana sayfadaki seçki gibi tek sıralık vitrinlerde en iyi sonucu verir; uzun katalog listesi için ağır kalır.</li>
+    </ul>
+  </section>
+
+  <section class="concept" id="vitrin">
+    <header class="concept-head">
+      <p class="concept-no" aria-hidden="true">3</p>
+      <div>
+        <h2>Vitrin</h2>
+        <p class="idea">Kemer yok. Köşeleri kırılmış ince altın çerçeve ve içinde paspartu: bezeme dilinin Art Deco tarafı.</p>
+      </div>
+      <dl class="stats" data-stats="3"></dl>
+    </header>
+    <div class="stage"><div class="stage-in"><div class="grid c3" data-grid="3"></div></div></div>
+    <ul class="notes">
+      <li><b>Fotoğraf kırpılmaz</b>Yatay, dikey, zeminli ya da zeminsiz her çekimi aynı rahatlıkla taşır.</li>
+      <li><b>Sepete ekle yazıyla</b>Masaüstünde düğme yazılı tek öneri bu; alışveriş sitesi alışkanlığına en yakın olan.</li>
+      <li><b>Dikkat</b>Markaya en az özgü olan. Seçilirse kemer dili kategori başlıklarında ve ürün sayfasında sürmeli.</li>
+    </ul>
+  </section>
+
+  <section class="concept" id="menu">
+    <header class="concept-head">
+      <p class="concept-no" aria-hidden="true">4</p>
+      <div>
+        <h2>Menü</h2>
+        <p class="idea">Pastane menüsü gibi yatay satır: ad, noktalı çizgi, fiyat.</p>
+      </div>
+      <dl class="stats" data-stats="4"></dl>
+    </header>
+    <div class="stage"><div class="stage-in"><div class="grid c4" data-grid="4"></div></div></div>
+    <ul class="notes">
+      <li><b>Aynı ekranda iki katı ürün</b>Görseli olmayan ürünlerde boşluk, küçük bir nişteki tek çizgi motife iner.</li>
+      <li><b>Açıklama okunur</b>İki satır sığdığı için lezzet listesi ve kişi sayısı kesilmeden görünür.</li>
+      <li><b>Dikkat</b>Fotoğraf küçük; hediye kutuları ve balonlar için zayıf. Tatlı listelerine uygun.</li>
+    </ul>
+  </section>
+
+  <section class="concept" id="sade">
+    <header class="concept-head">
+      <p class="concept-no" aria-hidden="true">5</p>
+      <div>
+        <h2>Sade</h2>
+        <p class="idea">Çerçeve de kemer de yok; fotoğraf ve iki satır yazı. Bir ürün öne çıkar.</p>
+      </div>
+      <dl class="stats" data-stats="5"></dl>
+    </header>
+    <div class="stage"><div class="stage-in"><div class="grid c5" data-grid="5"></div></div></div>
+    <ul class="notes">
+      <li><b>Öne çıkan büyük kare</b>Kampanya, yeni ürün ya da çok satan için yer açar; ızgaranın ritmini bozar.</li>
+      <li><b>En sakin olan</b>Fotoğraf iyiyse en lüks görünen de bu: araya hiçbir süs girmez.</li>
+      <li><b>Dikkat</b>Fotoğrafa en bağımlı olan. Görselsiz ürünlerde ve zemini birbirini tutmayan çekimlerde zayıf kalır.</li>
+    </ul>
+  </section>
+
+  <section class="concept" id="stoa">
+    <header class="concept-head">
+      <p class="concept-no" aria-hidden="true">6</p>
+      <div>
+        <h2>Stoa</h2>
+        <p class="idea">Deneme: ürünlerin arasına yivli İyon sütunları. Üstte düz saçaklık, altta basamak; ürünler sütun aralarında durur.</p>
+      </div>
+      <dl class="stats" data-stats="6"></dl>
+    </header>
+    <div class="stage"><div class="stage-in"><div class="grid c6" data-grid="6"></div></div></div>
+    <ul class="notes">
+      <li><b>Sütun tek çizgide</b>Sarmal başlık, yivli gövde ve kaide, bezeme sayfasındaki sütun gibi yalnızca altın çizgiyle çizildi; dolgu ve gölge yok.</li>
+      <li><b>Kalp frizde</b>Favori, her ürünün üstünde saçaklığın içinde durur. Fotoğraf çizgileri basamağın içine yerleşir.</li>
+      <li><b>Dikkat</b>Sütunlar genişlikten yer alır; mobilde her fotoğraf yaklaşık 35 piksel daralır. Düz saçaklık markanın kemerli niş dilinden ayrılır; her listede kullanılırsa ağır kalabilir.</li>
+    </ul>
+  </section>
+
+  <section class="verdict" id="oneri">
+    <div>
+      <h2>Önerim</h2>
+      <p>Katalog ızgarası için <strong>Niş</strong>. Markanın kemerini koruyor, kartı üçte bir kısaltıyor ve görselsiz ürünlerde de dengeli duruyor.</p>
+      <p>“Standart Ürünler” gibi görseli az, açıklaması uzun tatlı listelerinde <strong>Menü</strong>; ana sayfadaki dört ürünlük seçkide <strong>Revak</strong>. Üçü aynı çizgi dilini paylaştığı için yan yana yabancı durmaz.</p>
+    </div>
+    <ul>
+      <li>Kategori etiketini karttan kaldıralım; bölüm başlığı aynı şeyi söylüyor.</li>
+      <li>Görselsiz ürünlerde çanta ikonu ve “görsel eklenmedi” yazısı yerine ürün tipine göre tek çizgi motif kullanalım.</li>
+      <li>Çekimler için tek oran ve tek zemin belirleyelim. Şu an kırmızı, pembe ve beyaz zeminli fotoğraflar yan yana geliyor; hangi kart seçilirse seçilsin ızgarayı en çok bu dağıtıyor.</li>
+      <li>Mobilde iki sütun kalsın; beş önerinin hepsi 390 piksel genişlikte denenmiştir.</li>
+    </ul>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const U = 'referans/urun/';
+const PRODUCTS = [
+  {id: 'magnolia', name: 'Magnolia Klasik', occ: 'Standart Ürünler', sum: 'Klasik Magnolia Vin · 1–2 kişilik', price: 1800, badge: 'Yeni', art: 'glass',
+    imgs: [{src: 'magnolia-klasik.webp', pos: '54% 52%'}, {src: 'magnolia-kapali.webp', pos: '58% 62%'}]},
+  {id: 'cheesecake', name: 'Base Cheesecake', occ: 'Standart Ürünler', sum: 'Her lezzetten 1 dilim · toplam 8 üçgen dilim · 6–8 kişilik', price: 1945, badge: 'Çok satan', art: 'slice', imgs: []},
+  {id: 'mother', name: 'İyi ki Varsın Canım Annem', occ: 'Anneler Günü', sum: '6 makaron · kuru çiçek · pop-up sahne', price: 1650, art: 'gift',
+    imgs: [{src: 'kutu-anneler.webp', fit: 'contain'}, {src: 'sahne-anneler.webp', fit: 'contain'}]},
+  {id: 'anadolu', name: 'Anadolu', occ: 'Standart Ürünler', sum: 'Çilekli Fraisier, Limon & Haşhaş, Lotuslu, Kara Orman, Bitter Çikolata, Fıstık Rüyası, Red Velvet ve Klasik', price: 1900, was: 2185, badge: '%13 indirim', art: 'box', imgs: []},
+  {id: 'valentine', name: 'Seni Çok Seviyorum', occ: 'Sevgililer Günü', sum: '8 makaron · gül · pop-up sahne · büyük boy', price: 1850, art: 'gift',
+    imgs: [{src: 'kutu-sevgililer.webp', fit: 'contain'}, {src: 'sahne-sevgililer.webp', fit: 'contain'}]},
+  {id: 'stars', name: 'Pembe Yıldız Balon Koleksiyonu', occ: 'Balon', sum: 'Pembe yıldız balon koleksiyonu', price: 1275, art: 'balloon', imgs: [{src: 'balon-pembe-yildiz.webp', pos: '55% 42%'}]},
+  {id: 'teacher', name: 'İyi ki Varsınız Öğretmenim', occ: 'Öğretmenler Günü', sum: '8 makaron · pop-up sahne · orta boy', price: 1450, art: 'gift',
+    imgs: [{src: 'kutu-ogretmenler.webp', fit: 'contain'}, {src: 'kutu-ogretmenler-acik.webp', pos: '50% 42%'}, {src: 'kutu-ogretmenler-kapali.webp', fit: 'contain'}, {src: 'sahne-ogretmenler.webp', fit: 'contain'}]},
+  {id: 'tiramisu', name: 'Tiramisu', occ: 'Standart Ürünler', sum: '6 lezzet · 8–10 kişilik', price: 2090, art: 'layers', imgs: []},
+  {id: 'panda', name: 'Peluş Panda', occ: 'Peluş', sum: 'Siyah-beyaz panda peluş oyuncak', price: 1299, art: 'gift', imgs: [{src: 'pelus-panda.webp', pos: '50% 46%'}]}
+];
+
+const state = {img: true, cart: 0};
+const favs = new Set(['valentine']);
+const tl = n => '₺' + n.toLocaleString('tr-TR');
+const icon = (id, cls = '') => `<svg class="i ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const has = p => state.img && p.imgs.length > 0;
+// Sitedeki kart gibi: ürünün bütün fotoğrafları üst üste durur, etkin olan görünür.
+const shot = p => has(p)
+  ? p.imgs.map((im, i) => `<img src="${U}${im.src}" alt="" loading="lazy"${im.fit === 'contain' ? ' class="is-contain"' : ''}${i === 0 ? ' data-on' : ''} style="object-position:${im.pos || '50% 50%'}">`).join('')
+  : `<span class="art"><svg aria-hidden="true"><use href="#a-${p.art}"/></svg></span>`;
+const pips = (p, cls = '') => has(p) && p.imgs.length > 1
+  ? `<div class="pips ${cls}" role="group" aria-label="${p.name} fotoğrafları">${p.imgs.map((_, i) => `<button type="button" data-pip="${i}" aria-pressed="${i === 0}" aria-label="Fotoğraf ${i + 1} / ${p.imgs.length}"><span></span></button>`).join('')}</div>`
+  : '';
+const media = (p, inner = '') => `<a class="media" data-m href="#urun" tabindex="-1" aria-hidden="true">${shot(p)}${inner}</a>`;
+const name = p => `<h3 class="name"><a href="#urun">${p.name}</a></h3>`;
+const sum = p => `<p class="sum">${p.sum}</p>`;
+const price = p => `<span class="price">${p.was ? `<s><span class="vh">İndirimden önceki fiyat: </span>${tl(p.was)}</s>` : ''}<b>${tl(p.price)}</b></span>`;
+const fav = (p, inner) => `<button class="fav" type="button" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="${p.name}: favorilere ekle">${inner || icon('heart')}</button>`;
+const quick = p => `<button class="quick" type="button" data-quick aria-label="${p.name}: hızlı bakış">${icon('eye')}</button>`;
+const add = (p, cls = 'add') => `<button class="add ${cls === 'add' ? '' : cls}" type="button" data-add="${p.name}" aria-label="${p.name} — Sepete ekle">${icon('bag', 'ic-bag')}${icon('check', 'ic-check')}<span class="add-t">Sepete ekle</span></button>`;
+
+// İyon sütunu (Vignola oranlarıyla): başlık ve kaide orantılı ölçeklenir, gövde yüksekliğe göre uzar.
+// Gövdede giriş (entasis) yerine hafif daralma, 24 yivden öne bakan 12'si; ışık soldan.
+const V = 'vector-effect="non-scaling-stroke"';
+const f2 = n => n.toFixed(2);
+function spiral(cx, cy, r0, r1, turns, dir) {
+  const n = Math.round(turns * 40), k = Math.log(r0 / r1) / (turns * 2 * Math.PI);
+  let d = '';
+  for (let i = 0; i <= n; i++) {
+    const t = i / n * turns * 2 * Math.PI, r = r0 * Math.exp(-k * t), a = -Math.PI / 2 + dir * t;
+    d += (i ? 'L' : 'M') + f2(cx + r * Math.cos(a)) + ' ' + f2(cy + r * Math.sin(a));
+  }
+  return d;
+}
+const IONIC = (() => {
+  const vol = (cx, dir) => `<circle ${V} cx="${cx}" cy="14.5" r="10" fill="url(#st-ball)"/><path ${V} d="${spiral(cx, 14.5, 10, 2, 2.25, dir)}"/>`;
+  const cap = `<svg class="cap" viewBox="0 0 100 26">
+    <rect ${V} x="23" y="21" width="54" height="5" fill="url(#st-cyl)"/>
+    <rect ${V} x="21" y="18.5" width="58" height="2.6" rx="1.3" fill="url(#st-cyl)"/>
+    <path ${V} d="M26 8.5Q50 11.5 74 8.5L72 18.5H28Z" fill="url(#st-cyl)"/>
+    <path ${V} d="M16 4.5H84V6.5Q50 10 16 6.5Z" fill="url(#st-cyl)"/>
+    ${vol(16, -1)}${vol(84, 1)}
+    <rect ${V} x="4" y=".75" width="92" height="3.75" fill="url(#st-cyl)"/>
+  </svg>`;
+  const N = 8, d = 3 * Math.PI / 180, xs = (r, a) => 50 + r * Math.sin(a);
+  let flutes = '';
+  for (let i = 0; i < N; i++) {
+    const a1 = -Math.PI / 2 + i * Math.PI / N + d, a2 = -Math.PI / 2 + (i + 1) * Math.PI / N - d;
+    flutes += `<polygon ${V} points="${f2(xs(27, a1))},0.5 ${f2(xs(27, a2))},0.5 ${f2(xs(30, a2))},99.5 ${f2(xs(30, a1))},99.5" fill="url(#st-flute)" stroke-opacity=".35"/>`;
+  }
+  const shaft = `<svg class="shaft" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <polygon points="23,0 77,0 80,100 20,100" fill="url(#st-cyl)" stroke="none"/>${flutes}
+    <path ${V} d="M23 0L20 100M77 0L80 100"/></svg>`;
+  const base = `<svg class="foot" viewBox="0 0 100 16">
+    <rect ${V} x="18.5" y="0" width="63" height="1.6" fill="url(#st-cyl)"/>
+    <rect ${V} x="13" y="1.6" width="74" height="6" rx="3" fill="url(#st-cyl)"/>
+    <rect ${V} x="7" y="7.6" width="86" height="8.4" fill="url(#st-block)"/>
+  </svg>`;
+  return cap + shaft + base;
+})();
+const COL = side => `<span class="col ${side}" aria-hidden="true">${IONIC}</span>`;
+
+const TEMPLATES = {
+  0: p => `<article class="card">
+      <div class="shotbox" data-g><a class="media" data-m href="#urun" tabindex="-1" aria-hidden="true">${has(p) ? shot(p) : `<span class="art">${icon('bag')}<b>TRÉSOR</b><small>Ürün görseli henüz eklenmedi</small></span>`}</a>${pips(p, 'dots')}</div>
+      ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+      <div class="stack">${fav(p)}${quick(p)}</div>
+      <div class="body"><span class="occ">${p.occ}</span>${name(p)}${sum(p)}<div class="acts">${price(p)}${add(p)}</div></div>
+    </article>`,
+  1: p => `<article class="card">
+      <div class="well" data-g>${media(p)}${pips(p)}${p.badge ? `<span class="plate">${p.badge}</span>` : ''}${quick(p)}${fav(p)}</div>
+      ${name(p)}${price(p)}${sum(p)}${add(p)}
+    </article>`,
+  2: p => `<article class="card" data-g>
+      ${fav(p, `<span class="hex">${icon('heart')}</span>`)}
+      <div class="win">
+        <div class="bay">${media(p)}${pips(p, 'on-photo')}${quick(p)}</div>
+        <div class="text"><span class="flag">${p.badge || ''}</span>${name(p)}${sum(p)}<div class="buy">${price(p)}${add(p)}</div></div>
+      </div>
+    </article>`,
+  3: p => `<article class="card"><div class="in">
+      <div class="shot" data-g>${media(p)}${pips(p, 'on-photo')}</div>
+      ${p.badge ? `<span class="tag">${p.badge}</span>` : ''}
+      <div class="stack">${fav(p)}${quick(p)}</div>
+      <div class="plinth">${name(p)}${sum(p)}<div class="foot">${price(p)}${add(p)}</div></div>
+    </div></article>`,
+  4: p => `<article class="card">
+      <div class="thumb" data-g>${media(p)}${pips(p)}</div>
+      <div class="main">
+        <div class="line">${name(p)}<span class="lead" aria-hidden="true"></span>${price(p)}</div>
+        ${sum(p)}
+        <div class="acts"><span class="tagline">${p.badge || ''}</span>${fav(p)}${quick(p)}${add(p)}</div>
+      </div>
+    </article>`,
+  5: (p, i) => i === 0
+    ? `<article class="card feature">
+        <div class="tile" data-g>${media(p)}${pips(p, 'on-photo')}${p.badge ? `<span class="chip">${p.badge}</span>` : ''}${fav(p)}${quick(p)}</div>
+        <div class="cap">${name(p)}${sum(p)}<div class="side">${price(p)}${add(p)}</div></div>
+      </article>`
+    : `<article class="card">
+        <div class="tile" data-g>${media(p)}${pips(p, 'on-photo')}${p.badge ? `<span class="chip">${p.badge}</span>` : ''}${fav(p)}${quick(p)}${add(p, 'media-add')}</div>
+        <div class="cap">${name(p)}${price(p)}</div>
+      </article>`,
+  6: p => `<article class="card">
+      <div class="front" data-g><span class="ent" aria-hidden="true"></span>${COL('l')}${COL('r')}${fav(p)}
+        <div class="shot">${media(p)}${p.badge ? `<span class="plate">${p.badge}</span>` : ''}${quick(p)}</div>
+        <div class="stylo">${pips(p)}</div>
+      </div>
+      ${name(p)}${sum(p)}<div class="buy">${price(p)}${add(p)}</div>
+    </article>`
+};
+const COUNT = {0: 4, 1: 8, 2: 8, 3: 8, 4: 8, 5: 9, 6: 8};
+const NAMES = ['Mevcut', 'Niş', 'Revak', 'Vitrin', 'Menü', 'Sade', 'Stoa'];
+
+function render() {
+  document.querySelectorAll('[data-grid]').forEach(grid => {
+    const k = grid.dataset.grid;
+    grid.innerHTML = PRODUCTS.slice(0, COUNT[k]).map((p, i) => TEMPLATES[k](p, i)).join('') + (k === '2' ? COL('l') + COL('r') : '');
+  });
+  requestAnimationFrame(measure);
+}
+
+// Kart oranları tahmin değil; ekrandaki karttan ölçülür.
+function measure() {
+  const rows = [];
+  document.querySelectorAll('[data-grid]').forEach(grid => {
+    const k = +grid.dataset.grid;
+    const card = grid.querySelector('.card:not(.feature)');
+    if (!card) return;
+    const r = card.getBoundingClientRect(), m = card.querySelector('[data-m]').getBoundingClientRect();
+    const cs = getComputedStyle(grid), pad = parseFloat(getComputedStyle(card).paddingBottom) || 0;
+    const gap = (parseFloat(cs.rowGap) || 0) + ([1, 6].includes(k) ? pad : 0);
+    const h = r.height - ([1, 6].includes(k) ? pad : 0);
+    const cols = cs.gridTemplateColumns.split(' ').length;
+    const fit = cols * 800 / (h + gap);
+    rows.push({k, w: r.width, h, m: {x: m.left - r.left, y: m.top - r.top, w: m.width, h: m.height}, radius: getComputedStyle(card.querySelector('[data-m]')).borderRadius});
+    document.querySelector(`[data-stats="${k}"]`).innerHTML =
+      `<div><dt>Kart oranı</dt><dd>1 : ${(h / r.width).toFixed(2).replace('.', ',')}</dd></div>` +
+      `<div><dt>Kart yüksekliği</dt><dd>${Math.round(h)} px</dd></div>` +
+      `<div><dt>800 px yükseklikte</dt><dd>${fit.toFixed(1).replace('.', ',')} ürün</dd></div>`;
+  });
+  if (!rows.length) return;
+  const s = 66 / rows[0].w;
+  document.getElementById('scale-row').innerHTML = rows.map(o => {
+    const arch = o.k === 0 ? `border-radius:${33}px ${33}px 2px 2px/${95 * s}px ${95 * s}px 2px 2px;` : '';
+    const mr = o.k === 1 ? 'border-radius:50% 50% 1px 1px/36% 36% 1px 1px;' : o.k === 2 || o.k === 4 ? 'border-radius:999px 999px 0 0;' : o.k === 0 ? 'border:0;border-radius:0;' : '';
+    return `<div class="sil" data-k="${o.k}">
+      <div class="sil-box" style="width:${o.w * s}px;height:${o.h * s}px;${arch}${o.k === 0 ? 'outline-style:solid;outline-color:var(--gold-deep);background:var(--cream-dark);overflow:hidden;' : ''}">
+        <div class="sil-media" style="left:${o.m.x * s}px;top:${o.m.y * s}px;width:${o.m.w * s}px;height:${o.m.h * s}px;${mr}${o.k === 0 ? 'background:color-mix(in srgb,var(--gold-deep) 22%,var(--cream-dark));' : ''}"></div>
+      </div>
+      <div><b>${o.k ? o.k + ' ' : ''}${NAMES[o.k]}</b><span>1 : ${(o.h / o.w).toFixed(2).replace('.', ',')}</span></div>
+    </div>`;
+  }).join('');
+}
+
+// Galeri: [data-g] kabı içindeki fotoğraflardan birini gösterir.
+function show(g, i) {
+  const imgs = g.querySelectorAll('.media img');
+  if (imgs.length < 2) return;
+  i = Math.max(0, Math.min(imgs.length - 1, i));
+  if (+g.dataset.g === i) return;
+  g.dataset.g = i;
+  imgs.forEach((im, k) => im.toggleAttribute('data-on', k === i));
+  g.querySelectorAll('[data-pip]').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+}
+const closest = (e, sel) => e.target instanceof Element ? e.target.closest(sel) : null;
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const m = closest(e, '.media'), g = m && m.closest('[data-g]');
+  if (!g) return;
+  const n = m.querySelectorAll('img').length, r = m.getBoundingClientRect();
+  if (n > 1) show(g, Math.floor((e.clientX - r.left) / r.width * n));
+});
+document.addEventListener('pointerover', e => {
+  const pip = e.pointerType === 'mouse' && closest(e, '[data-pip]');
+  if (pip) show(pip.closest('[data-g]'), +pip.dataset.pip);
+});
+document.addEventListener('pointerout', e => {
+  if (e.pointerType !== 'mouse') return;
+  const g = closest(e, '[data-g]');
+  if (g && !(e.relatedTarget instanceof Node && g.contains(e.relatedTarget))) show(g, 0);
+});
+let swipe = null, swiped = false;
+document.addEventListener('pointerdown', e => {
+  const m = e.pointerType !== 'mouse' && closest(e, '.media');
+  swipe = m ? {g: m.closest('[data-g]'), x: e.clientX, y: e.clientY} : null;
+});
+document.addEventListener('pointerup', e => {
+  if (swipe && swipe.g) {
+    const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y, n = swipe.g.querySelectorAll('.media img').length;
+    if (n > 1 && Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      show(swipe.g, ((+swipe.g.dataset.g || 0) + (dx < 0 ? 1 : -1) + n) % n);
+      swiped = true; setTimeout(() => { swiped = false; }, 350);
+    }
+  }
+  swipe = null;
+});
+document.addEventListener('keydown', e => {
+  const pip = closest(e, '[data-pip]');
+  if (!pip || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  e.preventDefault();
+  const all = [...pip.parentElement.children], i = all.indexOf(pip);
+  const next = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length;
+  show(pip.closest('[data-g]'), next); all[next].focus();
+});
+
+let toastTimer;
+function toast(text) {
+  const el = document.getElementById('toast');
+  el.textContent = text; el.dataset.on = '';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => delete el.dataset.on, 2200);
+}
+
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href="#urun"]');
+  if (link) { e.preventDefault(); if (!swiped) toast('Sitede ürün sayfasına gider.'); return; }
+  const pip = e.target.closest('[data-pip]');
+  if (pip) { show(pip.closest('[data-g]'), +pip.dataset.pip); return; }
+  const f = e.target.closest('[data-fav]');
+  if (f) {
+    const id = f.dataset.fav, on = !favs.has(id);
+    on ? favs.add(id) : favs.delete(id);
+    document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => b.setAttribute('aria-pressed', on));
+    toast(on ? 'Favorilere eklendi.' : 'Favorilerden çıkarıldı.');
+    return;
+  }
+  const a = e.target.closest('[data-add]');
+  if (a && !('added' in a.dataset)) {
+    a.dataset.added = ''; a.querySelector('.add-t').textContent = 'Eklendi';
+    document.getElementById('cart-n').textContent = ++state.cart;
+    toast(a.dataset.add + ' sepete eklendi.');
+    setTimeout(() => { delete a.dataset.added; const t = a.querySelector('.add-t'); if (t) t.textContent = 'Sepete ekle'; }, 1600);
+    return;
+  }
+  if (e.target.closest('[data-quick]')) { toast('Sitedeki hızlı bakış penceresini açar.'); return; }
+  const w = e.target.closest('button[data-w]');
+  if (w) {
+    document.body.dataset.stage = w.dataset.w;
+    document.documentElement.style.setProperty('--stage-w', w.dataset.w ? w.dataset.w + 'px' : '100%');
+    w.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === w));
+    setTimeout(measure, 520);
+    return;
+  }
+  const im = e.target.closest('button[data-img]');
+  if (im) {
+    state.img = im.dataset.img === '1';
+    im.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === im));
+    render();
+  }
+});
+
+render();
+document.fonts && document.fonts.ready.then(measure);
+let resizeTimer;
+addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(measure, 150); });
+</script>
+</body>
+</html>

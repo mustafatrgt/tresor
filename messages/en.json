@@ -74,8 +74,7 @@
     "faqTitle": "A little more to know",
     "heroAlt": "Trésor gift boxes for Teachers’ Day, Mother’s Day and Valentine’s Day",
     "skipIntro": "Skip",
-    "deliveryLabel": "Same-day delivery",
-    "sameDayDelivery": "<line>Orders placed before <hour>19:00</hour></line><strong>are delivered the same day.</strong>",
+    "showpieceAlt": "The tiered, palace-fronted Votre Palais gift box with its desserts on a burgundy marble plinth",
     "categorySweets": "Sweets",
     "categoryFlowers": "Flowers",
     "categoryGifts": "Gift Boxes"
@@ -936,6 +935,477 @@
     "careTitle": "Product information",
     "allergenNote": "Product dimensions, materials and care details have not yet been specified."
   },
+  "Purchase": {
+    "packageTitle": "Package",
+    "packageOnly": "Box only",
+    "packageSaving": "Save {percent}%",
+    "addonsTitle": "Add to your gift",
+    "addonsHint": "Plush toys, balloons and candles are prepared with the box and arrive in the same delivery.",
+    "setUnavailable": "One of the sets in your bag is no longer available. Remove it and choose it again.",
+    "addonsOnly": "Extras such as plush toys, balloons and candles are sold only with a box. Add a box to your bag."
+  },
+  "Coupon": {
+    "toggle": "Have a discount code?",
+    "label": "Discount code",
+    "placeholder": "CODE",
+    "apply": "Apply",
+    "checking": "Checking…",
+    "remove": "Remove",
+    "applied": "{code} applied",
+    "row": "Discount code ({code})",
+    "belowMinimum": "This code works on bags of {amount} or more, so it isn't applied right now.",
+    "unknown": "This code isn't valid. Check the spelling.",
+    "inactive": "This code can't be used right now.",
+    "not_started": "This code's offer hasn't started yet.",
+    "expired": "This code has expired.",
+    "minimum": "This code works on bags of {amount} or more.",
+    "minimumGeneric": "Your bag is below this code's minimum.",
+    "used_up": "This code has been fully used.",
+    "already_used": "You've already used this code.",
+    "failed": "The code couldn't be checked right now. Try again shortly."
+  },
+  "Sets": {
+    "eyebrow": "Sets",
+    "title": "Box, plush, balloon and candle together",
+    "intro": "Sets with extras cost less than buying each piece on its own.",
+    "saving": "Save {percent}%",
+    "view": "See the set"
+  },
+  "Team": {
+    "title": "Team and roles",
+    "intro": "Decide who runs the shop and what each role is allowed to do.",
+    "setup": "The roles system is waiting for a database update. The team will appear here once it is applied.",
+    "membersTitle": "Team members",
+    "membersCount": "{count, plural, one {# person} other {# people}}",
+    "you": "You",
+    "founder": "Founding owner",
+    "founderHint": "A founding owner's access cannot be changed from the panel.",
+    "selfHint": "You cannot change your own access; another owner can.",
+    "lastSeen": "Last sign-in {date}",
+    "neverSeen": "Has not signed in yet",
+    "role": "Role",
+    "roleOf": "Role for {email}",
+    "access": "Panel access",
+    "accessOf": "Let {email} sign in to the panel",
+    "paused": "Access paused",
+    "remove": "Remove from team",
+    "removeConfirm": "Remove {email} from the team?",
+    "confirmRemove": "Yes, remove",
+    "cancel": "Cancel",
+    "saved": "Saved",
+    "removed": "Removed from the team",
+    "inviteTitle": "Add someone to the team",
+    "inviteIntro": "If they already have a shop account they are added right away. Otherwise the role is assigned once they sign up with this email and confirm the address.",
+    "email": "Email",
+    "emailPlaceholder": "name@example.com",
+    "add": "Add to team",
+    "adding": "Adding…",
+    "added": "{email} was added to the team.",
+    "invited": "An invitation was saved for {email}. They join the team once they sign up and confirm their email.",
+    "pendingTitle": "Pending invitations",
+    "pending": "Waiting for them to sign up",
+    "revoke": "Withdraw invitation",
+    "revokeOf": "Withdraw the invitation for {email}",
+    "revoked": "Invitation withdrawn",
+    "error": {
+      "invalidEmail": "Enter a valid email address.",
+      "alreadyMember": "This person is already on the team.",
+      "denied": "Only shop owners can manage the team.",
+      "protected": "A founding owner's access cannot be changed from the panel.",
+      "self": "You cannot change your own access.",
+      "roleInUse": "People or pending invitations still use this role. Move them to another role first.",
+      "nameTaken": "A role with this name already exists.",
+      "invalid": "The role name must be 2–60 characters.",
+      "generic": "Could not save. Refresh the page and try again."
+    },
+    "rolesTitle": "Roles and permissions",
+    "rolesIntro": "A change to a role applies at once to everyone who has it.",
+    "viewNote": "Every team member can see products and delivery areas; changing them needs the matching permission.",
+    "memberCount": "{count, plural, =0 {Nobody has this role} one {# person} other {# people}}",
+    "permissionCount": "{count}/{total} permissions",
+    "allPermissions": "All permissions",
+    "ownerLocked": "Owners can do everything and only they manage the team. This role cannot be changed.",
+    "builtIn": "Built-in role",
+    "custom": "Custom role",
+    "editRole": "Edit permissions",
+    "newRole": "Create a role",
+    "newRoleIntro": "For example an editor who only updates product content, or a teammate who only prepares orders.",
+    "roleName": "Role name",
+    "roleNamePlaceholder": "E.g. Content editor",
+    "roleDescription": "Description (optional)",
+    "roleDescriptionPlaceholder": "Who is this role for?",
+    "saveRole": "Save permissions",
+    "createRole": "Create role",
+    "saving": "Saving…",
+    "roleSaved": "Role saved.",
+    "roleCreated": "Role created. You can now assign it to team members.",
+    "deleteRole": "Delete role",
+    "deleteRoleConfirm": "Delete the “{name}” role?",
+    "confirmDelete": "Yes, delete",
+    "needsNote": "Switched on together with “{needs}”.",
+    "group": {
+      "sales": "Sales",
+      "catalog": "Catalogue",
+      "insight": "Reports",
+      "operations": "Operations"
+    },
+    "perm": {
+      "orders_view": {
+        "title": "View orders",
+        "hint": "The order list and order details."
+      },
+      "orders_manage": {
+        "title": "Update order status",
+        "hint": "Moves orders through confirming, preparing and delivery."
+      },
+      "orders_cancel": {
+        "title": "Cancel orders",
+        "hint": "A cancellation cannot be undone and needs a reason."
+      },
+      "customers_view": {
+        "title": "View customer details",
+        "hint": "Customer list, contact details and spending summary."
+      },
+      "coupons_manage": {
+        "title": "Manage coupons",
+        "hint": "Create, pause and delete discount coupons."
+      },
+      "catalog_edit": {
+        "title": "Edit products and content",
+        "hint": "Products, prices, photos, sets, extras and cross-sells."
+      },
+      "analytics_view": {
+        "title": "Sales and visitor reports",
+        "hint": "Revenue, order count, visitors and product interest."
+      },
+      "delivery_manage": {
+        "title": "Edit delivery areas",
+        "hint": "The districts delivered to and their fees."
+      }
+    }
+  },
+  "AdminShell": {
+    "skip": "Skip to content",
+    "brandTag": "Atelier · Admin",
+    "navLabel": "Management menu",
+    "groupStore": "General",
+    "groupCatalog": "Catalogue",
+    "groupOperations": "Operations",
+    "overview": "Overview",
+    "orders": "Orders",
+    "products": "Products",
+    "newProduct": "New product",
+    "crossSells": "Cross-sells",
+    "delivery": "Delivery areas",
+    "viewStore": "View store",
+    "logout": "Sign out",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "operator": "Operations"
+    },
+    "loginTag": "Management panel",
+    "loginTitle": "Welcome back",
+    "loginIntro": "Sign in to manage orders, products and delivery in one place.",
+    "overviewIntro": "Sales, visitors and open tasks for the shop.",
+    "recentOrders": "Recent orders",
+    "viewAll": "View all",
+    "draftsTitle": "Products being prepared",
+    "draftsEmpty": "No products are waiting in draft.",
+    "edit": "Edit",
+    "colOrder": "Order",
+    "colStatus": "Status",
+    "colTotal": "Total",
+    "colDate": "Date",
+    "productsIntro": "Edit prices, status, categories and content. Live products are listed in the store.",
+    "filterAll": "All",
+    "filterLabel": "Filter by status",
+    "search": "Search",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "Product name or code",
+    "clear": "Clear",
+    "noResults": "No products match this filter.",
+    "photos": "Photos",
+    "categoryCount": "{count, plural, =0 {No category} one {# category} other {# categories}}",
+    "newRule": "New suggestion",
+    "rules": "Saved suggestions",
+    "noRules": "No suggestions yet.",
+    "groupSales": "Sales",
+    "analytics": "Analytics",
+    "customers": "Customers",
+    "coupons": "Coupons",
+    "sets": "Sets and add-ons",
+    "saving": "Saving…",
+    "rangeLabel": "{from} – {to}",
+    "periodLabel": "Period",
+    "periodDays": "{days} days",
+    "includeTests": "Include test orders",
+    "deltaNone": "No comparison",
+    "deltaFlat": "Unchanged",
+    "deltaUp": "Up",
+    "deltaDown": "Down",
+    "chartKeys": "Use the left and right arrow keys to move between days.",
+    "showTable": "Show as table",
+    "funnelStep": "{rate} of the previous step",
+    "heatCell": "{day} {from}:00–{to}:00 · {views} views",
+    "heatPeak": "Busiest hour: {cell}",
+    "salesTitle": "Sales, last {days} days",
+    "salesChart": "Daily sales over the last {days} days",
+    "vsPrevious": "vs the previous {days} days",
+    "discountsGiven": "{amount} in discounts",
+    "testsIncluded": "Test orders included",
+    "thisPeriod": "This period",
+    "previousPeriod": "Previous period",
+    "stat": {
+      "orders": "Orders",
+      "aov": "Average order",
+      "visitors": "Visitors",
+      "conversion": "Conversion rate"
+    },
+    "setupTitle": "Database update pending",
+    "setupText": "Sales charts, visitor counts, sets and coupons need the new database update applied to the live database. Once it is, this area fills in by itself.",
+    "todoTitle": "To do",
+    "todoClear": "Nothing waiting. All clear.",
+    "todo": {
+      "pending_payment": "{count, plural, one {# order awaiting payment} other {# orders awaiting payment}}",
+      "confirmed": "{count, plural, one {# order to prepare} other {# orders to prepare}}",
+      "preparing": "{count, plural, one {# order being prepared} other {# orders being prepared}}",
+      "out_for_delivery": "{count, plural, one {# order out for delivery} other {# orders out for delivery}}",
+      "drafts": "{count, plural, one {# product in draft} other {# products in draft}}",
+      "photos": "{count, plural, one {# live product has no photo} other {# live products have no photo}}",
+      "coupons": "{count, plural, one {# coupon ends this week} other {# coupons end this week}}"
+    },
+    "interestTitle": "Most viewed products",
+    "details": "Details",
+    "interestEmpty": "No product views in this period.",
+    "interestNote": "{carts} added to bag · {units} sold",
+    "funnelTitle": "Purchase funnel",
+    "funnelEmpty": "No visits in this period.",
+    "funnel": {
+      "visitors": "Visited the site",
+      "product": "Viewed a product",
+      "cart": "Added to bag",
+      "checkout": "Started checkout",
+      "orders": "Placed an order"
+    },
+    "colCustomer": "Customer",
+    "liveCount": "{live} of {total} products live",
+    "analyticsIntro": "Visitors, product interest and traffic sources.",
+    "tile": {
+      "visitors": "Visitors",
+      "views": "Page views",
+      "productViewers": "Viewed a product",
+      "carts": "Added to bag",
+      "orders": "Orders",
+      "conversion": "Conversion",
+      "customers": "Customers",
+      "returning": "Returning",
+      "lifetime": "Spend per customer"
+    },
+    "visitorsTitle": "Daily visitors",
+    "visitorsNote": "Counted anonymously per day, without cookies.",
+    "heatTitle": "Traffic by weekday and hour",
+    "noVisits": "No visits recorded in this period.",
+    "sourcesTitle": "Where visitors come from",
+    "sourceDirect": "Direct / unknown",
+    "devicesTitle": "Devices",
+    "devices": {
+      "mobile": "Phone",
+      "desktop": "Computer",
+      "tablet": "Tablet"
+    },
+    "localesTitle": "Language",
+    "locales": {
+      "tr": "Turkish",
+      "en": "English"
+    },
+    "fulfilmentTitle": "Fulfilment",
+    "fulfilment": {
+      "delivery": "Delivery",
+      "pickup": "Pickup"
+    },
+    "noOrdersPeriod": "No orders in this period.",
+    "productTableTitle": "Product performance",
+    "productTableNote": "Views, bag adds and sales for the selected period.",
+    "colProduct": "Product",
+    "colViews": "Views",
+    "colViewers": "Visitors",
+    "colCarts": "Bag adds",
+    "colCartRate": "Bag-add rate",
+    "colUnits": "Units sold",
+    "colRevenue": "Revenue",
+    "kinds": {
+      "standard": "Main product",
+      "gift": "Gift box",
+      "addon": "Add-on"
+    },
+    "pagesTitle": "Most viewed pages",
+    "pageVisitors": "{count} visitors",
+    "couponUseTitle": "Coupon use",
+    "colCode": "Code",
+    "colOrders": "Orders",
+    "colDiscount": "Discount",
+    "couponUseEmpty": "No coupons used in this period.",
+    "customersIntro": "Everyone who has ordered, by e-mail address. Cancelled orders are not counted.",
+    "returningCount": "{count, plural, one {# customer} other {# customers}}",
+    "sortLabel": "Sort",
+    "sort": {
+      "spent": "Top spenders",
+      "orders": "Most orders",
+      "recent": "Most recent"
+    },
+    "customerSearch": "Search name or e-mail",
+    "colAccount": "Account",
+    "colSpent": "Total spent",
+    "colAverage": "Average order",
+    "colFirst": "First order",
+    "colLast": "Last order",
+    "member": "Member",
+    "guest": "Guest",
+    "customersEmpty": "No customers have ordered yet.",
+    "customersWithTests": "Test orders are included.",
+    "customersShowTests": "Include test orders",
+    "couponsIntro": "Create discount codes; customers enter them in the bag and at checkout.",
+    "coupon": {
+      "loadError": "Coupons could not be loaded. The database update may not be applied yet.",
+      "new": "New coupon",
+      "list": "Coupons",
+      "liveCount": "{count, plural, =0 {No coupons valid right now} one {# coupon valid now} other {# coupons valid now}}",
+      "percentOff": "{value}% off",
+      "amountOff": "{amount} off",
+      "minimumShort": "Minimum bag {amount}",
+      "noMinimum": "No minimum",
+      "onceShort": "Once per customer",
+      "usedOf": "{used} / {limit} used",
+      "used": "{used} used",
+      "range": "{from} – {to}",
+      "from": "From {from}",
+      "states": {
+        "active": "Valid",
+        "scheduled": "Scheduled",
+        "expired": "Expired",
+        "paused": "Paused",
+        "used_up": "Used up"
+      },
+      "pause": "Pause",
+      "resume": "Resume",
+      "archive": "Remove (uses are kept)",
+      "delete": "Delete coupon",
+      "empty": "No coupons yet. Create the first one with the “New coupon” form.",
+      "code": "Coupon code",
+      "generate": "Generate",
+      "codeHint": "3–32 characters: capitals, digits, - and _.",
+      "kind": "Discount type",
+      "kinds": {
+        "percent": "Percentage",
+        "fixed": "Fixed amount"
+      },
+      "percent": "Discount rate",
+      "amount": "Discount amount",
+      "minimum": "Minimum bag value",
+      "starts": "Starts",
+      "ends": "Ends",
+      "endsHint": "Leave empty for no end date.",
+      "limit": "Total uses",
+      "unlimited": "Unlimited",
+      "note": "Internal note",
+      "notePlaceholder": "e.g. Mother's Day campaign",
+      "once": "Each customer can use it once",
+      "active": "Coupon active",
+      "save": "Save changes",
+      "create": "Create coupon",
+      "denied": "Only admins can edit coupons.",
+      "codeInvalid": "Use 3–32 characters: capitals, digits, - and _.",
+      "invalid": "Please check the fields.",
+      "percentInvalid": "The rate must be between 1 and 100.",
+      "amountInvalid": "Enter a valid discount amount.",
+      "datesInvalid": "The end date must be after the start.",
+      "duplicate": "This code is already in use.",
+      "saveError": "The coupon could not be saved.",
+      "updated": "{code} updated.",
+      "created": "{code} created."
+    },
+    "setsIntro": "Add-ons (plush toys, balloons, candles) are only sold with a main product. Sets bundle a main product with add-ons at a lower price.",
+    "addonsTitle": "Add-ons",
+    "addonsIntro": "These are not listed on their own; customers add them next to a main product.",
+    "makeMain": "Make main product",
+    "addonsEmpty": "No add-ons yet. Set a product's type to “Add-on” on the Products page.",
+    "addonCandidates": "These look like add-ons but are listed as main products:",
+    "makeAddon": "Make add-on",
+    "set": {
+      "new": "New set",
+      "list": "Sets",
+      "saving": "Save {percent}%",
+      "live": "On sale",
+      "hidden": "Hidden",
+      "onHome": "On home page",
+      "preview": "View in shop",
+      "delete": "Delete set",
+      "empty": "No sets yet. Pick a main product and add-ons to create the first.",
+      "main": "Main product",
+      "choose": "Choose the main product",
+      "notLive": "draft",
+      "addons": "Add-ons in the set",
+      "quantityOf": "Quantity of {name}",
+      "noAddons": "Make at least one product an add-on first.",
+      "nameTr": "Set name (Turkish)",
+      "nameSuggestion": "{name} Celebration Set",
+      "nameEn": "Set name (English)",
+      "nameEnHint": "Uses the Turkish name if empty",
+      "price": "Set price",
+      "separately": "Separately",
+      "setPrice": "Set price",
+      "noSaving": "The set price must be below the parts' total",
+      "enterPrice": "Enter the set price",
+      "active": "On sale",
+      "featured": "Feature on the home page",
+      "save": "Save changes",
+      "create": "Create set",
+      "denied": "Only admins can edit sets.",
+      "productRequired": "Choose a main product.",
+      "nameInvalid": "The set name must be 2–160 characters.",
+      "priceInvalid": "Enter a valid set price.",
+      "addonsRequired": "Choose at least one add-on.",
+      "saveError": "The set could not be saved.",
+      "updated": "Set updated.",
+      "created": "Set created."
+    },
+    "greetMorning": "Good morning",
+    "greetAfternoon": "Good afternoon",
+    "greetEvening": "Good evening",
+    "greetNight": "Good night",
+    "loading": "Loading page",
+    "noSalesYet": "No sales yet; the chart fills in with the first order",
+    "team": "Team and roles",
+    "groupSettings": "Settings",
+    "railCollapse": "Collapse menu",
+    "railExpand": "Expand menu",
+    "commandOpen": "Search or run a command",
+    "commandTitle": "Command palette",
+    "commandPlaceholder": "Type a page, an action or an order number",
+    "commandEmpty": "No results for “{query}”",
+    "commandPages": "Pages",
+    "commandActions": "Actions",
+    "commandSearch": "Search",
+    "commandOrder": "Find order number {number}",
+    "commandProducts": "Search products for “{query}”",
+    "commandCustomers": "Search customers for “{query}”",
+    "commandHintMove": "move",
+    "commandHintOpen": "open",
+    "commandHintClose": "close",
+    "newCoupon": "Create a coupon",
+    "invitePerson": "Add someone to the team",
+    "todayTitle": "Today",
+    "todayRevenue": "Revenue",
+    "todayOrders": "Orders",
+    "todayVisitors": "Visitors",
+    "todayPace": "{percent} of the daily average",
+    "todayPaceEmpty": "Not enough data to compare yet",
+    "todayOpen": "{count, plural, =0 {No orders waiting} one {# order needs action} other {# orders need action}}",
+    "welcomeTitle": "Welcome",
+    "welcomeText": "Your role: {role}. What needs your attention is below; the menu shows only the sections you can use.",
+    "rank": "Rank {rank}"
+  },
   "Admin": {
     "productName": "Product name (Turkish)",
     "productNameEn": "Product name (English)",
@@ -1005,7 +1475,12 @@
     "compareAtPlaceholder": "Leave empty when there is no discount",
     "compareAtHint": "Must be higher than the selling price. Shown struck through on cards; the discount percentage is worked out automatically.",
     "compareInvalid": "The price before discount must be higher than the selling price.",
-    "bestsellerPinned": "Show with the \"Best seller\" label"
+    "bestsellerPinned": "Show with the \"Best seller\" label",
+    "kind": "Product type",
+    "standard": "Main product",
+    "gift": "Gift box",
+    "addon": "Add-on (only with a main product)",
+    "kindPending": "The product type could not be saved. “Add-on” needs the database update."
   },
   "Account": {
     "orders": "My orders",
@@ -1080,7 +1555,8 @@
     "saveError": "Unable to save. Check that the images are valid JPG, PNG or WebP files and try again.",
     "loadError": "Unable to load categories. Try again later.",
     "information": "Product information",
-    "carePending": "Detailed product information has not yet been added."
+    "carePending": "Detailed product information has not yet been added.",
+    "addon": "Add-on (plush, balloon, candle…)"
   },
   "Delivery": {
     "title": "Choose your delivery area",
@@ -1569,5 +2045,133 @@
     "deliveryFirst": "Choose how you want it delivered before adding it to your bag.",
     "added": "Added",
     "details": "Product details"
+  }
+,
+  "Showcase": {
+    "tiramisu": {
+      "name": "Dolce",
+      "summary": "6 flavours · square pieces",
+      "description": "Dolce brings six flavours together as square pieces in one box: dark chocolate, tiramisu, pistachio, salted caramel, strawberry and forest fruits. The panel inside the lid can carry a name or a short note of your choice."
+    },
+    "baseCheesecake": {
+      "name": "Kaleido",
+      "summary": "8 flavours · bars",
+      "description": "Kaleido arranges eight dessert bars in a star, like a kaleidoscope: strawberry, mango, pistachio, blueberry, lemon, salted caramel, vanilla and dark chocolate. The panel inside the lid can carry a name or a short note of your choice."
+    },
+    "anadolu": {
+      "name": "Fiesta",
+      "summary": "8 flavours · triangular slices",
+      "description": "Fiesta sets eight triangular slices around a celebration wheel: lemon, dark chocolate, crumble, strawberry, pistachio, caramel & hazelnut, raspberry and tiramisu. The panel inside the lid can carry a name or a short note of your choice."
+    },
+    "sanSebastianMagnum": {
+      "name": "Votre Palais",
+      "summary": "5 flavours · palace-shaped box",
+      "description": "Votre Palais presents five flavours in a box shaped like a tiered palace front: strawberry cream, tiramisu, blueberry, pistachio and dark chocolate. The front panel can carry a message of your choice."
+    }
+  },
+  "ShowcaseDolce": {
+    "flavorsTitle": "Flavours",
+    "allergenNote": "Ingredients vary by flavour. Full allergen and cross-contact information will be added before sales open.",
+    "flavors": {
+      "darkChocolate": {
+        "name": "Dark Chocolate"
+      },
+      "tiramisu": {
+        "name": "Tiramisu"
+      },
+      "pistachio": {
+        "name": "Pistachio"
+      },
+      "saltedCaramel": {
+        "name": "Salted Caramel"
+      },
+      "strawberry": {
+        "name": "Strawberry"
+      },
+      "forestFruits": {
+        "name": "Forest Fruits"
+      }
+    }
+  },
+  "ShowcaseKaleido": {
+    "flavorsTitle": "Flavours",
+    "allergenNote": "Ingredients vary by flavour. Full allergen and cross-contact information will be added before sales open.",
+    "flavors": {
+      "strawberry": {
+        "name": "Strawberry"
+      },
+      "mango": {
+        "name": "Mango"
+      },
+      "pistachio": {
+        "name": "Pistachio"
+      },
+      "blueberry": {
+        "name": "Blueberry"
+      },
+      "lemon": {
+        "name": "Lemon"
+      },
+      "saltedCaramel": {
+        "name": "Salted Caramel"
+      },
+      "vanilla": {
+        "name": "Vanilla"
+      },
+      "darkChocolate": {
+        "name": "Dark Chocolate"
+      }
+    }
+  },
+  "ShowcaseFiesta": {
+    "flavorsTitle": "Flavours",
+    "allergenNote": "Ingredients vary by flavour. Full allergen and cross-contact information will be added before sales open.",
+    "flavors": {
+      "lemon": {
+        "name": "Lemon"
+      },
+      "darkChocolate": {
+        "name": "Dark Chocolate"
+      },
+      "crumble": {
+        "name": "Crumble"
+      },
+      "strawberry": {
+        "name": "Strawberry"
+      },
+      "pistachio": {
+        "name": "Pistachio"
+      },
+      "caramelHazelnut": {
+        "name": "Caramel & Hazelnut"
+      },
+      "raspberry": {
+        "name": "Raspberry"
+      },
+      "tiramisu": {
+        "name": "Tiramisu"
+      }
+    }
+  },
+  "ShowcaseVotrePalais": {
+    "flavorsTitle": "Flavours",
+    "allergenNote": "Ingredients vary by flavour. Full allergen and cross-contact information will be added before sales open.",
+    "flavors": {
+      "strawberryCream": {
+        "name": "Strawberry Cream"
+      },
+      "tiramisu": {
+        "name": "Tiramisu"
+      },
+      "blueberry": {
+        "name": "Blueberry"
+      },
+      "pistachio": {
+        "name": "Pistachio"
+      },
+      "darkChocolate": {
+        "name": "Dark Chocolate"
+      }
+    }
   }
 }

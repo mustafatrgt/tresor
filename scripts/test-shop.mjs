@@ -146,12 +146,12 @@ test('tracking credentials require both a reference and a random private code',(
 test('order action choices preserve payment gates and collection route',()=>{
  const {nextOrderStatuses}=require(join(folder,'order-workflow.js'));
  const base={status:'preparing',payment_status:'paid',is_test:false,fulfillment_method:'delivery'};
- assert.deepEqual(nextOrderStatuses(base,'operator'),['out_for_delivery']);
- assert.deepEqual(nextOrderStatuses({...base,fulfillment_method:'pickup'},'operator'),['delivered']);
- assert.deepEqual(nextOrderStatuses({...base,payment_status:'unpaid'},'admin'),['cancelled']);
- assert.deepEqual(nextOrderStatuses({...base,is_test:true},'operator'),[]);
- assert.deepEqual(nextOrderStatuses({...base,status:'delivered'},'admin'),[]);
- assert.deepEqual(nextOrderStatuses({...base,status:'cancelled'},'admin'),[]);
+ assert.deepEqual(nextOrderStatuses(base,{manage:true,cancel:false}),['out_for_delivery']);
+ assert.deepEqual(nextOrderStatuses({...base,fulfillment_method:'pickup'},{manage:true,cancel:false}),['delivered']);
+ assert.deepEqual(nextOrderStatuses({...base,payment_status:'unpaid'},{manage:true,cancel:true}),['cancelled']);
+ assert.deepEqual(nextOrderStatuses({...base,is_test:true},{manage:true,cancel:false}),[]);
+ assert.deepEqual(nextOrderStatuses({...base,status:'delivered'},{manage:true,cancel:true}),[]);
+ assert.deepEqual(nextOrderStatuses({...base,status:'cancelled'},{manage:true,cancel:true}),[]);
 });
 
 test('special day navigation has unique, translated categories and valid banners',()=>{

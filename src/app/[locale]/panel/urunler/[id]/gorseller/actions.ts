@@ -6,7 +6,7 @@ import {updateTag,revalidatePath} from 'next/cache';
 import {staffSession} from '@/lib/supabase/server';
 export async function updateProductMedia(_state:{message:string;ok:boolean},form:FormData){
  const t=await getTranslations('ProductMedia'),session=await staffSession();
- if(!session||!['owner','admin'].includes(session.role))return {message:t('denied'),ok:false};
+ if(!session||!session.can('catalog.edit'))return {message:t('denied'),ok:false};
  const id=String(form.get('id')??'');if(!/^[A-Za-z0-9_-]{1,100}$/.test(id))return {message:t('invalid'),ok:false};
  let expected:string[];
  try{const value=JSON.parse(String(form.get('expected')??''));if(!Array.isArray(value)||value.some(path=>typeof path!=='string')||value.length>100)throw new Error();expected=value;}catch{return {message:t('invalid'),ok:false};}

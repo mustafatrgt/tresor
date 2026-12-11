@@ -3,9 +3,9 @@ import {useActionState,useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {changeOrderStatus} from '@/app/[locale]/panel/siparisler/actions';
 import {nextOrderStatuses,type OrderWorkflow} from '@/lib/commerce/order-workflow';
-export function OrderStatusForm({order,role}:{order:OrderWorkflow&{id:string};role:'owner'|'admin'|'operator'}){
+export function OrderStatusForm({order,may}:{order:OrderWorkflow&{id:string};may:{manage:boolean;cancel:boolean}}){
  const t=useTranslations('OrderWorkflow'),a=useTranslations('Admin.orderStatus');
- const options=nextOrderStatuses(order,role);
+ const options=nextOrderStatuses(order,may);
  const [choice,setChoice]=useState(options[0]??'');
  const [state,action,pending]=useActionState(changeOrderStatus,{message:'',ok:false});
  return <section className="order-detail-card order-workflow"><h2>{t('title')}</h2><p>{t('intro')}</p>{order.is_test&&<p className="notice">{t('test')}</p>}{!order.is_test&&order.payment_status!=='paid'&&!['cancelled','delivered'].includes(order.status)&&<p className="notice">{t('paymentRequired')}</p>}{order.status==='cancelled'&&['paid','partially_refunded'].includes(order.payment_status)&&<p className="notice">{t('refundSeparate')}</p>}

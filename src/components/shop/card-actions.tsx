@@ -21,7 +21,7 @@ export function CardActions({product,name}:{product:Pick<Product,'id'|'price'|'c
    // Without a delivery area the quick view asks for it first, instead of squeezing a form into the card.
    if(!delivery.complete){openQuickView(product.id);return;}
    add({productId:product.id,quantity:1,message:''});setJustAdded(true);
-  }}><Icon name={justAdded?'check':'bag'}/><span>{justAdded?q('added'):t('add')}</span></button>
+  }}><Icon name={justAdded?'check':'bag'}/><span className="card-add-label">{justAdded?q('added'):t('add')}</span></button>
  </div>;
 }
 

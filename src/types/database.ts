@@ -167,18 +167,21 @@ export type Database = {
         Row: {
           coupon_id: string
           created_at: string
+          email: string | null
           order_id: string
           user_id: string | null
         }
         Insert: {
           coupon_id: string
           created_at?: string
+          email?: string | null
           order_id: string
           user_id?: string | null
         }
         Update: {
           coupon_id?: string
           created_at?: string
+          email?: string | null
           order_id?: string
           user_id?: string | null
         }
@@ -199,14 +202,40 @@ export type Database = {
           },
         ]
       }
+      store_product_sets: {
+        Row: { active: boolean; created_at: string; featured: boolean; id: string; name_en: string; name_tr: string; position: number; price_cents: number; product_id: string; updated_at: string }
+        Insert: { active?: boolean; created_at?: string; featured?: boolean; id?: string; name_en: string; name_tr: string; position?: number; price_cents: number; product_id: string; updated_at?: string }
+        Update: { active?: boolean; created_at?: string; featured?: boolean; id?: string; name_en?: string; name_tr?: string; position?: number; price_cents?: number; product_id?: string; updated_at?: string }
+        Relationships: [
+          { foreignKeyName: "store_product_sets_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "store_products"; referencedColumns: ["id"] },
+        ]
+      }
+      store_product_set_items: {
+        Row: { addon_id: string; quantity: number; set_id: string }
+        Insert: { addon_id: string; quantity?: number; set_id: string }
+        Update: { addon_id?: string; quantity?: number; set_id?: string }
+        Relationships: [
+          { foreignKeyName: "store_product_set_items_set_id_fkey"; columns: ["set_id"]; isOneToOne: false; referencedRelation: "store_product_sets"; referencedColumns: ["id"] },
+          { foreignKeyName: "store_product_set_items_addon_id_fkey"; columns: ["addon_id"]; isOneToOne: false; referencedRelation: "store_products"; referencedColumns: ["id"] },
+        ]
+      }
+      store_analytics_events: {
+        Row: { created_at: string; device: string | null; id: number; kind: string; locale: string | null; path: string; product_id: string | null; referrer: string | null; visitor: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       store_coupons: {
         Row: {
           active: boolean
           code: string
+          created_at: string
           ends_at: string | null
           id: string
           kind: string
           minimum_cents: number
+          note: string | null
+          once_per_customer: boolean
           starts_at: string
           usage_limit: number | null
           value: number
@@ -214,6 +243,9 @@ export type Database = {
         Insert: {
           active?: boolean
           code: string
+          created_at?: string
+          note?: string | null
+          once_per_customer?: boolean
           ends_at?: string | null
           id?: string
           kind: string
@@ -225,6 +257,9 @@ export type Database = {
         Update: {
           active?: boolean
           code?: string
+          created_at?: string
+          note?: string | null
+          once_per_customer?: boolean
           ends_at?: string | null
           id?: string
           kind?: string
@@ -538,6 +573,7 @@ export type Database = {
           discount_cents: number
           email: string
           fulfillment_method: string
+          coupon_code: string | null
           gift_message: string | null
           id: string
           idempotency_key: string
@@ -561,6 +597,7 @@ export type Database = {
           discount_cents?: number
           email: string
           fulfillment_method?: string
+          coupon_code?: string | null
           gift_message?: string | null
           id?: string
           idempotency_key: string
@@ -584,6 +621,7 @@ export type Database = {
           discount_cents?: number
           email?: string
           fulfillment_method?: string
+          coupon_code?: string | null
           gift_message?: string | null
           id?: string
           idempotency_key?: string
@@ -788,15 +826,23 @@ export type Database = {
         }
         Relationships: []
       }
+      store_roles: {
+        Row: { key: string; name: string; description: string; permissions: string[]; system: boolean; created_at: string; updated_at: string }
+        Insert: { key: string; name: string; description?: string; permissions?: string[]; system?: boolean; created_at?: string; updated_at?: string }
+        Update: { key?: string; name?: string; description?: string; permissions?: string[]; system?: boolean; created_at?: string; updated_at?: string }
+        Relationships: []
+      }
       store_staff: {
         Row: {
           active: boolean
+          protected: boolean
           created_at: string
           role: string
           user_id: string
         }
         Insert: {
           active?: boolean
+          protected?: boolean
           created_at?: string
           role: string
           user_id: string
@@ -892,7 +938,18 @@ export type Database = {
       store_update_product_media: { Args: { input: Json }; Returns: undefined }
       store_create_product: { Args: { input: Json }; Returns: string }
       store_create_test_order: { Args: { input: Json }; Returns: Json }
+      store_check_coupon: { Args: { p_code: string; p_subtotal: number; p_email?: string | null }; Returns: Json }
+      store_track: { Args: { p_kind: string; p_path: string; p_product: string | null; p_referrer: string | null; p_device: string | null; p_locale: string | null; p_ip: string | null; p_agent: string | null }; Returns: undefined }
+      store_admin_analytics: { Args: { p_days: number; p_tests?: boolean; p_locale?: string }; Returns: Json }
       store_update_product: { Args: { input: Json }; Returns: undefined }
+      store_my_access: { Args: Record<string, never>; Returns: Json }
+      store_team: { Args: Record<string, never>; Returns: Json }
+      store_team_invite: { Args: { p_email: string; p_role: string }; Returns: string }
+      store_team_update: { Args: { p_user: string; p_role: string; p_active: boolean }; Returns: undefined }
+      store_team_remove: { Args: { p_user: string }; Returns: undefined }
+      store_team_revoke: { Args: { p_email: string }; Returns: undefined }
+      store_role_save: { Args: { p_key: string | null; p_name: string; p_description: string; p_permissions: string[] }; Returns: string }
+      store_role_delete: { Args: { p_key: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

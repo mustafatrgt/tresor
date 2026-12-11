@@ -4,11 +4,13 @@ import {notFound} from 'next/navigation';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {products as staticProducts,productImageUrl} from '@/lib/catalog';
 import {JsonLd, localizedPath, pageMetadata, siteUrl} from '@/lib/seo';
-import {ProductOptions} from '@/components/shop/product-options';
+import {Suspense} from 'react';
+import {ProductOptions,ProductOptionsFromUrl} from '@/components/shop/product-options';
 import {ProductGallery} from '@/components/shop/product-gallery';
 import {ProductReviews} from '@/components/shop/product-reviews';
 import {ProductAssurances} from '@/components/shop/product-assurances';
 import {ProductCard} from '@/components/shop/product-card';
+import {ProductGrid} from '@/components/shop/product-grid';
 import {PriceTag,ProductBadges} from '@/components/shop/merch';
 import {Link} from '@/i18n/navigation';
 import {FavoriteButton} from '@/components/shop/favorites-provider';
@@ -27,9 +29,10 @@ export async function generateMetadata({params}: PageProps<'/[locale]/urun/[slug
 export default async function ProductPage({params}: PageProps<'/[locale]/urun/[slug]'>) {
   const {locale, slug} = await params;
   setRequestLocale(locale);
-  const {products} = await storeCatalogue();
+  const {products,addons,sets:allSets} = await storeCatalogue();
   const product = products.find(p=>p.slug===slug);
   if (!product) notFound();
+  const sets = allSets.filter(set => set.productId === product.id);
   const delivery = await getTranslations('ProductDelivery');
   const t = await getTranslations('Shop');
   const p = await getTranslations('Products');
@@ -41,7 +44,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const standard = product.kind === 'standard';
   const details = product.details;
   const related = products.filter(p => p.id !== product.id && p.kind === product.kind);
-  return <main id="main" className="container page-section">
+  return <main id="main" className="container page-section" data-product-id={product.id}>
     <nav className="breadcrumbs" aria-label={t('collection')}><Link href="/">{n('home')}</Link><span>/</span><Link href={standard ? '/koleksiyonlar?category=douceurs' : '/koleksiyonlar'}>{standard ? t('standardProducts') : t('collection')}</Link><span>/</span><span aria-current="page">{name}</span></nav>
     <aside className="product-delivery-signature" aria-label={delivery('label')}>
       <span className="product-delivery-eyebrow">{delivery('label')}</span>
@@ -57,7 +60,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
         <div className="product-utility">{product.price !== null && <FavoriteButton productId={product.id} name={name} withLabel/>}<ProductShare name={name}/></div>
         <p className="product-description">{p.raw(`${product.id}.description`)}</p>
         {details ? <><dl className="product-specs">{details.specs.map(key => <div key={key}><dt>{c.raw(key)}</dt><dd>{c.raw(`${key}Value`)}</dd></div>)}</dl>{details.seasonalNote && <p className="product-description">{c.raw('seasonalNote')}</p>}{details.candleNote && <p className="candle-note">{c.raw('candleNote')}</p>}</> : <p className="product-facts">✧ {t('handmade')} <span>·</span> {t('personalize')}</p>}
-        <ProductOptions product={product}/>
+        <Suspense fallback={<ProductOptions product={product} sets={sets} addons={addons}/>}><ProductOptionsFromUrl product={product} sets={sets} addons={addons}/></Suspense>
         <div className="product-accordions">
           {!standard && !details && <details open><summary>{t('contents')}</summary><p>{p.raw(`${product.id}.summary`)}. {t('inBox')}</p>{product.size && <p>{t('size')}: {t(product.size)}</p>}</details>}
           <details><summary>{details && c.has('careTitle') ? c.raw('careTitle') : t('care')}</summary><p>{details ? c.raw('allergenNote') : t('careText')}</p></details>
@@ -68,10 +71,10 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
     </div>
     {details && details.flavors.length > 0 && <section className="section cheesecake-flavors"><div className="section-heading"><div><span className="eyebrow">{name}</span><h2>{c.raw('flavorsTitle')}</h2></div></div><div className="flavor-description-grid">{details.flavors.map(id => <article key={id}><h3>{c.raw(`flavors.${id}.name`)}</h3>{c.has(`flavors.${id}.description`) && <p>{c.raw(`flavors.${id}.description`)}</p>}</article>)}</div></section>}
     <ProductReviews productId={product.id} locale={locale}/>
-    {recommendations.length > 0 && <section className="section"><div className="section-heading"><h2>{t('crossSellTitle')}</h2></div><div className="product-grid related-grid">{recommendations.map(item => <ProductCard key={item.id} product={item}/>)}</div></section>}
+    {recommendations.length > 0 && <section className="section"><div className="section-heading"><h2>{t('crossSellTitle')}</h2></div><ProductGrid className="related-grid">{recommendations.map(item => <ProductCard key={item.id} product={item}/>)}</ProductGrid></section>}
     <RecentlyViewed productId={product.id}/>
     <p className="preview-note">{t('preview')}</p>
-    {related.length > 0 && <section className="section"><div className="section-heading"><h2>{t('related')}</h2></div><div className="product-grid related-grid">{related.map(p => <ProductCard key={p.id} product={p}/>)}</div></section>}
+    {related.length > 0 && <section className="section"><div className="section-heading"><h2>{t('related')}</h2></div><ProductGrid className="related-grid">{related.map(p => <ProductCard key={p.id} product={p}/>)}</ProductGrid></section>}
     {siteUrl && <><JsonLd data={{'@context': 'https://schema.org', '@type': 'Product', name, description: p.raw(`${product.id}.description`), ...(product.image ? {image: [productImageUrl(product.image).startsWith('https://') ? productImageUrl(product.image) : `${siteUrl}${productImageUrl(product.image)}`]} : {}), sku: product.id, brand: {'@type': 'Brand', name: 'Trésor'}}}/><JsonLd data={{'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{name: n('home'), item: `${siteUrl}${localizedPath(locale)}`}, {name: t('collection'), item: `${siteUrl}${localizedPath(locale, '/koleksiyonlar')}`}, {name, item: `${siteUrl}${localizedPath(locale, `/urun/${slug}`)}`}].map((item, index) => ({'@type': 'ListItem', position: index + 1, ...item}))}}/></>}
   </main>;
 }

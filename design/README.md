@@ -46,6 +46,24 @@ aksine şekiller bozulmaz; çıktı baskıya doğrudan gider.
   - *Yumuşak*: bulanık gölge (SVG filtresi). Ekran ve PNG için en gerçekçisi;
     Illustrator'da açıldığında gölgeler piksele dönüşür.
 
+## Ürün kartları (öneriler)
+
+`urun-kartlari.html` — ürün ızgarasındaki kart için beş yaklaşım, mevcut kartla
+yan yana: **Niş** (kemer yalnızca görselde), **Revak** (birleşik kemer sırası; iki ucunda satırlar boyunca kesintisiz sade İyon sütunu, ürün yazısı çizgisiz olarak kemerli pencerenin içinde),
+**Vitrin** (köşesi kırık çerçeve), **Menü** (yatay satır) ve **Sade** (çerçevesiz,
+bir ürün öne çıkar). Altıncı bir deneme olarak **Stoa**: ürünlerin arasında tek
+çizgiyle çizilmiş yivli İyon sütunları, üstte saçaklık, altta basamak. Gerçek ürün adları, açıklamaları ve fiyatlarıyla çalışır;
+favori, hızlı bakış ve sepete ekle etkileşimlidir.
+
+- Üstteki düğmeler önizleme genişliğini (masaüstü / tablet / mobil) ve görselsiz
+  hâli değiştirir. Dört sütunu görmek için sayfayı geniş bir pencerede açın.
+- Birden fazla fotoğrafı olan ürünlerde galeri sitedeki kart gibi çalışır: fareyle
+  görselin üzerinde gezinmek, dokunmatik ekranda yana kaydırmak ya da görselin
+  altındaki çizgilere basmak fotoğrafı değiştirir.
+- Kart oranı, yükseklik ve "800 px'te kaç ürün" değerleri ekrandaki karttan
+  ölçülür; CSS değişince kendiliğinden güncellenir.
+- Ürün görselleri `referans/urun/` altında, `public/images/` içindekilerin kopyasıdır.
+
 ## Ana sayfa karşılama alanı (prototipler)
 
 Ana sayfadaki hero için iki animasyon denemesi. İkisi de tek dosyadır, yalnızca

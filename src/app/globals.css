@@ -29,6 +29,22 @@
   --color-occasion-birthday: #9b4b2e;
   --color-occasion-anniversary: #654364;
 
+  /* Grafik paleti — yalnızca açık (paper) zeminde; renk körlüğü ve kontrast denetiminden geçti.
+     Sıra sabittir: 1 bordo-gül, 2 altın, 3 deniz yeşili. Koyu zeminde kullanılmaz. */
+  --color-paper: #fbf7f0;
+  --color-chart-1: #8a3d5a;
+  --color-chart-2: #b8862f;
+  --color-chart-3: #0b8f7d;
+  /* Durum: artış / düşüş. Her zaman ok ve metinle birlikte, tek başına renk değil. */
+  --color-positive: #2f6b4f;
+  --color-negative: #a3352b;
+  /* Aynı durum renkleri koyu bordo zeminde (panel satış alanı) */
+  --color-positive-soft: #9ad4b2;
+  --color-negative-soft: #f2a99d;
+  /* Panel: sıcak ama nötr zemin ve onun üstünde berrak kart yüzeyi */
+  --color-canvas: #f5f2ed;
+  --color-surface: #fffefb;
+
   /* Tipografi */
   --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -459,7 +475,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .sort-field { margin-left:0; margin-right:auto; }
  .product-detail { grid-template-columns: 1.2fr 1fr; gap: 65px; }
  .gallery { position: sticky; top: calc(var(--sticky-header-offset) + 20px); }
- .related-grid { grid-template-columns: repeat(2, 1fr); }
+ .related-grid > .product-grid { grid-template-columns: repeat(2, 1fr); }
  .builder-steps button { flex-direction: row; align-items: baseline; gap: 12px; font-size: 10px; }
  .builder-layout { grid-template-columns: 1.1fr 1fr; gap: 65px; }
  .builder-preview { position: sticky; top: calc(var(--sticky-header-offset) + 20px); }
@@ -507,28 +523,11 @@ legend { font-size: 13px; margin-bottom: 18px; }
 
 @media (min-width: 900px) { .promo-ticker { top: 73px; } }
 
-/* The delivery promise is part of the hero composition, not another header band. */
 .home-hero { height: auto; min-height: 680px; max-height: none; }
 .hero-copy { padding-block: 60px 48px; }
-.delivery-signature { width: fit-content; max-width: 100%; margin: 28px auto 0; padding: 20px 36px 23px; background: var(--color-bordo-deep); border: 1px solid var(--hairline); text-align: center; }
-.hero-copy .delivery-signature p { max-width: none; margin: 0; font-family: var(--font-sans); font-size: 16px; font-weight: 400; line-height: 1.8; letter-spacing: .015em; color: var(--color-cream); }
-.delivery-line { display: block; white-space: nowrap; }
-.delivery-time { font-family: var(--font-sans); font-size: 36px; line-height: 1.2; font-weight: 400; letter-spacing: -.045em; font-variant-numeric: lining-nums tabular-nums; color: var(--color-gold-bright); }
-.delivery-promise { margin-top: 8px; font-size: 17px; font-weight: 500; letter-spacing: .04em; }
 @media (min-width: 900px) {
  .home-hero { min-height: 720px; }
  .hero-copy { padding-block: 65px 55px; }
-}
-@media (max-width: 599px) {
- .delivery-signature { padding: 17px 14px 20px; margin-top: 24px; }
- .hero-copy .delivery-signature p { font-size: 12px; letter-spacing: 0; }
- .delivery-time { font-size: 29px; }
- .delivery-promise { font-size: 14px; letter-spacing: .015em; margin-top: 7px; }
-}
-@media (max-width: 359px) {
- .hero-copy .delivery-signature p { font-size: 10.5px; }
- .delivery-time { font-size: 26px; }
- .delivery-promise { font-size: 13px; }
 }
 
 /* --- Karşılama sahnesi ---
@@ -549,39 +548,54 @@ legend { font-size: 13px; margin-bottom: 18px; }
   padding-block: calc(var(--valance) + min(36px, calc(2cqh + var(--fit) * .143))) min(48px, calc(3cqh + var(--fit) * .18)); }
 .home-hero .hero-copy h1 { font-size: min(clamp(34px, 6vw, 80px), calc(5.2cqh + var(--fit) * .05)); margin-top: min(22px, calc(2.4cqh + var(--fit) * .06)); }
 .home-hero .hero-copy .ornament { margin-block: min(24px, calc(1.5cqh + var(--fit) * .09)); }
-.home-hero .hero-copy > p { margin-bottom: min(28px, calc(2.4cqh + var(--fit) * .075)); }
-.home-hero .delivery-signature { margin-top: min(24px, calc(2.2cqh + var(--fit) * .06)); padding-block: min(17px, calc(2cqh + var(--fit) * .03)) min(20px, calc(2cqh + var(--fit) * .04)); }
 @media (max-width: 599px) {
  .home-hero .hero-buttons { gap: min(12px, calc(1.2cqh + var(--fit) * .03)); }
 }
 @media (max-width: 899px) {
- /* Kısa telefon ekranı: süs çizgisi kalkar, teslimat sözü küçülür. */
+ /* Kısa telefon ekranı: süs çizgisi kalkar, kutuya yer açılır. */
  @container hero-stage (max-height: 500px) {
   .home-hero .hero-copy .ornament { display: none; }
   .home-hero .hero-copy h1 { margin-bottom: 2cqh; }
-  .home-hero .hero-copy > p { line-height: 1.7; }
   .home-hero .hero-buttons .text-link { min-height: 40px; }
-  .home-hero .delivery-signature { padding-block: 1.5cqh; }
-  .home-hero .hero-copy .delivery-signature p { font-size: 11px; line-height: 1.6; }
-  .home-hero .delivery-time { font-size: 22px; }
-  .home-hero .delivery-promise { margin-top: 2px; font-size: 13px; }
  }
 }
 @media (min-width: 900px) {
  /* Masaüstü: ölçüler 840px ve üzerinde tam boydadır. */
  .home-hero { height: clamp(500px, calc(100svh - var(--hero-top, 148px)), 980px); --valance: min(clamp(52px, 7.6vw, 100px), 12cqh); }
- .home-hero .hero-copy { padding-block: calc(var(--valance) + min(36px, 4.2cqh)) min(55px, 6cqh); }
- .home-hero .hero-copy h1 { font-size: min(clamp(34px, 6vw, 80px), 9.5cqh); margin-top: min(22px, 2.6cqh); }
- .home-hero .hero-copy .ornament { margin-block: min(24px, 2.8cqh); }
- .home-hero .hero-copy > p { margin-bottom: min(28px, 3.3cqh); }
- .home-hero .delivery-signature { margin-top: min(28px, 3.3cqh); padding-block: min(20px, 2.4cqh) min(23px, 2.7cqh); }
- /* Alçak ekran: teslimat sözü tek satıra iner. */
- @container hero-stage (max-height: 640px) {
-  .home-hero .delivery-signature p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 10px; }
-  .home-hero .delivery-time { font-size: 28px; }
-  .home-hero .delivery-promise { margin-top: 0; font-size: 16px; }
- }
+ .home-hero .hero-copy { padding-block: calc(var(--valance) + min(30px, 3.2cqh)) min(55px, 6cqh); }
+ .home-hero .hero-copy h1 { font-size: min(clamp(34px, 5vw, 68px), 7.6cqh); margin-top: min(18px, 2cqh); }
+ .home-hero .hero-copy .ornament { margin-block: min(18px, 2cqh); }
 }
+/* Sahnedeki kutu: başlığın altında kalan yüksekliği doldurur. Kamera ürün hizasında olduğundan fonun zemine
+   değdiği çizgi (ışık gölgelendiricisinde sahnenin alttan %30'u) kutunun arkasından geçer; kaide zeminin ortasına,
+   perde hattının gerisine basar, önünde ve yanlarında zemin görünür. Sahne ışığıyla aynı tona çekilir;
+   cilalı mermerde soluk bir yansıması kalır. */
+.home-hero .hero-copy { align-self: stretch; display: flex; flex-direction: column; align-items: center; padding-bottom: 10cqh; }
+.hero-showpiece { position: relative; flex: 1 1 0; min-height: 120px; width: 100%; margin-top: min(22px, 2.6cqh); container-type: size;
+  --contact: brightness(.9) saturate(.9) sepia(.06) drop-shadow(0 6px 8px color-mix(in srgb, var(--velvet-shadow) 85%, transparent)); }
+.hero-showpiece img { position: absolute; left: 0; right: 0; bottom: 0; margin-inline: auto; width: auto; height: 100%; max-width: 100%;
+  object-fit: contain; object-position: 50% 100%; filter: var(--contact);
+  -webkit-box-reflect: below -2px linear-gradient(transparent 88%, color-mix(in srgb, var(--color-cream) 18%, transparent)); }
+/* Kutu perdenin arkasında hep sahnededir; ışıklar yandıkça karanlıktan çıkar. */
+.home-hero:is([data-state="closed"], [data-state="play"]) .hero-copy > .hero-showpiece { opacity: 1; }
+.home-hero[data-state="play"] .hero-copy > .hero-showpiece { animation: none; }
+.home-hero[data-state="play"] .hero-showpiece img { animation: hero-showpiece-light 2.8s .1s ease-out both; }
+@keyframes hero-showpiece-light { 0% { filter: brightness(.12) var(--contact); } 40% { filter: brightness(.8) var(--contact); } 100% { filter: brightness(1) var(--contact); } }
+/* Spot ışığı ürünün üstünden vurur: tepesi aydınlanır, altı gölgede kalır. Katman ürünün siluetiyle maskelenir
+   (küçük bir alfa kopyası yeter); kutusu görselinkiyle aynı yerleşimi izler. */
+.hero-showpiece::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; margin-inline: auto; height: 100%;
+  aspect-ratio: 1400 / 910; max-width: 100%; pointer-events: none; mix-blend-mode: soft-light;
+  -webkit-mask: url('/images/hero/votre-palais-kaide-mask.webp') 50% 100% / contain no-repeat;
+  mask: url('/images/hero/votre-palais-kaide-mask.webp') 50% 100% / contain no-repeat;
+  background:
+    radial-gradient(ellipse 55% 42% at 50% 0%, color-mix(in srgb, var(--color-cream) 85%, transparent), transparent),
+    linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--velvet-shadow) 55%, transparent)); }
+.home-hero[data-state="play"] .hero-showpiece::before { animation: hero-showpiece-glow 2.8s .1s ease-out both; }
+@keyframes hero-showpiece-glow { 0%, 25% { opacity: 0; } 100% { opacity: 1; } }
+/* Zeminde, standın altındaki temas gölgesi */
+/* Ölçüler kutunun kendi alanına (cqh/cqw) göredir: görselin genişliği min(154cqh, 100cqw), kaide bunun ~%90'ı. */
+.hero-showpiece::after { content: ""; position: absolute; left: 50%; bottom: -4cqh; width: min(150cqh, 98cqw); height: 16cqh; translate: -50% 0;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--velvet-shadow) 80%, transparent) 40%, transparent); pointer-events: none; z-index: -1; }
 /* Sahnenin zemini: ışık tuvali çizilene kadar ve WebGL yoksa görünür. */
 .hero-stage { position: absolute; inset: 0; z-index: -1;
   background:
@@ -602,9 +616,6 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .hero-rail { position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: 6px; pointer-events: none;
   background: linear-gradient(180deg, var(--color-bordo-deep), var(--color-bordo-light) 30%, var(--color-bordo) 55%, var(--color-bordo-deep));
   box-shadow: 0 5px 12px color-mix(in srgb, var(--velvet-shadow) 75%, transparent); }
-/* Perde aralanırken ortadan sızan ışık */
-.hero-seam { position: absolute; z-index: 4; left: 50%; top: 0; bottom: 0; width: 3px; translate: -50% 0; pointer-events: none; opacity: 0;
-  background: linear-gradient(180deg, transparent 4%, var(--color-gold-bright) 30%, var(--color-cream) 50%, var(--color-gold-bright) 70%, transparent 96%); filter: blur(1.2px); }
 .hero-skip { position: absolute; z-index: 6; right: 16px; bottom: 16px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--hairline); background: color-mix(in srgb, var(--color-bordo-deep) 70%, transparent); color: var(--color-ink-inverse); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: 0; visibility: hidden; }
 
 /* İçerik perde açılınca sırayla belirir. */
@@ -616,7 +627,6 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .home-hero .hero-copy > :nth-child(6) { --n: 5; }
 .home-hero[data-state="play"] .hero-copy > * { animation: hero-rise .9s calc(1.9s + var(--n, 0) * .11s) cubic-bezier(.2, .7, .2, 1) both; }
 .home-hero[data-state="play"] .hero-copy > h1 { animation-name: hero-rise-title; animation-duration: 1.25s; }
-.home-hero[data-state="play"] .hero-seam { animation: hero-seam 1.1s .4s ease-out both; }
 .home-hero[data-state="play"] .hero-skip { animation: hero-skip 3s .2s linear both; }
 .home-hero:not([data-state="closed"]) .hero-mote { animation: hero-mote var(--t, 9s) calc(2s + var(--d, 0s)) ease-in-out infinite; }
 /* Emniyet: betik gecikir ya da hiç çalışmazsa içerik perdenin arkasında kalmaz. */
@@ -624,7 +634,6 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .home-hero[data-state="closed"] .hero-drape { animation: hero-late-out .6s 6s both; }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @keyframes hero-rise-title { from { opacity: 0; transform: translateY(26px); letter-spacing: .16em; } to { opacity: 1; transform: none; } }
-@keyframes hero-seam { 0% { opacity: 0; scale: 1 .25; } 45% { opacity: .95; scale: 1 1; } 100% { opacity: 0; scale: 26 1; } }
 @keyframes hero-mote { 0%, 100% { opacity: 0; transform: translate(0, 0); } 20% { opacity: .75; } 60% { opacity: .5; } 90% { opacity: 0; transform: translate(var(--dx, 14px), -90px); } }
 @keyframes hero-skip { 0% { opacity: 0; visibility: visible; } 12%, 85% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
 @keyframes hero-late-in { from { opacity: 0; } to { opacity: 1; } }
@@ -635,7 +644,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
  .home-hero .hero-copy > * { opacity: 1 !important; animation: none !important; }
- .hero-drape, .hero-seam { display: none; }
+ .hero-drape { display: none; }
  .hero-mote { animation: none !important; }
 }
 
@@ -661,8 +670,6 @@ legend { font-size: 13px; margin-bottom: 18px; }
 @media (min-width: 1100px) { .flavor-description-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Store operations dashboard */
-.admin-login { max-width: 620px; }
-.admin-login h1,.admin-dashboard h1 { font-size: clamp(2.4rem,5vw,4rem); margin: 16px 0; }
 .admin-form { display: grid; gap: 24px; margin: 32px 0; }
 .admin-heading { display:flex; justify-content:space-between; align-items:center; gap:24px; }
 .admin-tabs { display:flex; gap:24px; overflow:auto; padding:24px 0; margin:16px 0; border-bottom:1px solid var(--color-cream-dark); white-space:nowrap; }
@@ -1139,20 +1146,62 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .personalizer-review>div strong { white-space:nowrap; }
 @media(max-width:399px) { .personalizer-products { grid-template-columns:1fr; } }
 
-/* Arched product cards, inspired by the Trésor reference. */
-.product-grid { align-items:stretch; }
-.product-card { background:var(--color-cream-dark); border:1px solid var(--color-gold-deep); border-radius:50% 50% 4px 4px / 95px 95px 4px 4px; overflow:hidden; transition:border-color 180ms ease,box-shadow 180ms ease; }
-.product-card:hover { border-color:var(--color-gold); box-shadow:0 8px 22px color-mix(in srgb,var(--color-bordo-deep) 7%,transparent); }
-.product-card .product-image { aspect-ratio:3/4; background:transparent; }
+/* Revak: product cards as a colonnade. The cards stand side by side as arched windows, and one Ionic
+   column at each end carries every row without a break; an architrave runs above, a stylobate below. */
+.colonnade { --colw:26px; --proj:3px; --ent:14px; --stb:10px; position:relative; padding:calc(var(--ent) + 26px) calc(var(--colw) + var(--proj)) var(--stb) calc(var(--colw) + var(--proj) + 1px); }
+.colonnade::before,.colonnade::after { content:""; position:absolute; left:0; right:0; border-block:1px solid var(--color-gold-deep); pointer-events:none; }
+.colonnade::before { top:0; height:var(--ent); background:linear-gradient(var(--color-gold-deep),var(--color-gold-deep)) 0 3px/100% 1px no-repeat,linear-gradient(var(--color-gold-deep),var(--color-gold-deep)) 0 7px/100% 1px no-repeat; }
+.colonnade::after { bottom:0; height:var(--stb); background:linear-gradient(var(--color-gold-deep),var(--color-gold-deep)) 0 3px/100% 1px no-repeat; }
+.colonnade > .product-grid { gap:40px 0; align-items:stretch; }
+.ionic-column { position:absolute; top:var(--ent); bottom:var(--stb); width:var(--colw); display:flex; flex-direction:column; color:var(--color-gold-deep); pointer-events:none; }
+.ionic-column-start { left:var(--proj); }
+.ionic-column-end { right:var(--proj); }
+.ionic-column svg { display:block; width:100%; flex:none; fill:none; stroke:currentColor; stroke-width:1px; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
+.ionic-column .ionic-shaft { flex:1 1 0; height:0; min-height:0; }
+@media(min-width:600px) { .colonnade { --colw:50px; --proj:4px; } .colonnade > .product-grid { row-gap:48px; } }
+@media(min-width:900px) { .colonnade { --colw:70px; --proj:5px; } .colonnade > .product-grid { row-gap:54px; } }
+@media(min-width:1100px) { .product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+
+/* Each card is one arched window: the photo fades into the window tone and the label continues below it. */
+.product-card { --window:color-mix(in srgb,var(--color-cream-dark) 62%,var(--color-cream)); position:relative; display:flex; flex-direction:column; min-width:0; margin-left:-1px; padding:6px 6px 13px; border:1px solid var(--color-gold-deep); border-bottom:0; border-radius:999px 999px 0 0; text-align:center; }
+/* String course: a floor line under each row that stops at the columns instead of crossing them. */
+.product-card::after { content:""; position:absolute; left:-1px; right:-1px; bottom:0; height:7px; border-block:1px solid var(--color-gold-deep); background:linear-gradient(var(--color-gold-deep),var(--color-gold-deep)) 0 2px/100% 1px no-repeat,var(--color-cream); }
+.product-card-window { flex:1; display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid color-mix(in srgb,var(--color-gold-deep) 45%,transparent); border-radius:999px 999px 0 0; background:var(--window); }
+.product-card-media { position:relative; flex:none; }
+.product-card-media::after { content:""; position:absolute; z-index:1; left:0; right:0; bottom:0; height:22%; background:linear-gradient(color-mix(in srgb,var(--window) 0%,transparent),var(--window)); pointer-events:none; }
+.product-card .product-image { aspect-ratio:4/5; background:transparent; }
 .product-card .product-image>img { object-fit:cover; object-position:center; padding:0; }
 .product-card .product-image:hover img { transform:none; }
 .product-card .product-placeholder { min-height:0; padding:32px 18px 12px; gap:12px; background:transparent; }
 .product-card .product-placeholder>span { display:none; }
 .product-card .product-placeholder>svg { width:30px; height:30px; }
 .product-card .product-placeholder>small { font-size:10px; letter-spacing:.09em; line-height:1.6; }
-.product-card .product-image:focus-visible { outline-offset:-5px; border-radius:50% 50% 0 0; }
-@media(min-width:1100px) { .product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; } }
-@media(prefers-reduced-motion:reduce) { .product-card { transition:none; } }
+.product-card .card-gallery-link:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:-5px; border-radius:999px 999px 0 0; }
+.product-card .card-gallery-dots { bottom:8px; }
+/* Favourite: a small gold-edged hexagon set into the crown of the arch. */
+.product-card > .favorite-button { position:absolute; z-index:3; top:-22px; left:50%; translate:-50% 0; border:0; border-radius:0; background:none; backdrop-filter:none; color:var(--color-bordo); }
+.product-card > .favorite-button::before,.product-card > .favorite-button::after { content:""; position:absolute; top:50%; left:50%; translate:-50% -50%; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); transition:background-color .2s; }
+.product-card > .favorite-button::before { width:32px; height:36px; background:var(--color-gold-deep); }
+.product-card > .favorite-button::after { width:30px; height:34px; background:var(--color-cream); }
+.product-card > .favorite-button svg { position:relative; z-index:1; width:15px; height:15px; }
+.product-card > .favorite-button:hover:not(:disabled) { background:none; }
+.product-card > .favorite-button:hover:not(:disabled)::after { background:var(--color-cream-dark); }
+.product-card > .favorite-button[aria-pressed=true] { color:var(--color-cream); }
+.product-card > .favorite-button[aria-pressed=true]::after { background:var(--color-bordo); }
+/* Quick view sits on the photo and shows on hover; on touch screens it is always visible. */
+.product-card .quick-view-button { position:absolute; z-index:2; right:16px; bottom:10px; width:36px; height:36px; background:var(--color-cream); backdrop-filter:none; opacity:0; transition:opacity .2s,border-color .2s,transform .2s; }
+.product-card .quick-view-button svg { width:17px; height:17px; }
+.product-card:hover .quick-view-button,.product-card .quick-view-button:focus-visible { opacity:1; }
+@media(hover:none) { .product-card .quick-view-button { opacity:1; } }
+/* In the capsule the add button is a plain bordo segment; it keeps only its icon until the card is wide. */
+.card-actions .card-add { min-height:0; padding:0 16px 0 14px; gap:7px; border:0; outline:0; }
+.card-actions .card-add:focus-visible { outline:2px solid var(--color-gold-bright); outline-offset:-4px; }
+.card-add-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+/* The label shows once the card is wide enough for price and label side by side (wider still with a struck price). */
+.product-card-body { container-type:inline-size; }
+@container (min-width:240px) { .card-actions:not(:has(del)) .card-add-label { position:static; width:auto; height:auto; overflow:visible; clip-path:none; } }
+@container (min-width:300px) { .card-add-label { position:static; width:auto; height:auto; overflow:visible; clip-path:none; } }
+@media(prefers-reduced-motion:reduce) { .product-card > .favorite-button::before,.product-card > .favorite-button::after,.product-card .quick-view-button { transition:none; } }
 
 .admin-product-media-link { display:block; width:fit-content; margin-top:12px; font-size:12px; }
 .product-media-page { max-width:1000px; }
@@ -1198,8 +1247,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
 
 /* Two readable product cards per row on phones. */
 @media(max-width:599px) {
- .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 12px; }
- .product-card { border-radius:50% 50% 4px 4px / 60px 60px 4px 4px; }
+ .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .card-gallery-dots { bottom:8px; padding:0 2px; }
  .card-gallery-dots button { width:23px; height:32px; }
  .card-gallery-dots button>span { width:6px; height:6px; }
@@ -1296,21 +1344,26 @@ html:has(.cart-drawer[open]) { overflow:hidden; }
 @keyframes toast-in { from { opacity:0; transform:translateY(12px); } }
 @media(min-width:600px) { .toast-region { left:auto; bottom:auto; top:calc(var(--sticky-header-offset) + 16px); width:360px; } @keyframes toast-in { from { opacity:0; transform:translateX(24px); } } }
 
-/* Product cards: the arch keeps the brand silhouette; the body reads like a boutique label —
-   occasion in italic, name, what is inside, then price and a small Trésor-box button. */
-.product-card-media { position:relative; }
-.card-icon-stack { position:absolute; z-index:2; top:clamp(64px,22%,92px); right:12px; display:grid; gap:8px; }
-.product-card-body { flex:1; display:flex; flex-direction:column; gap:6px; padding:20px 20px 20px; }
-.product-card-occasion { margin:0; font-family:var(--font-display); font-style:italic; font-size:16px; line-height:1.3; color:var(--color-gold-deep); }
-.product-card-name { margin:0; font-size:clamp(22px,1.9vw,26px); line-height:1.15; color:var(--color-bordo-deep); text-wrap:balance; overflow-wrap:break-word; }
+/* The label continues the window below the photo: occasion or merchandising note in italic, name,
+   what is inside, then one capsule that holds the price and the add button. */
+.product-card-body { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; padding:2px 12px 16px; }
+.product-card-flags { display:flex; flex-wrap:wrap; justify-content:center; gap:0 8px; min-height:21px; font-family:var(--font-display); font-style:italic; font-weight:500; font-size:16px; line-height:21px; color:var(--color-bordo-light); }
+.product-card-occasion { color:var(--color-gold-deep); }
+.card-flags { display:contents; }
+.card-flags .merch-badge { gap:4px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; color:inherit; font:inherit; letter-spacing:0; }
+.card-flags .merch-badge-discount { color:var(--color-occasion-valentine); }
+.card-flags .merch-badge-bestseller svg { color:var(--color-gold-deep); }
+.product-card-flags > * + *::before,.card-flags .merch-badge + .merch-badge::before { content:"·"; margin-right:8px; color:var(--color-gold-deep); }
+.product-card-name { margin:0; font-size:clamp(21px,1.75vw,25px); line-height:1.15; color:var(--color-bordo-deep); text-wrap:balance; overflow-wrap:break-word; }
 .product-card-name a { background-image:linear-gradient(var(--color-gold),var(--color-gold)); background-size:0 1px; background-position:0 100%; background-repeat:no-repeat; transition:background-size .3s ease; }
 .product-card-name a:hover { background-size:100% 1px; }
 .product-card-name a:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:4px; }
-.product-card-summary { margin:0; font-size:12px; line-height:1.6; color:var(--color-bordo-light); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-.card-actions { margin-top:auto; padding-top:16px; border-top:1px solid var(--hairline); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-.card-price { font-size:17px; font-weight:500; line-height:1; letter-spacing:.02em; color:var(--color-bordo); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.product-card-summary { max-width:100%; margin:0 0 12px; font-size:12px; line-height:1.6; color:var(--color-bordo-light); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.card-actions { margin-top:auto; display:inline-flex; align-items:stretch; max-width:100%; height:40px; border:1px solid var(--color-bordo); border-radius:999px; overflow:hidden; }
+.card-actions:not(:has(.card-add)) { height:auto; border:0; }
+.card-price { font-size:15px; font-weight:500; line-height:1; letter-spacing:.02em; color:var(--color-bordo); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.card-actions .card-price { flex-direction:row; align-items:center; gap:6px; padding:0 12px 0 16px; background:var(--color-cream); }
 .card-price-pending { font-family:var(--font-sans); font-size:12px; letter-spacing:.04em; color:var(--color-bordo-light); }
-.product-card .card-gallery-link:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:-5px; }
 
 /* The add button echoes the gift box: bordo with an inner gold line. */
 .bag-button { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:44px; padding:0 18px; border:1px solid var(--color-bordo); background:var(--color-bordo); color:var(--color-cream); outline:1px solid color-mix(in srgb,var(--color-gold-bright) 70%,transparent); outline-offset:-5px; font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; transition:background-color .2s,outline-color .2s; }
@@ -1321,16 +1374,17 @@ html:has(.cart-drawer[open]) { overflow:hidden; }
 .card-add[data-added=true] svg { color:var(--color-gold-bright); }
 
 @media(max-width:599px) {
- .card-icon-stack { top:44px; right:6px; gap:6px; }
- .card-icon-button { width:38px; height:38px; }
- .card-icon-button svg { width:17px; height:17px; }
- .product-card-body { padding:14px 10px 12px; gap:4px; }
- .product-card-occasion { font-size:14px; }
+ .product-card { padding:4px 4px 11px; }
+ .product-card-body { padding:0 4px 12px; }
+ .product-card-flags { min-height:19px; font-size:14px; line-height:19px; }
  .product-card-name { font-size:18px; line-height:1.2; text-wrap:pretty; }
- .product-card-summary { font-size:11px; }
- .card-actions { flex-direction:column; align-items:stretch; gap:10px; padding-top:12px; }
- .card-price { font-size:15px; }
- .card-add { padding:0 8px; gap:6px; font-size:10px; letter-spacing:.04em; }
+ .product-card-summary { font-size:11px; margin-bottom:10px; }
+ .card-actions { height:36px; }
+ .card-actions .card-price { padding:0 8px 0 10px; font-size:14px; }
+ .card-actions .card-price del { display:none; }
+ .card-actions .card-add { padding:0 10px 0 8px; }
+ /* The photo dots take the whole foot of a narrow photo, so quick view moves up the right side. */
+ .product-card .quick-view-button { top:28%; right:6px; bottom:auto; width:32px; height:32px; }
 }
 @media(prefers-reduced-motion:reduce) { .card-icon-button,.bag-button,.product-card-name a { transition:none; } }
 
@@ -1365,7 +1419,6 @@ html:has(.quick-view[open]) { overflow:hidden; }
 
 /* Merchandising labels and discounted prices. */
 .product-badges { display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none; }
-.card-badges { position:absolute; z-index:2; top:clamp(64px,22%,92px); left:12px; flex-direction:column; align-items:flex-start; max-width:calc(100% - 76px); }
 .merch-badge { display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:999px; font-size:11px; font-weight:600; line-height:1.2; letter-spacing:.02em; white-space:nowrap; box-shadow:0 2px 8px color-mix(in srgb,var(--color-bordo-deep) 14%,transparent); }
 .merch-badge-discount { background:var(--color-gold-bright); color:var(--color-bordo-deep); }
 .merch-badge-bestseller { background:var(--color-bordo-deep); color:var(--color-gold-bright); border:1px solid var(--color-gold-deep); }
@@ -1379,7 +1432,1068 @@ html:has(.quick-view[open]) { overflow:hidden; }
 .price-sale { color:var(--color-occasion-valentine); }
 .price-pending { font-size:12px; font-weight:400; letter-spacing:.04em; color:var(--color-bordo-light); }
 @media(max-width:599px) {
- .card-badges { top:44px; left:6px; max-width:calc(100% - 52px); }
  .merch-badge { padding:5px 8px; font-size:10px; }
 }
 .admin-check { display:flex; flex-direction:row; align-items:center; gap:10px; }
+
+/* ---------- Yönetim paneli ----------
+   Mağazanın kabuğundan ayrı bir çalışma alanı: koyu bordo yan menü (logo ve altın vurgular ana sayfadaki üst
+   bilgiyle aynı), açık krem çalışma zemini ve üzerinde krem kartlar. Mağazanın üst ve alt bilgisi burada gösterilmez. */
+body:has(.admin-app, .admin-auth) :is(.site-footer, .back-to-top) { display: none; }
+.admin-app {
+  --admin-canvas: color-mix(in srgb, var(--color-cream) 55%, var(--color-cream-dark));
+  --admin-line: color-mix(in srgb, var(--color-gold-deep) 22%, transparent);
+  --admin-shadow: 0 1px 2px color-mix(in srgb, var(--color-bordo-deep) 6%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--color-bordo-deep) 18%, transparent);
+  --admin-muted: color-mix(in srgb, var(--color-ink) 62%, var(--color-cream));
+  display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; flex: 1;
+  background: var(--admin-canvas); color: var(--color-ink); font-family: var(--font-sans);
+}
+.admin-sidebar {
+  position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 26px; padding: 26px 18px 20px; overflow-y: auto;
+  background: var(--color-bordo-deep); color: var(--color-ink-inverse);
+  border-right: 1px solid color-mix(in srgb, var(--color-gold) 18%, transparent);
+}
+.admin-brand { display: grid; justify-items: start; gap: 10px; padding: 2px 12px 22px; border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
+.admin-brand img { width: 148px; height: auto; mix-blend-mode: lighten; }   /* logonun koyu zemini menüye karışır */
+.admin-brand span { font-family: var(--font-display); font-style: italic; font-size: 15px; letter-spacing: .02em; color: var(--color-gold); }
+.admin-nav { display: grid; gap: 22px; }
+.admin-nav h2 { margin: 0 0 6px; padding: 0 12px; font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: color-mix(in srgb, var(--color-ink-inverse) 50%, transparent); }
+.admin-nav ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.admin-nav a { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 14px; color: color-mix(in srgb, var(--color-ink-inverse) 80%, transparent); transition: background .15s, color .15s; }
+.admin-nav a:hover { background: color-mix(in srgb, var(--color-ink-inverse) 7%, transparent); color: var(--color-ink-inverse); }
+.admin-nav a[aria-current="page"] { background: color-mix(in srgb, var(--color-gold) 14%, transparent); color: var(--color-gold-bright); }
+.admin-nav a[aria-current="page"]::before { content: ""; position: absolute; left: -18px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--color-gold); }
+.admin-nav svg, .admin-store-link svg, .admin-icon-button svg, .admin-page-actions svg { width: 18px; height: 18px; flex-shrink: 0; }
+.admin-sidebar-foot { margin-top: auto; display: grid; gap: 14px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
+.admin-store-link { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: color-mix(in srgb, var(--color-ink-inverse) 80%, transparent); }
+.admin-store-link:hover { color: var(--color-gold-bright); }
+.admin-user { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 0 4px 0 8px; }
+.admin-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-bordo); border: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent); color: var(--color-gold-bright); font-family: var(--font-display); font-size: 18px; }
+.admin-user strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; }
+.admin-user small { font-size: 11px; color: var(--color-gold); }
+.admin-icon-button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: color-mix(in srgb, var(--color-ink-inverse) 75%, transparent); }
+.admin-icon-button:hover { background: color-mix(in srgb, var(--color-ink-inverse) 8%, transparent); color: var(--color-ink-inverse); }
+.admin-main { min-width: 0; display: grid; align-content: start; gap: 24px; width: 100%; max-width: 1360px; padding: 34px clamp(18px, 3vw, 44px) 72px; }
+.admin-main > *, .admin-toolbar > * { min-width: 0; max-width: 100%; }   /* geniş içerik (sekmeler, tablolar) sayfayı taşırmasın */
+
+/* Sayfa başlığı ve düğmeler */
+.admin-page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px; padding-bottom: 22px; border-bottom: 1px solid var(--admin-line); }
+.admin-page-head > div:first-child { min-width: 0; }
+.admin-page-head h1 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 2.6vw, 2.6rem); line-height: 1.1; color: var(--color-bordo-deep); overflow-wrap: anywhere; }
+.admin-page-head p { margin: 8px 0 0; max-width: 64ch; font-size: 14px; line-height: 1.6; color: var(--admin-muted); }
+.admin-page-head .admin-page-section { margin: 0 0 8px; font-size: 13px; color: var(--color-gold-deep); }
+.admin-page-section a { color: inherit; }
+.admin-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.admin-app .button { min-height: 42px; gap: 10px; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; letter-spacing: .01em; text-transform: none; }
+.admin-app .button-outline { background: var(--color-cream); }
+.admin-app .text-link { min-height: 0; padding-block: 4px; font-size: 12px; letter-spacing: .04em; }
+.admin-app .notice { border-radius: 10px; }
+.admin-flash { margin: 0; padding: 12px 16px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent); background: color-mix(in srgb, var(--color-gold) 12%, var(--color-cream)); font-size: 14px; color: var(--color-bordo-deep); }
+.admin-note { margin: 0; padding-left: 14px; border-left: 2px solid var(--color-gold); font-size: 13px; line-height: 1.6; color: var(--admin-muted); }
+
+/* Kartlar, özet göstergeler, tablolar */
+.admin-card { min-width: 0; padding: clamp(18px, 2vw, 24px); border: 1px solid var(--admin-line); border-radius: 14px; background: var(--color-paper); box-shadow: var(--admin-shadow); }
+.admin-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; margin-bottom: 14px; }
+.admin-card-head h2 { flex-shrink: 0; }
+.admin-card-head h2 { margin: 0; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--color-bordo-deep); }
+.admin-columns { display: grid; gap: 20px; }
+.admin-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.admin-kpis article { display: grid; gap: 6px; padding: 20px 22px; border: 1px solid var(--admin-line); border-radius: 14px; background: var(--color-paper); box-shadow: var(--admin-shadow); }
+.admin-kpis h2 { margin: 0; font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--admin-muted); }
+.admin-kpis strong { font-family: var(--font-sans); font-size: 1.9rem; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; color: var(--color-bordo-deep); font-variant-numeric: lining-nums tabular-nums; }
+.admin-kpis p { margin: 0; font-size: 12px; color: var(--color-gold-deep); }
+.admin-table-wrap { overflow-x: auto; margin-inline: -8px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.admin-table th { padding: 10px 8px; text-align: left; font-size: 12px; font-weight: 500; color: var(--admin-muted); border-bottom: 1px solid var(--admin-line); white-space: nowrap; }
+.admin-table tbody th { font-size: 14px; color: var(--color-ink); border-bottom: 1px solid color-mix(in srgb, var(--color-gold-deep) 12%, transparent); padding-block: 12px; }
+.admin-table tbody tr:last-child th { border-bottom: 0; }
+.admin-table td { padding: 12px 8px; border-bottom: 1px solid color-mix(in srgb, var(--color-gold-deep) 12%, transparent); white-space: nowrap; }
+.admin-table tbody tr:last-child :is(td, th) { border-bottom: 0; }
+.admin-table tbody tr:hover td { background: color-mix(in srgb, var(--color-cream-dark) 45%, transparent); }
+.admin-num { text-align: right; font-variant-numeric: tabular-nums; }
+.admin-table th.admin-num { text-align: right; }
+.admin-strong-link { font-weight: 600; color: var(--color-bordo); }
+.admin-strong-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.admin-app .order-state { padding: 4px 10px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+.admin-empty { margin: 0; padding: 22px 0; font-size: 14px; color: var(--admin-muted); }
+.admin-card.admin-empty { padding: 32px; text-align: center; }
+.admin-muted { font-size: 13px; color: var(--admin-muted); }
+.admin-thumb { position: relative; display: block; width: 44px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; border-radius: 8px; background: var(--color-cream-dark); border: 1px solid var(--admin-line); }
+.admin-thumb img { object-fit: cover; }
+.admin-mini-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.admin-mini-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-gold-deep) 12%, transparent); }
+.admin-mini-list li:last-child { border-bottom: 0; }
+.admin-mini-list strong { display: block; font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-mini-list small { font-size: 12px; color: var(--admin-muted); }
+.admin-badge { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; font-size: 12px; white-space: nowrap; border: 1px solid var(--admin-line); background: var(--color-cream-dark); color: var(--color-ink); }
+.admin-badge-active, .admin-badge-draft, .admin-badge-archived { padding-left: 9px; }
+.admin-badge-active::before, .admin-badge-draft::before, .admin-badge-archived::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.admin-badge-active { border-color: color-mix(in srgb, var(--color-gold) 55%, transparent); background: color-mix(in srgb, var(--color-gold) 16%, var(--color-cream)); color: var(--color-bordo); }
+.admin-badge-draft { color: var(--color-gold-deep); background: var(--color-cream); border-style: dashed; }
+.admin-badge-archived { color: var(--admin-muted); }
+
+/* Ürün listesi: her satır açılınca düzenleme formunu gösterir */
+.admin-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+.admin-segments { display: flex; gap: 4px; padding: 4px; overflow-x: auto; border: 1px solid var(--admin-line); border-radius: 10px; background: var(--color-cream); }
+.admin-segments a { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 7px; font-size: 13px; white-space: nowrap; color: var(--admin-muted); }
+.admin-segments a span { min-width: 22px; padding: 1px 7px; border-radius: 999px; font-size: 11px; text-align: center; background: var(--color-cream-dark); color: var(--color-ink); }
+.admin-segments a[aria-current="page"] { background: var(--color-bordo); color: var(--color-cream); }
+.admin-segments a[aria-current="page"] span { background: color-mix(in srgb, var(--color-cream) 18%, transparent); color: var(--color-cream); }
+.admin-search { display: flex; align-items: center; gap: 8px; }
+.admin-search input { width: min(320px, 100%); height: 42px; padding: 0 14px; border: 1px solid var(--admin-line); border-radius: 8px; background: var(--color-cream); font-size: 14px; color: var(--color-ink); }
+.admin-search input:focus-visible { outline: 2px solid var(--color-gold-deep); outline-offset: 1px; }
+.admin-products { overflow: hidden; border: 1px solid var(--admin-line); border-radius: 14px; background: var(--color-paper); box-shadow: var(--admin-shadow); }
+.admin-products-head, .admin-product > summary { display: grid; grid-template-columns: 52px minmax(0, 2.4fr) minmax(90px, 1fr) minmax(110px, 1fr) minmax(110px, 1fr) 20px; align-items: center; gap: 16px; padding: 12px 20px; }
+.admin-products-head { font-size: 12px; font-weight: 500; color: var(--admin-muted); border-bottom: 1px solid var(--admin-line); background: color-mix(in srgb, var(--color-cream-dark) 40%, var(--color-cream)); }
+.admin-products-head > :nth-child(3) { text-align: right; }
+.admin-product { border-bottom: 1px solid color-mix(in srgb, var(--color-gold-deep) 12%, transparent); }
+.admin-product:last-child { border-bottom: 0; }
+.admin-product > summary { cursor: pointer; list-style: none; }
+.admin-product > summary::-webkit-details-marker { display: none; }
+.admin-product > summary::after, .admin-product[open] > summary::after { content: none; }   /* sitedeki genel +/− işareti yerine kendi oku */
+.admin-product > summary:hover { background: color-mix(in srgb, var(--color-cream-dark) 40%, transparent); }
+.admin-product > summary:focus-visible { outline: 2px solid var(--color-gold-deep); outline-offset: -2px; }
+.admin-product .admin-thumb { width: 52px; }
+.admin-product-title { display: grid; gap: 2px; min-width: 0; }
+.admin-product-title strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--color-bordo-deep); }
+.admin-product-title small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--admin-muted); }
+.admin-chevron { width: 9px; height: 9px; border-right: 1.5px solid var(--color-gold-deep); border-bottom: 1.5px solid var(--color-gold-deep); transform: rotate(45deg); transition: transform .2s; justify-self: center; }
+.admin-product[open] > summary { background: color-mix(in srgb, var(--color-cream-dark) 50%, transparent); }
+.admin-product[open] .admin-chevron { transform: rotate(-135deg); }
+.admin-product-body { display: grid; gap: 14px; padding: 20px 20px 24px 88px; border-top: 1px dashed var(--admin-line); }
+.admin-product-body .admin-product-form input, .admin-product-body .admin-product-form select { border-radius: 8px; }
+
+/* Giriş ekranı */
+.admin-auth { flex: 1; display: grid; place-items: center; min-height: 100vh; padding: 40px 18px; background: radial-gradient(ellipse 70% 60% at 50% 0%, var(--color-bordo), var(--color-bordo-deep)); }
+.admin-login { display: grid; gap: 28px; justify-items: center; width: min(440px, 100%); }
+.admin-login-brand { display: grid; justify-items: center; gap: 12px; }
+.admin-login-brand img { width: 210px; height: auto; mix-blend-mode: lighten; }
+.admin-login-brand span { font-family: var(--font-display); font-style: italic; font-size: 17px; letter-spacing: .02em; color: var(--color-gold); }
+.admin-login-card { width: 100%; padding: clamp(24px, 5vw, 38px); border-radius: 16px; background: var(--color-cream); border: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--color-bordo-deep) 90%, transparent); }
+.admin-login-card h1 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 2.2rem; color: var(--color-bordo-deep); }
+.admin-login-card > p { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--color-bordo-light); }
+.admin-login-card .admin-form { gap: 20px; margin: 26px 0 0; }
+.admin-login-card .button { width: 100%; border-radius: 8px; }
+.admin-login-card .field input { border-radius: 8px; border: 1px solid var(--color-cream-dark); border-bottom-color: var(--color-gold-deep); }
+.admin-login-card .text-link { justify-self: center; min-height: 0; padding-block: 4px; }
+
+@media (min-width: 1100px) {
+  .admin-columns { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; }
+  .admin-columns-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+}
+@media (max-width: 899px) {
+  .admin-app { grid-template-columns: minmax(0, 1fr); }
+  .admin-sidebar { position: sticky; z-index: 20; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 16px; overflow: visible; border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
+  .admin-brand { padding: 0; border: 0; gap: 4px; }
+  .admin-brand img { width: 104px; }
+  .admin-brand span { display: none; }
+  .admin-sidebar-foot { order: 2; margin: 0 0 0 auto; padding: 0; border: 0; display: flex; align-items: center; gap: 4px; }
+  .admin-store-link { font-size: 0; gap: 0; padding: 9px; }
+  .admin-user { padding: 0; grid-template-columns: auto auto; }
+  .admin-user > div { display: none; }
+  .admin-avatar { width: 32px; height: 32px; font-size: 16px; }
+  .admin-nav { order: 3; flex-basis: 100%; display: flex; gap: 4px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; }
+  .admin-nav h2 { display: none; }
+  .admin-nav > div, .admin-nav ul { display: flex; gap: 4px; }
+  .admin-nav a { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+  .admin-nav a[aria-current="page"]::before { display: none; }
+  .admin-main { padding-top: 24px; }
+  .admin-products-head { display: none; }
+  .admin-product > summary { grid-template-columns: 52px minmax(0, 1fr) auto; grid-template-areas: "thumb title price" "thumb status chevron"; gap: 6px 14px; padding: 14px 16px; }
+  .admin-product > summary > .admin-thumb { grid-area: thumb; }
+  .admin-product > summary > .admin-product-title { grid-area: title; }
+  .admin-product > summary > .admin-num { grid-area: price; }
+  .admin-product > summary > span:nth-child(4) { grid-area: status; }
+  .admin-product > summary > .admin-muted { display: none; }
+  .admin-product > summary > .admin-chevron { grid-area: chevron; }
+  .admin-product-body { padding: 16px; }
+  .admin-toolbar { align-items: stretch; flex-direction: column; }
+  .admin-search input { flex: 1; width: auto; min-width: 0; }
+}
+.admin-app .editor-section, .admin-app .delivery-admin-row { border-color: var(--admin-line); border-radius: 14px; background: var(--color-paper); }
+.admin-app .editor-section { box-shadow: var(--admin-shadow); }
+.admin-app .editor-section h2 { font-size: 1.5rem; color: var(--color-bordo-deep); }
+.admin-app .delivery-admin-row { border-radius: 10px; }
+
+/* ---------- Panel: analitik, grafikler, kuponlar, setler ----------
+   Rakamlar Inter ve tablo rakamlarıyla; Cormorant yalnızca sayfa başlıklarında. Grafikler paper zeminde,
+   renkler --color-chart-* sırasıyla. Hover bilgisi her zaman tablo görünümüyle de erişilebilir. */
+.admin-app { --admin-soft: color-mix(in srgb, var(--color-gold-deep) 12%, transparent); --admin-grid: color-mix(in srgb, var(--color-ink) 9%, transparent); }
+.admin-app :focus-visible { outline: 2px solid var(--color-gold-deep); outline-offset: 2px; }
+.admin-grid { display: grid; gap: 20px; }
+@media (min-width: 1100px) {
+  .admin-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .admin-grid-wide { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+}
+@media (min-width: 760px) and (max-width: 1099px) { .admin-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.admin-card-head > div { min-width: 0; }
+.admin-card-head p { margin: 4px 0 0; }
+.admin-card-flush { padding: 0; overflow: hidden; }
+.admin-card-flush > .admin-card-head { margin: 0; padding: 18px 22px; border-bottom: 1px solid var(--admin-line); }
+.admin-card-flush .admin-table-wrap { margin: 0; }
+.admin-card-flush .admin-table th, .admin-card-flush .admin-table td { padding-inline: 14px; }
+.admin-card-flush .admin-table :is(th, td):first-child { padding-left: 22px; }
+.admin-card-flush .admin-table :is(th, td):last-child { padding-right: 22px; }
+.admin-footnote { margin: 0; font-size: 12px; color: var(--admin-muted); }
+.admin-card .admin-footnote { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--admin-soft); }
+.admin-truncate { max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+.admin-empty-pad { padding: 36px 22px; text-align: center; }
+.admin-empty-good { display: flex; align-items: center; gap: 10px; color: var(--color-positive); }
+.admin-empty-good svg { width: 20px; height: 20px; }
+.admin-empty-state { display: grid; justify-items: center; gap: 10px; padding: 48px 24px; text-align: center; color: var(--admin-muted); font-size: 14px; }
+.admin-empty-state svg { width: 32px; height: 32px; color: var(--color-gold-deep); }
+.admin-empty-state p { margin: 0; max-width: 36ch; line-height: 1.6; }
+.admin-code { padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, var(--color-bordo) 8%, var(--color-paper)); border: 1px solid color-mix(in srgb, var(--color-bordo) 18%, transparent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .04em; color: var(--color-bordo-deep); }
+.admin-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--color-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-thumb > span { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--font-display); font-size: 1.1em; color: var(--color-gold-deep); }
+
+/* Dönem seçici ve test anahtarı */
+.admin-period { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.admin-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 4px; font-size: 13px; color: var(--admin-muted); }
+.admin-toggle > span { position: relative; width: 34px; height: 20px; border-radius: 999px; background: color-mix(in srgb, var(--color-ink) 16%, var(--color-paper)); transition: background .2s; }
+.admin-toggle > span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-paper); box-shadow: 0 1px 2px color-mix(in srgb, var(--color-bordo-deep) 30%, transparent); transition: transform .2s; }
+.admin-toggle[data-on] { color: var(--color-bordo-deep); }
+.admin-toggle[data-on] > span { background: var(--color-bordo); }
+.admin-toggle[data-on] > span::after { transform: translateX(14px); }
+
+/* Satış özeti: panelin ana öğesi */
+.admin-hero { position: relative; display: grid; gap: 18px; padding: clamp(20px, 2.4vw, 30px); border: 1px solid var(--admin-line); border-radius: 16px; background: var(--color-paper); box-shadow: var(--admin-shadow); overflow: hidden; }
+.admin-hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--color-bordo), var(--color-gold) 55%, var(--color-gold-bright)); }
+.admin-hero-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 24px; }
+.admin-hero h2 { margin: 0; font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--admin-muted); }
+.admin-hero-figure { margin: 6px 0 0; font-size: clamp(2.2rem, 3.6vw, 3.1rem); font-weight: 500; line-height: 1.05; letter-spacing: -.025em; color: var(--color-bordo-deep); font-variant-numeric: lining-nums tabular-nums; }
+.admin-hero-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0; font-size: 13px; color: var(--admin-muted); }
+.admin-hero-note { margin: 0; padding: 6px 12px; border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--color-gold-deep) 50%, transparent); font-size: 12px; color: var(--color-gold-deep); }
+.admin-setup { display: grid; gap: 8px; max-width: 70ch; padding: 6px 0; }
+.admin-setup h2 { font-size: 1.05rem; font-weight: 600; color: var(--color-bordo-deep); }
+.admin-setup p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--admin-muted); }
+.admin-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 4px -4px 0; border-top: 1px solid var(--admin-line); }
+.admin-stats > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: end; gap: 6px 12px; padding: 18px 18px 4px; border-left: 1px solid var(--admin-soft); }
+.admin-stats > div:first-child { border-left: 0; padding-left: 4px; }
+.admin-stats dt { grid-column: 1 / -1; font-size: 13px; color: var(--admin-muted); }
+.admin-stats dd { margin: 0; }
+.admin-stats dd:first-of-type { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.admin-stats strong { font-size: 1.5rem; font-weight: 500; letter-spacing: -.015em; color: var(--color-bordo-deep); font-variant-numeric: lining-nums tabular-nums; }
+.admin-stats-spark { align-self: center; }
+.admin-delta { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.admin-delta-good { color: var(--color-positive); background: color-mix(in srgb, var(--color-positive) 10%, var(--color-paper)); }
+.admin-delta-bad { color: var(--color-negative); background: color-mix(in srgb, var(--color-negative) 9%, var(--color-paper)); }
+.admin-delta-flat, .admin-delta-none { color: var(--admin-muted); background: color-mix(in srgb, var(--color-ink) 6%, var(--color-paper)); }
+.admin-delta-none { font-weight: 400; }
+.admin-spark { display: block; overflow: visible; }
+.admin-spark polyline { fill: none; stroke: var(--color-chart-1); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; opacity: .85; }
+.admin-spark circle { fill: var(--color-chart-1); stroke: var(--color-paper); stroke-width: 2; }
+
+/* Zaman serisi grafiği */
+.admin-chart { margin: 0; display: grid; gap: 10px; }
+.admin-chart-legend, .admin-segment ul { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--admin-muted); }
+.admin-chart-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.admin-app .key { display: inline-block; flex-shrink: 0; width: 14px; height: 3px; border-radius: 2px; background: var(--color-chart-1); }
+.admin-app .key-previous { height: 0; background: none; border-top: 2px dashed color-mix(in srgb, var(--color-ink) 38%, transparent); }
+.admin-app .key.series-1, .admin-app .key.series-2, .admin-app .key.series-3 { width: 10px; height: 10px; border-radius: 3px; }
+.admin-app .series-1 { background: var(--color-chart-1); }
+.admin-app .series-2 { background: var(--color-chart-2); }
+.admin-app .series-3 { background: var(--color-chart-3); }
+.admin-chart-plot { position: relative; min-width: 0; border-radius: 8px; touch-action: pan-y; }
+.admin-chart-plot:focus-visible { outline-offset: 4px; }
+.admin-chart-plot svg { display: block; overflow: visible; }
+.admin-chart-grid line { stroke: var(--admin-grid); stroke-width: 1; shape-rendering: crispEdges; }
+.admin-chart-grid text, .admin-chart-x { font-family: var(--font-sans); font-size: 11px; fill: var(--admin-muted); font-variant-numeric: tabular-nums; }
+.admin-chart-line { fill: none; stroke: var(--color-chart-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.admin-chart-previous { fill: none; stroke: color-mix(in srgb, var(--color-ink) 38%, transparent); stroke-width: 1.5; stroke-dasharray: 4 4; stroke-linejoin: round; }
+.admin-chart-cross { stroke: color-mix(in srgb, var(--color-ink) 30%, transparent); stroke-width: 1; }
+.admin-chart-dot { fill: var(--color-chart-1); stroke: var(--color-paper); stroke-width: 2.5; }
+.admin-chart-dot-previous { fill: var(--color-paper); stroke: color-mix(in srgb, var(--color-ink) 50%, transparent); stroke-width: 1.5; }
+.admin-chart-tip { position: absolute; z-index: 2; display: grid; gap: 4px; min-width: 176px; padding: 10px 12px; transform: translate(-50%, -100%); pointer-events: none; border-radius: 10px; background: var(--color-bordo-deep); color: var(--color-ink-inverse); font-size: 12px; box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--color-bordo-deep) 80%, transparent); }
+.admin-chart-tip strong { font-weight: 500; color: var(--color-gold-bright); }
+.admin-chart-tip span { display: flex; align-items: center; gap: 8px; color: color-mix(in srgb, var(--color-ink-inverse) 78%, transparent); }
+.admin-chart-tip b { margin-left: auto; padding-left: 12px; font-weight: 500; color: var(--color-ink-inverse); font-variant-numeric: tabular-nums; }
+.admin-chart-tip .key { background: var(--color-gold-bright); }
+.admin-chart-tip .key-previous { background: none; border-top-color: color-mix(in srgb, var(--color-ink-inverse) 55%, transparent); }
+.admin-chart-table > summary { display: inline-flex; padding: 4px 0; font-size: 12px; color: var(--color-bordo-light); text-decoration: underline; text-decoration-color: var(--admin-line); text-underline-offset: 3px; }
+.admin-chart-table > summary::after, .admin-chart-table[open] > summary::after { content: none; }
+.admin-chart-table .admin-table-wrap { max-height: 320px; margin-top: 8px; }
+
+/* Sıralı çubuklar, huni, ısı haritası, dağılım */
+.admin-bars, .admin-funnel { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.admin-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label value" "track track" "note note"; align-items: center; gap: 7px 14px; }
+.admin-bars-note { grid-area: note; margin-top: -2px; font-size: 12px; color: var(--admin-muted); }
+.admin-bars-label { grid-area: label; display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 14px; }
+.admin-bars-label > span:not(.admin-thumb) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-bars-label .admin-thumb { border-radius: 6px; }
+.admin-bars > li > strong { grid-area: value; font-size: 14px; font-weight: 500; color: var(--color-bordo-deep); }
+.admin-bars-track { grid-area: track; height: 8px; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--color-ink) 5%, var(--color-paper)); }
+.admin-bars-track span, .admin-funnel-track span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--color-chart-1); }
+.admin-funnel li { display: grid; gap: 6px; }
+.admin-funnel-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.admin-funnel-head strong { font-weight: 500; color: var(--color-bordo-deep); }
+.admin-funnel-track { height: 14px; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--color-ink) 5%, var(--color-paper)); }
+.admin-funnel li:nth-child(n+2) .admin-funnel-track span { opacity: .85; }
+.admin-funnel li:last-child .admin-funnel-track span { background: var(--color-chart-2); opacity: 1; }
+.admin-funnel small { font-size: 12px; color: var(--admin-muted); }
+.admin-heat { margin: 0; display: grid; gap: 12px; }
+.admin-heat-grid { display: grid; grid-template-columns: auto repeat(24, minmax(0, 1fr)); gap: 3px; }
+.admin-heat-hour { font-size: 10px; color: var(--admin-muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: visible; }
+.admin-heat-day { padding-right: 8px; font-size: 11px; line-height: 1; align-self: center; color: var(--admin-muted); }
+.admin-heat-cell { aspect-ratio: 1; min-height: 12px; border-radius: 3px; background: color-mix(in srgb, var(--color-chart-1) var(--heat), color-mix(in srgb, var(--color-ink) 5%, var(--color-paper))); transition: box-shadow .1s; }
+.admin-heat-cell:hover { box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 3.5px var(--color-bordo-deep); }
+.admin-heat figcaption { min-height: 1.5em; font-size: 13px; color: var(--color-ink); }
+.admin-segment { display: grid; gap: 14px; }
+.admin-segment-bar { display: flex; gap: 2px; height: 12px; overflow: hidden; border-radius: 4px; }
+.admin-segment-bar span { min-width: 4px; }
+.admin-segment ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--color-ink); }
+.admin-segment li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 10px; }
+.admin-segment li strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+.admin-segment li small { min-width: 3.5em; text-align: right; font-size: 12px; color: var(--admin-muted); }
+
+/* Yapılacaklar ve özet karoları */
+.admin-todo { display: grid; gap: 4px; margin: 0 -10px; padding: 0; list-style: none; }
+.admin-todo a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; font-size: 14px; transition: background .15s; }
+.admin-todo a:hover { background: color-mix(in srgb, var(--color-gold) 10%, var(--color-paper)); }
+.admin-todo a > svg { width: 16px; height: 16px; color: var(--color-gold-deep); transition: transform .15s; }
+.admin-todo a:hover > svg { transform: translateX(3px); }
+.admin-todo-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: color-mix(in srgb, var(--color-bordo) 8%, var(--color-paper)); color: var(--color-bordo); }
+.admin-todo-icon svg { width: 18px; height: 18px; }
+.admin-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 0; border: 1px solid var(--admin-line); border-radius: 14px; background: var(--color-paper); box-shadow: var(--admin-shadow); overflow: hidden; }
+.admin-tiles > div { display: grid; gap: 8px; padding: 18px 20px; border-left: 1px solid var(--admin-soft); margin-left: -1px; }
+.admin-tiles dt { font-size: 13px; color: var(--admin-muted); }
+.admin-tiles dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
+.admin-tiles strong { font-size: 1.6rem; font-weight: 500; letter-spacing: -.015em; color: var(--color-bordo-deep); font-variant-numeric: lining-nums tabular-nums; }
+.admin-tiles small { font-size: 12px; color: var(--admin-muted); }
+.admin-product-cell, .admin-person { display: flex; align-items: center; gap: 12px; min-width: 0; font-weight: 400; }
+.admin-product-cell > span:last-child, .admin-person > span:last-child { display: grid; gap: 1px; min-width: 0; }
+.admin-product-cell strong, .admin-person strong { font-weight: 500; color: var(--color-bordo-deep); }
+.admin-product-cell small, .admin-person small { font-size: 12px; color: var(--admin-muted); }
+.admin-avatar-sm { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: color-mix(in srgb, var(--color-gold) 18%, var(--color-paper)); color: var(--color-bordo); font-family: var(--font-display); font-size: 16px; }
+
+/* Panel formları */
+.admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+.admin-span-2 { grid-column: 1 / -1; }
+.admin-field { display: grid; align-content: start; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; font-size: 13px; }
+.admin-field > span:first-child, .admin-field > legend { padding: 0; font-size: 13px; font-weight: 500; color: var(--color-ink); }
+.admin-field > legend { margin-bottom: 7px; }
+.admin-field small { font-size: 12px; line-height: 1.5; color: var(--admin-muted); }
+.admin-field input:not([type="checkbox"], [type="radio"]), .admin-field select { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent); border-radius: 8px; background: var(--color-paper); font: inherit; font-size: 14px; color: var(--color-ink); transition: border-color .15s, box-shadow .15s; }
+.admin-field input:not([type="checkbox"], [type="radio"]):hover, .admin-field select:hover { border-color: color-mix(in srgb, var(--color-ink) 28%, transparent); }
+.admin-field input:not([type="checkbox"], [type="radio"]):focus-visible, .admin-field select:focus-visible { outline: none; border-color: var(--color-gold-deep); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 25%, transparent); }
+.admin-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important; letter-spacing: .06em; }
+.admin-input-row { display: flex; gap: 8px; }
+.admin-input-row input { flex: 1; }
+.admin-input-row .button { flex-shrink: 0; }
+.admin-affix { position: relative; display: block; }
+.admin-affix input { padding-right: 34px !important; font-variant-numeric: tabular-nums; }
+.admin-affix i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 14px; color: var(--admin-muted); pointer-events: none; }
+.admin-choice { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--admin-line); border-radius: 10px; background: color-mix(in srgb, var(--color-ink) 3%, var(--color-paper)); }
+.admin-choice label { position: relative; display: inline-flex; align-items: center; padding: 7px 16px; border-radius: 7px; font-size: 13px; cursor: pointer; color: var(--admin-muted); }
+.admin-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.admin-choice label:has(input:checked) { background: var(--color-paper); color: var(--color-bordo-deep); font-weight: 500; box-shadow: 0 1px 3px color-mix(in srgb, var(--color-bordo-deep) 14%, transparent); }
+.admin-choice label:has(input:focus-visible) { outline: 2px solid var(--color-gold-deep); outline-offset: 1px; }
+.admin-checks { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.admin-switch { position: relative; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+.admin-switch input { position: absolute; opacity: 0; width: 34px; height: 20px; margin: 0; cursor: pointer; }
+.admin-switch > span { position: relative; width: 34px; height: 20px; flex-shrink: 0; border-radius: 999px; background: color-mix(in srgb, var(--color-ink) 16%, var(--color-paper)); transition: background .2s; }
+.admin-switch > span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-paper); box-shadow: 0 1px 2px color-mix(in srgb, var(--color-bordo-deep) 30%, transparent); transition: transform .2s; }
+.admin-switch input:checked + span { background: var(--color-bordo); }
+.admin-switch input:checked + span::after { transform: translateX(14px); }
+.admin-switch input:focus-visible + span { outline: 2px solid var(--color-gold-deep); outline-offset: 2px; }
+.admin-form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding-top: 4px; }
+.admin-ok, .admin-error { margin: 0; font-size: 13px; }
+.admin-ok { color: var(--color-positive); }
+.admin-error { color: var(--color-negative); }
+.admin-ghost-button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--admin-line); border-radius: 8px; background: var(--color-paper); font-size: 13px; color: var(--color-bordo); white-space: nowrap; cursor: pointer; }
+.admin-ghost-button:hover { border-color: var(--color-gold-deep); background: color-mix(in srgb, var(--color-gold) 8%, var(--color-paper)); }
+.admin-danger-link { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 4px; font-size: 13px; color: var(--color-negative); cursor: pointer; }
+.admin-danger-link svg { width: 16px; height: 16px; }
+.admin-danger-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Kupon ve set listeleri: satır açılınca düzenleme formu */
+.admin-coupons, .admin-sets { margin: 0; padding: 0; list-style: none; }
+.admin-coupons > li, .admin-sets > li { border-bottom: 1px solid var(--admin-soft); }
+.admin-coupons > li:last-child, .admin-sets > li:last-child { border-bottom: 0; }
+.admin-coupons summary, .admin-sets summary { display: grid; align-items: center; gap: 8px 18px; padding: 16px 22px; font-size: 14px; transition: background .15s; }
+.admin-coupons summary::after, .admin-sets summary::after, .admin-coupons details[open] summary::after, .admin-sets details[open] summary::after { content: none; }
+.admin-coupons summary:hover, .admin-sets summary:hover, .admin-coupons details[open] > summary, .admin-sets details[open] > summary { background: color-mix(in srgb, var(--color-cream-dark) 35%, var(--color-paper)); }
+.admin-coupons summary:focus-visible, .admin-sets summary:focus-visible { outline-offset: -2px; }
+.admin-coupons details[open] .admin-chevron, .admin-sets details[open] .admin-chevron { transform: rotate(-135deg); }
+.admin-coupons summary { grid-template-columns: minmax(140px, 1.1fr) minmax(130px, 1fr) minmax(110px, .9fr) auto 14px; grid-template-areas: "code value use badge chevron" "code dates dates badge chevron"; }
+.admin-coupon-code { grid-area: code; display: grid; justify-items: start; gap: 6px; min-width: 0; }
+.admin-coupon-code small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--admin-muted); }
+.admin-coupon-value { grid-area: value; display: grid; gap: 2px; }
+.admin-coupon-value strong { font-weight: 500; color: var(--color-bordo-deep); }
+.admin-coupon-value small { font-size: 12px; color: var(--admin-muted); }
+.admin-coupon-use { grid-area: use; display: grid; gap: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.admin-meter { display: block; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--color-ink) 8%, var(--color-paper)); overflow: hidden; }
+.admin-meter span { display: block; height: 100%; border-radius: 2px; background: var(--color-chart-2); }
+.admin-coupon-dates { grid-area: dates; font-size: 12px; }
+.admin-coupons .admin-badge, .admin-set-flags { grid-area: badge; justify-self: end; }
+.admin-coupons .admin-chevron, .admin-sets .admin-chevron { grid-area: chevron; }
+.admin-badge-scheduled { color: var(--color-gold-deep); border-style: dashed; background: var(--color-paper); }
+.admin-badge-expired, .admin-badge-used_up { color: var(--admin-muted); background: color-mix(in srgb, var(--color-ink) 5%, var(--color-paper)); }
+.admin-badge-paused { color: var(--admin-muted); background: var(--color-paper); }
+.admin-coupons .admin-badge-active, .admin-sets .admin-badge-active { color: var(--color-positive); border-color: color-mix(in srgb, var(--color-positive) 30%, transparent); background: color-mix(in srgb, var(--color-positive) 8%, var(--color-paper)); }
+.admin-coupon-body { display: grid; gap: 18px; padding: 22px; border-top: 1px dashed var(--admin-line); background: color-mix(in srgb, var(--color-cream) 60%, var(--color-paper)); }
+.admin-coupon-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--admin-soft); }
+.admin-sets summary { grid-template-columns: auto minmax(0, 1fr) auto auto 14px; grid-template-areas: "visual copy price badge chevron"; }
+.admin-set-visual { grid-area: visual; position: relative; padding: 0 10px 10px 0; }
+.admin-set-visual > .admin-thumb { border-radius: 12px; }
+.admin-set-addons { position: absolute; right: 0; bottom: 0; display: flex; }
+.admin-set-addons .admin-thumb { margin-left: -10px; border-radius: 50%; border: 2px solid var(--color-paper); box-shadow: 0 1px 3px color-mix(in srgb, var(--color-bordo-deep) 20%, transparent); }
+.admin-set-copy { grid-area: copy; display: grid; gap: 3px; min-width: 0; }
+.admin-set-copy strong { font-weight: 500; color: var(--color-bordo-deep); }
+.admin-set-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--admin-muted); }
+.admin-set-price { grid-area: price; display: grid; justify-items: end; gap: 1px; font-variant-numeric: tabular-nums; }
+.admin-set-price s { font-size: 12px; color: var(--admin-muted); }
+.admin-set-price strong { font-weight: 600; color: var(--color-bordo-deep); }
+.admin-set-price small { font-size: 12px; color: var(--color-positive); }
+.admin-set-flags { display: grid; justify-items: end; gap: 6px; }
+.admin-addon-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.admin-addon-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--admin-soft); border-radius: 12px; background: color-mix(in srgb, var(--color-cream) 50%, var(--color-paper)); }
+.admin-addon-list strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; }
+.admin-addon-list small { font-size: 12px; color: var(--admin-muted); font-variant-numeric: tabular-nums; }
+.admin-suggest { display: grid; gap: 10px; margin-top: 18px; padding: 14px 16px; border-radius: 12px; border: 1px dashed color-mix(in srgb, var(--color-gold-deep) 45%, transparent); background: color-mix(in srgb, var(--color-gold) 7%, var(--color-paper)); }
+.admin-suggest > p { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 13px; color: var(--color-bordo-deep); }
+.admin-suggest > p svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--color-gold-deep); }
+.admin-suggest ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.admin-suggest li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
+.admin-addon-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.admin-addon-picks > div { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent); border-radius: 10px; background: var(--color-paper); transition: border-color .15s, background .15s; }
+.admin-addon-picks > div.is-on { border-color: var(--color-bordo-light); background: color-mix(in srgb, var(--color-bordo) 5%, var(--color-paper)); }
+.admin-addon-picks label:first-child { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; cursor: pointer; font-size: 14px; }
+.admin-addon-picks label:first-child > span { display: grid; min-width: 0; }
+.admin-addon-picks small { font-size: 12px; color: var(--admin-muted); font-variant-numeric: tabular-nums; }
+.admin-addon-picks input[type="checkbox"] { width: 17px; height: 17px; flex-shrink: 0; accent-color: var(--color-bordo); }
+.admin-qty input { width: 58px; min-height: 34px; padding: 4px 8px; border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent); border-radius: 7px; background: var(--color-paper); font: inherit; font-size: 14px; text-align: center; }
+.admin-set-math { display: grid; align-content: end; gap: 6px; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--color-ink) 4%, var(--color-paper)); font-size: 13px; color: var(--admin-muted); }
+.admin-set-math > span { display: flex; justify-content: space-between; gap: 12px; }
+.admin-set-math strong { font-weight: 500; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.admin-set-math .is-good { color: var(--color-positive); font-weight: 500; }
+.admin-set-math .is-bad { color: var(--color-negative); }
+
+@media (max-width: 899px) {
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-stats > div:nth-child(3) { border-left: 0; padding-left: 4px; }
+  .admin-stats > div:nth-child(n+3) { border-top: 1px solid var(--admin-soft); }
+  .admin-period { width: 100%; }
+  .admin-coupons summary { grid-template-columns: minmax(0, 1fr) auto 14px; grid-template-areas: "code badge chevron" "value value value" "use use use" "dates dates dates"; padding: 14px 16px; }
+  .admin-sets summary { grid-template-columns: auto minmax(0, 1fr) 14px; grid-template-areas: "visual copy chevron" "visual price chevron" "visual badge chevron"; padding: 14px 16px; }
+  .admin-set-price, .admin-set-flags { justify-items: start; justify-self: start; }
+  .admin-set-flags { display: flex; flex-wrap: wrap; }
+  .admin-coupon-body { padding: 16px; }
+  .admin-card-flush > .admin-card-head { padding: 16px; }
+  .admin-heat-grid { gap: 2px; }
+  .admin-heat-cell { min-height: 8px; border-radius: 2px; }
+}
+@media (max-width: 559px) {
+  .admin-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .admin-stats > div { padding-inline: 4px 10px; }
+  .admin-stats-spark { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-app *, .admin-app *::before, .admin-app *::after { transition: none !important; }
+}
+
+/* ---------- Mağaza: paket seçimi, ekstralar, kupon, set vitrini ---------- */
+.package-picker, .addon-picker { display: grid; gap: 10px; margin: 22px 0 0; padding: 0; border: 0; min-width: 0; }
+.package-picker legend, .addon-picker legend { padding: 0; margin-bottom: 10px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-bordo-light); }
+.addon-picker .field-hint { margin: -4px 0 4px; }
+.package-option { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--color-cream-dark); background: var(--color-cream); cursor: pointer; transition: border-color .15s, background .15s; }
+.package-option:hover { border-color: color-mix(in srgb, var(--color-gold-deep) 55%, transparent); }
+.package-option:has(input:checked) { border-color: var(--color-bordo); background: color-mix(in srgb, var(--color-gold) 8%, var(--color-cream)); box-shadow: inset 3px 0 0 var(--color-gold); }
+.package-option:has(input:focus-visible), .addon-option:has(input:focus-visible) { outline: 2px solid var(--color-gold-deep); outline-offset: 2px; }
+.package-option input, .addon-option input { width: 18px; height: 18px; margin: 0; accent-color: var(--color-bordo); }
+.package-copy, .addon-copy { display: grid; gap: 3px; min-width: 0; }
+.package-copy strong, .addon-copy strong { font-weight: 500; font-size: 15px; color: var(--color-bordo-deep); }
+.package-copy small { font-size: 12px; line-height: 1.5; color: var(--color-bordo-light); }
+.package-price { display: grid; justify-items: end; gap: 1px; font-size: 15px; font-weight: 500; color: var(--color-bordo-deep); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.package-price s { font-size: 12px; font-weight: 400; color: var(--color-bordo-light); }
+.package-price em { font-style: normal; font-size: 11px; color: var(--color-gold-deep); }
+.addon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 8px; }
+.addon-option { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--color-cream-dark); background: var(--color-cream); cursor: pointer; transition: border-color .15s, background .15s; }
+.addon-option:hover { border-color: color-mix(in srgb, var(--color-gold-deep) 55%, transparent); }
+.addon-option:has(input:checked) { border-color: var(--color-bordo); background: color-mix(in srgb, var(--color-gold) 8%, var(--color-cream)); }
+.addon-thumb { position: relative; display: grid; place-items: center; width: 48px; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: var(--color-cream-dark); color: var(--color-gold-deep); }
+.addon-thumb img { object-fit: cover; }
+.addon-copy strong { font-size: 14px; }
+.addon-copy small { font-size: 12px; color: var(--color-gold-deep); font-variant-numeric: tabular-nums; }
+
+.coupon-field { margin-top: 14px; border-top: 1px solid color-mix(in srgb, var(--color-gold-deep) 40%, transparent); }
+.coupon-field > summary { padding: 14px 26px 6px 0; font-size: 13px; color: var(--color-bordo); }
+.coupon-field > summary::after { top: 9px; font-size: 18px; }
+.coupon-field form { display: flex; gap: 8px; padding: 8px 0 4px; }
+.coupon-field input { flex: 1; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--color-cream-dark); border-bottom-color: var(--color-gold-deep); background: var(--color-cream); font-size: 14px; letter-spacing: .08em; color: var(--color-ink); }
+.coupon-field input:focus-visible { outline: 2px solid var(--color-gold-deep); outline-offset: 1px; }
+.coupon-field .button { flex-shrink: 0; min-height: 44px; }
+.coupon-field .form-error { margin: 6px 0 0; font-size: 12px; }
+.coupon-applied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--color-gold-deep); background: color-mix(in srgb, var(--color-gold) 10%, var(--color-cream)); font-size: 13px; color: var(--color-bordo-deep); }
+.coupon-applied > span { display: inline-flex; align-items: center; gap: 8px; }
+.coupon-applied .text-link { min-height: 0; padding-block: 2px; }
+.coupon-applied p { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--color-bordo-light); }
+
+.set-showcase-intro { max-width: 46ch; margin: 0; font-size: 14px; line-height: 1.7; color: var(--color-bordo-light); }
+.set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: clamp(16px, 2vw, 26px); margin: 0; padding: 0; list-style: none; }
+.set-card-link { display: grid; height: 100%; background: var(--color-cream); border: 1px solid var(--color-cream-dark); transition: border-color .2s, box-shadow .2s; }
+.set-card-link:hover { border-color: color-mix(in srgb, var(--color-gold) 60%, transparent); box-shadow: 0 22px 40px -28px color-mix(in srgb, var(--color-bordo-deep) 55%, transparent); }
+.set-card-link:focus-visible { outline: 2px solid var(--color-gold-deep); outline-offset: 3px; }
+.set-card-visual { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3.4; overflow: hidden; border-radius: 999px 999px 0 0 / 46% 46% 0 0; margin: 14px 14px 0; background: var(--color-cream-dark); color: var(--color-gold-deep); }
+.set-card-visual > img { object-fit: cover; transition: transform .6s ease; }
+.set-card-link:hover .set-card-visual > img { transform: scale(1.04); }
+.set-card-saving { position: absolute; top: 18%; right: 14px; padding: 6px 11px; background: var(--color-bordo); color: var(--color-gold-bright); font-size: 11px; letter-spacing: .06em; }
+.set-card-parts { position: absolute; left: 14px; bottom: 14px; display: flex; }
+.set-card-parts > span { position: relative; display: grid; place-items: center; width: 46px; aspect-ratio: 1; margin-right: -10px; overflow: hidden; border-radius: 50%; border: 2px solid var(--color-cream); background: var(--color-cream-dark); box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--color-bordo-deep) 50%, transparent); }
+.set-card-parts img { object-fit: cover; }
+.set-card-copy { display: grid; align-content: start; gap: 6px; padding: 18px 20px 20px; }
+.set-card-copy strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 500; line-height: 1.2; color: var(--color-bordo-deep); }
+.set-card-copy small { font-size: 13px; line-height: 1.55; color: var(--color-bordo-light); }
+.set-card-price { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.set-card-price s { font-size: 13px; color: var(--color-bordo-light); }
+.set-card-price b { font-size: 17px; font-weight: 500; color: var(--color-bordo-deep); }
+.set-card-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-gold-deep); }
+.set-card-cta svg { width: 14px; height: 14px; transition: transform .2s; }
+.set-card-link:hover .set-card-cta svg { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .set-card-visual > img, .set-card-cta svg { transition: none; } }
+
+/* ---------- Panel: derinlik ve hareket ----------
+   Tek bir açılış sahnesi: sayfa parçaları sırayla yükselir, satış perdesi altın bir ışıkla taranır, rakamlar sayar,
+   grafik çizilir, çubuklar uzar. Sonrasında hareket yalnızca kullanıcının yaptığı işe yanıt verir.
+   Hareket azaltmayı seçen kullanıcılar her şeyi doğrudan son hâliyle görür. */
+@keyframes admin-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes admin-fade { from { opacity: 0; } }
+@keyframes admin-draw { from { stroke-dashoffset: 1; } }
+@keyframes admin-grow-x { from { transform: scaleX(0); } }
+@keyframes admin-pop { from { opacity: 0; transform: translate(-50%, calc(-100% + 6px)) scale(.96); } }
+@keyframes admin-cell { from { opacity: 0; transform: scale(.3); } }
+@keyframes admin-pulse { 0% { transform: scale(.6); opacity: .7; } 70%, 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes admin-sheen { from { transform: translateX(-120%) skewX(-18deg); } to { transform: translateX(260%) skewX(-18deg); } }
+@keyframes admin-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes admin-flex { from { flex-grow: 0.001; } }
+
+.admin-app { interpolate-size: allow-keywords; }
+.admin-workspace { min-width: 0; display: flex; flex-direction: column; background: radial-gradient(1100px 520px at 105% -12%, color-mix(in srgb, var(--color-gold) 11%, transparent), transparent 70%), radial-gradient(900px 600px at -10% 110%, color-mix(in srgb, var(--color-bordo) 5%, transparent), transparent 70%); }
+.admin-main > * { animation: admin-rise .65s cubic-bezier(.2, .7, .2, 1) backwards; }
+.admin-main > :nth-child(2) { animation-delay: .06s; }
+.admin-main > :nth-child(3) { animation-delay: .12s; }
+.admin-main > :nth-child(4) { animation-delay: .18s; }
+.admin-main > :nth-child(5) { animation-delay: .24s; }
+.admin-main > :nth-child(n+6) { animation-delay: .3s; }
+
+/* Kart yüzeyleri: ince kenar, üstte ışık çizgisi, katmanlı gölge */
+.admin-app { --admin-line: color-mix(in srgb, var(--color-bordo-deep) 9%, transparent); --admin-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-paper) 90%, transparent), 0 1px 2px color-mix(in srgb, var(--color-bordo-deep) 5%, transparent), 0 14px 34px -22px color-mix(in srgb, var(--color-bordo-deep) 30%, transparent); }
+.admin-card, .admin-tiles, .admin-products, .admin-hero { border-radius: 18px; }
+.admin-card-head h2 { letter-spacing: -.005em; }
+.admin-page-head { border-bottom: 0; padding-bottom: 4px; }
+.admin-page-head h1 { font-size: clamp(2.2rem, 3vw, 2.9rem); letter-spacing: -.01em; }
+.admin-table tbody tr td, .admin-table tbody tr th { transition: background .18s; }
+.admin-app .button { transition: transform .18s cubic-bezier(.2, .7, .2, 1), box-shadow .2s, background-color .2s, color .2s; }
+.admin-app .button:hover { transform: translateY(-1px); box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--color-bordo-deep) 70%, transparent); }
+.admin-app .button:active { transform: translateY(0) scale(.98); box-shadow: none; }
+.admin-segments a { transition: background-color .25s, color .25s, box-shadow .25s; }
+.admin-segments a[aria-current="page"] { box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--color-bordo-deep) 70%, transparent); }
+.admin-segments a:not([aria-current]):hover { background: color-mix(in srgb, var(--color-bordo) 7%, transparent); color: var(--color-bordo-deep); }
+.admin-toggle > span, .admin-switch > span { transition: background .3s; }
+.admin-toggle > span::after, .admin-switch > span::after { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.admin-todo a > svg, .admin-ghost-button, .admin-addon-picks > div { transition: transform .2s, border-color .2s, background-color .2s; }
+
+/* Yan menü: kayan seçim göstergesi */
+.admin-sidebar { background: radial-gradient(140% 60% at 0% 0%, color-mix(in srgb, var(--color-bordo) 70%, transparent), transparent 65%), var(--color-bordo-deep); }
+.admin-nav { position: relative; }
+.admin-nav-mark { position: absolute; top: 0; left: 0; z-index: 0; border-radius: 9px; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--color-gold) 20%, transparent), color-mix(in srgb, var(--color-gold) 8%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 20%, transparent); transition: transform .5s cubic-bezier(.3, 1.15, .4, 1), width .5s cubic-bezier(.3, 1.15, .4, 1), height .5s, opacity .3s; }
+.admin-nav-mark::before { content: ""; position: absolute; left: -18px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--color-gold-bright); box-shadow: 0 0 14px color-mix(in srgb, var(--color-gold) 80%, transparent); }
+.admin-nav a { z-index: 1; }
+.admin-nav[data-ready] a[aria-current="page"] { background: transparent; }
+.admin-nav[data-ready] a[aria-current="page"]::before { content: none; }
+.admin-nav a svg { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.admin-nav a:hover svg { transform: translateX(2px); }
+
+/* Üst araç çubuğu */
+.admin-topbar { position: sticky; top: 0; z-index: 15; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px clamp(18px, 3vw, 44px); background: color-mix(in srgb, var(--admin-canvas) 90%, transparent); backdrop-filter: blur(20px) saturate(1.3); border-bottom: 1px solid var(--admin-line); }
+.admin-greeting { display: flex; align-items: baseline; gap: 12px; margin: 0; min-width: 0; }
+.admin-greeting strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; color: var(--color-bordo-deep); white-space: nowrap; }
+.admin-greeting span { padding-left: 12px; border-left: 1px solid var(--admin-line); font-size: 13px; color: var(--admin-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.admin-topbar-actions { display: flex; align-items: center; gap: 10px; }
+.admin-quick-search { position: relative; display: flex; align-items: center; }
+.admin-quick-search > svg { position: absolute; left: 12px; width: 16px; height: 16px; color: var(--admin-muted); pointer-events: none; }
+.admin-quick-search input { width: 220px; height: 38px; padding: 0 34px 0 36px; border: 1px solid var(--admin-line); border-radius: 999px; background: color-mix(in srgb, var(--color-paper) 85%, transparent); font: inherit; font-size: 13px; color: var(--color-ink); transition: width .35s cubic-bezier(.2, .7, .2, 1), border-color .2s, box-shadow .2s; }
+.admin-quick-search input:focus { outline: none; width: 280px; border-color: var(--color-gold-deep); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 22%, transparent); }
+.admin-quick-search kbd { position: absolute; right: 10px; padding: 1px 6px; border: 1px solid var(--admin-line); border-radius: 5px; font: 11px var(--font-sans); color: var(--admin-muted); background: var(--color-paper); }
+.admin-app .admin-topbar-cta { min-height: 38px; padding: 8px 16px; border-radius: 999px; }
+.admin-topbar-cta svg { width: 16px; height: 16px; }
+
+/* Satış perdesi: koyu kadife zemin, altın grafik */
+.admin-hero-dark { isolation: isolate; color: var(--color-ink-inverse); border-color: color-mix(in srgb, var(--color-gold) 26%, transparent);
+  background:
+    radial-gradient(70% 90% at 88% -20%, color-mix(in srgb, var(--color-gold) 16%, transparent), transparent 60%),
+    repeating-linear-gradient(90deg, transparent 0, color-mix(in srgb, var(--color-bordo-deep) 32%, transparent) 34px, transparent 68px),
+    linear-gradient(180deg, var(--color-bordo), var(--color-bordo-deep) 78%);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-gold) 25%, transparent) inset, 0 28px 60px -34px color-mix(in srgb, var(--color-bordo-deep) 90%, transparent); }
+.admin-hero-dark::before { height: 2px; background: linear-gradient(90deg, transparent, var(--color-gold-bright) 30%, var(--color-gold) 70%, transparent); }
+.admin-hero-dark::after { content: ""; position: absolute; inset: -20% auto -20% 0; z-index: -1; width: 30%; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-gold-bright) 13%, transparent), transparent); animation: admin-sheen 2.4s cubic-bezier(.45, 0, .2, 1) .35s both; }
+.admin-hero-dark h2 { color: color-mix(in srgb, var(--color-ink-inverse) 72%, transparent); }
+.admin-hero-dark .admin-hero-figure { color: var(--color-ink-inverse); text-shadow: 0 2px 30px color-mix(in srgb, var(--color-gold) 25%, transparent); }
+.admin-hero-dark .admin-hero-sub, .admin-hero-dark .admin-chart-legend { color: color-mix(in srgb, var(--color-ink-inverse) 66%, transparent); }
+.admin-hero-dark .admin-hero-note { color: var(--color-gold-bright); border-color: color-mix(in srgb, var(--color-gold) 45%, transparent); background: color-mix(in srgb, var(--color-bordo-deep) 40%, transparent); }
+.admin-hero-dark .admin-delta-good { color: var(--color-positive-soft); background: color-mix(in srgb, var(--color-positive-soft) 13%, transparent); }
+.admin-hero-dark .admin-delta-bad { color: var(--color-negative-soft); background: color-mix(in srgb, var(--color-negative-soft) 13%, transparent); }
+.admin-hero-dark .admin-delta-flat, .admin-hero-dark .admin-delta-none { color: color-mix(in srgb, var(--color-ink-inverse) 70%, transparent); background: color-mix(in srgb, var(--color-ink-inverse) 9%, transparent); }
+.admin-hero-dark .admin-stats { border-top-color: color-mix(in srgb, var(--color-ink-inverse) 13%, transparent); }
+.admin-hero-dark .admin-stats > div { border-color: color-mix(in srgb, var(--color-ink-inverse) 10%, transparent); }
+.admin-hero-dark .admin-stats dt { color: color-mix(in srgb, var(--color-ink-inverse) 66%, transparent); }
+.admin-hero-dark .admin-stats strong { color: var(--color-ink-inverse); }
+.admin-hero-dark .admin-spark path { stroke: var(--color-gold-bright); }
+.admin-hero-dark .admin-spark circle { fill: var(--color-gold-bright); stroke: var(--color-bordo-deep); }
+.admin-hero-dark .admin-chart-table > summary { color: var(--color-gold-bright); text-decoration-color: color-mix(in srgb, var(--color-gold) 40%, transparent); }
+.admin-hero-dark .admin-table th, .admin-hero-dark .admin-table td { color: color-mix(in srgb, var(--color-ink-inverse) 80%, transparent); border-color: color-mix(in srgb, var(--color-ink-inverse) 10%, transparent); }
+.admin-hero-dark .admin-table tbody tr:hover td { background: color-mix(in srgb, var(--color-ink-inverse) 5%, transparent); }
+.admin-hero-dark .admin-setup h2 { color: var(--color-ink-inverse); }
+.admin-hero-dark .admin-setup p { color: color-mix(in srgb, var(--color-ink-inverse) 70%, transparent); }
+
+/* Grafik: çizgi çizilir, alan belirir, bugünün noktası nabız atar */
+.admin-chart-stop-top { stop-color: var(--color-chart-1); stop-opacity: .22; }
+.admin-chart-stop-bottom { stop-color: var(--color-chart-1); stop-opacity: 0; }
+.admin-chart-area { opacity: 1; animation: admin-fade 1s ease .9s backwards; }
+.admin-chart-line { stroke-dasharray: 1; stroke-dashoffset: 0; animation: admin-draw 1.5s cubic-bezier(.65, 0, .35, 1) .3s backwards; }
+.admin-chart-previous { animation: admin-fade .8s ease 1.2s backwards; }
+.admin-chart-end { animation: admin-fade .4s ease 1.7s backwards; }
+.admin-chart-end circle:last-child { fill: var(--color-chart-1); stroke: var(--color-paper); stroke-width: 2; }
+.admin-chart-pulse { fill: var(--color-chart-1); transform-box: fill-box; transform-origin: center; animation: admin-pulse 2.6s ease-out 2s infinite; }
+.admin-chart-tip { animation: admin-pop .18s cubic-bezier(.2, .7, .2, 1); transition: left .14s ease-out, top .14s ease-out; }
+.admin-chart-dark .admin-chart-stop-top { stop-color: var(--color-gold-bright); stop-opacity: .34; }
+.admin-chart-dark .admin-chart-stop-bottom { stop-color: var(--color-gold); stop-opacity: 0; }
+.admin-chart-dark .admin-chart-grid line { stroke: color-mix(in srgb, var(--color-ink-inverse) 10%, transparent); }
+.admin-chart-dark .admin-chart-grid text, .admin-chart-dark .admin-chart-x { fill: color-mix(in srgb, var(--color-ink-inverse) 55%, transparent); }
+.admin-chart-dark .admin-chart-line { stroke: var(--color-gold-bright); stroke-width: 2.25; filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--color-gold) 45%, transparent)); }
+.admin-chart-dark .admin-chart-previous { stroke: color-mix(in srgb, var(--color-ink-inverse) 38%, transparent); }
+.admin-chart-dark .admin-chart-cross { stroke: color-mix(in srgb, var(--color-ink-inverse) 35%, transparent); }
+.admin-chart-dark .admin-chart-dot, .admin-chart-dark .admin-chart-end circle:last-child { fill: var(--color-gold-bright); stroke: var(--color-bordo-deep); }
+.admin-chart-dark .admin-chart-pulse { fill: var(--color-gold-bright); }
+.admin-chart-dark .admin-chart-dot-previous { fill: var(--color-bordo-deep); stroke: color-mix(in srgb, var(--color-ink-inverse) 60%, transparent); }
+.admin-chart-dark .key { background: var(--color-gold-bright); }
+.admin-chart-dark .key-previous { background: none; border-top-color: color-mix(in srgb, var(--color-ink-inverse) 50%, transparent); }
+.admin-chart-dark .admin-chart-tip { background: var(--color-paper); color: var(--color-ink); box-shadow: 0 14px 34px -14px color-mix(in srgb, var(--color-bordo-deep) 95%, transparent); }
+.admin-chart-dark .admin-chart-tip strong { color: var(--color-bordo); }
+.admin-chart-dark .admin-chart-tip span { color: var(--admin-muted); }
+.admin-chart-dark .admin-chart-tip b { color: var(--color-bordo-deep); }
+.admin-chart-dark .admin-chart-tip .key { background: var(--color-gold-deep); }
+.admin-chart-dark .admin-chart-tip .key-previous { background: none; border-top-color: color-mix(in srgb, var(--color-ink) 45%, transparent); }
+.admin-spark path { fill: none; stroke: var(--color-chart-1); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; animation: admin-draw 1.1s cubic-bezier(.65, 0, .35, 1) .7s backwards; }
+.admin-spark circle { animation: admin-fade .3s ease 1.6s backwards; }
+
+/* Çubuklar, huni, ısı haritası, dağılım: sırayla uzar */
+.admin-bars-track span, .admin-funnel-track span, .admin-meter span { transform-origin: left center; animation: admin-grow-x .95s cubic-bezier(.2, .8, .2, 1) calc(.35s + var(--i, 0) * 80ms) backwards; }
+.admin-bars-track span { background: linear-gradient(90deg, color-mix(in srgb, var(--color-chart-1) 75%, var(--color-paper)), var(--color-chart-1)); }
+.admin-heat-cell { animation: admin-cell .5s cubic-bezier(.2, .8, .2, 1) calc(.25s + var(--d, 0) * 16ms) backwards; }
+.admin-segment-bar span { animation: admin-flex 1s cubic-bezier(.2, .8, .2, 1) calc(.35s + var(--i, 0) * 90ms) backwards; }
+.admin-figure { font-variant-numeric: lining-nums tabular-nums; }
+
+/* Açılan satırlar yumuşak açılır (destekleyen tarayıcılarda) */
+.admin-coupons details::details-content, .admin-sets details::details-content, .admin-product::details-content, .admin-chart-table::details-content { block-size: 0; overflow: clip; transition: block-size .4s cubic-bezier(.2, .7, .2, 1), content-visibility .4s allow-discrete; }
+.admin-coupons details[open]::details-content, .admin-sets details[open]::details-content, .admin-product[open]::details-content, .admin-chart-table[open]::details-content { block-size: auto; }
+
+/* Sayfa yüklenirken iskelet */
+.admin-skeleton { display: grid; gap: 22px; }
+.admin-skeleton i, .admin-skeleton b { display: block; border-radius: 10px; background: linear-gradient(100deg, color-mix(in srgb, var(--color-bordo-deep) 6%, transparent) 30%, color-mix(in srgb, var(--color-paper) 85%, transparent) 50%, color-mix(in srgb, var(--color-bordo-deep) 6%, transparent) 70%) 0 0 / 220% 100%; animation: admin-shimmer 1.4s linear infinite; }
+.admin-skeleton-head { display: grid; gap: 12px; }
+.admin-skeleton-head i { height: 34px; }
+.admin-skeleton-head i + i { height: 14px; }
+.admin-skeleton-hero { display: grid; gap: 14px; padding: 28px; border-radius: 18px; border: 1px solid var(--admin-line); background: var(--color-paper); }
+.admin-skeleton-hero i { height: 14px; }
+.admin-skeleton-hero b { height: 210px; margin-top: 8px; }
+.admin-skeleton-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.admin-skeleton-grid b { height: 220px; border-radius: 18px; }
+
+/* Eski panel sayfaları aynı dilde: siparişler, sipariş ayrıntısı, ürün ekleme, görseller, teslimat */
+.admin-app .field > span:first-child { font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-ink); }
+.admin-app .field { gap: 7px; font-size: 13px; color: var(--color-ink); }
+.admin-app :is(.field input, .field textarea, .field select, .order-filters input, .order-filters select, .editor-section select, .admin-product-form input, .admin-product-form select, .admin-cross-form select) { min-height: 42px; height: auto; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent); border-radius: 8px; background: var(--color-paper); font-size: 14px; color: var(--color-ink); transition: border-color .15s, box-shadow .15s; }
+.admin-app :is(.field input, .field textarea, .field select, .order-filters input, .order-filters select, .editor-section select, .admin-product-form input, .admin-product-form select):focus-visible { outline: none; border-color: var(--color-gold-deep); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 25%, transparent); }
+.admin-app .editor-section input[type=file] { border-radius: 12px; background: color-mix(in srgb, var(--color-gold) 5%, var(--color-paper)); }
+.admin-app .sort-trigger { min-height: 42px; padding-block: 9px; border-color: color-mix(in srgb, var(--color-ink) 16%, transparent); background: var(--color-paper); font-size: 14px; }
+.admin-app .sort-options { border-color: var(--admin-line); box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-bordo-deep) 45%, transparent); background: var(--color-paper); }
+.admin-app .sort-field { width: 100%; }
+.admin-app .notice { padding: 14px 18px; border: 1px solid color-mix(in srgb, var(--color-gold) 35%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--color-gold) 8%, var(--color-paper)); font-size: 13px; line-height: 1.6; color: var(--color-bordo-deep); }
+.admin-app .order-filters { margin: 0; border-radius: 18px; }
+.admin-app .result-count { margin: 0 0 12px; font-size: 13px; color: var(--admin-muted); }
+.admin-app .order-admin-list { gap: 12px; }
+.admin-app .order-admin-list > article { border: 1px solid var(--admin-line); border-radius: 16px; background: var(--color-paper); box-shadow: var(--admin-shadow); transition: transform .22s cubic-bezier(.2, .7, .2, 1), box-shadow .22s; }
+.admin-app .order-admin-list > article:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 var(--color-paper), 0 20px 40px -24px color-mix(in srgb, var(--color-bordo-deep) 40%, transparent); }
+.admin-app .order-reference { font-size: 17px; font-weight: 600; text-decoration: none; }
+.admin-app .order-reference:hover { text-decoration: underline; }
+.admin-app .order-state { border-radius: 999px; }
+.admin-app :is(.order-detail-card, .editor-section, .delivery-admin-row) { border: 1px solid var(--admin-line); border-radius: 18px; background: var(--color-paper); box-shadow: var(--admin-shadow); }
+.admin-app .editor-section h2, .admin-app .order-detail-card h2 { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; letter-spacing: -.005em; color: var(--color-bordo-deep); }
+.admin-app .muted { font-size: 13px; color: var(--admin-muted); }
+
+@media (max-width: 899px) {
+  .admin-topbar { display: none; }
+  .admin-nav-mark::before { content: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-app *, .admin-app *::before, .admin-app *::after { animation: none !important; }
+  .admin-nav-mark, .admin-chart-tip { transition: none !important; }
+}
+/* Sayfanın kendi "Yeni ürün" düğmesi varsa araç çubuğundaki gizlenir; filtre temizleme bağlantısı yazı kadar yer kaplar */
+.admin-workspace:has(.admin-page-actions a[href$="/panel/urun-ekle"]) .admin-topbar-cta { display: none; }
+.admin-app .order-filters .text-link { justify-self: start; width: fit-content; }
+
+/* ==========================================================================================================
+   Panel — üçüncü katman: kabuk, yüzeyler ve hareket dili
+   Koyu kadife bir menü adası, onun yanında açık ve berrak bir çalışma alanı. Kartlar ince çizgi ve katmanlı gölgeyle
+   zeminden ayrılır; imleç kartların üzerinde yumuşak bir ışık bırakır. Hareket iki yerde yaşar: sayfa açılışı
+   (tek sahne) ve kullanıcının yaptığı işe verilen yanıt.
+   ========================================================================================================== */
+@property --admin-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes admin-rim { to { --admin-angle: 360deg; } }
+@keyframes admin-ring { from { stroke-dasharray: 0 100; } }
+@keyframes admin-live { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-positive) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
+@keyframes admin-vt-out { to { opacity: 0; transform: translateY(-6px) scale(.995); } }
+@keyframes admin-seg { from { transform: scaleY(.2); opacity: 0; } }
+
+.admin-app {
+  --color-paper: var(--color-surface);
+  --admin-canvas: var(--color-canvas);
+  --admin-line: color-mix(in srgb, var(--color-bordo-deep) 8%, transparent);
+  --admin-line-strong: color-mix(in srgb, var(--color-bordo-deep) 15%, transparent);
+  --admin-muted: color-mix(in srgb, var(--color-ink) 62%, var(--color-surface));
+  --admin-soft: color-mix(in srgb, var(--color-bordo-deep) 6%, transparent);
+  --admin-shadow: 0 1px 1px color-mix(in srgb, var(--color-bordo-deep) 4%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--color-bordo-deep) 6%, transparent), 0 16px 32px -24px color-mix(in srgb, var(--color-bordo-deep) 22%, transparent);
+  --admin-shadow-lift: 0 1px 1px color-mix(in srgb, var(--color-bordo-deep) 5%, transparent), 0 10px 18px -12px color-mix(in srgb, var(--color-bordo-deep) 16%, transparent), 0 32px 56px -32px color-mix(in srgb, var(--color-bordo-deep) 34%, transparent);
+  --admin-ease: cubic-bezier(.2, .8, .2, 1);
+  --admin-spring: cubic-bezier(.3, 1.35, .5, 1);
+  --admin-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+  --admin-rail: 276px;
+}
+.admin-workspace { background: radial-gradient(900px 480px at 100% -10%, color-mix(in srgb, var(--color-gold) 9%, transparent), transparent 70%), radial-gradient(760px 520px at 0% 105%, color-mix(in srgb, var(--color-bordo) 4%, transparent), transparent 70%); }
+.admin-main { margin-inline: auto; padding-top: 28px; gap: 22px; }
+.admin-main > .admin-bento { animation: none; }
+.admin-page-head { align-items: center; }
+.admin-page-head h1 { font-size: clamp(2.3rem, 3.2vw, 3.1rem); font-weight: 500; letter-spacing: -.015em; }
+.admin-page-head p { font-size: 14px; }
+
+/* --- Menü adası --- */
+.admin-sidebar-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.admin-brand { border-bottom: 0; padding: 4px 8px 0; }
+.admin-rail-toggle { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; color: color-mix(in srgb, var(--color-ink-inverse) 55%, transparent); transition: background-color .2s, color .2s, transform .45s var(--admin-ease); }
+.admin-rail-toggle:hover { background: color-mix(in srgb, var(--color-ink-inverse) 9%, transparent); color: var(--color-gold-bright); }
+.admin-rail-toggle svg { width: 18px; height: 18px; }
+.admin-nav a > span, .admin-store-link > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.admin-nav a { border-radius: 11px; transition: background-color .2s, color .2s; }
+.admin-nav-mark { border-radius: 11px; background: linear-gradient(90deg, color-mix(in srgb, var(--color-gold) 22%, transparent), color-mix(in srgb, var(--color-gold) 7%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 22%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-gold-bright) 22%, transparent); }
+.admin-nav-mark::before { left: -14px; }
+.admin-user { padding: 8px; border-radius: 16px; background: color-mix(in srgb, var(--color-ink-inverse) 6%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink-inverse) 7%, transparent); }
+.admin-avatar { background: linear-gradient(140deg, var(--color-bordo-light), var(--color-bordo)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-gold) 55%, transparent); border: 0; }
+.admin-sidebar-foot { border-top: 0; padding-top: 6px; gap: 10px; }
+@media (min-width: 900px) {
+  .admin-app { grid-template-columns: var(--admin-rail) minmax(0, 1fr); transition: grid-template-columns .5s var(--admin-ease); }
+  .admin-app[data-rail] { --admin-rail: 92px; }
+  .admin-sidebar {
+    top: 12px; height: calc(100dvh - 24px); margin: 12px 0 12px 12px; padding: 18px 14px 14px; gap: 22px; border: 0; border-radius: 26px; scrollbar-width: none;
+    background: var(--admin-grain), radial-gradient(120% 50% at 0% 0%, color-mix(in srgb, var(--color-bordo-light) 55%, transparent), transparent 70%), radial-gradient(90% 40% at 100% 100%, color-mix(in srgb, var(--color-gold) 10%, transparent), transparent 70%), linear-gradient(180deg, var(--color-bordo) -30%, var(--color-bordo-deep) 55%);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-gold-bright) 28%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 14%, transparent), 0 30px 60px -34px color-mix(in srgb, var(--color-bordo-deep) 85%, transparent);
+  }
+  .admin-nav a > span, .admin-store-link > span, .admin-nav h2, .admin-brand img, .admin-brand span, .admin-user > div { transition: opacity .3s ease, max-width .5s var(--admin-ease); max-width: 200px; }
+  /* Daraltılmış menü: yalnızca simgeler; adlar imleçle üzerine gelince yanda belirir */
+  .admin-app[data-rail] .admin-sidebar { overflow: visible; padding-inline: 12px; }
+  .admin-app[data-rail] .admin-sidebar-top { flex-direction: column; align-items: center; gap: 12px; }
+  .admin-app[data-rail] .admin-brand { padding: 0; justify-items: center; }
+  .admin-app[data-rail] .admin-brand img, .admin-app[data-rail] .admin-brand span { display: none; }
+  .admin-app[data-rail] .admin-brand::before { content: "T"; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; font-family: var(--font-display); font-size: 26px; line-height: 1; color: var(--color-gold-bright); background: color-mix(in srgb, var(--color-ink-inverse) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 35%, transparent); }
+  .admin-app[data-rail] .admin-rail-toggle { transform: scaleX(-1); }
+  .admin-app[data-rail] .admin-nav { gap: 10px; }
+  .admin-app[data-rail] .admin-nav h2 { height: 1px; margin: 0 14px 10px; padding: 0; font-size: 0; background: color-mix(in srgb, var(--color-ink-inverse) 12%, transparent); }
+  .admin-app[data-rail] .admin-nav > div:first-of-type h2 { display: none; }
+  .admin-app[data-rail] :is(.admin-nav a, .admin-store-link) { position: relative; justify-content: center; gap: 0; padding: 11px 0; }
+  .admin-app[data-rail] :is(.admin-nav a, .admin-store-link) > span { max-width: 0; opacity: 0; }
+  .admin-app[data-rail] :is(.admin-nav a, .admin-store-link)::after { content: attr(data-tip); position: absolute; left: calc(100% + 16px); top: 50%; z-index: 40; padding: 7px 12px; border-radius: 9px; font-size: 12.5px; white-space: nowrap; color: var(--color-ink-inverse); background: var(--color-bordo-deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-gold) 30%, transparent), 0 12px 28px -12px color-mix(in srgb, var(--color-bordo-deep) 90%, transparent); opacity: 0; transform: translate(-6px, -50%); pointer-events: none; transition: opacity .18s, transform .25s var(--admin-ease); }
+  .admin-app[data-rail] :is(.admin-nav a, .admin-store-link):is(:hover, :focus-visible)::after { opacity: 1; transform: translate(0, -50%); }
+  .admin-app[data-rail] .admin-nav-mark::before { left: -12px; }
+  .admin-app[data-rail] .admin-user { grid-template-columns: 1fr; justify-items: center; gap: 6px; padding: 8px 0; }
+  .admin-app[data-rail] .admin-user > div { display: none; }
+}
+@media (max-width: 899px) {
+  .admin-sidebar-top { display: contents; }
+  .admin-rail-toggle { display: none; }
+  .admin-user { background: none; box-shadow: none; }
+}
+
+/* --- Araç çubuğu: çalışma alanının üstünde yüzen cam şerit --- */
+.admin-topbar { top: 12px; width: min(100% - 2 * clamp(18px, 3vw, 44px), 1360px - 2 * clamp(18px, 3vw, 44px)); margin: 12px auto 0; padding: 8px 8px 8px 22px; border: 1px solid color-mix(in srgb, var(--color-surface) 80%, transparent); border-radius: 20px; background: color-mix(in srgb, var(--color-surface) 66%, transparent); backdrop-filter: blur(22px) saturate(1.5); box-shadow: 0 0 0 1px var(--admin-line), 0 18px 40px -28px color-mix(in srgb, var(--color-bordo-deep) 45%, transparent); }
+.admin-greeting strong { font-size: 1.3rem; }
+.admin-command-trigger { display: flex; align-items: center; gap: 10px; width: clamp(220px, 26vw, 320px); height: 40px; padding: 0 10px 0 14px; border: 1px solid var(--admin-line-strong); border-radius: 12px; background: color-mix(in srgb, var(--color-surface) 80%, transparent); font-size: 13px; color: var(--admin-muted); cursor: pointer; transition: border-color .2s, box-shadow .25s, background-color .2s; }
+.admin-command-trigger:hover { border-color: color-mix(in srgb, var(--color-gold-deep) 60%, transparent); background: var(--color-surface); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold) 14%, transparent); }
+.admin-command-trigger svg { width: 16px; height: 16px; flex-shrink: 0; }
+.admin-command-trigger span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.admin-app kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; font: 500 11px var(--font-sans); color: var(--admin-muted); background: color-mix(in srgb, var(--color-bordo-deep) 5%, var(--color-surface)); box-shadow: inset 0 -1px 0 var(--admin-line-strong), 0 0 0 1px var(--admin-line); }
+.admin-app .admin-topbar-cta { min-height: 40px; border-radius: 12px; }
+
+/* --- Komut paleti --- */
+.admin-command { width: min(640px, calc(100vw - 32px)); max-height: none; margin: 14vh auto auto; padding: 0; border: 0; overflow: visible; background: none; color: var(--color-ink); opacity: 0; transform: translateY(-10px) scale(.97); transition: opacity .2s ease, transform .32s var(--admin-spring), overlay .32s allow-discrete, display .32s allow-discrete; }
+.admin-command[open] { opacity: 1; transform: none; }
+@starting-style { .admin-command[open] { opacity: 0; transform: translateY(-10px) scale(.97); } }
+.admin-command::backdrop { background: color-mix(in srgb, var(--color-bordo-deep) 0%, transparent); backdrop-filter: blur(0); transition: background-color .3s, backdrop-filter .3s, overlay .3s allow-discrete, display .3s allow-discrete; }
+.admin-command[open]::backdrop { background: color-mix(in srgb, var(--color-bordo-deep) 42%, transparent); backdrop-filter: blur(6px); }
+@starting-style { .admin-command[open]::backdrop { background: color-mix(in srgb, var(--color-bordo-deep) 0%, transparent); backdrop-filter: blur(0); } }
+.admin-command-box { display: grid; overflow: hidden; border-radius: 22px; background: var(--color-surface); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-gold) 28%, transparent), 0 40px 90px -30px color-mix(in srgb, var(--color-bordo-deep) 75%, transparent); }
+.admin-command-input { display: flex; align-items: center; gap: 12px; padding: 0 16px 0 20px; border-bottom: 1px solid var(--admin-line); }
+.admin-command-input svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--color-gold-deep); }
+.admin-command-input input { flex: 1; min-width: 0; height: 60px; border: 0; background: none; font: inherit; font-size: 16px; color: var(--color-ink); }
+.admin-command-input input:focus { outline: none; }
+.admin-command-input input::placeholder { color: color-mix(in srgb, var(--color-ink) 42%, transparent); }
+.admin-command-scroll { position: relative; max-height: min(52vh, 420px); overflow-y: auto; padding: 6px 8px 10px; overscroll-behavior: contain; }
+.admin-command-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.admin-command-list li { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; font-size: 14px; cursor: pointer; }
+.admin-command-list li[data-first] { margin-top: 30px; }
+.admin-command-list li[data-first]::before { content: attr(data-first); position: absolute; left: 12px; top: -23px; font-size: 12px; font-weight: 500; color: var(--admin-muted); }
+.admin-command-list li > svg { width: 15px; height: 15px; color: var(--color-gold-deep); opacity: 0; transform: translateX(-4px); transition: opacity .15s, transform .2s var(--admin-ease); }
+.admin-command-list li[aria-selected="true"] { color: var(--color-bordo-deep); }
+.admin-command-list li[aria-selected="true"] > svg { opacity: 1; transform: none; }
+.admin-command-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; color: var(--color-bordo); background: color-mix(in srgb, var(--color-bordo) 7%, var(--color-surface)); transition: background-color .2s, color .2s; }
+.admin-command-icon svg { width: 17px; height: 17px; }
+.admin-command-list li[aria-selected="true"] .admin-command-icon { background: var(--color-bordo); color: var(--color-gold-bright); }
+.admin-command-mark { position: absolute; top: 0; left: 8px; right: 8px; height: 0; border-radius: 12px; background: color-mix(in srgb, var(--color-gold) 11%, var(--color-surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 30%, transparent); pointer-events: none; transition: transform .2s var(--admin-ease), height .2s var(--admin-ease), opacity .15s; }
+.admin-command-empty { margin: 0; padding: 34px 16px 30px; text-align: center; font-size: 14px; color: var(--admin-muted); }
+.admin-command-foot { display: flex; gap: 18px; margin: 0; padding: 10px 18px; border-top: 1px solid var(--admin-line); background: color-mix(in srgb, var(--color-bordo-deep) 2.5%, var(--color-surface)); font-size: 12px; color: var(--admin-muted); }
+.admin-command-foot span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* --- Yüzeyler: kartlar, düğmeler, alanlar --- */
+.admin-card, .admin-tiles, .admin-products, .team-role-card { --mx: -600px; --my: -600px; border: 1px solid var(--admin-line); border-radius: 22px; background-color: var(--color-surface); background-image: radial-gradient(440px circle at var(--mx) var(--my), color-mix(in srgb, var(--color-gold) 10%, transparent), transparent 64%); box-shadow: var(--admin-shadow); transition: box-shadow .35s var(--admin-ease), border-color .35s; }
+:is(.admin-card, .admin-tiles, .admin-products, .team-role-card):hover { border-color: color-mix(in srgb, var(--color-gold-deep) 26%, transparent); box-shadow: var(--admin-shadow-lift); }
+.admin-card { padding: clamp(20px, 2vw, 26px); }
+.admin-card-head h2 { font-size: 15.5px; letter-spacing: -.01em; }
+.admin-app .button { border-radius: 12px; }
+.admin-app .button:not(.button-outline, .button-light) { position: relative; overflow: hidden; border-color: transparent; background: linear-gradient(180deg, var(--color-bordo-light), var(--color-bordo) 58%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink-inverse) 22%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--color-bordo-deep) 35%, transparent), 0 1px 2px color-mix(in srgb, var(--color-bordo-deep) 30%, transparent), 0 10px 20px -12px color-mix(in srgb, var(--color-bordo) 90%, transparent); }
+.admin-app .button:not(.button-outline, .button-light)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--color-gold-bright) 30%, transparent) 50%, transparent 62%); transform: translateX(-130%); transition: transform .8s var(--admin-ease); pointer-events: none; }
+.admin-app .button:not(.button-outline, .button-light):hover:not(:disabled)::after { transform: translateX(130%); }
+.admin-app .button:not(.button-outline, .button-light):hover:not(:disabled) { background: linear-gradient(180deg, var(--color-bordo-light), var(--color-bordo) 80%); }
+.admin-app .button:disabled { opacity: .6; cursor: progress; }
+.admin-app .button-outline { background: var(--color-surface); border-color: var(--admin-line-strong); }
+.admin-app .button-outline:hover:not(:disabled) { background: color-mix(in srgb, var(--color-gold) 9%, var(--color-surface)); border-color: color-mix(in srgb, var(--color-gold-deep) 60%, transparent); }
+.admin-app :is(input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"]), select, textarea) { border-radius: 12px; }
+.admin-segments { border-radius: 14px; background: color-mix(in srgb, var(--color-bordo-deep) 4%, var(--color-surface)); border-color: var(--admin-line); }
+.admin-segments a { border-radius: 10px; }
+.admin-search input { background: var(--color-surface); border-color: var(--admin-line-strong); }
+.admin-ghost-button { border-radius: 10px; border-color: var(--admin-line-strong); }
+.admin-table tbody tr:hover :is(td, th) { background: color-mix(in srgb, var(--color-gold) 6%, transparent); }
+.admin-table tbody tr :is(td, th):first-child { border-radius: 10px 0 0 10px; }
+.admin-table tbody tr :is(td, th):last-child { border-radius: 0 10px 10px 0; }
+.admin-todo a { border-radius: 14px; }
+.admin-todo-icon { border-radius: 11px; }
+.admin-thumb { border-radius: 12px; }
+.admin-flash { border-radius: 14px; }
+.admin-switch > span, .admin-toggle > span { width: 38px; height: 22px; }
+.admin-switch input { width: 38px; height: 22px; }
+.admin-switch > span::after, .admin-toggle > span::after { width: 18px; height: 18px; }
+.admin-switch input:checked + span, .admin-toggle[data-on] > span { background: linear-gradient(180deg, var(--color-bordo-light), var(--color-bordo)); }
+.admin-switch input:checked + span::after, .admin-toggle[data-on] > span::after { transform: translateX(16px); }
+.admin-switch input:active + span::after { width: 22px; }
+
+/* --- Genel bakış ızgarası --- */
+.admin-bento { container-type: inline-size; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.admin-bento > * { grid-column: 1 / -1; min-width: 0; animation: admin-rise .7s var(--admin-ease) backwards; }
+.admin-bento > :nth-child(2) { animation-delay: .07s; }
+.admin-bento > :nth-child(3) { animation-delay: .14s; }
+.admin-bento > :nth-child(4) { animation-delay: .2s; }
+.admin-bento > :nth-child(5) { animation-delay: .26s; }
+.admin-bento > :nth-child(n+6) { animation-delay: .32s; }
+@container (min-width: 640px) and (max-width: 959px) { .admin-bento > :is(.admin-bento-4, .admin-bento-6) { grid-column: span 6; } }
+@container (min-width: 960px) {
+  .admin-bento > .admin-bento-8 { grid-column: span 8; }
+  .admin-bento > .admin-bento-6 { grid-column: span 6; }
+  .admin-bento > .admin-bento-4 { grid-column: span 4; }
+}
+.admin-hero { border-radius: 24px; }
+.admin-hero-dark {
+  --mx: -600px; --my: -600px; border: 1px solid transparent;
+  background:
+    radial-gradient(520px circle at var(--mx) var(--my), color-mix(in srgb, var(--color-gold-bright) 13%, transparent), transparent 62%) padding-box,
+    var(--admin-grain) padding-box,
+    radial-gradient(70% 90% at 88% -20%, color-mix(in srgb, var(--color-gold) 18%, transparent), transparent 60%) padding-box,
+    repeating-linear-gradient(90deg, transparent 0, color-mix(in srgb, var(--color-bordo-deep) 32%, transparent) 34px, transparent 68px) padding-box,
+    linear-gradient(180deg, var(--color-bordo), var(--color-bordo-deep) 78%) padding-box,
+    conic-gradient(from var(--admin-angle), color-mix(in srgb, var(--color-gold) 30%, transparent) 0deg, var(--color-gold-bright) 40deg, color-mix(in srgb, var(--color-gold) 30%, transparent) 90deg, color-mix(in srgb, var(--color-gold) 22%, transparent) 360deg) border-box;
+  animation: admin-rise .7s var(--admin-ease) backwards, admin-rim 16s linear infinite;
+}
+.admin-hero-dark::before { content: none; }
+.admin-hero-dark .admin-hero-figure { font-family: var(--font-display); font-size: clamp(3rem, 5vw, 4.4rem); font-weight: 500; letter-spacing: -.01em; line-height: 1; }
+.admin-hero-dark .admin-stats strong { font-size: 1.45rem; }
+.admin-hero { container-type: inline-size; }
+@container (max-width: 700px) {
+  .admin-hero .admin-stats > div { grid-template-columns: minmax(0, 1fr); padding: 16px 14px 4px; }
+  .admin-hero .admin-stats-spark { justify-self: start; }
+}
+/* Bugün kartı */
+.admin-today { display: grid; align-content: start; gap: 16px; }
+.admin-today .admin-card-head { margin-bottom: 0; }
+.admin-live { width: 9px; height: 9px; border-radius: 50%; background: var(--color-positive); animation: admin-live 2.6s ease-out infinite; }
+.admin-ring { position: relative; width: min(196px, 74%); aspect-ratio: 1; margin: 2px auto 0; }
+.admin-ring svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.admin-ring circle { fill: none; stroke-width: 9; stroke: color-mix(in srgb, var(--color-bordo-deep) 7%, transparent); }
+.admin-ring circle + circle { stroke-linecap: round; stroke-dasharray: var(--p) 100; filter: drop-shadow(0 4px 8px color-mix(in srgb, var(--color-gold) 45%, transparent)); animation: admin-ring 1.5s var(--admin-ease) .35s backwards; }
+.admin-ring-from { stop-color: var(--color-gold-bright); }
+.admin-ring-to { stop-color: var(--color-bordo); }
+.admin-ring p { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2px; margin: 0; }
+.admin-ring strong { font-family: var(--font-display); font-size: 3.1rem; font-weight: 500; line-height: 1; color: var(--color-bordo-deep); font-variant-numeric: lining-nums; }
+.admin-ring span { font-size: 12.5px; color: var(--admin-muted); }
+.admin-today-pace { margin: 0; text-align: center; font-size: 13px; color: var(--admin-muted); }
+.admin-today-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.admin-today-rows > div { display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--color-bordo-deep) 3.5%, var(--color-surface)); }
+.admin-today-rows dt { font-size: 12.5px; color: var(--admin-muted); }
+.admin-today-rows dd { margin: 0; font-size: 1.2rem; font-weight: 500; letter-spacing: -.01em; color: var(--color-bordo-deep); }
+.admin-today-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; font-size: 13.5px; color: var(--color-bordo); box-shadow: inset 0 0 0 1px var(--admin-line-strong); transition: background-color .2s, box-shadow .2s; }
+.admin-today-link:hover { background: color-mix(in srgb, var(--color-gold) 9%, var(--color-surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold-deep) 55%, transparent); }
+.admin-today-link svg { width: 16px; height: 16px; color: var(--color-gold-deep); transition: transform .25s var(--admin-ease); }
+.admin-today-link:hover svg { transform: translateX(4px); }
+/* En çok ilgi gören ürünler: sıra numarası, fotoğraf, ilgi çubuğu */
+.admin-rank { display: grid; gap: 2px; margin: 0 -10px; padding: 0; list-style: none; }
+.admin-rank li { position: relative; display: grid; grid-template-columns: 20px auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 10px 15px; border-radius: 14px; transition: background-color .2s; }
+.admin-rank li:hover { background: color-mix(in srgb, var(--color-gold) 7%, transparent); }
+.admin-rank-no { font-family: var(--font-display); font-style: italic; font-size: 1.45rem; line-height: 1; text-align: center; color: var(--color-gold-deep); }
+.admin-rank li > div { min-width: 0; }
+.admin-rank strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; }
+.admin-rank small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--admin-muted); }
+.admin-rank b { font-size: 14px; font-weight: 600; color: var(--color-bordo-deep); font-variant-numeric: tabular-nums; }
+.admin-rank li > i { position: absolute; left: 42px; right: 10px; bottom: 6px; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--color-bordo-deep) 6%, transparent); }
+.admin-rank li > i::after { content: ""; display: block; width: calc(var(--w) * 100%); height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--color-chart-1), var(--color-gold)); transform-origin: left center; animation: admin-grow-x 1s var(--admin-ease) calc(.45s + var(--i) * 90ms) backwards; }
+
+/* --- Ekip ve roller --- */
+@media (min-width: 1100px) { .team-layout { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; } }
+.team-list { display: grid; margin: 0; padding: 6px 10px 10px; list-style: none; }
+.team-subhead { margin: 6px 0 0; padding: 14px 22px 2px; border-top: 1px solid var(--admin-line); font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--admin-muted); }
+.team-member { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 10px 14px; padding: 12px; border-radius: 16px; transition: background-color .2s, opacity .2s; animation: admin-rise .6s var(--admin-ease) calc(.15s + var(--i, 0) * 60ms) backwards; }
+.team-member:hover { background: color-mix(in srgb, var(--color-gold) 6%, transparent); }
+.team-member[data-busy] { opacity: .55; pointer-events: none; }
+.team-avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-family: var(--font-display); font-size: 22px; line-height: 1; color: var(--color-ink-inverse); background: linear-gradient(140deg, var(--color-bordo-light), var(--color-bordo-deep)); }
+.team-avatar[data-owner] { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3.5px var(--color-gold); color: var(--color-gold-bright); }
+.team-avatar-pending { color: var(--color-gold-deep); background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold-deep) 55%, transparent); border: 0; }
+.team-avatar-pending svg { width: 20px; height: 20px; }
+.team-member[data-inactive] .team-avatar { filter: grayscale(1); opacity: .6; }
+.team-who { min-width: 0; }
+.team-who strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 500; color: var(--color-bordo-deep); }
+.team-who p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 4px 0 0; }
+.team-who small { font-size: 12px; color: var(--admin-muted); }
+.team-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 500; color: var(--color-bordo); background: color-mix(in srgb, var(--color-bordo) 8%, var(--color-surface)); }
+.team-chip svg { width: 12px; height: 12px; }
+.team-chip-gold { color: var(--color-gold-deep); background: color-mix(in srgb, var(--color-gold) 15%, var(--color-surface)); }
+.team-chip-muted { color: var(--admin-muted); background: color-mix(in srgb, var(--color-ink) 7%, var(--color-surface)); }
+.team-controls { display: flex; align-items: center; gap: 14px; }
+.team-select { height: 38px; max-width: 190px; padding: 0 34px 0 12px; border: 1px solid var(--admin-line-strong); background-color: var(--color-surface); font: inherit; font-size: 13.5px; color: var(--color-ink); cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.team-select:hover { border-color: color-mix(in srgb, var(--color-gold-deep) 55%, transparent); }
+.team-select:focus-visible { outline: none; border-color: var(--color-gold-deep); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 25%, transparent); }
+.team-fixed { grid-column: span 2; display: grid; justify-items: end; gap: 3px; margin: 0; max-width: 250px; text-align: right; }
+.team-fixed small { font-size: 11.5px; line-height: 1.4; color: var(--admin-muted); }
+.team-role { padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 500; color: var(--color-bordo-deep); box-shadow: inset 0 0 0 1px var(--admin-line-strong); }
+.team-icon-button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--admin-muted); cursor: pointer; transition: background-color .2s, color .2s; }
+.team-icon-button:hover { background: color-mix(in srgb, var(--color-negative) 9%, transparent); color: var(--color-negative); }
+.team-icon-button svg { width: 17px; height: 17px; }
+.team-confirm { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px; background: color-mix(in srgb, var(--color-negative) 6%, var(--color-surface)); animation: admin-rise .3s var(--admin-ease); }
+.team-confirm span { flex: 1 1 200px; }
+.team-danger { color: var(--color-negative); border-color: color-mix(in srgb, var(--color-negative) 40%, transparent); }
+.team-danger:hover { background: color-mix(in srgb, var(--color-negative) 9%, var(--color-surface)); border-color: var(--color-negative); }
+.team-status { grid-column: 1 / -1; }
+.team-status:empty { display: none; }
+.team-invite-card { display: grid; align-content: start; gap: 14px; }
+.team-invite-card .admin-card-head { margin-bottom: 0; }
+.team-invite-card > p { margin: 0; line-height: 1.6; }
+.team-invite { display: grid; gap: 14px; }
+.team-invite .team-select { width: 100%; max-width: none; height: 42px; }
+.team-roles { display: grid; gap: 18px; }
+.team-roles-head h2 { margin: 0; font-family: var(--font-display); font-size: 2rem; font-weight: 500; color: var(--color-bordo-deep); }
+.team-roles-head p { margin: 6px 0 0; max-width: 78ch; font-size: 14px; line-height: 1.6; color: var(--admin-muted); }
+.team-role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 20px; align-items: start; }
+.team-role-card { display: grid; gap: 14px; padding: 22px; animation: admin-rise .65s var(--admin-ease) calc(.1s + var(--i, 0) * 70ms) backwards; }
+.team-role-card > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.team-role-card h3 { margin: 0; font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; line-height: 1.15; color: var(--color-bordo-deep); }
+.team-role-card > header p { margin: 4px 0 0; font-size: 12.5px; color: var(--admin-muted); }
+.team-role-count { display: grid; justify-items: end; gap: 6px; flex-shrink: 0; white-space: nowrap; }
+.team-meter { display: flex; gap: 3px; }
+.team-meter i { width: 7px; height: 18px; border-radius: 3px; background: color-mix(in srgb, var(--color-bordo-deep) 9%, transparent); transform-origin: center bottom; animation: admin-seg .5s var(--admin-spring) calc(.35s + var(--i) * 45ms) backwards; transition: background-color .3s; }
+.team-meter i[data-on] { background: linear-gradient(180deg, var(--color-gold), var(--color-bordo)); }
+.team-role-text { display: flex; gap: 10px; margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--admin-muted); }
+.team-role-text svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 3px; }
+.team-role-card[data-owner] { color: var(--color-ink-inverse); border-color: color-mix(in srgb, var(--color-gold) 35%, transparent); background: var(--admin-grain), radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--color-gold) 16%, transparent), transparent 60%), linear-gradient(160deg, var(--color-bordo), var(--color-bordo-deep) 70%); }
+.team-role-card[data-owner] h3 { color: var(--color-gold-bright); }
+.team-role-card[data-owner] :is(header p, .team-role-text) { color: color-mix(in srgb, var(--color-ink-inverse) 72%, transparent); }
+.team-role-card[data-owner] .team-role-text svg { color: var(--color-gold); }
+.team-role-card[data-owner] .team-meter i[data-on] { background: linear-gradient(180deg, var(--color-gold-bright), var(--color-gold-deep)); }
+.team-role-card details { border-top: 1px solid var(--admin-line); }
+.team-role-card summary { display: flex; justify-content: space-between; align-items: center; padding: 14px 2px 2px; font-size: 13.5px; font-weight: 500; color: var(--color-bordo); cursor: pointer; list-style: none; }
+.team-role-card summary::-webkit-details-marker { display: none; }
+.team-role-card summary svg { width: 16px; height: 16px; color: var(--color-gold-deep); transition: transform .35s var(--admin-ease); }
+.team-role-card details[open] summary svg { transform: rotate(180deg); }
+.team-role-card details::details-content { block-size: 0; overflow: clip; transition: block-size .45s var(--admin-ease), content-visibility .45s allow-discrete; }
+.team-role-card details[open]::details-content { block-size: auto; }
+.team-role-form { display: grid; gap: 18px; padding-top: 16px; }
+.team-perms { display: grid; gap: 14px; }
+.team-perms fieldset { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.team-perms legend { padding: 0 0 6px; font-size: 12px; font-weight: 500; color: var(--admin-muted); }
+.team-perm { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; margin-inline: -10px; padding: 10px; border-radius: 14px; cursor: pointer; transition: background-color .25s; }
+.team-perm:hover { background: color-mix(in srgb, var(--color-bordo-deep) 3.5%, transparent); }
+.team-perm[data-on] { background: color-mix(in srgb, var(--color-gold) 9%, transparent); }
+.team-perm .admin-switch { margin-top: 1px; }
+.team-perm strong { display: block; font-size: 14px; font-weight: 500; color: var(--color-ink); }
+.team-perm small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: var(--admin-muted); }
+.team-role-delete { display: grid; gap: 8px; justify-items: start; padding-top: 14px; }
+.team-danger-link { color: var(--color-negative); border-bottom-color: color-mix(in srgb, var(--color-negative) 45%, transparent); }
+.team-role-new { border-style: dashed; border-color: color-mix(in srgb, var(--color-gold-deep) 40%, transparent); background-color: color-mix(in srgb, var(--color-surface) 55%, transparent); box-shadow: none; }
+.team-role-new .team-role-form { padding-top: 0; }
+@media (max-width: 699px) {
+  .team-member { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .team-controls { grid-column: 1 / 3; justify-content: space-between; }
+  .team-fixed { grid-column: 1 / -1; justify-items: start; max-width: none; text-align: left; }
+  .team-role-card > header { flex-direction: column; }
+  .team-role-count { justify-items: start; }
+}
+
+/* --- Sayfa geçişi: eski sayfa geri çekilir, yenisi kendi açılış sahnesiyle gelir --- */
+::view-transition-old(.admin-page) { animation: admin-vt-out .18s ease-in both; }
+::view-transition-new(.admin-page) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .admin-command, .admin-command::backdrop { transition: none; }
+}
+/* Düzeltmeler: halkanın ortasındaki rakam, menünün kendi içinde kayması, logo */
+.admin-ring p > span { font-size: 12.5px; color: var(--admin-muted); }
+.admin-ring strong span { font-size: inherit; color: inherit; }
+.admin-nav-mark::before { left: 0; top: 10px; bottom: 10px; }
+@media (min-width: 900px) {
+  .admin-sidebar { overflow: hidden; gap: 18px; }
+  .admin-nav { flex: 1; min-height: 0; align-content: start; gap: 16px; overflow-y: auto; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px; }
+  .admin-nav a { padding-block: 9px; }
+  .admin-nav h2 { margin-bottom: 4px; }
+  .admin-app[data-rail] .admin-nav { overflow: visible; }
+  .admin-app[data-rail] .admin-nav-mark::before { left: 0; }
+}
+/* Araç çubuğu bulanıklığı desteklenmeyen yerde de okunur kalsın; menü 900px yükseklikte kaydırmadan sığsın */
+.admin-topbar { background: color-mix(in srgb, var(--color-surface) 82%, transparent); }
+@media (min-width: 900px) {
+  .admin-brand img { width: 128px; }
+  .admin-brand { gap: 6px; }
+  .admin-sidebar { gap: 14px; }
+  .admin-nav { gap: 13px; }
+  .admin-nav a { padding-block: 8px; }
+}
+/* Rol kartları: sitedeki genel +/− işareti yerine kendi oku; yeni rol kartı tam genişlikte, yetkiler sütunlara yayılır */
+.team-role-card summary::after, .team-role-card details[open] summary::after { content: none; }
+.team-role-card summary { padding: 14px 2px 2px; }
+.team-role-new { grid-column: 1 / -1; }
+.team-role-new .team-perms { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px 28px; align-items: start; }
+.team-role-new .admin-form-grid { max-width: 760px; }
+.team-member-pending .team-fixed { grid-column: auto; }
+.team-member-pending:not(:has(form)) .team-fixed { grid-column: span 2; }
+@media (max-width: 699px) {
+  .team-member-pending .team-fixed, .team-member-pending:not(:has(form)) .team-fixed { grid-column: 2; grid-row: 2; }
+  .team-member-pending form { grid-column: 3; grid-row: 1; }
+}
+.team-perms legend { float: left; width: 100%; padding: 0 0 2px; }
+.team-perms legend + * { clear: both; }
+@media (min-width: 900px) { .admin-app[data-rail] .admin-sidebar { overflow: visible; } }
+@media (min-width: 900px) { .admin-sidebar { z-index: 20; } }
+/* Sipariş filtreleri: alanlar panelin geri kalanıyla aynı yükseklik ve köşede */
+.admin-app .order-filters input:not([type=hidden]), .admin-app .order-filters .sort-trigger, .admin-app .order-filters > .button { height: 46px; min-height: 46px; border-radius: 12px; }
+.admin-app .order-filters .sort-trigger { padding-block: 0; border-color: var(--admin-line, var(--hairline)); background: var(--color-surface); }
+.admin-app .order-filters .field, .admin-app .order-filters .order-filter-select { gap: 8px; font-size: 13px; }
+/* Telefonda araç çubuğu yok; arama başlıktaki simgeden açılır */
+.admin-command-compact { display: none; }
+@media (max-width: 899px) {
+  .admin-command-compact { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; color: color-mix(in srgb, var(--color-ink-inverse) 78%, transparent); }
+  .admin-command-compact:active { background: color-mix(in srgb, var(--color-ink-inverse) 10%, transparent); }
+  .admin-command-compact svg { width: 19px; height: 19px; }
+}

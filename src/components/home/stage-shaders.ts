@@ -9,16 +9,27 @@ export const SWAG_FOLDS = 5;
 /** Perde ve farbala: konum(3) + normal(3) + kumaş koordinatı(2). */
 export const CLOTH_VERTEX = `
   attribute vec3 aPos; attribute vec3 aN; attribute vec2 aF;
-  uniform float uAspect, uDist, uKind, uValance, uTime, uSway;
+  uniform float uAspect, uDist, uKind, uValance, uLength, uTime, uSway, uBreeze;
   varying vec3 vPos, vN; varying vec2 vF;
   void main() {
-    vec3 pos = aPos;
+    vec3 pos = aPos, n = aN;
     if (uKind > 0.5) {                                // farbala: perde açılırken kalkan havayla etekleri ve saçağı hafifçe salınır
       float hang = clamp((1.0 - aPos.y) / uValance, 0.0, 1.4); hang *= hang;
-      float phase = uTime * 2.2 + aPos.x * 2.4;
+      float phase = uTime * 2.2 + aPos.x * 2.4;                // sürekli salınım (uBreeze) farbalaya uygulanmaz
       pos.x += uSway * hang * sin(phase); pos.z += uSway * hang * 1.6 * cos(phase * 0.83 + 1.0);
+    } else if (uBreeze > 0.0) {
+      // Yan perdeler: salondaki hafif hava akımıyla sürekli, yavaş bir salınım. Fizik benzetiminin üstüne eklenir;
+      // ray sabittir, genlik etekte en büyüktür (uBreeze, sahne yüksekliği cinsinden). İki farklı periyot üst üste
+      // bindiği için hareket kendini tekrar ediyormuş gibi görünmez. Kıvrımların ışığı da salınımla birlikte kayar.
+      float hang = clamp((1.0 - aPos.y) / uLength, 0.0, 1.0); hang *= hang;
+      float a = uTime * 0.9 + aPos.y * 2.6 + aPos.x * 1.3, b = uTime * 0.53 + aPos.x * 3.1 - aPos.y * 1.2;
+      float amp = uBreeze * hang;
+      pos.z += amp * (0.65 * sin(a) + 0.35 * sin(b));
+      pos.x += amp * 0.4 * cos(uTime * 0.7 + aPos.y * 1.9);
+      // aN birim uzunlukta değil (komşu farklarından gelen çapraz çarpım); eğim, birim normal üzerine eklenir.
+      n = normalize(aN); n.x -= amp * (0.65 * 1.3 * cos(a) + 0.35 * 3.1 * cos(b)) * 2.0 * sign(n.z);
     }
-    vPos = pos; vN = aN; vF = aF;
+    vPos = pos; vN = n; vF = aF;
     float w = (uDist - pos.z) / uDist;                // z = 0 düzlemi tuvali tam doldurur
     gl_Position = vec4(pos.x / (uAspect * 0.5), (pos.y - 0.5) * 2.0, -pos.z * 1.5 * w, w);
   }
@@ -96,6 +107,7 @@ export const LIGHT_FRAGMENT = `
   varying vec2 vUv;
   uniform float uAspect, uLight, uTime, uImageOn, uImageAspect;
   uniform vec2 uFocus;
+  uniform vec4 uSpot;                                       // ürün spotu: x merkez, y taban, w yarı genişlik (0: kapalı)
   uniform sampler2D uImage;
   uniform vec3 cDeep, cBordo, cRose, cGold, cCream;
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -108,13 +120,45 @@ export const LIGHT_FRAGMENT = `
     float t = dot(v, axis), d = length(v - axis * t), r = 0.03 + max(t, 0.0) * spread;
     return exp(-d * d / (r * r) * 1.6) * (0.03 / r) * smoothstep(0.0, 0.12, t);
   }
+  // Tavandaki bir spotun pusta seçilen konisi: a'dan (lamba) b'ye (ışığın düştüğü yer) iner, w0'dan w1'e genişler.
+  // Kenarı pusta dağılıp yumuşakça erir, lambaya yakın yerde en parlaktır. t ile birlikte döner (0: lamba, 1: varış).
+  float shaft(vec2 p, vec2 a, vec2 b, float w0, float w1, out float t) {
+    t = clamp((a.y - p.y) / (a.y - b.y), 0.0, 1.0);
+    float d = abs(p.x - mix(a.x, b.x, t)) / mix(w0, w1, t);
+    return exp(-d * d * 2.2) * smoothstep(b.y - 0.02, b.y + 0.08, p.y);
+  }
   // Bir projektörün fonda bıraktığı leke: ortası dolgun, kenarı yarı gölgeyle erir.
   float spot(vec2 p, vec2 centre, vec2 radius) { float d = length((p - centre) / radius); return pow(1.0 - smoothstep(0.15, 1.0, d), 1.4); }
-  // Üç projektör: ortada ana ışık, iki yanda onu genişleten dolgu ışıkları.
+  // Üç projektör: ortada ana ışık, iki yanda onu genişleten dolgu ışıkları; alçakta sahnenin ortasındaki kutuyu
+  // arkadan saran geniş bir hale. Fon böylece zemine kadar aydınlık kalır.
   float wash(vec2 p, float hw) {
     return spot(p, vec2(0.0, 0.55), vec2(hw * 0.66, 0.43))
       + 0.5 * spot(p, vec2(-hw * 0.56, 0.5), vec2(hw * 0.52, 0.37))
-      + 0.5 * spot(p, vec2(hw * 0.56, 0.5), vec2(hw * 0.52, 0.37));
+      + 0.5 * spot(p, vec2(hw * 0.56, 0.5), vec2(hw * 0.52, 0.37))
+      + 0.7 * spot(p, vec2(0.0, 0.3), vec2(hw * 0.8, 0.36));
+  }
+  // Tepedeki bir spotun fonda bıraktığı iz (scallop): üstte kemer biçiminde belirgin bir kenarla başlar, hemen
+  // altında en parlaktır, aşağı indikçe genişleyip söner.
+  float scallop(vec2 p, float x0, float top) {
+    float d = top - p.y, w = 0.05 + 0.42 * sqrt(max(d, 0.0));
+    return smoothstep(-0.01, 0.05, d) * (1.0 - smoothstep(w * 0.5, w, abs(p.x - x0))) * exp(-max(d, 0.0) * 1.8);
+  }
+  // Fonun aydınlanışı: geniş ve yumuşak bir dolgu, üstüne üç spot izi. Işık yukarıdan geldiği için fonun dibi
+  // doğal olarak kararır; zemine değdiği yer böylece yumuşak bir geçişle biter.
+  float wallLevel(vec2 p, float hw, float floorY) {
+    float glow = 1.0 - 0.45 * smoothstep(0.25, 1.05, length(vec2(p.x / (hw * 1.15), (p.y - 0.62) * 1.3)));
+    // Ortadaki spot fona kemerli izini bırakır; yan spotlar zemine yöneldiği için fonda yalnızca konilerinin
+    // arkasında yumuşak, kenarsız bir aydınlık kalır.
+    float spots = scallop(p, 0.0, 0.88) + 0.32 * spot(p, vec2(-hw * 0.56, 0.5), vec2(hw * 0.2, 0.42))
+      + 0.32 * spot(p, vec2(hw * 0.56, 0.5), vec2(hw * 0.2, 0.42));
+    float fall = mix(0.5, 1.0, smoothstep(floorY, floorY + 0.32, p.y));
+    return (0.3 * glow + 0.62 * spots) * fall * mix(0.62, 1.0, smoothstep(1.0, 0.86, p.y));
+  }
+  // Mermer damarı: gürültüyle bükülmüş eş-aralıklı çizgiler; üs büyüdükçe damar incelir. Uzakta (far) damar
+  // inceltilmez, yalnızca solar; böylece perspektifte titremez.
+  float vein(vec2 g, vec2 dir, float warp, float sharp) {
+    float t = dot(g, dir) + warp * fbm(g * 0.55 + dir * 7.0);
+    return pow(1.0 - abs(sin(t)), sharp);
   }
   // Fon görseli: arka duvarı kırpmadan doldurur (object-fit: cover), uFocus görselde korunacak noktadır.
   vec3 picture(vec2 uv, float wallAspect, float blur) {
@@ -125,8 +169,9 @@ export const LIGHT_FRAGMENT = `
     vec2 p = vec2((vUv.x - 0.5) * uAspect, vUv.y);
     float L = uLight * uLight;                              // akkor lamba: parlaklık, ayarın gerisinden gelir
     vec3 lamp = mix(cGold, cCream, 0.2 + 0.5 * uLight);     // kısıkken kehribar, açıldıkça beyaza döner
-    vec3 cloth = mix(cBordo, cRose, 0.5);                   // fon kumaşının kendi rengi; görünen renk = kumaş × ışık
-    float hw = min(uAspect * 0.5, 0.95), floorY = 0.125;
+    vec3 velvet = mix(cBordo, cRose, 0.8);                  // fon kumaşının kendi rengi; görünen renk = kumaş × ışık
+    vec3 tint = mix(vec3(1.0), lamp, 0.12);                 // fonda kehribar az: kumaşın erik rengi korunur
+    float hw = min(uAspect * 0.5, 0.95), floorY = 0.3;
     vec3 col;
     float wall = uAspect / (1.0 - floorY);
     if (p.y > floorY && uImageOn > 0.5) {
@@ -140,31 +185,62 @@ export const LIGHT_FRAGMENT = `
     } else if (p.y > floorY) {
       // Fon perdesi: ışık yukarıdan ve önden geldiği için kıvrımların sırtı aydınlanır, araları gölgede kalır.
       float ridge = 0.5 + 0.5 * sin(p.x * 37.0 / sqrt(hw) + 1.7 * sin(p.x * 5.0 + p.y * 0.9) + 0.6 * sin(p.y * 3.1));
-      float fold = mix(0.5, 1.0, ridge * ridge * (3.0 - 2.0 * ridge));
-      float nap = 0.94 + 0.12 * noise(vec2(p.x * 260.0, p.y * 28.0));
-      float lit = wash(p, hw);
-      col = cDeep * mix(0.26, 0.4, p.y) * mix(0.8, 1.0, ridge);
-      col += cloth * lamp * lit * fold * nap * 1.1 * L;                  // üstteki yazı okunaklı kalsın diye ölçülü
-      col += lamp * pow(ridge, 6.0) * lit * 0.035 * L;                  // kıvrım sırtlarında kadife parıltısı
-      col *= mix(0.5, 1.0, smoothstep(floorY, floorY + 0.06, p.y));     // fonun zemine değdiği yerdeki gölge
+      float fold = mix(0.92, 1.0, ridge * ridge * (3.0 - 2.0 * ridge));   // gergin kadife fon: kıvrımlar zor seçilir
+      float nap = 0.96 + 0.08 * noise(vec2(p.x * 260.0, p.y * 28.0));
+      // Erik tonunda gergin kadife fon; tepedeki üç projektör üzerine aşağı doğru genişleyip solan kamalar düşürür.
+      col = cDeep * 0.22;
+      col += velvet * tint * wallLevel(p, hw, floorY) * fold * nap * L;
+      col *= mix(0.72, 1.0, smoothstep(floorY, floorY + 0.035, p.y));   // fonun zemine değdiği yerdeki yumuşak gölge
     } else {
+      // Cilalı koyu mermer. Böyle bir yüzeyde asıl görünen yansımadır: fon, uzakta (sıyırarak bakılan yerde) neredeyse
+      // ayna gibi, yakında zayıf ve bulanık yansır. Arka kenarda zemin fonun yansımasıyla başladığı için birleşim
+      // kesintisizdir; yalnızca ince bir temas gölgesi kalır.
       float depth = (floorY - p.y) / floorY;                // 0: arka kenar, 1: sahnenin önü
+      float z = 1.0 / (0.22 + 1.5 * depth);                 // perspektif: arka kenar uzakta, ön kenar yakında
+      vec2 ground = vec2(p.x * z, z) * 1.5;
+      float far = smoothstep(1.0, 4.5, z);
+      vec3 stone = mix(cDeep * 0.55, mix(cDeep, cBordo, 0.55), fbm(ground * 0.7 + 11.0));
+      float veins = 0.6 * vein(ground, vec2(0.83, 0.55), 4.5, 26.0) + 0.35 * vein(ground * 1.7, vec2(-0.6, 0.8), 3.5, 34.0);
+      stone += mix(cRose, cGold, 0.35) * veins * 0.34 * mix(1.0, 0.3, far);
       float fx = p.x / (hw * (0.62 + 0.5 * depth));
-      float lit = exp(-fx * fx * 1.5) * exp(-pow((depth - 0.34) / 0.6, 2.0));
-      float boards = noise(vec2(p.x * 26.0 / (1.0 + depth * 0.45), 3.0));          // sahne tahtaları
-      vec2 up = vec2(p.x, floorY + (floorY - p.y) * 2.6);                           // cilalı zeminde fonun yansıması
-      vec3 mirror = cloth * wash(up, hw);
-      if (uImageOn > 0.5) mirror = mix(cBordo, picture(vec2(vUv.x, (up.y - floorY) / (1.0 - floorY)), wall, 3.0), 0.62) * (0.3 + 0.5 * wash(up, hw));
-      col = cDeep * (0.28 + 0.08 * boards);
-      col += (cBordo * lit * 0.75 + mirror * (0.34 - 0.18 * depth)) * lamp * (0.78 + 0.22 * boards) * L;
+      // Spot, ürünün durduğu yere (zeminin ortası, önden üçte iki) düşer; sahnenin geri kalanı daha karanlıktır.
+      float lit = exp(-fx * fx * 1.3) * exp(-pow((depth - 0.62) / 0.32, 2.0));
+      if (uSpot.w > 0.0) {
+        // Ürünün spotu zeminde kenarı belirgin, perspektifle basık bir elips bırakır; geri kalan zemin loşta kalır.
+        // Üç spot da ürüne baktığı için havuz tek ve geniştir; kenarı yumuşakça erir.
+        vec2 e = vec2((p.x - uSpot.x) / (uSpot.w * 1.7), (p.y - uSpot.y) / (uSpot.w * 0.36));
+        lit = 0.35 * lit + 1.3 * (1.0 - smoothstep(0.35, 1.0, length(e)));
+      }
+      col = stone * mix(vec3(1.0), lamp, 0.3) * (0.08 + L * (0.42 + 0.9 * lit));
+      // Yansıma: ayna noktası fonda, zeminden aynı yükseklikte; pürüzlü cila onu derinlikle yanlara bulandırır.
+      float rough = (noise(vec2(p.x * 55.0, depth * 9.0)) - 0.5) * 0.06 * depth;
+      vec2 up = vec2(p.x + rough, floorY + (floorY - p.y) * 1.4);
+      vec3 mirror = cDeep * 0.22 + velvet * tint * wallLevel(up, hw, floorY) * L;
+      if (uImageOn > 0.5) mirror = mix(cBordo, picture(vec2(vUv.x, (up.y - floorY) / (1.0 - floorY)), wall, 3.0), 0.62) * (0.3 + 0.5 * wash(up, hw)) * L;
+      // Sıyırarak bakılan arka kenarda cila neredeyse aynadır: zemin orada fonun yansımasıyla aynı renkte başlar,
+      // birleşim çizgisi kaybolur. Öne geldikçe taşın kendisi görünür.
+      float fresnel = mix(0.92, 0.18, smoothstep(0.0, 0.85, depth));
+      col = mix(col, mirror, fresnel);
+      col *= mix(0.72, 1.0, smoothstep(0.0, 0.12, depth));                         // temas gölgesi (fondakiyle simetrik)
+      col *= mix(1.0, 0.5, smoothstep(0.8, 1.0, depth));                           // sahnenin ön kenarı ışık almaz
     }
     // Projektörler görünmez; yalnızca havadaki pus içinden geçen ışık seçilir. Lambaya yakınken belirgin, aşağı indikçe erir.
     float haze = 0.35 + 0.65 * fbm(vec2(p.x * 2.2, p.y * 1.5) + vec2(uTime * 0.018, -uTime * 0.03));
     float cone = max(hw, 0.5);                                                       // dar ekranda huzme incelip parlamasın
-    float beams = beam(p, vec2(0.0, 1.17), vec2(0.0, 0.55), cone * 0.72)
-      + 0.6 * beam(p, vec2(-hw * 0.34, 1.16), vec2(-hw * 0.56, 0.5), cone * 0.6)
-      + 0.6 * beam(p, vec2(hw * 0.34, 1.16), vec2(hw * 0.56, 0.5), cone * 0.6);
-    col += lamp * beams * haze * 0.5 * L;
+    float beams = beam(p, vec2(0.0, 1.17), vec2(0.0, 0.55), cone * 0.72);
+    col += mix(lamp, cRose * 1.6, 0.45) * beams * haze * 0.62 * L;           // pus, fonun gül rengini alır
+    if (uSpot.w > 0.0) {
+      // Ürünün tepesindeki spot: tavandan inen, ürüne doğru genişleyen ve pusun içinde seçilen bir koni.
+      float t;
+      float key = shaft(p, vec2(uSpot.x, 1.15), uSpot.xy, uSpot.w * 0.3, uSpot.w * 1.2, t);
+      col += lamp * key * (0.09 + 0.14 * (1.0 - t)) * (0.45 + 0.9 * haze) * L;
+      // Yan spotlar da ürüne çevrilidir: tavanın iki yanından ürüne doğru eğik inen, daha sönük geniş koniler.
+      for (int k = -1; k <= 1; k += 2) {
+        float s = float(k);
+        float side = shaft(p, vec2(s * hw * 0.55, 1.15), vec2(uSpot.x + s * uSpot.w * 0.35, uSpot.y), hw * 0.07, uSpot.w * 1.0, t);
+        col += lamp * side * (0.08 + 0.13 * (1.0 - t)) * (0.45 + 0.9 * haze) * L;
+      }
+    }
     col *= 1.0 - 0.42 * pow(abs(p.x) / (uAspect * 0.5), 2.5);                        // kenarlara doğru kararma
     col += (hash(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) * (2.0 / 255.0);     // koyu geçişlerde bantlanmayı kırar
     gl_FragColor = vec4(col, 1.0);

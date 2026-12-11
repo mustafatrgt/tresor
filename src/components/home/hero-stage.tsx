@@ -97,7 +97,6 @@ export function HeroStage({image, skipLabel, children}: {image?: StageImage; ski
     <div className="hero-drape" aria-hidden="true"/>
     <canvas ref={cloth} className="hero-cloth" aria-hidden="true"/>
     <div ref={valance} className="hero-valance-measure" aria-hidden="true"/>
-    <div className="hero-seam" aria-hidden="true"/>
     <div className="hero-rail" aria-hidden="true"/>
     <button type="button" className="hero-skip" onClick={() => skip.current()}>{skipLabel}</button>
   </section>;
