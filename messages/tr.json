@@ -464,6 +464,9 @@
     "codPickupHint": "Teslim alırken mağazada kartla ödersiniz.",
     "chooseMethod": "Lütfen bir ödeme yöntemi seçin.",
     "methodUnavailable": "Seçtiğiniz ödeme yöntemi şu an kullanılamıyor. Sayfayı yenileyip başka bir yöntem seçin.",
+    "codSignIn": "Kapıda ödeme için giriş yapmanız gerekiyor. Giriş yapın ya da havale seçin.",
+    "codSignInHint": "Kapıda ödeme üye müşterilerimize açık.",
+    "codSignInLink": "Giriş yapın",
     "methodLabel": "Ödeme yöntemi",
     "transferNext": "Ödemeyi şu hesaplardan birine gönderin",
     "transferInstruction": "{amount} tutarını gönderirken açıklamaya {reference} yazın.",
@@ -986,6 +989,8 @@
     "minimumGeneric": "Sepet tutarı bu kodun alt sınırının altında.",
     "used_up": "Bu kodun kullanım hakkı doldu.",
     "already_used": "Bu kodu daha önce kullandınız.",
+    "sign_in": "Bu kod müşteri başına bir kez kullanılabiliyor; kullanmak için giriş yapın.",
+    "rate_limited": "Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.",
     "failed": "Kod şu an kontrol edilemedi. Biraz sonra yeniden deneyin."
   },
   "Sets": {
@@ -1030,6 +1035,7 @@
     "pending": "Hesap açması bekleniyor",
     "revoke": "Daveti geri al",
     "revokeOf": "{email} davetini geri al",
+    "expired": "Davetin süresi doldu; yeniden davet edin",
     "revoked": "Davet geri alındı",
     "error": {
       "invalidEmail": "Geçerli bir e-posta adresi yazın.",
@@ -1107,6 +1113,25 @@
         "hint": "Teslimat yapılan ilçeler ve ücretleri."
       }
     }
+  },
+  "AdminMfa": {
+    "title": "İki adımlı doğrulama",
+    "enrollIntro": "Panel, şifrenize ek olarak telefonunuzdaki bir doğrulama uygulamasının ürettiği kodla açılır. Bir kez kurmanız yeterli.",
+    "start": "Kurulumu başlat",
+    "starting": "Hazırlanıyor…",
+    "scan": "Google Authenticator, Microsoft Authenticator ya da 1Password gibi bir uygulamayla bu kodu tarayın.",
+    "qrAlt": "Doğrulama uygulaması için QR kod",
+    "manual": "Tarayamıyorsanız bu anahtarı uygulamaya elle girin:",
+    "verifyIntro": "{email} hesabıyla giriş yaptınız. Doğrulama uygulamanızdaki 6 haneli kodu girin.",
+    "code": "6 haneli kod",
+    "verify": "Doğrula",
+    "verifying": "Doğrulanıyor…",
+    "codeInvalid": "Kod 6 rakamdan oluşmalı.",
+    "codeWrong": "Kod doğru değil ya da süresi doldu. Uygulamadaki güncel kodu girin.",
+    "rateLimit": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.",
+    "failed": "İşlem tamamlanamadı. Sayfayı yenileyip tekrar deneyin.",
+    "lost": "Telefonunuza erişemiyorsanız mağaza sahibinden doğrulamanızı sıfırlamasını isteyin.",
+    "logout": "Çıkış yap"
   },
   "AdminShell": {
     "skip": "İçeriğe geç",

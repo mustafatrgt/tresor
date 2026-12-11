@@ -10,5 +10,6 @@ export default async function CheckoutPage({params}: PageProps<'/[locale]/odeme'
  const settings=await storeSettings();
  const accounts=bankAccounts(settings);
  // Mirrors the database rule: a method is offered only when it is switched on (and transfers have an account).
- const payment={transfer:settings.transfer_enabled&&accounts.length?{accounts,hours:settings.transfer_hours,note:localized(settings,'transfer_note',locale)}:null,cod:settings.cod_enabled?{note:localized(settings,'cod_note',locale)}:null};
+ // Card on delivery is for signed-in customers only (the database refuses guests); guests are told to sign in.
+ const payment={transfer:settings.transfer_enabled&&accounts.length?{accounts,hours:settings.transfer_hours,note:localized(settings,'transfer_note',locale)}:null,cod:settings.cod_enabled&&user?{note:localized(settings,'cod_note',locale)}:null,codSignIn:settings.cod_enabled&&!user};
  return <main id="main" className="container page-section"><div className="page-intro"><span className="eyebrow">{t('label')}</span><h1>{t('title')}</h1></div>{settings.orders_open?<Checkout customer={user?.email?{email:user.email,addresses:addresses?.data??[]}:null} payment={payment}/>:<div className="orders-paused" role="status"><h2>{t('pausedTitle')}</h2><p>{localized(settings,'orders_closed_message',locale)||t('pausedMessage')}</p><Link href="/koleksiyonlar" className="button button-outline">{t('pausedBrowse')}</Link></div>}</main>;}

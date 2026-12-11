@@ -1584,6 +1584,13 @@ body:has(.admin-app, .admin-auth) :is(.site-footer, .back-to-top) { display: non
 .admin-login-card .button { width: 100%; border-radius: 8px; }
 .admin-login-card .field input { border-radius: 8px; border: 1px solid var(--color-cream-dark); border-bottom-color: var(--color-gold-deep); }
 .admin-login-card .text-link { justify-self: center; min-height: 0; padding-block: 4px; }
+/* Two-step verification set-up: the QR code needs a plain white quiet zone to scan reliably. */
+.admin-mfa-setup { display: grid; justify-items: center; gap: 12px; margin: 22px 0 0; text-align: center; font-size: 14px; line-height: 1.6; color: var(--color-bordo-light); }
+.admin-mfa-setup p { margin: 0; }
+.admin-mfa-qr { padding: 10px; border-radius: 10px; background: white; border: 1px solid var(--color-cream-dark); }
+.admin-mfa-secret { max-width: 100%; padding: 8px 12px; border-radius: 8px; background: var(--color-cream-dark); color: var(--color-bordo-deep); font-size: 13px; letter-spacing: .08em; overflow-wrap: anywhere; user-select: all; }
+.admin-login-card > .field-hint { margin-top: 18px; text-align: center; }
+.admin-login-card > form:last-child { display: grid; margin-top: 6px; }
 
 @media (min-width: 1100px) {
   .admin-columns { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; }

@@ -8,7 +8,7 @@ import {AdminSubmit} from './submit';
 
 export type Role = {key: string; name: string; description: string; permissions: Permission[]; system: boolean};
 export type Member = {user_id: string; email: string; role: string; active: boolean; protected: boolean; self: boolean; last_sign_in_at: string | null};
-export type Invite = {email: string; role: string; protected: boolean};
+export type Invite = {email: string; role: string; protected: boolean; expired?: boolean};
 const idle: TeamState = {message: '', ok: false};
 
 /** Built-in roles are named by the interface language; custom roles keep the name their owner typed. */
@@ -82,7 +82,7 @@ export function InviteRow({invite, roles, index}: {invite: Invite; roles: Role[]
     <span className="team-avatar team-avatar-pending" aria-hidden="true"><AdminIcon name="clock"/></span>
     <div className="team-who">
       <strong>{invite.email}</strong>
-      <p>{invite.protected && <span className="team-chip team-chip-gold"><AdminIcon name="lock"/>{t('founder')}</span>}<small>{t('pending')}</small></p>
+      <p>{invite.protected && <span className="team-chip team-chip-gold"><AdminIcon name="lock"/>{t('founder')}</span>}<small>{invite.expired ? t('expired') : t('pending')}</small></p>
     </div>
     <p className="team-fixed"><span className="team-role">{name(roles.find(r => r.key === invite.role), invite.role)}</span></p>
     {!invite.protected && <form action={action}><input type="hidden" name="email" value={invite.email}/>

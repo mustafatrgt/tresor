@@ -15,7 +15,11 @@ const nextConfig: NextConfig = {
       {key: "X-Content-Type-Options", value: "nosniff"},
       // Ödeme ve yönetim sayfaları başka bir sitenin çerçevesine gömülemesin (clickjacking)
       {key: "X-Frame-Options", value: "DENY"},
-      {key: "Content-Security-Policy", value: "frame-ancestors 'none'"},
+      // No plugins, no <base> hijacking, forms only post back to this site. Scripts are not restricted: a nonce-based
+      // script-src would make every page dynamic and lose static generation.
+      {key: "Content-Security-Policy", value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"},
+      // Browsers that once reached the shop over HTTPS never fall back to plain HTTP (ignored on http://localhost).
+      {key: "Strict-Transport-Security", value: "max-age=63072000"},
       {key: "Referrer-Policy", value: "strict-origin-when-cross-origin"},
       {key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()"}
     ]}];

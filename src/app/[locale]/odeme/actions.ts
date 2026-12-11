@@ -9,7 +9,7 @@ import {storeCatalogue} from '@/lib/commerce/catalogue';
 import {setIdOf} from '@/lib/sets';
 import {money} from '@/lib/catalog';
 
-const couponReasons=['unknown','inactive','not_started','expired','minimum','used_up','already_used'] as const;
+const couponReasons=['unknown','inactive','not_started','expired','minimum','used_up','already_used','sign_in','rate_limited'] as const;
 async function couponMessage(reason:unknown,minimum?:unknown) {
  const t=await getTranslations('Coupon'),locale=await getLocale();
  const key=couponReasons.find(r=>r===reason)??'unknown';
@@ -67,6 +67,9 @@ export async function createTestOrder(form:FormData) {
  if(error?.code==='TR003') return {error:t('pausedMessage')};
  if(error?.code==='TR004') return {error:t('methodUnavailable')};
  if(error?.code==='TR002') return {error:(await getTranslations('Purchase'))('addonsOnly')};
+ if(error?.code==='TR005') return {error:t('codSignIn')};
+ // A refused coupon is an answer, not an error, so the database can count wrong guesses.
+ if(!error&&data&&typeof data==='object'&&!Array.isArray(data)&&data.error==='coupon') return {error:await couponMessage(data.reason)};
  if(error||!data||typeof data!=='object'||Array.isArray(data)||typeof data.reference!=='string'||typeof data.total!=='number'||typeof data.trackingCode!=='string') return {error:t('saveError')};
  revalidatePath('/[locale]/hesabim','page');revalidatePath('/[locale]/panel','page');revalidatePath('/[locale]/siparis-takibi','page');revalidatePath('/[locale]/panel/siparisler','page');
  const method:'transfer'|'cod'|null=data.payment==='transfer'||data.payment==='cod'?data.payment:null;

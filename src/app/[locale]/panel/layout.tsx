@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
-import {staffSession} from '@/lib/supabase/server';
+import {staffMfa, staffSession} from '@/lib/supabase/server';
+import {StaffMfa} from '@/components/admin/staff-mfa';
 import {cookies} from 'next/headers';
 import {isSystemRole} from '@/lib/admin/permissions';
 import {allowedNav} from '@/lib/admin/nav';
@@ -20,7 +21,18 @@ export default async function PanelLayout({children, params}: LayoutProps<'/[loc
   const {locale} = await params;
   setRequestLocale(locale);
   const t = await getTranslations('AdminShell'), session = await staffSession();
-  if (!session) return <main id="main" className="admin-auth">{children}</main>;
+  if (!session) {
+    // Staff who gave their password but not yet their authenticator code see only that step, on every panel page.
+    const mfa = await staffMfa();
+    if (mfa) return <main id="main" className="admin-auth"><div className="admin-login">
+      <div className="admin-login-brand">
+        <Image src="/images/logo.webp" alt="Trésor — L’art d’offrir" width={852} height={371} sizes="220px" loading="eager"/>
+        <span>{t('loginTag')}</span>
+      </div>
+      <div className="admin-login-card"><StaffMfa step={mfa.step} email={mfa.email}/></div>
+    </div></main>;
+    return <main id="main" className="admin-auth">{children}</main>;
+  }
   const email = session.user.email ?? '', canEdit = session.can('catalog.edit');
   const {data: profile} = await session.client.from('store_profiles').select('full_name,avatar_path').eq('user_id', session.user.id).maybeSingle();
   const displayName = profile?.full_name?.trim() || email, photo = avatarUrl(profile?.avatar_path);

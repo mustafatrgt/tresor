@@ -464,6 +464,9 @@
     "codPickupHint": "Pay by card in store when you collect.",
     "chooseMethod": "Please choose a payment method.",
     "methodUnavailable": "This payment method is not available right now. Refresh the page and choose another.",
+    "codSignIn": "Sign in to pay on delivery, or choose bank transfer.",
+    "codSignInHint": "Pay on delivery is open to signed-in customers.",
+    "codSignInLink": "Sign in",
     "methodLabel": "Payment method",
     "transferNext": "Send your payment to one of these accounts",
     "transferInstruction": "When you send {amount}, write {reference} in the description.",
@@ -986,6 +989,8 @@
     "minimumGeneric": "Your bag is below this code's minimum.",
     "used_up": "This code has been fully used.",
     "already_used": "You've already used this code.",
+    "sign_in": "This code can be used once per customer; sign in to use it.",
+    "rate_limited": "Too many attempts. Please try again in a few minutes.",
     "failed": "The code couldn't be checked right now. Try again shortly."
   },
   "Sets": {
@@ -1030,6 +1035,7 @@
     "pending": "Waiting for them to sign up",
     "revoke": "Withdraw invitation",
     "revokeOf": "Withdraw the invitation for {email}",
+    "expired": "Invitation expired; invite them again",
     "revoked": "Invitation withdrawn",
     "error": {
       "invalidEmail": "Enter a valid email address.",
@@ -1107,6 +1113,25 @@
         "hint": "The districts delivered to and their fees."
       }
     }
+  },
+  "AdminMfa": {
+    "title": "Two-step verification",
+    "enrollIntro": "The panel opens with your password plus a code from an authenticator app on your phone. You set it up once.",
+    "start": "Start setup",
+    "starting": "Preparing…",
+    "scan": "Scan this code with an app such as Google Authenticator, Microsoft Authenticator or 1Password.",
+    "qrAlt": "QR code for your authenticator app",
+    "manual": "Can't scan it? Enter this key in the app instead:",
+    "verifyIntro": "You are signed in as {email}. Enter the 6-digit code from your authenticator app.",
+    "code": "6-digit code",
+    "verify": "Verify",
+    "verifying": "Verifying…",
+    "codeInvalid": "The code is 6 digits.",
+    "codeWrong": "That code is wrong or has expired. Enter the current code from the app.",
+    "rateLimit": "Too many attempts. Wait a moment and try again.",
+    "failed": "That didn't work. Refresh the page and try again.",
+    "lost": "Lost access to your phone? Ask the shop owner to reset your verification.",
+    "logout": "Sign out"
   },
   "AdminShell": {
     "skip": "Skip to content",
