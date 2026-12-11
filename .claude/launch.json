@@ -23,6 +23,17 @@
         "127.0.0.1"
       ],
       "port": 4173
+    },
+    {
+      "name": "tresor-build",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "next",
+        "start",
+        "-p",
+        "3001"
+      ],
+      "port": 3001
     }
   ]
 }
