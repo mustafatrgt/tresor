@@ -1,0 +1,50 @@
+import {notFound} from 'next/navigation';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {Link, redirect} from '@/i18n/navigation';
+import {staffSession} from '@/lib/supabase/server';
+import {products, productImageUrl} from '@/lib/catalog';
+import {AdminPageHeader} from '@/components/admin/page-header';
+import {AdminIcon} from '@/components/admin/admin-nav';
+import {ProductEditor} from '@/components/admin/product-editor';
+import {ProductGallery} from '@/components/admin/product-gallery';
+export const dynamic = 'force-dynamic';
+export const metadata = {robots: {index: false, follow: false}};
+
+/** One product, edited on its own page: copy, photos, price, status and organisation. */
+export default async function ProductEditPage({params}: PageProps<'/[locale]/panel/urunler/[id]'>) {
+  const {locale, id} = await params;
+  setRequestLocale(locale);
+  const session = await staffSession();
+  if (!session || !session.can('catalog.edit')) return redirect({href: '/panel/urunler', locale});
+  const [t, s, e] = await Promise.all([getTranslations('Admin'), getTranslations('AdminShell'), getTranslations('ProductEditor')]);
+  const [productResult, categoryResult] = await Promise.all([
+    session.client.from('store_products').select('*,store_product_translations(locale,name,summary,description),store_product_categories(category_id),store_product_media(path,position)').eq('id', id).maybeSingle(),
+    session.client.from('store_categories').select('id,name').order('position')
+  ]);
+  if (productResult.error || categoryResult.error) return <><AdminPageHeader title={s('products')}/><p className="notice" role="alert">{t('loadError')}</p></>;
+  const product = productResult.data;
+  if (!product) notFound();
+
+  const copy = (code: 'tr' | 'en') => {const row = product.store_product_translations.find(r => r.locale === code); return {name: row?.name ?? '', summary: row?.summary ?? '', description: row?.description ?? ''};};
+  const name = copy(locale === 'en' ? 'en' : 'tr').name || copy('tr').name || product.id;
+  const media = [...product.store_product_media].sort((a, b) => a.position - b.position);
+  // Products from the original catalogue may still show photos from the code until the first upload.
+  const view = product.presentation && typeof product.presentation === 'object' && !Array.isArray(product.presentation) ? product.presentation : {};
+  const old = products.find(row => row.id === id), legacy = media.length ? [] : old?.gallery.length ? [...old.gallery] : typeof view.image === 'string' ? [view.image] : old?.image ? [old.image] : [];
+  const categories = categoryResult.data.map(category => {const names = category.name as Record<string, string>; return {id: category.id, name: names[locale] ?? names.tr ?? category.id};});
+  const merch = 'compare_at_price_cents' in product;
+
+  return <>
+    <AdminPageHeader
+      section={<Link href="/panel/urunler" className="pe-back"><AdminIcon name="chevronLeft"/>{s('products')}</Link>}
+      title={<span className="pe-title">{name}<span className={`admin-badge admin-badge-${product.status}`}>{t(product.status)}</span></span>}
+      intro={e('intro', {sku: product.sku})}
+      actions={product.status === 'active' && <Link href={`/urun/${product.slug}`} target="_blank" className="button button-outline"><AdminIcon name="store"/>{e('viewInStore')}</Link>}/>
+    <ProductEditor
+      product={{id: product.id, sku: product.sku, kind: product.kind, status: product.status, price: product.price_cents / 100,
+        compareAt: merch && product.compare_at_price_cents ? product.compare_at_price_cents / 100 : null, pinned: merch ? product.bestseller_pinned ?? false : null,
+        copy: {tr: copy('tr'), en: copy('en')}, categories: product.store_product_categories.map(row => row.category_id)}}
+      categories={categories}
+      gallery={<ProductGallery id={product.id} name={name} photos={media.map(row => ({url: row.path, src: productImageUrl(row.path)}))} legacy={legacy.map(productImageUrl)}/>}/>
+  </>;
+}

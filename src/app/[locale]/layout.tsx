@@ -17,6 +17,8 @@ import {Toaster} from '@/components/shop/toaster';
 import {QuickViewProvider} from '@/components/shop/quick-view';
 import {Header} from '@/components/layout/header';
 import {Footer} from '@/components/layout/footer';
+import {Announcement} from '@/components/layout/announcement';
+import {PreviewBar} from '@/components/layout/preview-bar';
 import {canIndex, siteUrl} from '@/lib/seo';
 
 // latin-ext, Türkçe karakterler (ğ ı ş ç ö ü İ) için zorunludur
@@ -74,7 +76,7 @@ export default async function LocaleLayout({
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas}><CartProvider catalogue={catalogue.products} bag={bag}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><Header/>{children}<Footer/><CartDrawer/><Toaster/><BackToTop/><AnalyticsBeacon/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
+        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas}><CartProvider catalogue={catalogue.products} bag={bag}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><PreviewBar/><Announcement/><Header/>{children}<Footer/><CartDrawer/><Toaster/><BackToTop/><AnalyticsBeacon/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
       </body>
     </html>
   );

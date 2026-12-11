@@ -1,0 +1,32 @@
+import 'server-only';
+import {cache} from 'react';
+import {createClient} from '@supabase/supabase-js';
+import type {Database} from '@/types/database';
+
+export type StoreSettings = Omit<Database['public']['Tables']['store_settings']['Row'], 'id' | 'updated_by'>;
+
+/** What the shop uses until an owner saves settings, or when the settings migration is not applied yet. */
+export const defaultSettings: StoreSettings = {
+ maintenance:false,maintenance_title_tr:'',maintenance_title_en:'',maintenance_message_tr:'',maintenance_message_en:'',
+ orders_open:true,orders_closed_message_tr:'',orders_closed_message_en:'',announcement_tr:'',announcement_en:'',
+ contact_phone:'',contact_email:'',whatsapp:'',instagram:'',address:'',updated_at:''
+};
+
+/** Store-wide settings, cached with the catalogue and refreshed when an owner saves them. */
+export const storeSettings = cache(async (): Promise<StoreSettings> => {
+ const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+ if(!url||!key) return defaultSettings;
+ const client=createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,next:{revalidate:60,tags:['store-settings']}})}});
+ const {data,error}=await client.from('store_settings').select('*').maybeSingle();
+ if(error||!data) return defaultSettings;
+ return Object.fromEntries(Object.keys(defaultSettings).map(field=>[field,data[field as keyof StoreSettings]])) as StoreSettings;
+});
+
+/** Picks the Turkish or English copy of a setting, falling back to the other language when one is blank. */
+export function localized(settings: StoreSettings, field: 'maintenance_title' | 'maintenance_message' | 'orders_closed_message' | 'announcement', locale: string) {
+ const tr=settings[`${field}_tr`],en=settings[`${field}_en`];
+ return (locale==='en'?en||tr:tr||en).trim();
+}
+
+/** A wa.me link from a phone number typed in any common format. */
+export const whatsappHref = (number: string) => {const digits=number.replace(/\D/g,'');return digits.length>=7?`https://wa.me/${digits}`:null;};

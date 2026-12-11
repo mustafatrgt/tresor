@@ -445,7 +445,10 @@
     "phoneError": "Please enter a valid phone number.",
     "paid": "Test total",
     "testShipping": "No delivery fee is added in this test.",
-    "tooManyOrders": "Too many orders were placed with this email address recently. Please try again in an hour."
+    "tooManyOrders": "Too many orders were placed with this email address recently. Please try again in an hour.",
+    "pausedTitle": "Orders are paused for a moment",
+    "pausedMessage": "We cannot take new orders right now. Please try again later.",
+    "pausedBrowse": "Browse the collection"
   },
   "Footer": {
     "description": "Big feelings in a little box. A thoughtful take on the art of giving, from Adana.",
@@ -1404,15 +1407,13 @@
     "todayOpen": "{count, plural, =0 {No orders waiting} one {# order needs action} other {# orders need action}}",
     "welcomeTitle": "Welcome",
     "welcomeText": "Your role: {role}. What needs your attention is below; the menu shows only the sections you can use.",
-    "rank": "Rank {rank}"
+    "rank": "Rank {rank}",
+    "settings": "Shop settings"
   },
   "Admin": {
-    "productName": "Product name (Turkish)",
-    "productNameEn": "Product name (English)",
     "nameEnHint": "Uses the Turkish name if left blank",
     "testOrder": "Test record · no payment collected",
     "categories": "Categories",
-    "categoryHint": "Select multiple categories. Uncheck a category to remove the product.",
     "saved": "Changes saved.",
     "title": "Store management",
     "intro": "Manage your collection and shopping experience in one place.",
@@ -1463,11 +1464,7 @@
     "addProduct": "Add product",
     "created": "Product saved. Published products are visible in the store.",
     "catalogueLive": "Published products appear in the store; price changes are reflected in the store and cart.",
-    "productCode": "Product code (SKU)",
     "productCodeHint": "Used for stock and order tracking. Does not change the product link.",
-    "editContent": "Edit product content",
-    "contentTr": "Turkish content",
-    "contentEn": "English content",
     "productSummary": "Box contents / short description",
     "productDescription": "Product description",
     "duplicateCode": "This product code is already in use. Enter a different code.",
@@ -1475,7 +1472,6 @@
     "compareAtPlaceholder": "Leave empty when there is no discount",
     "compareAtHint": "Must be higher than the selling price. Shown struck through on cards; the discount percentage is worked out automatically.",
     "compareInvalid": "The price before discount must be higher than the selling price.",
-    "bestsellerPinned": "Show with the \"Best seller\" label",
     "kind": "Product type",
     "standard": "Main product",
     "gift": "Gift box",
@@ -1498,7 +1494,6 @@
     "title": "My account",
     "intro": "Membership is optional. Sign in or create an account to see your orders in your account.",
     "unavailable": "Account connection is not configured yet.",
-    "signedIn": "You are signed in.",
     "panel": "Management dashboard",
     "logout": "Sign out",
     "login": "Sign in",
@@ -1509,15 +1504,55 @@
     "passwordHint": "Use at least 12 characters. Never share your password.",
     "pending": "Processing…",
     "sent": "Account request received. If required, verify your email address, then sign in.",
-    "error": "Unable to complete the request. Check your details or try again later."
+    "error": "Unable to complete the request. Check your details or try again later.",
+    "profileTitle": "My profile",
+    "profileHint": "The details we use for your orders and to reach you.",
+    "securityTitle": "Sign-in and security",
+    "hello": "Hello, {name}",
+    "helloAnonymous": "Welcome",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "language": "Preferred language",
+    "marketing": "News of offers and new collections",
+    "marketingHint": "An occasional email about special days and new boxes. You can turn it off at any time.",
+    "save": "Save",
+    "profileSaved": "Your profile has been saved.",
+    "profileInvalid": "Names can be up to 120 characters and phone numbers need 10–15 digits.",
+    "emailTitle": "Email address",
+    "emailHint": "We will send a confirmation link to the new address. Until you confirm it, you sign in with your current address.",
+    "newEmail": "New email",
+    "emailChange": "Send confirmation link",
+    "emailSent": "Confirmation link sent. Check your inbox to finish the change.",
+    "emailInvalid": "Enter a valid email address.",
+    "emailSame": "That is already your account email.",
+    "passwordTitle": "Password",
+    "currentPassword": "Current password",
+    "repeatPassword": "New password (again)",
+    "passwordChange": "Change password",
+    "passwordSaved": "Your password has been changed.",
+    "passwordMismatch": "The new passwords do not match.",
+    "passwordWrong": "The current password is not correct.",
+    "passwordSame": "The new password must differ from the old one.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "deleteConfirm": "Delete this address?",
+    "addressLabel": "Address name",
+    "addressDefaultLabel": "Address",
+    "areaFixed": "Delivery area: {area}. To change the area, add a new address at checkout.",
+    "addressSaved": "Address updated.",
+    "addressDeleted": "Address deleted.",
+    "addressInvalid": "Check the recipient, phone and street details.",
+    "saveFailed": "Could not save. Please try again shortly.",
+    "signedOut": "Your session has ended. Please sign in again."
   },
   "ProductEditor": {
     "title": "Add a new product",
-    "intro": "Enter product details, upload images and publish to your store.",
+    "intro": "Product code {sku}. Changes reach the shop as soon as you save.",
     "back": "Back to dashboard",
     "basics": "Product information",
     "name": "Product name",
-    "price": "Selling price (TRY)",
+    "price": "Selling price",
     "summary": "Short description",
     "description": "Description / box contents",
     "kind": "Product type",
@@ -1543,11 +1578,11 @@
     "descriptionEn": "English description",
     "advanced": "Product URL and stock code",
     "slug": "URL slug",
-    "sku": "Stock code (SKU)",
+    "sku": "Product code (SKU)",
     "automatic": "Leave blank to generate the URL slug and stock code automatically.",
     "save": "Save product",
     "pending": "Saving…",
-    "saveHint": "The product is saved as a draft or published according to the selected status.",
+    "saveHint": "Photos are saved with their own button.",
     "denied": "Administrator access is required to add products.",
     "invalid": "Check the product name, price, URL slug and publication status.",
     "imageLimit": "Select up to 5 images. Maximum 10 MB per file and 20 MB total.",
@@ -1556,7 +1591,25 @@
     "loadError": "Unable to load categories. Try again later.",
     "information": "Product information",
     "carePending": "Detailed product information has not yet been added.",
-    "addon": "Add-on (plush, balloon, candle…)"
+    "addon": "Add-on (plush, balloon, candle…)",
+    "viewInStore": "View in shop",
+    "copyTitle": "Product details",
+    "copyIntro": "The name and text customers read on the product page.",
+    "language": "Content language",
+    "summaryHint": "Short text shown on cards and at the top of the page; ideal for what is in the box.",
+    "photosTitle": "Photos",
+    "photosIntro": "The first photo is the cover. Drag to change the order.",
+    "priceTitle": "Pricing",
+    "compareAt": "Price before discount",
+    "salePreview": "On cards it shows as:",
+    "statusHint": {
+      "active": "Visible and for sale in the shop.",
+      "draft": "Only visible in the panel.",
+      "archived": "Withdrawn from sale; records are kept."
+    },
+    "organiseTitle": "Organisation",
+    "bestseller": "Best-seller label",
+    "bestsellerHint": "Shown on the card regardless of sales rank."
   },
   "Delivery": {
     "title": "Choose your delivery area",
@@ -1571,7 +1624,7 @@
     "selected": "Selected area: {area}",
     "unconfigured": "Delivery areas have not been configured yet.",
     "scope": "Currently in Adana: Seyhan, Çukurova, Yüreğir and Sarıçam."
-},
+  },
   "DeliveryAdmin": {
     "title": "Delivery areas",
     "intro": "Enabling a district makes all its registered neighborhoods available to customers. Disabled areas cannot be selected. Seyhan, Çukurova, Yüreğir and Sarıçam are initially enabled.",
@@ -1579,7 +1632,7 @@
     "inactive": "Delivery disabled",
     "neighborhoods": "{count} neighborhoods",
     "readOnly": "Only administrators can change delivery areas."
-},
+  },
   "CartAddress": {
     "title": "Delivery address",
     "edit": "Edit address",
@@ -1589,11 +1642,11 @@
     "missing": "Your delivery address is incomplete. You can complete it before continuing.",
     "loading": "Loading address details…",
     "scope": "This address applies to all items in your bag. You can change it before completing your order."
-},
+  },
   "ProductDelivery": {
     "label": "Same-day delivery",
     "message": "<deadline>Order by <hour>19:00</hour>.</deadline><promise>Get same-day delivery.</promise>"
-},
+  },
   "Pickup": {
     "method": "How would you like to receive your order?",
     "delivery": "Deliver to my address",
@@ -1607,7 +1660,7 @@
     "date": "Preferred collection date",
     "dateHint": "This is your preferred date, not confirmation that your order is ready.",
     "saved": "Your collection choice was updated."
-},
+  },
   "Assurances": {
     "title": "Trésor delivery and packaging care",
     "deliveryTop": "Within Adana",
@@ -1616,7 +1669,7 @@
     "careBottom": "and service",
     "pause": "Pause animation",
     "play": "Play animation"
-},
+  },
   "Reviews": {
     "eyebrow": "Your experience matters",
     "title": "Customer reviews",
@@ -1904,8 +1957,7 @@
     "saveError": "Unable to update status. Check payment, test record and permitted transition conditions.",
     "terminal": "This order is completed or cancelled; no further transition is available.",
     "noAction": "There is no status action available to you for this order right now."
-  }
-,
+  },
   "SpecialDays": {
     "title": "A Trésor for every special moment",
     "intro": "A birthday, appreciation for a profession, a family celebration… Discover a thoughtful way to show someone how much they mean to you.",
@@ -1914,8 +1966,7 @@
     "professions": "Professional appreciation days",
     "celebrations": "Celebrations and holidays",
     "eyebrow": "Special occasions"
-}
-,
+  },
   "Personalizer": {
     "title": "Personalise your gift",
     "intro": "Choose a favourite treat in its own box, then add an occasion and thoughtful extras.",
@@ -1943,41 +1994,39 @@
     "demo": "Try the new product-based personalisation flow.",
     "oldFlow": "View the previous box designer",
     "tryNew": "Try the new flow"
-}
-,
+  },
   "ProductMedia": {
-    "changeSelection": "Choose different photos",
-    "fileTypes": "JPG · PNG · WebP",
+    "fileTypes": "JPG · PNG · WebP · AVIF",
     "fileSize": "Up to 5 photos · 10 MB each · 20 MB total",
     "title": "Product photos",
-    "edit": "Edit photos",
-    "back": "Back to product management",
-    "current": "Current photos",
-    "empty": "No photos have been added to this product yet.",
-    "upload": "Upload new photos",
-    "hint": "Choose photos, check the preview and save. The first photo is the cover.",
     "choose": "Choose photos",
-    "limits": "JPG, PNG or WebP · Up to 5 photos · Up to 10 MB each, 20 MB total.",
+    "limits": "JPG, PNG, WebP or AVIF · Up to 5 photos · Each up to 10 MB, new uploads 20 MB in total.",
     "cover": "Cover photo",
-    "photo": "Photo {number}",
-    "confirm": "Replace the current photos with this selection.",
-    "confirmRequired": "Please confirm the photo change before saving.",
     "save": "Save photos",
     "saving": "Uploading photos…",
     "saved": "Photos saved. The product page and cards are updated.",
     "denied": "Only authorised managers can change photos.",
     "invalid": "Invalid product or photo information.",
-    "saveError": "Photos could not be saved. Your current photos are preserved. Choose JPG, PNG or WebP and try again.",
+    "saveError": "The photos could not be saved. Your current photos are kept; please try again.",
     "stale": "The gallery changed in another session. Refresh this page and try again.",
-    "loadError": "Product photos could not be loaded.",
-    "viewProduct": "View product page"
-}
-,
+    "new": "New",
+    "makeCover": "Make cover",
+    "moveEarlier": "Move photo {number} earlier",
+    "moveLater": "Move photo {number} later",
+    "remove": "Remove photo {number}",
+    "addMore": "Add photos",
+    "dropHint": "Drag and drop or click · {left} left",
+    "orderHint": "Reorder by dragging with the mouse, by the handle on touch screens, or with the arrow buttons.",
+    "unsaved": "There are unsaved photo changes.",
+    "discard": "Discard",
+    "typeSkipped": "Only JPG, PNG, WebP or AVIF files can be added.",
+    "tooMany": "A product can have at most {max} photos.",
+    "legacy": "This product still uses the original catalogue images. Photos you upload replace them."
+  },
   "CardGallery": {
     "photos": "Photos of {name}",
     "showPhoto": "{name}: show photo {number} of {count}"
-}
-,
+  },
   "DetailGallery": {
     "touchZoomHint": "Double-tap or pinch to zoom.",
     "touchHint": "Tap for next photo · Double-tap or pinch to zoom.",
@@ -1986,7 +2035,7 @@
     "title": "Product photos",
     "previous": "Previous photo",
     "next": "Next photo"
-},
+  },
   "PasswordRecovery": {
     "forgot": "Forgot password?",
     "title": "Reset your password",
@@ -2045,8 +2094,7 @@
     "deliveryFirst": "Choose how you want it delivered before adding it to your bag.",
     "added": "Added",
     "details": "Product details"
-  }
-,
+  },
   "Showcase": {
     "tiramisu": {
       "name": "Dolce",
@@ -2173,5 +2221,61 @@
         "name": "Dark Chocolate"
       }
     }
+  },
+  "Settings": {
+    "title": "Shop settings",
+    "intro": "Whether the site is open, order intake, the announcement and contact details.",
+    "setup": "This database has no settings table yet. The page opens once the latest migration is applied.",
+    "statusTitle": "Shop status",
+    "statusIntro": "Maintenance closes the site to visitors; pausing orders keeps the shop open to browse.",
+    "state": {
+      "open": "Open",
+      "paused": "Orders paused",
+      "maintenance": "In maintenance"
+    },
+    "maintenance": "Maintenance mode",
+    "maintenanceHint": "Visitors see the maintenance screen on every page. The panel and member sign-in stay open.",
+    "titleTr": "Title (Turkish)",
+    "titleEn": "Title (English)",
+    "messageTr": "Message (Turkish)",
+    "messageEn": "Message (English)",
+    "maintenanceTitlePlaceholder": "We are taking a short break",
+    "maintenanceMessagePlaceholder": "We are refreshing our shop and will take orders again very soon.",
+    "previewHint": "While maintenance is on, open a preview to see the site in this browser.",
+    "preview": "Preview the site",
+    "ordersOpen": "Order intake",
+    "ordersOpenHint": "When off, checkout shows the message below and no new orders are accepted.",
+    "ordersClosedPlaceholder": "We are closed for the holiday and back on 3 April.",
+    "announcementTitle": "Announcement bar",
+    "announcementIntro": "A thin strip at the very top of the site. Leave it blank to hide it.",
+    "textTr": "Text (Turkish)",
+    "textEn": "Text (English)",
+    "announcementPlaceholder": "Last day for Mother’s Day orders: 10 May",
+    "contactTitle": "Contact details",
+    "contactIntro": "Shown in the site footer and on the maintenance screen. Blank fields are hidden.",
+    "phone": "Phone",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "whatsappHint": "Include the country code; tapping it opens a chat.",
+    "instagram": "Instagram",
+    "instagramHint": "Username, with or without @.",
+    "address": "Shop address",
+    "save": "Save settings",
+    "saving": "Saving…",
+    "saved": "Settings saved. The site updates within a minute.",
+    "updated": "Last saved: {date}",
+    "neverSaved": "Not saved yet; defaults are in use.",
+    "denied": "Only shop owners can change these settings.",
+    "invalidEmail": "The contact email is not valid.",
+    "tooLong": "A field is longer than allowed.",
+    "failed": "Settings could not be saved. Please try again."
+  },
+  "Maintenance": {
+    "title": "We are taking a short break",
+    "message": "We are refreshing our shop for you and will be taking orders again very soon.",
+    "phone": "Phone",
+    "email": "Email",
+    "previewing": "Maintenance mode is on; you are seeing a preview of the site.",
+    "endPreview": "End preview"
   }
 }

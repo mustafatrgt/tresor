@@ -445,7 +445,10 @@
     "phoneError": "Geçerli bir telefon numarası girin.",
     "paid": "Test toplamı",
     "testShipping": "Testte teslimat ücreti eklenmez.",
-    "tooManyOrders": "Bu e-posta adresiyle kısa sürede çok fazla sipariş oluşturuldu. Lütfen bir saat sonra yeniden deneyin."
+    "tooManyOrders": "Bu e-posta adresiyle kısa sürede çok fazla sipariş oluşturuldu. Lütfen bir saat sonra yeniden deneyin.",
+    "pausedTitle": "Siparişlere kısa bir ara verdik",
+    "pausedMessage": "Şu anda yeni sipariş alamıyoruz. Lütfen daha sonra yeniden deneyin.",
+    "pausedBrowse": "Koleksiyona göz at"
   },
   "Footer": {
     "description": "Küçük bir kutuda büyük duygular. Adana’dan, hediye etme sanatına zarif bir yorum.",
@@ -1404,15 +1407,13 @@
     "todayOpen": "{count, plural, =0 {Bekleyen sipariş yok} other {# sipariş işlem bekliyor}}",
     "welcomeTitle": "Hoş geldiniz",
     "welcomeText": "Rolünüz: {role}. Sizi bekleyen işler aşağıda; menüde yalnızca yetkiniz olan bölümler görünür.",
-    "rank": "{rank}. sıra"
+    "rank": "{rank}. sıra",
+    "settings": "Mağaza ayarları"
   },
   "Admin": {
-    "productName": "Ürün adı (Türkçe)",
-    "productNameEn": "Ürün adı (İngilizce)",
     "nameEnHint": "Boşsa Türkçe ad kullanılır",
     "testOrder": "Test kaydı · ödeme alınmadı",
     "categories": "Kategoriler",
-    "categoryHint": "Birden fazla kategori seçebilirsiniz. Kategoriden çıkarmak için işaretini kaldırın.",
     "saved": "Değişiklikler kaydedildi.",
     "title": "Mağaza yönetimi",
     "intro": "Koleksiyonunuzu ve alışveriş deneyimini tek yerden yönetin.",
@@ -1463,11 +1464,7 @@
     "addProduct": "Yeni ürün ekle",
     "created": "Ürün kaydedildi. Yayında olan ürünler mağazada görünür.",
     "catalogueLive": "Yayındaki ürünler mağazada listelenir; fiyat değişiklikleri mağazaya ve sepete yansır.",
-    "productCode": "Ürün kodu (SKU)",
     "productCodeHint": "Stok ve sipariş takibinde kullanılır. Ürün bağlantısını değiştirmez.",
-    "editContent": "Ürün içeriğini düzenle",
-    "contentTr": "Türkçe içerik",
-    "contentEn": "İngilizce içerik",
     "productSummary": "Kutu içeriği / kısa açıklama",
     "productDescription": "Ürün açıklaması",
     "duplicateCode": "Bu ürün kodu başka bir üründe kullanılıyor. Farklı bir kod girin.",
@@ -1475,7 +1472,6 @@
     "compareAtPlaceholder": "İndirim yoksa boş bırakın",
     "compareAtHint": "Satış fiyatından yüksek olmalı. Kartlarda üstü çizili görünür ve indirim yüzdesi otomatik hesaplanır.",
     "compareInvalid": "İndirimden önceki fiyat, satış fiyatından yüksek olmalı.",
-    "bestsellerPinned": "\"Çok satan\" etiketiyle göster",
     "kind": "Ürün türü",
     "standard": "Ana ürün",
     "gift": "Hediye kutusu",
@@ -1498,7 +1494,6 @@
     "title": "Hesabım",
     "intro": "Üyelik isteğe bağlıdır. Siparişlerinizi hesabınızdan görmek için giriş yapın veya hesap oluşturun.",
     "unavailable": "Hesap bağlantısı henüz yapılandırılmadı.",
-    "signedIn": "Oturumunuz açık.",
     "panel": "Yönetim paneli",
     "logout": "Çıkış yap",
     "login": "Giriş yap",
@@ -1509,15 +1504,55 @@
     "passwordHint": "En az 12 karakter kullanın. Parolanızı kimseyle paylaşmayın.",
     "pending": "İşleniyor…",
     "sent": "Hesap isteği alındı. Gerekliyse gelen e-postadan adresinizi doğrulayın, ardından giriş yapın.",
-    "error": "İşlem tamamlanamadı. Bilgileri kontrol edin veya daha sonra tekrar deneyin."
+    "error": "İşlem tamamlanamadı. Bilgileri kontrol edin veya daha sonra tekrar deneyin.",
+    "profileTitle": "Profilim",
+    "profileHint": "Siparişlerinizde ve size ulaşırken kullandığımız bilgiler.",
+    "securityTitle": "Giriş ve güvenlik",
+    "hello": "Merhaba, {name}",
+    "helloAnonymous": "Hoş geldiniz",
+    "fullName": "Ad soyad",
+    "phone": "Telefon",
+    "language": "İletişim dili",
+    "marketing": "Kampanya ve yeni koleksiyon haberleri",
+    "marketingHint": "Özel günler ve yeni kutular hakkında ara sıra e-posta gönderelim. İstediğiniz zaman kapatabilirsiniz.",
+    "save": "Kaydet",
+    "profileSaved": "Profiliniz kaydedildi.",
+    "profileInvalid": "Ad en fazla 120 karakter, telefon 10–15 rakam olmalı.",
+    "emailTitle": "E-posta adresi",
+    "emailHint": "Yeni adrese bir onay bağlantısı göndereceğiz. Onaylayana kadar mevcut adresinizle giriş yaparsınız.",
+    "newEmail": "Yeni e-posta",
+    "emailChange": "Onay bağlantısı gönder",
+    "emailSent": "Onay bağlantısı gönderildi. Değişikliği tamamlamak için gelen kutunuzu kontrol edin.",
+    "emailInvalid": "Geçerli bir e-posta adresi yazın.",
+    "emailSame": "Bu zaten hesabınızın e-posta adresi.",
+    "passwordTitle": "Parola",
+    "currentPassword": "Mevcut parola",
+    "repeatPassword": "Yeni parola (tekrar)",
+    "passwordChange": "Parolayı değiştir",
+    "passwordSaved": "Parolanız değiştirildi.",
+    "passwordMismatch": "Yeni parolalar birbiriyle aynı değil.",
+    "passwordWrong": "Mevcut parola doğru değil.",
+    "passwordSame": "Yeni parola eskisinden farklı olmalı.",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "cancel": "Vazgeç",
+    "deleteConfirm": "Bu adres silinsin mi?",
+    "addressLabel": "Adres adı",
+    "addressDefaultLabel": "Adres",
+    "areaFixed": "Teslimat bölgesi: {area}. Bölgeyi değiştirmek için siparişte yeni adres ekleyin.",
+    "addressSaved": "Adres güncellendi.",
+    "addressDeleted": "Adres silindi.",
+    "addressInvalid": "Alıcı, telefon ve sokak bilgilerini kontrol edin.",
+    "saveFailed": "Kaydedilemedi. Lütfen biraz sonra yeniden deneyin.",
+    "signedOut": "Oturumunuz kapanmış. Lütfen yeniden giriş yapın."
   },
   "ProductEditor": {
     "title": "Yeni ürün ekle",
-    "intro": "Ürün bilgilerini girin, görselleri yükleyin ve yayına alın.",
+    "intro": "Ürün kodu {sku}. Değişiklikler kaydettiğiniz anda mağazaya yansır.",
     "back": "Panele dön",
     "basics": "Ürün bilgileri",
     "name": "Ürün adı",
-    "price": "Satış fiyatı (TL)",
+    "price": "Satış fiyatı",
     "summary": "Kısa açıklama",
     "description": "Ürün açıklaması / kutu içeriği",
     "kind": "Ürün türü",
@@ -1543,11 +1578,11 @@
     "descriptionEn": "İngilizce açıklama",
     "advanced": "Ürün bağlantısı ve stok kodu",
     "slug": "Bağlantı adı (URL)",
-    "sku": "Stok kodu (SKU)",
+    "sku": "Ürün kodu (SKU)",
     "automatic": "Boş bırakırsanız bağlantı adı ve stok kodu otomatik oluşturulur.",
     "save": "Ürünü kaydet",
     "pending": "Kaydediliyor…",
-    "saveHint": "Yayın durumu seçiminize göre taslak olarak kaydedilir veya mağazada görünür.",
+    "saveHint": "Fotoğraflar kendi düğmesiyle kaydedilir.",
     "denied": "Ürün eklemek için yönetici yetkisi gerekir.",
     "invalid": "Ürün adı, fiyat, bağlantı adı ve yayın durumunu kontrol edin.",
     "imageLimit": "En fazla 5 görsel seçin. Dosya başına 10 MB, toplam 20 MB sınırını aşmayın.",
@@ -1556,7 +1591,25 @@
     "loadError": "Kategoriler okunamadı. Daha sonra tekrar deneyin.",
     "information": "Ürün bilgileri",
     "carePending": "Ürünle ilgili ayrıntılı bilgiler henüz eklenmemiştir.",
-    "addon": "Ekstra (peluş, balon, mum…)"
+    "addon": "Ekstra (peluş, balon, mum…)",
+    "viewInStore": "Mağazada görüntüle",
+    "copyTitle": "Ürün bilgileri",
+    "copyIntro": "Müşterinin ürün sayfasında okuduğu ad ve metinler.",
+    "language": "İçerik dili",
+    "summaryHint": "Kartlarda ve sayfanın üstünde görünen kısa metin; kutu içeriğini yazmak için ideal.",
+    "photosTitle": "Fotoğraflar",
+    "photosIntro": "İlk fotoğraf kapak olur. Sırayı değiştirmek için sürükleyin.",
+    "priceTitle": "Fiyatlandırma",
+    "compareAt": "İndirimden önceki fiyat",
+    "salePreview": "Kartlarda şöyle görünür:",
+    "statusHint": {
+      "active": "Mağazada görünür ve satılır.",
+      "draft": "Yalnızca panelde görünür.",
+      "archived": "Satıştan kaldırıldı, kayıtları korunur."
+    },
+    "organiseTitle": "Düzen",
+    "bestseller": "Çok satan etiketi",
+    "bestsellerHint": "Satış sırasından bağımsız olarak kartta gösterilir."
   },
   "Delivery": {
     "title": "Teslimat bölgenizi seçin",
@@ -1571,7 +1624,7 @@
     "selected": "Seçilen bölge: {area}",
     "unconfigured": "Teslimat bölgeleri henüz tanımlanmadı.",
     "scope": "Şimdilik Adana: Seyhan, Çukurova, Yüreğir ve Sarıçam."
-},
+  },
   "DeliveryAdmin": {
     "title": "Teslimat bölgeleri",
     "intro": "Bir ilçeyi açtığınızda kayıtlı tüm mahalleleri müşterilere sunulur. Kapalı bölgeler seçilemez. Şimdilik Seyhan, Çukurova, Yüreğir ve Sarıçam açık.",
@@ -1579,7 +1632,7 @@
     "inactive": "Teslimata kapalı",
     "neighborhoods": "{count} mahalle",
     "readOnly": "Bölge ayarlarını yalnızca yönetici değiştirebilir."
-},
+  },
   "CartAddress": {
     "title": "Teslimat adresi",
     "edit": "Adresi düzenle",
@@ -1589,11 +1642,11 @@
     "missing": "Teslimat adresiniz eksik. Devam etmeden önce adresinizi tamamlayabilirsiniz.",
     "loading": "Adres bilgileri yükleniyor…",
     "scope": "Bu adres sepetinizdeki tüm ürünler için geçerlidir. Siparişi tamamlamadan önce değiştirebilirsiniz."
-},
+  },
   "ProductDelivery": {
     "label": "Aynı gün teslimat",
     "message": "<deadline><hour>19:00’a</hour> kadar sipariş verin.</deadline><promise>Siparişiniz aynı gün teslim edilsin.</promise>"
-},
+  },
   "Pickup": {
     "method": "Teslim alma yöntemi",
     "delivery": "Adresime teslim edilsin",
@@ -1607,7 +1660,7 @@
     "date": "Tercih edilen teslim alma tarihi",
     "dateHint": "Tercih ettiğiniz tarihtir; hazırlık onayı anlamına gelmez.",
     "saved": "Teslim alma seçiminiz güncellendi."
-},
+  },
   "Assurances": {
     "title": "Trésor teslimat ve paketleme özeni",
     "deliveryTop": "Adana içi",
@@ -1616,7 +1669,7 @@
     "careBottom": "ve servis",
     "pause": "Animasyonu durdur",
     "play": "Animasyonu oynat"
-},
+  },
   "Reviews": {
     "eyebrow": "Deneyiminiz bizim için değerli",
     "title": "Müşteri değerlendirmeleri",
@@ -1904,8 +1957,7 @@
     "saveError": "Durum güncellenemedi. Ödeme, test kaydı ve izin verilen geçiş koşullarını kontrol edin.",
     "terminal": "Bu sipariş tamamlanmış veya iptal edilmiş; başka durum geçişi yapılamaz.",
     "noAction": "Bu sipariş için şu anda kullanabileceğiniz bir durum geçişi bulunmuyor."
-  }
-,
+  },
   "SpecialDays": {
     "title": "Her özel ana bir Trésor",
     "intro": "Bir doğum günü, mesleğinize duyulan saygı, ailece bir kutlama… Sevdiklerinize değer verdiğinizi söylemenin zarif bir yolunu keşfedin.",
@@ -1914,8 +1966,7 @@
     "professions": "Mesleklere özel günler",
     "celebrations": "Kutlamalar ve bayramlar",
     "eyebrow": "Özel günler"
-}
-,
+  },
   "Personalizer": {
     "title": "Hediyeni kişiselleştir",
     "intro": "Sevdiğiniz lezzeti seçin. Kendi kutusuyla sunulan ürününüzü, özel bir gün ve zarif ek hediyelerle tamamlayın.",
@@ -1943,41 +1994,39 @@
     "demo": "Yeni ürün bazlı kişiselleştirme denemesi.",
     "oldFlow": "Önceki kutu tasarımını görüntüle",
     "tryNew": "Yeni akışı dene"
-}
-,
+  },
   "ProductMedia": {
-    "changeSelection": "Farklı fotoğraflar seç",
-    "fileTypes": "JPG · PNG · WebP",
+    "fileTypes": "JPG · PNG · WebP · AVIF",
     "fileSize": "En fazla 5 fotoğraf · 10 MB / fotoğraf · Toplam 20 MB",
     "title": "Ürün fotoğrafları",
-    "edit": "Fotoğrafları düzenle",
-    "back": "Ürün yönetimine dön",
-    "current": "Mevcut fotoğraflar",
-    "empty": "Bu ürüne henüz fotoğraf eklenmedi.",
-    "upload": "Yeni fotoğrafları yükle",
-    "hint": "Fotoğrafları seçin, önizlemeyi kontrol edin ve kaydedin. İlk fotoğraf kapak olur.",
     "choose": "Fotoğrafları seç",
-    "limits": "JPG, PNG veya WebP · En fazla 5 fotoğraf · Her biri en fazla 10 MB, toplam 20 MB.",
+    "limits": "JPG, PNG, WebP veya AVIF · En fazla 5 fotoğraf · Her biri en fazla 10 MB, yeni yüklenenler toplam 20 MB.",
     "cover": "Kapak fotoğrafı",
-    "photo": "Fotoğraf {number}",
-    "confirm": "Mevcut fotoğrafları bu seçimle değiştir.",
-    "confirmRequired": "Kaydetmeden önce fotoğraf değişikliğini onaylayın.",
     "save": "Fotoğrafları kaydet",
     "saving": "Fotoğraflar yükleniyor…",
     "saved": "Fotoğraflar kaydedildi. Ürün sayfası ve kartları güncellendi.",
     "denied": "Fotoğrafları yalnızca yetkili yöneticiler değiştirebilir.",
     "invalid": "Geçersiz ürün veya fotoğraf bilgisi.",
-    "saveError": "Fotoğraflar kaydedilemedi. Mevcut fotoğraflarınız korunuyor. JPG, PNG veya WebP seçip tekrar deneyin.",
+    "saveError": "Fotoğraflar kaydedilemedi. Mevcut fotoğraflarınız korunuyor; lütfen tekrar deneyin.",
     "stale": "Bu ürünün fotoğrafları başka bir oturumda değişti. Sayfayı yenileyip tekrar deneyin.",
-    "loadError": "Ürün fotoğrafları yüklenemedi.",
-    "viewProduct": "Ürün sayfasını görüntüle"
-}
-,
+    "new": "Yeni",
+    "makeCover": "Kapak yap",
+    "moveEarlier": "{number}. fotoğrafı öne al",
+    "moveLater": "{number}. fotoğrafı geriye al",
+    "remove": "{number}. fotoğrafı kaldır",
+    "addMore": "Fotoğraf ekle",
+    "dropHint": "Sürükleyip bırakın ya da tıklayın · {left} yer kaldı",
+    "orderHint": "Sırayı fareyle sürükleyerek, dokunmatik ekranda tutamaçtan çekerek ya da ok düğmeleriyle değiştirin.",
+    "unsaved": "Kaydedilmemiş fotoğraf değişiklikleri var.",
+    "discard": "Vazgeç",
+    "typeSkipped": "Yalnızca JPG, PNG, WebP veya AVIF dosyaları eklenebilir.",
+    "tooMany": "Bir ürüne en fazla {max} fotoğraf eklenebilir.",
+    "legacy": "Bu ürün şu an katalogdaki eski görselleri kullanıyor. Yüklediğiniz fotoğraflar bunların yerini alır."
+  },
   "CardGallery": {
     "photos": "{name} fotoğrafları",
     "showPhoto": "{name}: {count} fotoğraftan {number}. fotoğrafı göster"
-}
-,
+  },
   "DetailGallery": {
     "touchZoomHint": "Çift dokun veya iki parmakla yakınlaştır.",
     "touchHint": "Dokun: sonraki fotoğraf · Çift dokun veya iki parmakla yakınlaştır.",
@@ -1986,7 +2035,7 @@
     "title": "Ürün fotoğrafları",
     "previous": "Önceki fotoğraf",
     "next": "Sonraki fotoğraf"
-},
+  },
   "PasswordRecovery": {
     "forgot": "Şifremi unuttum",
     "title": "Şifrenizi yenileyin",
@@ -2045,8 +2094,7 @@
     "deliveryFirst": "Sepete eklemeden önce teslimat şeklini seçin.",
     "added": "Eklendi",
     "details": "Ürün detayları"
-  }
-,
+  },
   "Showcase": {
     "tiramisu": {
       "name": "Dolce",
@@ -2173,5 +2221,61 @@
         "name": "Bitter Çikolata"
       }
     }
+  },
+  "Settings": {
+    "title": "Mağaza ayarları",
+    "intro": "Sitenin açık olup olmadığı, sipariş alımı, duyuru ve iletişim bilgileri.",
+    "setup": "Ayarlar tablosu bu veritabanında henüz yok. Son migration uygulandığında bu sayfa açılır.",
+    "statusTitle": "Mağaza durumu",
+    "statusIntro": "Bakım modu siteyi ziyaretçilere kapatır; sipariş alımını durdurmak ise vitrini açık bırakır.",
+    "state": {
+      "open": "Açık",
+      "paused": "Siparişler durduruldu",
+      "maintenance": "Bakımda"
+    },
+    "maintenance": "Bakım modu",
+    "maintenanceHint": "Ziyaretçiler tüm sayfalarda bakım ekranını görür. Panel ve üye girişi açık kalır.",
+    "titleTr": "Başlık (Türkçe)",
+    "titleEn": "Başlık (İngilizce)",
+    "messageTr": "Mesaj (Türkçe)",
+    "messageEn": "Mesaj (İngilizce)",
+    "maintenanceTitlePlaceholder": "Kısa bir aradayız",
+    "maintenanceMessagePlaceholder": "Vitrinimizi yeniliyoruz, çok yakında yeniden sipariş alacağız.",
+    "previewHint": "Bakım açıkken siteyi bu tarayıcıda görmek için önizlemeyi açın.",
+    "preview": "Siteyi önizle",
+    "ordersOpen": "Sipariş alımı",
+    "ordersOpenHint": "Kapalıyken ödeme sayfası aşağıdaki mesajı gösterir ve yeni sipariş kabul edilmez.",
+    "ordersClosedPlaceholder": "Bayram süresince sipariş almıyoruz; 3 Nisan’da yeniden buradayız.",
+    "announcementTitle": "Duyuru çubuğu",
+    "announcementIntro": "Sitenin en üstünde ince bir şerit olarak görünür. Boş bırakırsanız gösterilmez.",
+    "textTr": "Metin (Türkçe)",
+    "textEn": "Metin (İngilizce)",
+    "announcementPlaceholder": "Anneler Günü siparişleri için son gün 10 Mayıs",
+    "contactTitle": "İletişim bilgileri",
+    "contactIntro": "Site altbilgisinde ve bakım ekranında gösterilir. Boş alanlar görünmez.",
+    "phone": "Telefon",
+    "email": "E-posta",
+    "whatsapp": "WhatsApp",
+    "whatsappHint": "Ülke koduyla yazın; tıklanınca sohbet açılır.",
+    "instagram": "Instagram",
+    "instagramHint": "Kullanıcı adı, @ olmadan da olur.",
+    "address": "Mağaza adresi",
+    "save": "Ayarları kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "Ayarlar kaydedildi. Site bir dakika içinde güncellenir.",
+    "updated": "Son kayıt: {date}",
+    "neverSaved": "Henüz kaydedilmedi; varsayılanlar kullanılıyor.",
+    "denied": "Bu ayarları yalnızca mağaza sahipleri değiştirebilir.",
+    "invalidEmail": "İletişim e-postası geçerli değil.",
+    "tooLong": "Bir alan izin verilen uzunluğu aşıyor.",
+    "failed": "Ayarlar kaydedilemedi. Lütfen yeniden deneyin."
+  },
+  "Maintenance": {
+    "title": "Kısa bir aradayız",
+    "message": "Vitrinimizi sizin için yeniliyoruz. Çok yakında yeniden sipariş almaya başlayacağız.",
+    "phone": "Telefon",
+    "email": "E-posta",
+    "previewing": "Bakım modu açık; siteyi önizleme olarak görüyorsunuz.",
+    "endPreview": "Önizlemeyi bitir"
   }
 }

@@ -826,6 +826,12 @@ export type Database = {
         }
         Relationships: []
       }
+      store_settings: {
+        Row: { id: boolean; maintenance: boolean; maintenance_title_tr: string; maintenance_title_en: string; maintenance_message_tr: string; maintenance_message_en: string; orders_open: boolean; orders_closed_message_tr: string; orders_closed_message_en: string; announcement_tr: string; announcement_en: string; contact_phone: string; contact_email: string; whatsapp: string; instagram: string; address: string; updated_at: string; updated_by: string | null }
+        Insert: { id?: boolean; maintenance?: boolean; maintenance_title_tr?: string; maintenance_title_en?: string; maintenance_message_tr?: string; maintenance_message_en?: string; orders_open?: boolean; orders_closed_message_tr?: string; orders_closed_message_en?: string; announcement_tr?: string; announcement_en?: string; contact_phone?: string; contact_email?: string; whatsapp?: string; instagram?: string; address?: string; updated_at?: string; updated_by?: string | null }
+        Update: { id?: boolean; maintenance?: boolean; maintenance_title_tr?: string; maintenance_title_en?: string; maintenance_message_tr?: string; maintenance_message_en?: string; orders_open?: boolean; orders_closed_message_tr?: string; orders_closed_message_en?: string; announcement_tr?: string; announcement_en?: string; contact_phone?: string; contact_email?: string; whatsapp?: string; instagram?: string; address?: string; updated_at?: string; updated_by?: string | null }
+        Relationships: []
+      }
       store_roles: {
         Row: { key: string; name: string; description: string; permissions: string[]; system: boolean; created_at: string; updated_at: string }
         Insert: { key: string; name: string; description?: string; permissions?: string[]; system?: boolean; created_at?: string; updated_at?: string }
@@ -950,6 +956,8 @@ export type Database = {
       store_team_revoke: { Args: { p_email: string }; Returns: undefined }
       store_role_save: { Args: { p_key: string | null; p_name: string; p_description: string; p_permissions: string[] }; Returns: string }
       store_role_delete: { Args: { p_key: string }; Returns: undefined }
+      store_settings_save: { Args: { p: Json }; Returns: undefined }
+      store_profile_save: { Args: { p_full_name: string; p_phone: string; p_locale: string; p_marketing: boolean }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

@@ -35,7 +35,7 @@ export default async function PanelLayout({children, params}: LayoutProps<'/[loc
     <aside className="admin-sidebar">
       <div className="admin-sidebar-top">
         <Link href="/panel" className="admin-brand" aria-label={t('overview')}>
-          <Image src="/images/logo.webp" alt="Trésor — L’art d’offrir" width={852} height={371} sizes="150px"/>
+          <span className="brand-mark"><Image src="/images/logo.webp" alt="Trésor — L’art d’offrir" width={852} height={371} sizes="190px" className="brand-image" priority/></span>
           <span>{t('brandTag')}</span>
         </Link>
         <RailToggle narrow={rail}/>

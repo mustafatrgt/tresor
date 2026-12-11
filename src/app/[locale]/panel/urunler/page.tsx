@@ -4,7 +4,6 @@ import {Link, redirect} from '@/i18n/navigation';
 import {staffSession} from '@/lib/supabase/server';
 import {money} from '@/lib/catalog';
 import {adminProductImage} from '@/lib/admin/product-image';
-import {ProductRowForm} from '@/components/admin/product-row-form';
 import {AdminPageHeader} from '@/components/admin/page-header';
 import {AdminIcon} from '@/components/admin/admin-nav';
 export const dynamic = 'force-dynamic';
@@ -17,18 +16,14 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
   setRequestLocale(locale);
   const session = await staffSession();
   if (!session) return redirect({href: '/panel', locale});
-  const t = await getTranslations('Admin'), s = await getTranslations('AdminShell'), media = await getTranslations('ProductMedia');
+  const t = await getTranslations('Admin'), s = await getTranslations('AdminShell');
   const query = await searchParams, raw = (key: string) => typeof query[key] === 'string' ? query[key] as string : '';
   const status = statuses.find(value => value === raw('status')) ?? '', search = raw('q').trim().slice(0, 80);
 
-  const [productResult, categoryResult] = await Promise.all([
-    session.client.from('store_products').select('*,store_product_translations(locale,name,summary,description),store_product_categories(category_id),store_product_media(path,position)').order('created_at', {ascending: false}),
-    session.client.from('store_categories').select('id,name').order('position')
-  ]);
-  if (productResult.error || categoryResult.error) return <><AdminPageHeader title={s('products')}/><p className="notice" role="alert">{t('loadError')}</p></>;
+  const productResult = await session.client.from('store_products').select('*,store_product_translations(locale,name),store_product_categories(category_id),store_product_media(path,position)').order('created_at', {ascending: false});
+  if (productResult.error) return <><AdminPageHeader title={s('products')}/><p className="notice" role="alert">{t('loadError')}</p></>;
 
   const canEdit = session.can('catalog.edit');
-  const categories = categoryResult.data.map(category => {const names = category.name as Record<string, string>; return {id: category.id, name: names[locale] ?? names.tr ?? category.id};});
   const all = productResult.data;
   const nameOf = (product: (typeof all)[number]) => product.store_product_translations.find(row => row.locale === locale)?.name ?? product.store_product_translations[0]?.name ?? product.id;
   const needle = search.toLocaleLowerCase(locale);
@@ -55,22 +50,16 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
       <div className="admin-products-head" aria-hidden="true"><span/><span>{s('products')}</span><span>{t('price')}</span><span>{t('status')}</span><span>{t('categories')}</span><span/></div>
       {shown.map(product => {
         const image = adminProductImage(product);
-        return <details key={product.id} className="admin-product" open={shown.length === 1}>
-          <summary>
-            <span className="admin-thumb">{image && <Image src={image} alt="" fill sizes="52px"/>}</span>
-            <span className="admin-product-title"><strong>{nameOf(product)}</strong><small>{product.sku}</small></span>
-            <span className="admin-num">{money(product.price_cents, locale)}</span>
-            <span><span className={`admin-badge admin-badge-${product.status}`}>{t(product.status)}</span></span>
-            <span className="admin-muted">{s('categoryCount', {count: product.store_product_categories.length})}</span>
-            <span className="admin-chevron" aria-hidden="true"/>
-          </summary>
-          <div className="admin-product-body">
-            {canEdit ? <>
-              <ProductRowForm product={product} categories={categories}/>
-              <Link className="text-link" href={`/panel/urunler/${product.id}/gorseller`}>{media('edit')} →</Link>
-            </> : <p>{money(product.price_cents, locale)} · {t(product.status)}</p>}
-          </div>
-        </details>;
+        const row = <>
+          <span className="admin-thumb">{image && <Image src={image} alt="" fill sizes="52px"/>}</span>
+          <span className="admin-product-title"><strong>{nameOf(product)}</strong><small>{product.sku}</small></span>
+          <span className="admin-num">{money(product.price_cents, locale)}</span>
+          <span><span className={`admin-badge admin-badge-${product.status}`}>{t(product.status)}</span></span>
+          <span className="admin-muted">{s('categoryCount', {count: product.store_product_categories.length})}</span>
+          <span className="admin-row-arrow" aria-hidden="true"><AdminIcon name="chevronRight"/></span>
+        </>;
+        return canEdit ? <Link key={product.id} href={`/panel/urunler/${product.id}`} className="admin-product admin-product-link">{row}</Link>
+          : <div key={product.id} className="admin-product admin-product-link">{row}</div>;
       })}
     </div> : <p className="admin-empty admin-card">{s('noResults')}</p>}
   </>;

@@ -1,5 +1,5 @@
 'use server';
-import sharp from 'sharp';
+import {encodeProductPhoto} from '@/lib/admin/product-photo';
 import {randomUUID} from 'node:crypto';
 import {getLocale,getTranslations} from 'next-intl/server';
 import {revalidatePath,updateTag} from 'next/cache';
@@ -25,12 +25,9 @@ export async function createProduct(_state:CreateProductState,form:FormData):Pro
  }
  try {
   for(const file of files) {
-   const input=Buffer.from(await file.arrayBuffer());
-   const image=sharp(input,{limitInputPixels:40_000_000,animated:false});const metadata=await image.metadata();
-   if(!['png','jpeg','webp'].includes(metadata.format??'')) throw new Error('Unsupported image');
-   const {data,info}=await image.rotate().resize({width:2000,height:2400,fit:'inside',withoutEnlargement:true}).webp({quality:90}).toBuffer({resolveWithObject:true});
-   const path=`${id}/${randomUUID()}.webp`;
-   const {error}=await session.client.storage.from('product-media').upload(path,data,{contentType:'image/webp',upsert:false});
+   const {data,width,height,extension,contentType}=await encodeProductPhoto(file),info={width,height};
+   const path=`${id}/${randomUUID()}.${extension}`;
+   const {error}=await session.client.storage.from('product-media').upload(path,data,{contentType,upsert:false});
    if(error) throw error;paths.push(path);
    media.push({path:session.client.storage.from('product-media').getPublicUrl(path).data.publicUrl,width:info.width,height:info.height});
   }

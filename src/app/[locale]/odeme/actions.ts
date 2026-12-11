@@ -62,6 +62,7 @@ export async function createTestOrder(form:FormData) {
  // The database limits orders per email per hour (PT429); tell the shopper instead of a generic error.
  if(error?.code==='PT429') return {error:t('tooManyOrders')};
  if(error?.code==='TR001') return {error:await couponMessage(error.details)};
+ if(error?.code==='TR003') return {error:t('pausedMessage')};
  if(error?.code==='TR002') return {error:(await getTranslations('Purchase'))('addonsOnly')};
  if(error||!data||typeof data!=='object'||Array.isArray(data)||typeof data.reference!=='string'||typeof data.total!=='number'||typeof data.trackingCode!=='string') return {error:t('saveError')};
  revalidatePath('/[locale]/hesabim','page');revalidatePath('/[locale]/panel','page');revalidatePath('/[locale]/siparis-takibi','page');revalidatePath('/[locale]/panel/siparisler','page');
