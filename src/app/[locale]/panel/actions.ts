@@ -45,10 +45,25 @@ export async function updateProduct(_previous: {message:string;ok:boolean}, form
   const {error:merchError}=await session.client.from('store_products').update({compare_at_price_cents:rawCompare?Math.round(Number(rawCompare)*100):null,bestseller_pinned:form.get('pinned')==='on'}).eq('id',id);
   if(merchError) return {message:t('saveError'),ok:false};
  }
+ // VAT: blank follows the store rate. Absent means the form predates the VAT field.
+ const rawVat=form.get('vat');
+ if(rawVat!==null){
+  const vat=String(rawVat).trim();
+  if(vat&&(!/^\d{1,3}$/.test(vat)||Number(vat)>100))return {message:t('invalid'),ok:false};
+  const {error:vatError}=await session.client.from('store_products').update({vat_rate:vat?Number(vat):null}).eq('id',id);
+  if(vatError) return {message:t('saveError'),ok:false};
+ }
  updateTag('store-catalog');
  revalidatePath('/','layout');
  revalidatePath('/[locale]/urun/[slug]','page');
  return {message:t('saved'),ok:true};
+}
+/** A fresh short product code for the editor's "new code" button. */
+export async function suggestSku(name: string): Promise<string | null> {
+ const session=await staffSession();
+ if(!session || !session.can('catalog.edit') || typeof name!=='string' || name.length>160) return null;
+ const {data,error}=await session.client.rpc('store_next_sku',{p_name:name.trim()});
+ return error||typeof data!=='string'?null:data;
 }
 export async function saveCrossSell(form: FormData) {
  const session=await staffSession(), t=await getTranslations('Admin');

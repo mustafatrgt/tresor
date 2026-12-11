@@ -9,7 +9,9 @@ export type StoreSettings = Omit<Database['public']['Tables']['store_settings'][
 export const defaultSettings: StoreSettings = {
  maintenance:false,maintenance_title_tr:'',maintenance_title_en:'',maintenance_message_tr:'',maintenance_message_en:'',
  orders_open:true,orders_closed_message_tr:'',orders_closed_message_en:'',announcement_tr:'',announcement_en:'',
- contact_phone:'',contact_email:'',whatsapp:'',instagram:'',address:'',updated_at:''
+ contact_phone:'',contact_email:'',whatsapp:'',instagram:'',address:'',updated_at:'',
+ vat_rate:20,transfer_enabled:false,transfer_accounts:[],transfer_hours:24,transfer_note_tr:'',transfer_note_en:'',
+ cod_enabled:false,cod_note_tr:'',cod_note_en:''
 };
 
 /** Store-wide settings, cached with the catalogue and refreshed when an owner saves them. */
@@ -23,10 +25,17 @@ export const storeSettings = cache(async (): Promise<StoreSettings> => {
 });
 
 /** Picks the Turkish or English copy of a setting, falling back to the other language when one is blank. */
-export function localized(settings: StoreSettings, field: 'maintenance_title' | 'maintenance_message' | 'orders_closed_message' | 'announcement', locale: string) {
+export function localized(settings: StoreSettings, field: 'maintenance_title' | 'maintenance_message' | 'orders_closed_message' | 'announcement' | 'transfer_note' | 'cod_note', locale: string) {
  const tr=settings[`${field}_tr`],en=settings[`${field}_en`];
  return (locale==='en'?en||tr:tr||en).trim();
 }
 
 /** A wa.me link from a phone number typed in any common format. */
 export const whatsappHref = (number: string) => {const digits=number.replace(/\D/g,'');return digits.length>=7?`https://wa.me/${digits}`:null;};
+
+export type BankAccount = {bank: string; holder: string; iban: string};
+/** The transfer accounts as saved; anything malformed is skipped rather than shown to a shopper. */
+export function bankAccounts(settings: Pick<StoreSettings, 'transfer_accounts'>): BankAccount[] {
+ const list=Array.isArray(settings.transfer_accounts)?settings.transfer_accounts:[];
+ return list.flatMap(item=>item&&typeof item==='object'&&!Array.isArray(item)&&typeof item.bank==='string'&&typeof item.holder==='string'&&typeof item.iban==='string'?[{bank:item.bank,holder:item.holder,iban:item.iban}]:[]);
+}

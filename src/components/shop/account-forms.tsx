@@ -1,12 +1,37 @@
 'use client';
-import {useActionState, useState} from 'react';
+import {useActionState, useRef, useState} from 'react';
+import Image from 'next/image';
 import {useTranslations} from 'next-intl';
 import {AdminSubmit} from '@/components/admin/submit';
-import {changeEmail, changePassword, deleteAddress, saveAddress, saveProfile, type AccountState} from '@/app/[locale]/hesabim/actions';
+import {changeEmail, changePassword, deleteAddress, removeAvatar, saveAddress, saveAvatar, saveProfile, type AccountState} from '@/app/[locale]/hesabim/actions';
 
 const idle: AccountState = {ok: false, message: ''};
 function Status({state}: {state: AccountState}) {
   return state.message ? <p className={state.ok ? 'account-status' : 'account-status account-status-error'} role={state.ok ? 'status' : 'alert'}>{state.message}</p> : null;
+}
+
+/** Profile photo: picking a file uploads it straight away; the circle shows initials until there is a photo. */
+export function AvatarForm({url, initials}: {url: string | null; initials: string}) {
+  const t = useTranslations('Account'), input = useRef<HTMLInputElement>(null), form = useRef<HTMLFormElement>(null);
+  const [state, upload, uploading] = useActionState(saveAvatar, idle), [removed, remove, removing] = useActionState(removeAvatar, idle);
+  const [preview, setPreview] = useState<string | null>(null);
+  const shown = (uploading && preview) || url, busy = uploading || removing, last = removed.message && !state.message ? removed : state;
+  return <div className="avatar-editor" data-busy={busy || undefined}>
+    <span className="avatar-large" aria-hidden="true">{shown ? <Image src={shown} alt="" width={96} height={96} unoptimized={Boolean(preview)}/> : initials}</span>
+    <div className="avatar-editor-body">
+      <strong>{t('avatarTitle')}</strong>
+      <small>{t('avatarHint')}</small>
+      <div className="avatar-editor-actions">
+        <form ref={form} action={upload}>
+          <input ref={input} type="file" name="avatar" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" hidden
+            onChange={event => {const file = event.currentTarget.files?.[0]; if (!file) return; setPreview(URL.createObjectURL(file)); form.current?.requestSubmit();}}/>
+          <button type="button" className="button button-outline" disabled={busy} onClick={() => input.current?.click()}>{uploading ? t('pending') : url ? t('avatarChange') : t('avatarUpload')}</button>
+        </form>
+        {url && <form action={remove} onSubmit={() => setPreview(null)}><button className="text-link" disabled={busy}>{removing ? t('pending') : t('avatarRemove')}</button></form>}
+      </div>
+      <Status state={last}/>
+    </div>
+  </div>;
 }
 
 export type Profile = {fullName: string; phone: string; language: 'tr' | 'en'; marketing: boolean};

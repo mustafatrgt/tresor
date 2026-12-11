@@ -13,3 +13,15 @@ export async function changeOrderStatus(_previous:{message:string;ok:boolean},fo
  revalidatePath('/[locale]/panel/siparisler/[id]','page');
  return {message:t('saved'),ok:true};
 }
+/** Records that a bank transfer arrived or the card was charged on delivery. Managers only; the database checks too. */
+export async function markOrderPaid(_previous:{message:string;ok:boolean},form:FormData){
+ const t=await getTranslations('OrderPayment'),session=await staffSession();
+ if(!session?.can('orders.cancel'))return {message:t('denied'),ok:false};
+ const id=String(form.get('id')??''),note=String(form.get('note')??'').trim();
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)||note.length>500||form.get('confirm')!=='on')return {message:t('invalid'),ok:false};
+ const {error}=await session.client.rpc('store_mark_order_paid',{p_order:id,p_note:note});
+ if(error)return {message:t(error.code==='42501'?'denied':error.code==='22023'?'notAllowed':'saveError'),ok:false};
+ for(const path of ['/panel','/panel/siparisler','/siparis-takibi','/hesabim'])revalidatePath(`/[locale]${path}`,'page');
+ revalidatePath('/[locale]/panel/siparisler/[id]','page');
+ return {message:t('saved'),ok:true};
+}

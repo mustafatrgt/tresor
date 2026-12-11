@@ -31,7 +31,9 @@ export async function createProduct(_state:CreateProductState,form:FormData):Pro
    if(error) throw error;paths.push(path);
    media.push({path:session.client.storage.from('product-media').getPublicUrl(path).data.publicUrl,width:info.width,height:info.height});
   }
-  const payload={id,slug,sku:text('sku')||id,kind,status,price_cents:price,categories,media,presentation:{occasion:null,size:null,galleryAspectRatio:media[0]?`${media[0].width} / ${media[0].height}`:'4 / 5',galleryFit:'backdrop',details:{namespace:'StoreProduct_'+id,specs,flavors:[]}},tr:{name,summary:text('summary')||description.slice(0,240),description,details:detailsTr},en:{name:nameEn,summary:text('summaryEn')||text('summary')||descriptionEn.slice(0,240),description:descriptionEn,details:detailsEn}};
+  // Without a code typed in, the product gets a short one from its name (VOTREPALAIS000012).
+  const generated=text('sku')?null:(await session.client.rpc('store_next_sku',{p_name:name})).data;
+  const payload={id,slug,sku:text('sku')||generated||id,kind,status,price_cents:price,categories,media,presentation:{occasion:null,size:null,galleryAspectRatio:media[0]?`${media[0].width} / ${media[0].height}`:'4 / 5',galleryFit:'backdrop',details:{namespace:'StoreProduct_'+id,specs,flavors:[]}},tr:{name,summary:text('summary')||description.slice(0,240),description,details:detailsTr},en:{name:nameEn,summary:text('summaryEn')||text('summary')||descriptionEn.slice(0,240),description:descriptionEn,details:detailsEn}};
   const {error}=await session.client.rpc('store_create_product',{input:payload});
   if(error) throw error;
  } catch(error) {

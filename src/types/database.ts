@@ -512,6 +512,7 @@ export type Database = {
           sku_snapshot: string
           unit_price_cents: number
           variant_id: string | null
+          vat_rate: number | null
         }
         Insert: {
           configuration?: Json
@@ -524,6 +525,7 @@ export type Database = {
           sku_snapshot: string
           unit_price_cents: number
           variant_id?: string | null
+          vat_rate?: number | null
         }
         Update: {
           configuration?: Json
@@ -536,6 +538,7 @@ export type Database = {
           sku_snapshot?: string
           unit_price_cents?: number
           variant_id?: string | null
+          vat_rate?: number | null
         }
         Relationships: [
           {
@@ -579,6 +582,10 @@ export type Database = {
           idempotency_key: string
           is_test: boolean
           number: number
+          paid_at: string | null
+          paid_by: string | null
+          payment_due_at: string | null
+          payment_method: string | null
           payment_status: string
           status: string
           subtotal_cents: number
@@ -603,6 +610,10 @@ export type Database = {
           idempotency_key: string
           is_test?: boolean
           number?: never
+          paid_at?: string | null
+          paid_by?: string | null
+          payment_due_at?: string | null
+          payment_method?: string | null
           payment_status?: string
           status?: string
           subtotal_cents: number
@@ -627,6 +638,10 @@ export type Database = {
           idempotency_key?: string
           is_test?: boolean
           number?: never
+          paid_at?: string | null
+          paid_by?: string | null
+          payment_due_at?: string | null
+          payment_method?: string | null
           payment_status?: string
           status?: string
           subtotal_cents?: number
@@ -764,6 +779,7 @@ export type Database = {
           status: string
           track_inventory: boolean
           updated_at: string
+          vat_rate?: number | null
         }
         Insert: {
           bestseller_pinned?: boolean
@@ -780,6 +796,7 @@ export type Database = {
           status?: string
           track_inventory?: boolean
           updated_at?: string
+          vat_rate?: number | null
         }
         Update: {
           bestseller_pinned?: boolean
@@ -796,6 +813,7 @@ export type Database = {
           status?: string
           track_inventory?: boolean
           updated_at?: string
+          vat_rate?: number | null
         }
         Relationships: []
       }
@@ -806,6 +824,7 @@ export type Database = {
           locale: string
           marketing_consent_at: string | null
           phone: string | null
+          avatar_path?: string | null
           user_id: string
         }
         Insert: {
@@ -814,6 +833,7 @@ export type Database = {
           locale?: string
           marketing_consent_at?: string | null
           phone?: string | null
+          avatar_path?: string | null
           user_id: string
         }
         Update: {
@@ -822,14 +842,15 @@ export type Database = {
           locale?: string
           marketing_consent_at?: string | null
           phone?: string | null
+          avatar_path?: string | null
           user_id?: string
         }
         Relationships: []
       }
       store_settings: {
-        Row: { id: boolean; maintenance: boolean; maintenance_title_tr: string; maintenance_title_en: string; maintenance_message_tr: string; maintenance_message_en: string; orders_open: boolean; orders_closed_message_tr: string; orders_closed_message_en: string; announcement_tr: string; announcement_en: string; contact_phone: string; contact_email: string; whatsapp: string; instagram: string; address: string; updated_at: string; updated_by: string | null }
-        Insert: { id?: boolean; maintenance?: boolean; maintenance_title_tr?: string; maintenance_title_en?: string; maintenance_message_tr?: string; maintenance_message_en?: string; orders_open?: boolean; orders_closed_message_tr?: string; orders_closed_message_en?: string; announcement_tr?: string; announcement_en?: string; contact_phone?: string; contact_email?: string; whatsapp?: string; instagram?: string; address?: string; updated_at?: string; updated_by?: string | null }
-        Update: { id?: boolean; maintenance?: boolean; maintenance_title_tr?: string; maintenance_title_en?: string; maintenance_message_tr?: string; maintenance_message_en?: string; orders_open?: boolean; orders_closed_message_tr?: string; orders_closed_message_en?: string; announcement_tr?: string; announcement_en?: string; contact_phone?: string; contact_email?: string; whatsapp?: string; instagram?: string; address?: string; updated_at?: string; updated_by?: string | null }
+        Row: { id: boolean; maintenance: boolean; maintenance_title_tr: string; maintenance_title_en: string; maintenance_message_tr: string; maintenance_message_en: string; orders_open: boolean; orders_closed_message_tr: string; orders_closed_message_en: string; announcement_tr: string; announcement_en: string; contact_phone: string; contact_email: string; whatsapp: string; instagram: string; address: string; updated_at: string; updated_by: string | null; vat_rate: number; transfer_enabled: boolean; transfer_accounts: Json; transfer_hours: number; transfer_note_tr: string; transfer_note_en: string; cod_enabled: boolean; cod_note_tr: string; cod_note_en: string }
+        Insert: { id?: boolean; maintenance?: boolean; maintenance_title_tr?: string; maintenance_title_en?: string; maintenance_message_tr?: string; maintenance_message_en?: string; orders_open?: boolean; orders_closed_message_tr?: string; orders_closed_message_en?: string; announcement_tr?: string; announcement_en?: string; contact_phone?: string; contact_email?: string; whatsapp?: string; instagram?: string; address?: string; updated_at?: string; updated_by?: string | null; vat_rate?: number; transfer_enabled?: boolean; transfer_accounts?: Json; transfer_hours?: number; transfer_note_tr?: string; transfer_note_en?: string; cod_enabled?: boolean; cod_note_tr?: string; cod_note_en?: string }
+        Update: { id?: boolean; maintenance?: boolean; maintenance_title_tr?: string; maintenance_title_en?: string; maintenance_message_tr?: string; maintenance_message_en?: string; orders_open?: boolean; orders_closed_message_tr?: string; orders_closed_message_en?: string; announcement_tr?: string; announcement_en?: string; contact_phone?: string; contact_email?: string; whatsapp?: string; instagram?: string; address?: string; updated_at?: string; updated_by?: string | null; vat_rate?: number; transfer_enabled?: boolean; transfer_accounts?: Json; transfer_hours?: number; transfer_note_tr?: string; transfer_note_en?: string; cod_enabled?: boolean; cod_note_tr?: string; cod_note_en?: string }
         Relationships: []
       }
       store_roles: {
@@ -957,6 +978,10 @@ export type Database = {
       store_role_save: { Args: { p_key: string | null; p_name: string; p_description: string; p_permissions: string[] }; Returns: string }
       store_role_delete: { Args: { p_key: string }; Returns: undefined }
       store_settings_save: { Args: { p: Json }; Returns: undefined }
+      store_payment_settings_save: { Args: { p: Json }; Returns: undefined }
+      store_mark_order_paid: { Args: { p_order: string; p_note?: string }; Returns: undefined }
+      store_profile_avatar_save: { Args: { p_path: string | null }; Returns: string | null }
+      store_next_sku: { Args: { p_name: string }; Returns: string }
       store_profile_save: { Args: { p_full_name: string; p_phone: string; p_locale: string; p_marketing: boolean }; Returns: undefined }
     }
     Enums: {

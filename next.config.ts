@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
   images: {
     // Ürün görselleri modern formatlarda servis edilsin
     formats: ['image/avif', 'image/webp'],
-    remotePatterns: [{protocol:'https',hostname:'liccbqsjmdqftwftxmbf.supabase.co',pathname:'/storage/v1/object/public/product-media/**'}]
+    remotePatterns: [{protocol:'https',hostname:'liccbqsjmdqftwftxmbf.supabase.co',pathname:'/storage/v1/object/public/product-media/**'},{protocol:'https',hostname:'liccbqsjmdqftwftxmbf.supabase.co',pathname:'/storage/v1/object/public/avatars/**'}]
   }
 };
 

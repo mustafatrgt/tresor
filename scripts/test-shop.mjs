@@ -11,7 +11,7 @@ for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
 writeFileSync(join(folder, 'product-input.js'), ts.transpileModule(readFileSync(new URL('../src/lib/commerce/product-input.ts', import.meta.url), 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
-for(const name of ['order-display','tracking','order-workflow']) {
+for(const name of ['order-display','tracking','order-workflow','payment']) {
  const code=readFileSync(new URL(`../src/lib/commerce/${name}.ts`,import.meta.url),'utf8');
  writeFileSync(join(folder,`${name}.js`),ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -247,4 +247,25 @@ test('discount labels, best-seller labels and every sort order behave like a sho
  const ids=order=>sortProducts(list,order).map(p=>p.id).join('');
  assert.equal(ids('featured'),'abdc');assert.equal(ids('bestsellers'),'dbac');assert.equal(ids('priceAsc'),'bdac');assert.equal(ids('priceDesc'),'adbc');assert.equal(ids('newest'),'bdac');assert.equal(ids('discount'),'bdac');
  assert.equal(list[0].id,'a');
+});
+
+test('VAT, IBAN checks and overdue transfers follow the shop rules',()=>{
+ const {vatIncluded,validIban,formatIban,paymentOverdue,validVatRate}=require(join(folder,'payment.js'));
+ assert.equal(vatIncluded(11000,10),1000);
+ assert.equal(vatIncluded(12000,20),2000);
+ assert.equal(vatIncluded(10100,1),100);
+ assert.equal(vatIncluded(5000,0),0);
+ assert.equal(vatIncluded(5000,101),0);
+ assert.ok(validVatRate(20)&&!validVatRate(7.5)&&!validVatRate(-1));
+ assert.ok(validIban('tr33 0006 1005 1978 6457 8413 26'));
+ assert.ok(!validIban('TR330006100519786457841327'));
+ assert.ok(!validIban('DE89370400440532013000'));
+ assert.equal(formatIban('tr330006100519786457841326'),'TR33 0006 1005 1978 6457 8413 26');
+ const base={payment_method:'transfer',payment_status:'unpaid',status:'draft',payment_due_at:'2026-01-01T10:00:00Z'};
+ const now=Date.parse('2026-01-01T11:00:00Z');
+ assert.ok(paymentOverdue(base,now));
+ assert.ok(!paymentOverdue({...base,payment_status:'paid'},now));
+ assert.ok(!paymentOverdue({...base,status:'cancelled'},now));
+ assert.ok(!paymentOverdue({...base,payment_method:'cod'},now));
+ assert.ok(!paymentOverdue(base,Date.parse('2026-01-01T09:00:00Z')));
 });

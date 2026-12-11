@@ -10,6 +10,7 @@ import {CommandPalette, CommandTrigger, type Command} from '@/components/admin/c
 import {AdminEffects} from '@/components/admin/effects';
 import {AdminTopbar} from '@/components/admin/topbar';
 import {signOut} from './actions';
+import {avatarUrl, initials} from '@/lib/avatar';
 
 /**
  * Yönetim panelinin iskeleti. Mağazanın üst bilgisi ve alt bilgisi panelde gösterilmez (Header kendini gizler,
@@ -21,6 +22,8 @@ export default async function PanelLayout({children, params}: LayoutProps<'/[loc
   const t = await getTranslations('AdminShell'), session = await staffSession();
   if (!session) return <main id="main" className="admin-auth">{children}</main>;
   const email = session.user.email ?? '', canEdit = session.can('catalog.edit');
+  const {data: profile} = await session.client.from('store_profiles').select('full_name,avatar_path').eq('user_id', session.user.id).maybeSingle();
+  const displayName = profile?.full_name?.trim() || email, photo = avatarUrl(profile?.avatar_path);
   const roleName = isSystemRole(session.role) ? t(`roles.${session.role}`) : session.roleName ?? session.role;
   const rail = (await cookies()).get('tresor-rail')?.value === '1';
   const commands: Command[] = [
@@ -45,8 +48,10 @@ export default async function PanelLayout({children, params}: LayoutProps<'/[loc
         <CommandTrigger compact/>
         <Link href="/" className="admin-store-link" target="_blank" data-tip={t('viewStore')}><AdminIcon name="store"/><span>{t('viewStore')}</span></Link>
         <div className="admin-user">
-          <span className="admin-avatar" aria-hidden="true">{(email[0] ?? 'T').toUpperCase()}</span>
-          <div><strong>{email}</strong><small>{roleName}</small></div>
+          <Link href="/panel/profil" className="admin-user-link" aria-label={t('profile')} data-tip={t('profile')}>
+            <span className="admin-avatar" aria-hidden="true">{photo ? <Image src={photo} alt="" width={40} height={40}/> : initials(profile?.full_name ?? '', email)}</span>
+            <span className="admin-user-text"><strong>{displayName}</strong><small>{roleName}</small></span>
+          </Link>
           <form action={signOut}><button className="admin-icon-button" aria-label={t('logout')} title={t('logout')}><AdminIcon name="logout"/></button></form>
         </div>
       </div>

@@ -8,7 +8,7 @@ import {AdminSubmit} from './submit';
 const idle: SettingsState = {ok: false, message: ''};
 type Field = keyof StoreSettings;
 
-function Switch({name, checked, onChange, label, hint}: {name: string; checked: boolean; onChange: (on: boolean) => void; label: string; hint: string}) {
+export function Switch({name, checked, onChange, label, hint}: {name: string; checked: boolean; onChange: (on: boolean) => void; label: string; hint: string}) {
   return <label className="settings-switch">
     <span className="settings-switch-text"><strong>{label}</strong><small>{hint}</small></span>
     <input type="checkbox" role="switch" name={name} checked={checked} onChange={event => onChange(event.currentTarget.checked)}/>
@@ -16,7 +16,7 @@ function Switch({name, checked, onChange, label, hint}: {name: string; checked: 
   </label>;
 }
 
-function Text({name, label, value, max, multiline, type = 'text', placeholder, hint}: {name: Field; label: string; value: string; max: number; multiline?: boolean; type?: string; placeholder?: string; hint?: string}) {
+export function Text({name, label, value, max, multiline, type = 'text', placeholder, hint}: {name: Field; label: string; value: string; max: number; multiline?: boolean; type?: string; placeholder?: string; hint?: string}) {
   return <label className="admin-field">
     <span>{label}</span>
     {multiline ? <textarea name={name} defaultValue={value} maxLength={max} rows={3} placeholder={placeholder}/> : <input name={name} type={type} defaultValue={value} maxLength={max} placeholder={placeholder}/>}

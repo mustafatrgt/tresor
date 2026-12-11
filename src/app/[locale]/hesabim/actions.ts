@@ -46,6 +46,7 @@ export async function saveProfile(_previous: AccountState, form: FormData): Prom
  const {error} = await client.rpc('store_profile_save', {p_full_name: name, p_phone: phone, p_locale: language, p_marketing: form.get('marketing') === 'on'});
  if (error) return {ok: false, message: t('saveFailed')};
  refreshAccount();
+ revalidatePath('/[locale]/panel', 'layout');
  return {ok: true, message: t('profileSaved')};
 }
 
@@ -98,4 +99,39 @@ export async function deleteAddress(_previous: AccountState, form: FormData): Pr
  if (error) return {ok: false, message: t('saveFailed')};
  refreshAccount();
  return {ok: true, message: t('addressDeleted')};
+}
+
+const avatarTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/heic', 'image/heif'];
+/** Square 320px WebP profile photo in the person's own folder. The previous photo is deleted once the new one is saved. */
+export async function saveAvatar(_previous: AccountState, form: FormData): Promise<AccountState> {
+ const {client, user, t} = await signedIn();
+ if (!client || !user) return {ok: false, message: t('signedOut')};
+ const file = form.get('avatar');
+ if (!(file instanceof File) || !file.size) return {ok: false, message: t('avatarMissing')};
+ if (file.size > 8 * 1024 * 1024 || (file.type && !avatarTypes.includes(file.type))) return {ok: false, message: t('avatarInvalid')};
+ let data: Buffer;
+ try {
+  const sharp = (await import('sharp')).default;
+  data = await sharp(Buffer.from(await file.arrayBuffer()), {limitInputPixels: 40_000_000}).rotate().resize(320, 320, {fit: 'cover', position: 'attention'}).webp({quality: 82}).toBuffer();
+ } catch {return {ok: false, message: t('avatarInvalid')};}
+ const path = `${user.id}/${crypto.randomUUID()}.webp`;
+ const upload = await client.storage.from('avatars').upload(path, data, {contentType: 'image/webp', cacheControl: '31536000', upsert: false});
+ if (upload.error) return {ok: false, message: t('avatarFailed')};
+ const {data: old, error} = await client.rpc('store_profile_avatar_save', {p_path: path});
+ if (error) {await client.storage.from('avatars').remove([path]); return {ok: false, message: t('avatarFailed')};}
+ if (old) await client.storage.from('avatars').remove([old]);
+ refreshAccount();
+ revalidatePath('/[locale]/panel', 'layout');
+ return {ok: true, message: t('avatarSaved')};
+}
+
+export async function removeAvatar(): Promise<AccountState> {
+ const {client, user, t} = await signedIn();
+ if (!client || !user) return {ok: false, message: t('signedOut')};
+ const {data: old, error} = await client.rpc('store_profile_avatar_save', {p_path: null});
+ if (error) return {ok: false, message: t('avatarFailed')};
+ if (old) await client.storage.from('avatars').remove([old]);
+ refreshAccount();
+ revalidatePath('/[locale]/panel', 'layout');
+ return {ok: true, message: t('avatarRemoved')};
 }

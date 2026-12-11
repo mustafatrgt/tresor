@@ -54,7 +54,9 @@ export async function createTestOrder(form:FormData) {
  if(fulfillment==='delivery'&&!validStreet(street))return {error:t('streetRequired')};
  const {data:{user}}=await client.auth.getUser();
  const coupon=String(form.get('coupon')??'').trim().toUpperCase().slice(0,32);
- const input={fulfillment,key:String(form.get('key')??''),locale:await getLocale(),items,coupon,
+ const payment=String(form.get('payment')??'');
+ if(payment&&payment!=='transfer'&&payment!=='cod')return {error:t('methodUnavailable')};
+ const input={...(payment?{payment}:{}),fulfillment,key:String(form.get('key')??''),locale:await getLocale(),items,coupon,
   email:user?.email??String(form.get('email')??'').trim(),expectedTotal:String(form.get('expectedTotal')??''),
   saveAddress:Boolean(fulfillment==='delivery'&&user&&form.get('saveAddress')),
   address:{name:String(form.get('name')??'').trim(),phone:String(form.get('phone')??'').trim(),street,buildingNo:String(form.get('buildingNo')??'').trim(),floor:String(form.get('floor')??'').trim(),apartmentNo:String(form.get('apartmentNo')??'').trim(),city:String(form.get('city')??'').trim(),district:String(form.get('district')??'').trim(),date:String(form.get('date')??''),neighborhood:String(form.get('neighborhood')??''),areaId:String(form.get('areaId')??''),hidePrice:Boolean(form.get('gift'))}};
@@ -63,8 +65,10 @@ export async function createTestOrder(form:FormData) {
  if(error?.code==='PT429') return {error:t('tooManyOrders')};
  if(error?.code==='TR001') return {error:await couponMessage(error.details)};
  if(error?.code==='TR003') return {error:t('pausedMessage')};
+ if(error?.code==='TR004') return {error:t('methodUnavailable')};
  if(error?.code==='TR002') return {error:(await getTranslations('Purchase'))('addonsOnly')};
  if(error||!data||typeof data!=='object'||Array.isArray(data)||typeof data.reference!=='string'||typeof data.total!=='number'||typeof data.trackingCode!=='string') return {error:t('saveError')};
  revalidatePath('/[locale]/hesabim','page');revalidatePath('/[locale]/panel','page');revalidatePath('/[locale]/siparis-takibi','page');revalidatePath('/[locale]/panel/siparisler','page');
- return {receipt:{reference:data.reference,total:data.total,trackingCode:data.trackingCode}};
+ const method:'transfer'|'cod'|null=data.payment==='transfer'||data.payment==='cod'?data.payment:null;
+ return {receipt:{reference:data.reference,total:data.total,trackingCode:data.trackingCode,payment:method,paymentDue:typeof data.paymentDue==='string'?data.paymentDue:null}};
 }

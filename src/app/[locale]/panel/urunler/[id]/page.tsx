@@ -17,9 +17,10 @@ export default async function ProductEditPage({params}: PageProps<'/[locale]/pan
   const session = await staffSession();
   if (!session || !session.can('catalog.edit')) return redirect({href: '/panel/urunler', locale});
   const [t, s, e] = await Promise.all([getTranslations('Admin'), getTranslations('AdminShell'), getTranslations('ProductEditor')]);
-  const [productResult, categoryResult] = await Promise.all([
+  const [productResult, categoryResult, settingsResult] = await Promise.all([
     session.client.from('store_products').select('*,store_product_translations(locale,name,summary,description),store_product_categories(category_id),store_product_media(path,position)').eq('id', id).maybeSingle(),
-    session.client.from('store_categories').select('id,name').order('position')
+    session.client.from('store_categories').select('id,name').order('position'),
+    session.client.from('store_settings').select('*').maybeSingle()
   ]);
   if (productResult.error || categoryResult.error) return <><AdminPageHeader title={s('products')}/><p className="notice" role="alert">{t('loadError')}</p></>;
   const product = productResult.data;
@@ -43,7 +44,8 @@ export default async function ProductEditPage({params}: PageProps<'/[locale]/pan
     <ProductEditor
       product={{id: product.id, sku: product.sku, kind: product.kind, status: product.status, price: product.price_cents / 100,
         compareAt: merch && product.compare_at_price_cents ? product.compare_at_price_cents / 100 : null, pinned: merch ? product.bestseller_pinned ?? false : null,
-        copy: {tr: copy('tr'), en: copy('en')}, categories: product.store_product_categories.map(row => row.category_id)}}
+        copy: {tr: copy('tr'), en: copy('en')}, categories: product.store_product_categories.map(row => row.category_id),
+        vat: 'vat_rate' in product ? product.vat_rate ?? null : undefined, storeVat: settingsResult.data && 'vat_rate' in settingsResult.data ? settingsResult.data.vat_rate : 20}}
       categories={categories}
       gallery={<ProductGallery id={product.id} name={name} photos={media.map(row => ({url: row.path, src: productImageUrl(row.path)}))} legacy={legacy.map(productImageUrl)}/>}/>
   </>;

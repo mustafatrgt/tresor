@@ -17,7 +17,8 @@ const paths = {
   newProduct: 'M12 5v14M5 12h14',
   delivery: 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01',
   team: 'M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6zM9.3 12.2l2 2 3.6-4.2',
-  settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4'
+  settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
+  payments: 'M3 6h18v12H3zM3 10h18M7 15h4'
 } as const;
 export type AdminIconName = keyof typeof paths | keyof typeof extra;
 const extra = {
@@ -28,7 +29,9 @@ const extra = {
   lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3', chevron: 'M6 9l6 6 6-6', search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M20 20l-4.2-4.2',
   rail: 'M4 5h16v14H4zM9.5 5v14', enter: 'M19 6v6a2 2 0 0 1-2 2H6M9.5 10.5L6 14l3.5 3.5',
   drag: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01', chevronLeft: 'M15 6l-6 6 6 6', chevronRight: 'M9 6l6 6-6 6',
-  close: 'M6 6l12 12M18 6L6 18', upload: 'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4'
+  close: 'M6 6l12 12M18 6L6 18', upload: 'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4',
+  text: 'M4 6h16M4 11h16M4 16h10', tag: 'M3 12V4h8l10 10-8 8zM7.5 7.5h.01', eye: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
+  folder: 'M3 6h6l2 2h10v11H3z', archive: 'M3 5h18v4H3zM5 9v10h14V9M10 13h4', refresh: 'M20 11a8 8 0 0 0-14.9-4M4 4v4h4M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4', bank: 'M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18M12 3l9 5H3z', door: 'M6 20V4h12v16M3 20h18M14 12h.01', percent: 'M19 5L5 19M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4', star: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z'
 } as const;
 
 export function AdminIcon({name}: {name: AdminIconName}) {

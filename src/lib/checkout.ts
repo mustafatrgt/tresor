@@ -1,5 +1,5 @@
 // Shared checkout validation and test receipt types. Persistence lives in the server action.
-export type TestReceipt = {reference: string; total: number; quantity: number; trackingCode?: string};
+export type TestReceipt = {reference: string; total: number; quantity: number; trackingCode?: string; payment?: 'transfer' | 'cod' | null; paymentDue?: string | null};
 export function localDate() {
   return new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
 }
