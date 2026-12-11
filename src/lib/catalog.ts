@@ -1,3 +1,4 @@
+import type {ProductFacts} from '@/lib/commerce/product-facts';
 export const occasions = ['teachers', 'mothers', 'valentines', 'birthday', 'anniversary', 'babalar-gunu', 'doktorlar-gunu', 'hemsireler-gunu', 'kadinlar-gunu', 'eczacilar-gunu', 'dis-hekimleri-gunu', 'muhendisler-gunu', 'avukatlar-gunu', 'polisler-gunu', 'veteriner-hekimler-gunu', 'yilbasi', 'ramazan-bayrami', 'kurban-bayrami', 'mezuniyet', 'soz-nisan', 'dugun-nikah', 'dostluk-gunu', 'buyuklerimize-ozel'] as const;
 export type Occasion = (typeof occasions)[number];
 export const cheesecakeFlavors = ['raspberry', 'lemon', 'chocolate', 'pistachio', 'lotus', 'oreo', 'saltedCaramel', 'blueberry'] as const;
@@ -22,6 +23,8 @@ export type Product = {
   createdAt?: string;
   /** Added in the last weeks; worked out on the server so every visitor sees the same label. */
   isNew?: boolean;
+  /** Product weight, boxed weight, size, storage and the allergen declaration entered in the panel. */
+  facts?: ProductFacts;
 };
 export const products: readonly Product[] = [
   {id: 'teacher', kind: 'gift', slug: 'iyi-ki-varsiniz-ogretmenim', price: 145000, occasion: 'teachers', image: 'box-teachers.webp', gallery: ['box-teacher-open.webp', 'box-teacher-closed.webp', 'scene-teachers.webp', 'box-teachers.webp'], size: 'medium'},

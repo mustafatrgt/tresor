@@ -2747,16 +2747,15 @@ a.admin-product-link:hover .admin-row-arrow { transform: translateX(3px); }
 .pe-switch { padding-bottom: 0; }
 @media (min-width: 1100px) {
   .product-editor { grid-template-columns: minmax(0, 1fr) 320px; }
-  .product-editor-side { position: sticky; top: 96px; }
 }
 
 /* Photo gallery: draggable tiles, the first one is the cover. */
 .gallery { display: grid; gap: 14px; }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.gallery-grid > li { position: relative; display: grid; gap: 8px; min-width: 0; border-radius: 14px; user-select: none; -webkit-user-select: none; }
+.gallery-grid > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; min-width: 0; border-radius: 14px; user-select: none; -webkit-user-select: none; }
 .gallery-grid > li[data-tile] { cursor: grab; }
 .gallery-grid[data-dragging] > li[data-tile] { cursor: grabbing; }
-.gallery-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 12px; background: color-mix(in srgb, var(--color-bordo-deep) 5%, var(--color-paper)); box-shadow: inset 0 0 0 1px var(--admin-line); transition: box-shadow .2s, transform .2s; }
+.gallery-photo { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 12px; background: color-mix(in srgb, var(--color-bordo-deep) 5%, var(--color-paper)); box-shadow: inset 0 0 0 1px var(--admin-line); transition: box-shadow .2s, transform .2s; }
 .gallery-photo img { object-fit: cover; pointer-events: none; }
 .gallery-grid > li:first-child .gallery-photo { box-shadow: 0 0 0 2px var(--color-gold-deep); }
 .gallery-grid > li[data-active] { z-index: 2; }
@@ -2773,7 +2772,8 @@ a.admin-product-link:hover .admin-row-arrow { transform: translateX(3px); }
 .gallery-tools button svg { width: 16px; height: 16px; }
 .gallery-tools button:hover:not(:disabled) { color: var(--color-bordo-deep); background: color-mix(in srgb, var(--color-bordo-deep) 6%, transparent); }
 .gallery-tools button:disabled { opacity: .35; }
-.gallery-tools .gallery-make-cover { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.gallery-tools { justify-content: space-between; }
+.gallery-tools .gallery-make-cover { margin-inline: auto; }
 .gallery-grid > li:first-child .gallery-make-cover { visibility: hidden; }
 .gallery-tools .gallery-remove:hover:not(:disabled) { color: var(--color-negative); background: var(--color-negative-soft); }
 .gallery-drop { aspect-ratio: 4 / 5; }
@@ -3058,3 +3058,86 @@ a.admin-product-link:hover .admin-row-arrow { transform: translateX(3px); }
   .sk-dz-row { grid-template-columns: 40px minmax(0, 1fr) 46px; }
   .sk-dz-row > :nth-child(3), .sk-dz-row > :nth-child(4), .sk-dz-row > :nth-child(6) { display: none; }
 }
+
+/* Ürün ağırlık, boyut ve alerjenleri (panel) */
+.pf-measures { display: grid; gap: 22px; container-type: inline-size; }
+.pf-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pf-size { grid-column: 1 / -1; }
+.pf-tile { display: grid; align-content: space-between; gap: 14px; min-width: 0; margin: 0; padding: 14px; border: 0; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--admin-line); background: color-mix(in srgb, var(--color-gold) 4%, var(--color-paper)); }
+.pf-tile-head { display: flex; align-items: flex-start; gap: 10px; float: left; width: 100%; padding: 0; }
+.pf-tile-head + * { clear: both; }
+.pf-tile-head > span:last-child { display: grid; gap: 2px; min-width: 0; }
+.pf-tile-head strong { font-size: 13.5px; font-weight: 600; color: var(--color-ink); }
+.pf-tile-head small { font-size: 11.5px; line-height: 1.4; color: var(--admin-muted); }
+.pf-tile-icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; color: var(--color-bordo); background: color-mix(in srgb, var(--color-gold) 18%, var(--color-paper)); }
+.pf-tile-icon svg { width: 19px; height: 19px; }
+.pf-unit { position: relative; display: block; }
+.pf-unit input { width: 100%; min-height: 42px; padding: 9px 40px 9px 12px; border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent); border-radius: 8px; background: var(--color-paper); font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.pf-unit input:hover { border-color: color-mix(in srgb, var(--color-ink) 28%, transparent); }
+.pf-unit input:focus-visible { outline: none; border-color: var(--color-gold-deep); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 25%, transparent); }
+.pf-unit i { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); font-style: normal; font-size: 12px; font-weight: 500; color: var(--admin-muted); pointer-events: none; }
+.pf-size-sides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pf-size-side { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pf-size-side > b { font-weight: 400; color: var(--admin-muted); }
+.pf-size-side .pf-unit { flex: 1; min-width: 0; }
+.pf-size-side .pf-unit input { padding-right: 30px; padding-left: 10px; }
+.pf-size-side .pf-unit i { right: 8px; }
+.pf-storage { display: grid; gap: 14px; }
+.pf-allergens { display: grid; gap: 14px; container-type: inline-size; }
+.pf-summary { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; font-size: 13.5px; line-height: 1.5; color: var(--color-bordo-deep); background: color-mix(in srgb, var(--color-gold) 10%, var(--color-paper)); }
+.pf-summary p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.pf-summary b { margin-right: 4px; font-weight: 600; }
+.pf-summary[data-empty] { color: var(--admin-muted); background: color-mix(in srgb, var(--color-ink) 4%, var(--color-paper)); }
+.pf-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 7px; border-radius: 999px; font-size: 12.5px; color: var(--color-paper); background: var(--color-bordo); }
+.pf-chip svg { width: 15px; height: 15px; }
+.pf-summary [data-level=traces] .pf-chip { color: var(--color-bordo-deep); background: color-mix(in srgb, var(--color-gold) 35%, var(--color-paper)); }
+.pf-allergen-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+.pf-allergen-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--admin-line); }
+.pf-allergen-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--admin-muted); background: color-mix(in srgb, var(--color-ink) 5%, var(--color-paper)); transition: color .15s, background-color .15s; }
+.pf-allergen-icon svg { width: 18px; height: 18px; }
+.pf-allergen-list li[data-level=contains] .pf-allergen-icon { color: var(--color-paper); background: var(--color-bordo); }
+.pf-allergen-list li[data-level=traces] .pf-allergen-icon { color: var(--color-bordo-deep); background: color-mix(in srgb, var(--color-gold) 35%, var(--color-paper)); }
+.pf-allergen-name { display: grid; gap: 1px; min-width: 0; }
+.pf-allergen-name strong { font-size: 13.5px; font-weight: 500; color: var(--color-ink); }
+.pf-allergen-name small { font-size: 11.5px; line-height: 1.4; color: var(--admin-muted); }
+.pf-levels { display: inline-flex; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--color-ink) 5%, var(--color-paper)); }
+.pf-levels label { position: relative; cursor: pointer; }
+.pf-levels input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.pf-levels span { display: block; padding: 5px 10px; border-radius: 7px; font-size: 12px; white-space: nowrap; color: var(--admin-muted); transition: background-color .15s, color .15s, box-shadow .15s; }
+.pf-levels input:focus-visible + span { outline: 2px solid var(--color-gold-deep); outline-offset: 1px; }
+.pf-levels [data-level=none] input:checked + span { color: var(--color-ink); background: var(--color-paper); box-shadow: 0 1px 3px color-mix(in srgb, var(--color-bordo-deep) 18%, transparent); }
+.pf-levels [data-level=contains] input:checked + span { color: var(--color-paper); background: var(--color-bordo); }
+.pf-levels [data-level=traces] input:checked + span { color: var(--color-bordo-deep); background: color-mix(in srgb, var(--color-gold) 35%, var(--color-paper)); }
+.pf-confirm { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 12px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--admin-line); transition: box-shadow .2s, background-color .2s; }
+.pf-confirm input { flex: none; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--color-bordo); }
+.pf-confirm span { display: grid; gap: 3px; }
+.pf-confirm strong { font-size: 14px; font-weight: 600; color: var(--color-bordo-deep); }
+.pf-confirm small { font-size: 12.5px; line-height: 1.5; color: var(--admin-muted); }
+.pf-allergens[data-checked] .pf-confirm { background: color-mix(in srgb, var(--color-positive) 6%, var(--color-paper)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-positive) 35%, transparent); }
+/* Sütun sayısı kartın genişliğine göre: yan sütunlu düzende kart daralır. */
+@container (min-width: 820px) {
+  .pf-tiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr); }
+  .pf-size { grid-column: auto; }
+}
+@container (min-width: 900px) { .pf-allergen-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 460px) {
+  .pf-tiles { grid-template-columns: minmax(0, 1fr); }
+  .pf-allergen-list li { grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; }
+  .pf-levels { grid-column: 2; justify-self: start; }
+}
+
+/* Ürün sayfası: ağırlık, boyut, alerjen ve saklama */
+.product-specs-facts dt { display: inline-flex; align-items: center; gap: 9px; }
+.product-specs-facts dt svg { width: 18px; height: 18px; color: var(--color-gold-deep); }
+.product-facts { display: grid; gap: 14px; }
+.product-facts p { margin: 0; }
+.product-facts strong { font-weight: 600; }
+.product-allergens { display: grid; gap: 8px; }
+.product-allergens ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.product-allergens li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 8px; border-radius: 999px; font-size: 12.5px; color: var(--color-bordo-deep); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-bordo) 30%, transparent); }
+.product-allergens li svg { width: 16px; height: 16px; color: var(--color-bordo); }
+.product-allergens[data-level=traces] li { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold-deep) 45%, transparent); }
+.product-allergens[data-level=traces] li svg { color: var(--color-gold-deep); }
+.product-storage { display: flex; align-items: flex-start; gap: 9px; }
+.product-storage svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--color-gold-deep); }
+.product-facts-note { font-size: 12px; color: var(--color-bordo-light); }

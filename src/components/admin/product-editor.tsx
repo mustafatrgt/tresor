@@ -5,6 +5,8 @@ import {suggestSku, updateProduct} from '@/app/[locale]/panel/actions';
 import {AdminSubmit} from './submit';
 import {AdminIcon, type AdminIconName} from './admin-nav';
 import {vatIncluded, vatPresets} from '@/lib/commerce/payment';
+import type {ProductFacts} from '@/lib/commerce/product-facts';
+import {AllergenFields, MeasureFields} from './product-facts-fields';
 
 /** Card title with its icon, so each section is recognisable at a glance. */
 function Head({id, icon, title, intro, children}: {id: string; icon: AdminIconName; title: string; intro?: string; children?: React.ReactNode}) {
@@ -21,6 +23,8 @@ export type EditableProduct = {
   copy: {tr: Copy; en: Copy}; categories: string[];
   /** Own VAT rate, null to follow the store; undefined hides the field until the VAT migration is applied. */
   vat?: number | null; storeVat: number;
+  /** Measures and allergens; undefined hides both cards until the facts migration is applied. */
+  facts?: ProductFacts;
 };
 const statuses = ['active', 'draft', 'archived'] as const, kinds = ['standard', 'gift', 'addon'] as const;
 
@@ -29,7 +33,7 @@ const statuses = ['active', 'draft', 'archived'] as const, kinds = ['standard', 
  * cards (passed in as `gallery`) but save on their own, because they upload files.
  */
 export function ProductEditor({product, categories, gallery}: {product: EditableProduct; categories: {id: string; name: string}[]; gallery: React.ReactNode}) {
-  const t = useTranslations('Admin'), e = useTranslations('ProductEditor'), locale = useLocale();
+  const t = useTranslations('Admin'), e = useTranslations('ProductEditor'), f = useTranslations('ProductFacts'), locale = useLocale();
   const [state, action] = useActionState(updateProduct, {message: '', ok: false});
   const [language, setLanguage] = useState<'tr' | 'en'>('tr'), [price, setPrice] = useState(String(product.price)), [compare, setCompare] = useState(product.compareAt ? String(product.compareAt) : '');
   const [sku, setSku] = useState(product.sku), [generating, startGenerating] = useTransition(), nameRef = useRef(product.copy.tr.name);
@@ -82,6 +86,17 @@ export function ProductEditor({product, categories, gallery}: {product: Editable
           <p className="pe-vat-sum">{e('vatIncluded', {vat: tl(vatCents / 100), rate})}</p>
         </div>}
       </section>
+
+      {product.facts && <>
+        <section className="admin-card product-editor-card" aria-labelledby="pe-measures">
+          <Head id="pe-measures" icon="ruler" title={f('measuresTitle')} intro={f('measuresIntro')}/>
+          <MeasureFields facts={product.facts}/>
+        </section>
+        <section className="admin-card product-editor-card" aria-labelledby="pe-allergens">
+          <Head id="pe-allergens" icon="wheat" title={f('allergensTitle')} intro={f('allergensIntro')}/>
+          <AllergenFields facts={product.facts}/>
+        </section>
+      </>}
     </div>
 
     <aside className="product-editor-side">

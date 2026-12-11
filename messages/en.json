@@ -2461,5 +2461,115 @@
     "title": "My profile",
     "intro": "Your photo, name, contact details and sign-in details.",
     "profileHint": "Your name and photo appear in the panel and the team list."
+  },
+  "Allergens": {
+    "gluten": {
+      "name": "Gluten",
+      "hint": "Wheat, barley, rye, oats"
+    },
+    "crustaceans": {
+      "name": "Crustaceans",
+      "hint": "Prawns, crab, lobster"
+    },
+    "eggs": {
+      "name": "Eggs",
+      "hint": "Eggs and egg products"
+    },
+    "fish": {
+      "name": "Fish",
+      "hint": "Fish and fish products"
+    },
+    "peanuts": {
+      "name": "Peanuts",
+      "hint": "Peanuts and peanut products"
+    },
+    "soy": {
+      "name": "Soy",
+      "hint": "Soya beans, lecithin"
+    },
+    "milk": {
+      "name": "Milk",
+      "hint": "Milk, cream, butter, cheese (incl. lactose)"
+    },
+    "nuts": {
+      "name": "Tree nuts",
+      "hint": "Hazelnuts, walnuts, almonds, pistachios, cashews"
+    },
+    "celery": {
+      "name": "Celery",
+      "hint": "Celery and celery products"
+    },
+    "mustard": {
+      "name": "Mustard",
+      "hint": "Mustard and mustard products"
+    },
+    "sesame": {
+      "name": "Sesame",
+      "hint": "Sesame seeds, tahini"
+    },
+    "sulphites": {
+      "name": "Sulphites",
+      "hint": "Sulphur dioxide above 10 mg/kg"
+    },
+    "lupin": {
+      "name": "Lupin",
+      "hint": "Lupin and lupin products"
+    },
+    "molluscs": {
+      "name": "Molluscs",
+      "hint": "Mussels, squid, octopus"
+    }
+  },
+  "ProductFacts": {
+    "measuresTitle": "Weight and size",
+    "measuresIntro": "Shown on the product page as a list with icons. Empty fields are left out.",
+    "weight": "Product weight",
+    "weightPlaceholder": "e.g. 1200",
+    "storageTr": "Storage (Turkish)",
+    "storageEn": "Storage (English)",
+    "storagePlaceholder": "e.g. Buzdolabında (2–4 °C) saklayın, 3 gün içinde tüketin.",
+    "allergensTitle": "Allergens",
+    "allergensIntro": "Set the status of each of the 14 regulated allergens. Trace: may be present because it is handled in the same kitchen.",
+    "level": {
+      "none": "None",
+      "contains": "Contains",
+      "traces": "Trace"
+    },
+    "summaryContains": "Contains:",
+    "summaryTraces": "May contain traces:",
+    "summaryNone": "No allergens selected.",
+    "checked": "I have checked the allergen information",
+    "checkedHint": "This list is shown to customers on the product page.",
+    "notChecked": "Not shown on the product page until confirmed; customers see the “details coming soon” note.",
+    "invalid": {
+      "weight": "Product weight must be a whole number of grams from 1 to 50,000.",
+      "storage": "Storage notes can be up to 300 characters.",
+      "allergens": "The allergen choices could not be read. Reload the page and try again.",
+      "boxWeight": "Boxed weight must be a whole number of grams from 1 to 50,000.",
+      "size": "Enter width, length and height together, each 0.1–300 cm."
+    },
+    "savePending": "Measures and allergens could not be saved; your other changes were saved. The database update may not be applied yet.",
+    "weightHint": "Net, without the box",
+    "boxWeight": "Boxed weight",
+    "boxWeightHint": "Total with box and packaging",
+    "boxWeightPlaceholder": "e.g. 1650",
+    "size": "Product size",
+    "sizeHint": "Width × length × height in centimetres",
+    "size_w": "Width",
+    "size_l": "Length",
+    "size_h": "Height",
+    "storage": "Storage",
+    "storageHint": "Shown together with the allergen information"
+  },
+  "ProductInfo": {
+    "weight": "Product weight",
+    "title": "Ingredients, allergens and storage",
+    "contains": "Contains:",
+    "traces": "May contain traces of:",
+    "none": "Contains none of the 14 regulated allergens.",
+    "storage": "Storage:",
+    "note": "Our kitchen also prepares products with allergens. If you have a serious allergy, write to us before ordering.",
+    "boxWeight": "Boxed weight",
+    "size": "Product size"
   }
 }

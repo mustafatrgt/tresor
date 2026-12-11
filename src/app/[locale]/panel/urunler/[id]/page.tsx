@@ -7,12 +7,14 @@ import {AdminPageHeader} from '@/components/admin/page-header';
 import {AdminIcon} from '@/components/admin/admin-nav';
 import {ProductEditor} from '@/components/admin/product-editor';
 import {ProductGallery} from '@/components/admin/product-gallery';
+import {readFacts} from '@/lib/commerce/product-facts';
 export const dynamic = 'force-dynamic';
 export const metadata = {robots: {index: false, follow: false}};
 
 /** One product, edited on its own page: copy, photos, price, status and organisation. */
-export default async function ProductEditPage({params}: PageProps<'/[locale]/panel/urunler/[id]'>) {
+export default async function ProductEditPage({params, searchParams}: PageProps<'/[locale]/panel/urunler/[id]'>) {
   const {locale, id} = await params;
+  const created = (await searchParams).created === '1';
   setRequestLocale(locale);
   const session = await staffSession();
   if (!session || !session.can('catalog.edit')) return redirect({href: '/panel/urunler', locale});
@@ -41,11 +43,12 @@ export default async function ProductEditPage({params}: PageProps<'/[locale]/pan
       title={<span className="pe-title">{name}<span className={`admin-badge admin-badge-${product.status}`}>{t(product.status)}</span></span>}
       intro={e('intro', {sku: product.sku})}
       actions={product.status === 'active' && <Link href={`/urun/${product.slug}`} target="_blank" className="button button-outline"><AdminIcon name="store"/>{e('viewInStore')}</Link>}/>
+    {created && <p className="admin-flash" role="status">{t('created')}</p>}
     <ProductEditor
       product={{id: product.id, sku: product.sku, kind: product.kind, status: product.status, price: product.price_cents / 100,
         compareAt: merch && product.compare_at_price_cents ? product.compare_at_price_cents / 100 : null, pinned: merch ? product.bestseller_pinned ?? false : null,
         copy: {tr: copy('tr'), en: copy('en')}, categories: product.store_product_categories.map(row => row.category_id),
-        vat: 'vat_rate' in product ? product.vat_rate ?? null : undefined, storeVat: settingsResult.data && 'vat_rate' in settingsResult.data ? settingsResult.data.vat_rate : 20}}
+        vat: 'vat_rate' in product ? product.vat_rate ?? null : undefined, facts: 'facts' in product ? readFacts(product.facts) : undefined, storeVat: settingsResult.data && 'vat_rate' in settingsResult.data ? settingsResult.data.vat_rate : 20}}
       categories={categories}
       gallery={<ProductGallery id={product.id} name={name} photos={media.map(row => ({url: row.path, src: productImageUrl(row.path)}))} legacy={legacy.map(productImageUrl)}/>}/>
   </>;

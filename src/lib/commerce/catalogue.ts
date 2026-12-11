@@ -1,3 +1,4 @@
+import {readFacts} from '@/lib/commerce/product-facts';
 import 'server-only';
 import {cache} from 'react';
 import {createClient} from '@supabase/supabase-js';
@@ -37,7 +38,7 @@ export const storeCatalogue=cache(async()=>{
    galleryAspectRatio:typeof view.galleryAspectRatio==='string'?view.galleryAspectRatio:undefined,
    galleryFit:view.galleryFit==='backdrop'?'backdrop':undefined,
    categoryIds:c.data.filter(x=>x.product_id===row.id).map(x=>x.category_id),
-   compareAtPrice:row.compare_at_price_cents??null,bestsellerRank:rankOf.get(row.id)??null,createdAt:row.created_at,isNew:isRecent(row.created_at,now),
+   compareAtPrice:row.compare_at_price_cents??null,facts:readFacts(row.facts),bestsellerRank:rankOf.get(row.id)??null,createdAt:row.created_at,isNew:isRecent(row.created_at,now),
    details:typeof details.namespace==='string'?{namespace:details.namespace,specs:Array.isArray(details.specs)?details.specs.filter((x):x is string=>typeof x==='string'):[],flavors:Array.isArray(details.flavors)?details.flavors.filter((x):x is string=>typeof x==='string'):[],candleNote:details.candleNote===true,seasonalNote:details.seasonalNote===true}:undefined};
  });
  const all=withDemoMerchandising(withShowcase(result));

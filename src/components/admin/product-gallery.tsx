@@ -105,7 +105,7 @@ export function ProductGallery({id, photos, legacy, name}: {id: string; photos: 
         </div>
         <div className="gallery-tools">
           <button type="button" onClick={() => move(index, index - 1)} disabled={index === 0 || pending} aria-label={t('moveEarlier', {number: index + 1})}><AdminIcon name="chevronLeft"/></button>
-          <button type="button" onClick={() => move(index, 0)} disabled={index === 0 || pending} className="gallery-make-cover">{t('makeCover')}</button>
+          <button type="button" onClick={() => move(index, 0)} disabled={index === 0 || pending} className="gallery-make-cover" aria-label={t('makeCover')} title={t('makeCover')}><AdminIcon name="star"/></button>
           <button type="button" onClick={() => move(index, index + 1)} disabled={index === items.length - 1 || pending} aria-label={t('moveLater', {number: index + 1})}><AdminIcon name="chevronRight"/></button>
           <button type="button" onClick={() => {remember(); setItems(list => list.filter(other => other.key !== item.key));}} disabled={pending} aria-label={t('remove', {number: index + 1})} className="gallery-remove"><AdminIcon name="close"/></button>
         </div>

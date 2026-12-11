@@ -5,6 +5,7 @@ import {getLocale,getTranslations} from 'next-intl/server';
 import {revalidatePath,updateTag} from 'next/cache';
 import {staffSession} from '@/lib/supabase/server';
 import {productSlug,productPrice} from '@/lib/commerce/product-input';
+import {factsFromForm} from '@/lib/commerce/product-facts';
 import {redirect} from '@/i18n/navigation';
 import type {Json} from '@/types/database';
 export type CreateProductState={error:string};
@@ -19,10 +20,10 @@ export async function createProduct(_state:CreateProductState,form:FormData):Pro
  if(files.length>5||files.some(f=>f.size>10*1024*1024)||files.reduce((sum,f)=>sum+f.size,0)>20*1024*1024) return {error:t('imageLimit')};
  const categories=[...new Set(form.getAll('categories').map(String))];
  const id='p_'+randomUUID().replaceAll('-',''),paths:string[]=[],media:{path:string;width:number;height:number}[]=[];
- const specs:string[]=[],detailsTr:Record<string,Json>={careTitle:tTr('information'),allergenNote:text('care')||tTr('carePending')},detailsEn:Record<string,Json>={careTitle:tEn('information'),allergenNote:text('careEn')||text('care')||tEn('carePending')};
- for(const key of ['servings','weight','boxSize'] as const) {
-  const value=text(key);if(value){specs.push(key);detailsTr[key]=tTr(key);detailsTr[key+'Value']=value;detailsEn[key]=tEn(key);detailsEn[key+'Value']=text(key+'En')||value;}
- }
+ // Measures and allergens live in store_products.facts; the copy keeps only the fallback care note.
+ const parsedFacts=factsFromForm(form);
+ if('error' in parsedFacts) return {error:(await getTranslations('ProductFacts'))(`invalid.${parsedFacts.error}`)};
+ const specs:string[]=[],detailsTr:Record<string,Json>={careTitle:tTr('information'),allergenNote:tTr('carePending')},detailsEn:Record<string,Json>={careTitle:tEn('information'),allergenNote:tEn('carePending')};
  try {
   for(const file of files) {
    const {data,width,height,extension,contentType}=await encodeProductPhoto(file),info={width,height};
@@ -36,11 +37,13 @@ export async function createProduct(_state:CreateProductState,form:FormData):Pro
   const payload={id,slug,sku:text('sku')||generated||id,kind,status,price_cents:price,categories,media,presentation:{occasion:null,size:null,galleryAspectRatio:media[0]?`${media[0].width} / ${media[0].height}`:'4 / 5',galleryFit:'backdrop',details:{namespace:'StoreProduct_'+id,specs,flavors:[]}},tr:{name,summary:text('summary')||description.slice(0,240),description,details:detailsTr},en:{name:nameEn,summary:text('summaryEn')||text('summary')||descriptionEn.slice(0,240),description:descriptionEn,details:detailsEn}};
   const {error}=await session.client.rpc('store_create_product',{input:payload});
   if(error) throw error;
+  if(Object.keys(parsedFacts.facts).length) await session.client.from('store_products').update({facts:parsedFacts.facts}).eq('id',id);
  } catch(error) {
   if(paths.length) await session.client.storage.from('product-media').remove(paths);
   const code=typeof error==='object'&&error&&'code' in error?error.code:'';
   return {error:code==='23505'?t('duplicate'):t('saveError')};
  }
  updateTag('store-catalog');revalidatePath('/','layout');
- return redirect({href:'/panel?created=1',locale});
+ // Straight to the new product's own page, where photos and details can be refined.
+ return redirect({href:`/panel/urunler/${id}?created=1`,locale});
 }

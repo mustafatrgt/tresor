@@ -3,6 +3,7 @@ import {getLocale, getTranslations} from 'next-intl/server';
 import {revalidatePath,updateTag} from 'next/cache';
 import {redirect} from '@/i18n/navigation';
 import {createStoreClient, staffSession} from '@/lib/supabase/server';
+import {factsFromForm} from '@/lib/commerce/product-facts';
 export async function signIn(form: FormData) {
  const locale=await getLocale(), t=await getTranslations('Admin');
  const client=await createStoreClient();
@@ -52,6 +53,13 @@ export async function updateProduct(_previous: {message:string;ok:boolean}, form
   if(vat&&(!/^\d{1,3}$/.test(vat)||Number(vat)>100))return {message:t('invalid'),ok:false};
   const {error:vatError}=await session.client.from('store_products').update({vat_rate:vat?Number(vat):null}).eq('id',id);
   if(vatError) return {message:t('saveError'),ok:false};
+ }
+ // Measures, storage and allergens. Absent means the form predates these fields.
+ if(form.get('facts')==='1'){
+  const parsed=factsFromForm(form);
+  if('error' in parsed) return {message:(await getTranslations('ProductFacts'))(`invalid.${parsed.error}`),ok:false};
+  const {error:factsError}=await session.client.from('store_products').update({facts:parsed.facts}).eq('id',id);
+  if(factsError) return {message:(await getTranslations('ProductFacts'))('savePending'),ok:false};
  }
  updateTag('store-catalog');
  revalidatePath('/','layout');

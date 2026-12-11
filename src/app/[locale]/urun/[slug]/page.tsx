@@ -16,6 +16,8 @@ import {Link} from '@/i18n/navigation';
 import {FavoriteButton} from '@/components/shop/favorites-provider';
 import {ProductShare} from '@/components/shop/product-share';
 import {RecentlyViewed} from '@/components/shop/recently-viewed';
+import {formatSize, formatWeight, hasMeasures} from '@/lib/commerce/product-facts';
+import {FactIcon} from '@/components/fact-icons';
 
 export function generateStaticParams() {return staticProducts.map(p => ({slug: p.slug}));}
 export async function generateMetadata({params}: PageProps<'/[locale]/urun/[slug]'>) {
@@ -43,6 +45,9 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const name = p.raw(`${product.id}.name`);
   const standard = product.kind === 'standard';
   const details = product.details;
+  const facts = product.facts ?? {}, measures = hasMeasures(facts);
+  const storage = (locale === 'en' ? facts.storage?.en : facts.storage?.tr) ?? facts.storage?.tr ?? facts.storage?.en;
+  const [fx, al] = await Promise.all([getTranslations('ProductInfo'), getTranslations('Allergens')]);
   const related = products.filter(p => p.id !== product.id && p.kind === product.kind);
   return <main id="main" className="container page-section" data-product-id={product.id}>
     <nav className="breadcrumbs" aria-label={t('collection')}><Link href="/">{n('home')}</Link><span>/</span><Link href={standard ? '/koleksiyonlar?category=douceurs' : '/koleksiyonlar'}>{standard ? t('standardProducts') : t('collection')}</Link><span>/</span><span aria-current="page">{name}</span></nav>
@@ -59,11 +64,28 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
         <p className="product-price"><PriceTag product={product}/></p>
         <div className="product-utility">{product.price !== null && <FavoriteButton productId={product.id} name={name} withLabel/>}<ProductShare name={name}/></div>
         <p className="product-description">{p.raw(`${product.id}.description`)}</p>
-        {details ? <><dl className="product-specs">{details.specs.map(key => <div key={key}><dt>{c.raw(key)}</dt><dd>{c.raw(`${key}Value`)}</dd></div>)}</dl>{details.seasonalNote && <p className="product-description">{c.raw('seasonalNote')}</p>}{details.candleNote && <p className="candle-note">{c.raw('candleNote')}</p>}</> : <p className="product-facts">✧ {t('handmade')} <span>·</span> {t('personalize')}</p>}
+        {measures && <dl className="product-specs product-specs-facts">
+          {facts.weight && <div><dt><FactIcon name="weight"/>{fx('weight')}</dt><dd>{formatWeight(facts.weight, locale)}</dd></div>}
+          {facts.boxWeight && <div><dt><FactIcon name="boxWeight"/>{fx('boxWeight')}</dt><dd>{formatWeight(facts.boxWeight, locale)}</dd></div>}
+          {facts.size && <div><dt><FactIcon name="size"/>{fx('size')}</dt><dd>{formatSize(facts.size, locale)}</dd></div>}
+        </dl>}
+        {details ? <>{!measures && <dl className="product-specs">{details.specs.map(key => <div key={key}><dt>{c.raw(key)}</dt><dd>{c.raw(`${key}Value`)}</dd></div>)}</dl>}{details.seasonalNote && <p className="product-description">{c.raw('seasonalNote')}</p>}{details.candleNote && <p className="candle-note">{c.raw('candleNote')}</p>}</> : <p className="product-facts">✧ {t('handmade')} <span>·</span> {t('personalize')}</p>}
         <Suspense fallback={<ProductOptions product={product} sets={sets} addons={addons}/>}><ProductOptionsFromUrl product={product} sets={sets} addons={addons}/></Suspense>
         <div className="product-accordions">
           {!standard && !details && <details open><summary>{t('contents')}</summary><p>{p.raw(`${product.id}.summary`)}. {t('inBox')}</p>{product.size && <p>{t('size')}: {t(product.size)}</p>}</details>}
-          <details><summary>{details && c.has('careTitle') ? c.raw('careTitle') : t('care')}</summary><p>{details ? c.raw('allergenNote') : t('careText')}</p></details>
+          {facts.allergens || storage
+            ? <details><summary>{fx('title')}</summary>
+              <div className="product-facts">
+                {facts.allergens && (facts.allergens.contains.length || facts.allergens.traces.length
+                  ? <>{facts.allergens.contains.length > 0 && <div className="product-allergens"><strong>{fx('contains')}</strong><ul>{facts.allergens.contains.map(x => <li key={x}><FactIcon name={x}/>{al(`${x}.name`)}</li>)}</ul></div>}
+                    {facts.allergens.traces.length > 0 && <div className="product-allergens" data-level="traces"><strong>{fx('traces')}</strong><ul>{facts.allergens.traces.map(x => <li key={x}><FactIcon name={x}/>{al(`${x}.name`)}</li>)}</ul></div>}</>
+                  : <p>{fx('none')}</p>)}
+                {!facts.allergens && <p>{details ? c.raw('allergenNote') : t('careText')}</p>}
+                {storage && <p className="product-storage"><FactIcon name="storage"/><span><strong>{fx('storage')}</strong> {storage}</span></p>}
+                {facts.allergens && <p className="product-facts-note">{fx('note')}</p>}
+              </div>
+            </details>
+            : <details><summary>{details && c.has('careTitle') ? c.raw('careTitle') : t('care')}</summary><p>{details ? c.raw('allergenNote') : t('careText')}</p></details>}
           <details><summary>{t('delivery')}</summary><p>{t('deliveryText')}</p></details>
         </div>
         <ProductAssurances/>

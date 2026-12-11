@@ -11,7 +11,7 @@ for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
 writeFileSync(join(folder, 'product-input.js'), ts.transpileModule(readFileSync(new URL('../src/lib/commerce/product-input.ts', import.meta.url), 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
-for(const name of ['order-display','tracking','order-workflow','payment']) {
+for(const name of ['order-display','tracking','order-workflow','payment','product-facts']) {
  const code=readFileSync(new URL(`../src/lib/commerce/${name}.ts`,import.meta.url),'utf8');
  writeFileSync(join(folder,`${name}.js`),ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -268,4 +268,22 @@ test('VAT, IBAN checks and overdue transfers follow the shop rules',()=>{
  assert.ok(!paymentOverdue({...base,status:'cancelled'},now));
  assert.ok(!paymentOverdue({...base,payment_method:'cod'},now));
  assert.ok(!paymentOverdue(base,Date.parse('2026-01-01T09:00:00Z')));
+});
+test('product facts accept only measured values and a confirmed allergen list',()=>{
+ const {factsFromForm,readFacts,formatSize,formatWeight}=require(join(folder,'product-facts.js'));
+ const form=(fields)=>{const f=new FormData();for(const [k,v] of Object.entries(fields)) f.append(k,v);return f;};
+ assert.deepEqual(factsFromForm(form({weight:'1200',boxWeight:'1650',sizeW:'24',sizeL:'24',sizeH:'9,5',storageTr:' Buzdolabında ',allergensChecked:'on',allergen_milk:'contains',allergen_nuts:'traces'})).facts,
+  {weight:1200,boxWeight:1650,size:{w:24,l:24,h:9.5},storage:{tr:'Buzdolabında'},allergens:{contains:['milk'],traces:['nuts']}});
+ // Without the confirmation nothing is declared, so an untouched form never reads as allergen-free.
+ assert.equal(factsFromForm(form({allergen_milk:'contains'})).facts.allergens,undefined);
+ assert.deepEqual(factsFromForm(form({allergensChecked:'on'})).facts.allergens,{contains:[],traces:[]});
+ assert.equal(factsFromForm(form({boxWeight:'2.5'})).error,'boxWeight');
+ assert.equal(factsFromForm(form({sizeW:'20',sizeL:'20'})).error,'size');
+ assert.equal(factsFromForm(form({weight:'0'})).error,'weight');
+ assert.equal(factsFromForm(form({allergensChecked:'on',allergen_milk:'maybe'})).error,'allergens');
+ assert.deepEqual(readFacts({weight:-1,boxWeight:400,servings:4,allergens:{contains:['milk','beer'],traces:['milk','eggs']},extra:1}),{boxWeight:400,allergens:{contains:['milk'],traces:['eggs']}});
+ assert.deepEqual(readFacts('x'),{});
+ assert.equal(formatSize({w:24,l:24,h:9.5},'tr'),'24 × 24 × 9,5 cm');
+ assert.equal(formatWeight(1250,'tr'),'1,25 kg');
+ assert.equal(formatWeight(850,'en'),'850 g');
 });

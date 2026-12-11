@@ -2461,5 +2461,115 @@
     "title": "Profilim",
     "intro": "Fotoğrafınız, adınız, iletişim bilgileriniz ve giriş bilgileriniz.",
     "profileHint": "Adınız ve fotoğrafınız panelde ve ekip listesinde görünür."
+  },
+  "Allergens": {
+    "gluten": {
+      "name": "Gluten",
+      "hint": "Buğday, arpa, çavdar, yulaf"
+    },
+    "crustaceans": {
+      "name": "Kabuklular",
+      "hint": "Karides, yengeç, ıstakoz"
+    },
+    "eggs": {
+      "name": "Yumurta",
+      "hint": "Yumurta ve yumurta ürünleri"
+    },
+    "fish": {
+      "name": "Balık",
+      "hint": "Balık ve balık ürünleri"
+    },
+    "peanuts": {
+      "name": "Yer fıstığı",
+      "hint": "Yer fıstığı ve ürünleri"
+    },
+    "soy": {
+      "name": "Soya",
+      "hint": "Soya fasulyesi, lesitin"
+    },
+    "milk": {
+      "name": "Süt",
+      "hint": "Süt, krema, tereyağı, peynir (laktoz dahil)"
+    },
+    "nuts": {
+      "name": "Sert kabuklu meyveler",
+      "hint": "Fındık, ceviz, badem, Antep fıstığı, kaju"
+    },
+    "celery": {
+      "name": "Kereviz",
+      "hint": "Kereviz ve ürünleri"
+    },
+    "mustard": {
+      "name": "Hardal",
+      "hint": "Hardal ve ürünleri"
+    },
+    "sesame": {
+      "name": "Susam",
+      "hint": "Susam tohumu, tahin"
+    },
+    "sulphites": {
+      "name": "Sülfitler",
+      "hint": "10 mg/kg üzeri kükürt dioksit"
+    },
+    "lupin": {
+      "name": "Acı bakla",
+      "hint": "Lupin ve ürünleri"
+    },
+    "molluscs": {
+      "name": "Yumuşakçalar",
+      "hint": "Midye, kalamar, ahtapot"
+    }
+  },
+  "ProductFacts": {
+    "measuresTitle": "Ağırlık ve boyut",
+    "measuresIntro": "Ürün sayfasında ikonlu bilgi listesi olarak görünür. Boş bıraktığınız alanlar gösterilmez.",
+    "weight": "Ürün ağırlığı",
+    "weightPlaceholder": "Örn. 1200",
+    "storageTr": "Saklama koşulları (Türkçe)",
+    "storageEn": "Saklama koşulları (İngilizce)",
+    "storagePlaceholder": "Örn. Buzdolabında (2–4 °C) saklayın, 3 gün içinde tüketin.",
+    "allergensTitle": "Alerjenler",
+    "allergensIntro": "Yasal 14 alerjen için ürünün durumunu seçin. Eser miktar: üretimde aynı ortamda bulunduğu için bulaşabilir.",
+    "level": {
+      "none": "Yok",
+      "contains": "İçerir",
+      "traces": "Eser miktar"
+    },
+    "summaryContains": "İçerir:",
+    "summaryTraces": "Eser miktarda:",
+    "summaryNone": "Seçili alerjen yok.",
+    "checked": "Alerjen bilgilerini kontrol ettim",
+    "checkedHint": "Bu liste ürün sayfasında müşterilere gösterilir.",
+    "notChecked": "Onaylanmadan ürün sayfasında gösterilmez; müşteriler “bilgi yakında eklenecek” notunu görür.",
+    "invalid": {
+      "weight": "Ürün ağırlığı 1 ile 50.000 gram arasında tam sayı olmalı.",
+      "storage": "Saklama koşulları en fazla 300 karakter olabilir.",
+      "allergens": "Alerjen seçimi okunamadı. Sayfayı yenileyip tekrar deneyin.",
+      "boxWeight": "Kutu ağırlığı 1 ile 50.000 gram arasında tam sayı olmalı.",
+      "size": "Ürün boyutu için en, boy ve yüksekliği 0,1–300 cm arasında birlikte girin."
+    },
+    "savePending": "Ölçüler ve alerjenler kaydedilemedi; diğer değişiklikler kaydedildi. Veritabanı güncellemesi henüz uygulanmamış olabilir.",
+    "weightHint": "Kutusuz, net ağırlık",
+    "boxWeight": "Kutu ağırlığı",
+    "boxWeightHint": "Kutu ve ambalaj dahil toplam",
+    "boxWeightPlaceholder": "Örn. 1650",
+    "size": "Ürün boyutu",
+    "sizeHint": "En × boy × yükseklik, santimetre",
+    "size_w": "En",
+    "size_l": "Boy",
+    "size_h": "Yükseklik",
+    "storage": "Saklama koşulları",
+    "storageHint": "Alerjen bilgisiyle birlikte gösterilir"
+  },
+  "ProductInfo": {
+    "weight": "Ürün ağırlığı",
+    "title": "İçerik, alerjen ve saklama",
+    "contains": "İçerir:",
+    "traces": "Eser miktarda içerebilir:",
+    "none": "Yasal 14 alerjenden hiçbirini içermez.",
+    "storage": "Saklama:",
+    "note": "Ürünlerimiz alerjen içeren ürünlerin de hazırlandığı bir mutfakta üretilir. Ciddi bir alerjiniz varsa sipariş öncesinde bize yazın.",
+    "boxWeight": "Kutu ağırlığı",
+    "size": "Ürün boyutu"
   }
 }
