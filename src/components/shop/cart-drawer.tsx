@@ -2,6 +2,7 @@
 import {useEffect,useRef} from 'react';
 import {useLocale,useTranslations} from 'next-intl';
 import {Link,usePathname} from '@/i18n/navigation';
+import {productHref} from '@/lib/product-path';
 import {cartTotal,itemPrice} from '@/lib/cart';
 import {money} from '@/lib/catalog';
 import {payableTotal,pickupDiscount} from '@/lib/delivery';
@@ -29,9 +30,9 @@ export function CartDrawer(){
    <div className="cart-drawer-head"><h2 id="cart-drawer-title">{t('title')} <span>({count})</span></h2><button type="button" className="icon-button" onClick={closeDrawer} aria-label={t('close')}><Icon name="close"/></button></div>
    {!ready?<p className="cart-drawer-empty" role="status">{c('load')}</p>:!items.length?<div className="cart-drawer-empty"><Icon name="bag"/><h3>{c('emptyTitle')}</h3><p>{c('emptyText')}</p><Link href="/koleksiyonlar" className="button" onClick={closeDrawer}>{c('continue')}<Icon name="arrow"/></Link></div>:<>
     <ul className="cart-drawer-items">{items.map(item=>{const product=catalogue.find(p=>p.id===item.productId);return <li key={item.key} className="cart-drawer-item">
-     <Link href={product?(product.kind==='addon'?'/sepet':`/urun/${product.slug}`):'/kutunu-tasarla'} className="cart-drawer-thumb" onClick={closeDrawer} tabIndex={-1} aria-hidden="true"><CartThumbnail item={item} catalogue={catalogue} compact/></Link>
+     <Link href={product?(product.kind==='addon'?'/sepet':productHref(product,locale)):'/kutunu-tasarla'} className="cart-drawer-thumb" onClick={closeDrawer} tabIndex={-1} aria-hidden="true"><CartThumbnail item={item} catalogue={catalogue} compact/></Link>
      <div className="cart-drawer-details">
-      <div className="cart-drawer-line"><h3><Link href={product?(product.kind==='addon'?'/sepet':`/urun/${product.slug}`):'/kutunu-tasarla'} onClick={closeDrawer}><ItemName item={item}/></Link></h3><strong>{money(itemPrice(item,catalogue)*item.quantity,locale)}</strong></div>
+      <div className="cart-drawer-line"><h3><Link href={product?(product.kind==='addon'?'/sepet':productHref(product,locale)):'/kutunu-tasarla'} onClick={closeDrawer}><ItemName item={item}/></Link></h3><strong>{money(itemPrice(item,catalogue)*item.quantity,locale)}</strong></div>
       <p><ItemDescription item={item}/></p>
       {item.message&&<blockquote>“{item.message}”</blockquote>}
       <div className="cart-drawer-actions"><div className="quantity-control"><button type="button" aria-label={c('decrease')} disabled={item.quantity<=1} onClick={()=>update(item.key,item.quantity-1)}>−</button><span aria-live="polite">{item.quantity}</span><button type="button" aria-label={c('increase')} disabled={item.quantity>=20} onClick={()=>update(item.key,item.quantity+1)}>+</button></div><button type="button" className="text-link remove-button" onClick={()=>remove(item.key)}>{c('remove')}</button></div>

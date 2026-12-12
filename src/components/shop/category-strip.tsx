@@ -37,6 +37,6 @@ export function CategoryStrip({category, occasion}: {category: string; occasion:
   const mappedOccasions: Record<string, string> = {'ogretmenler-gunu':'teachers','anneler-gunu':'mothers','sevgiliye-ozel': 'valentines', 'dogum-gunu': 'birthday', 'yil-donumu': 'anniversary'};
   return <div className="category-strip"><button className="strip-arrow strip-arrow-previous" onClick={() => scroll(-1)} disabled={edges.start} aria-label={t('previousCategories')} aria-controls="catalog-categories"><Icon name="arrow"/></button><div id="catalog-categories" className="filters" ref={strip} role="navigation" aria-label={n('categoriesTitle')}><Link href="/koleksiyonlar" className={!category && !occasion ? 'active' : ''} aria-current={!category && !occasion ? 'page' : undefined}>{t('all')}</Link>{menuCategories.filter(item => !item.href).map(item => {
     const active = category === item.id || (!category && mappedOccasions[item.id] === occasion);
-    return <Link key={item.id} href={`/koleksiyonlar?category=${item.id}`} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>{c(item.key)}</Link>;
+    return <Link key={item.id} href={{pathname: '/koleksiyonlar', query: {category: item.id}}} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>{c(item.key)}</Link>;
   })}</div><button className="strip-arrow" onClick={() => scroll(1)} disabled={edges.end} aria-label={t('nextCategories')} aria-controls="catalog-categories"><Icon name="arrow"/></button></div>;
 }

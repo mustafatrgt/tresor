@@ -1,9 +1,10 @@
 'use server';
 import {getLocale, getTranslations} from 'next-intl/server';
 import {revalidatePath,updateTag} from 'next/cache';
-import {redirect} from '@/i18n/navigation';
+import {redirect} from '@/i18n/panel-navigation';
 import {createStoreClient, staffSession} from '@/lib/supabase/server';
 import {factsFromForm} from '@/lib/commerce/product-facts';
+import {productSlug} from '@/lib/commerce/product-input';
 export async function signIn(form: FormData) {
  const locale=await getLocale(), t=await getTranslations('Admin');
  const client=await createStoreClient();
@@ -36,6 +37,14 @@ export async function updateProduct(_previous: {message:string;ok:boolean}, form
  const categories=[...new Set(form.getAll('categories').map(String))];
  const {error}=await session.client.rpc('store_update_product',{input:{id,price_cents:cents,status,categories,name,name_en:nameEn,sku,summary,summary_en:summaryEn,description,description_en:descriptionEn}});
  if(error) return {message:t(error.code==='23505'?'duplicateCode':'saveError'),ok:false};
+ // English address (/en/product/<slug>); blank makes one from the English name. Absent means the form predates the field.
+ const rawSlugEn=form.get('slugEn');
+ if(rawSlugEn!==null){
+  const slugEn=productSlug(String(rawSlugEn).trim()||nameEn||name);
+  if(!slugEn) return {message:t('invalid'),ok:false};
+  const {error:slugError}=await session.client.from('store_product_translations').update({slug:slugEn}).eq('product_id',id).eq('locale','en');
+  if(slugError) return {message:slugError.code==='23505'?(await getTranslations('ProductEditor'))('slugEnTaken'):t('saveError'),ok:false};
+ }
  // Kind isn't part of the update RPC; an add-on is only sold alongside a main product.
  const kind=String(form.get('kind')??'');
  if(['standard','gift','addon'].includes(kind)){

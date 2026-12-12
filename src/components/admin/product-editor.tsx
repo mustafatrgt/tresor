@@ -7,6 +7,7 @@ import {AdminIcon, type AdminIconName} from './admin-nav';
 import {vatIncluded, vatPresets} from '@/lib/commerce/payment';
 import type {ProductFacts} from '@/lib/commerce/product-facts';
 import {AllergenFields, MeasureFields} from './product-facts-fields';
+import {productSlug} from '@/lib/commerce/product-input';
 
 /** Card title with its icon, so each section is recognisable at a glance. */
 function Head({id, icon, title, intro, children}: {id: string; icon: AdminIconName; title: string; intro?: string; children?: React.ReactNode}) {
@@ -21,6 +22,8 @@ type Copy = {name: string; summary: string; description: string};
 export type EditableProduct = {
   id: string; sku: string; kind: string; status: string; price: number; compareAt: number | null; pinned: boolean | null;
   copy: {tr: Copy; en: Copy}; categories: string[];
+  /** Address of the English page; undefined hides the field until the English slug migration is applied. */
+  slugEn?: string;
   /** Own VAT rate, null to follow the store; undefined hides the field until the VAT migration is applied. */
   vat?: number | null; storeVat: number;
   /** Measures and allergens; undefined hides both cards until the facts migration is applied. */
@@ -55,6 +58,7 @@ export function ProductEditor({product, categories, gallery}: {product: Editable
           const copy = product.copy[code], suffix = code === 'tr' ? '' : 'En';
           return <div key={code} className="pe-copy" hidden={language !== code} role="tabpanel">
             <label className="admin-field"><span>{e('name')}</span><input name={`name${suffix}`} defaultValue={copy.name} onChange={code === 'tr' ? event => {nameRef.current = event.currentTarget.value;} : undefined} maxLength={160} required={code === 'tr'} placeholder={code === 'en' ? t('nameEnHint') : undefined}/></label>
+            {code === 'en' && product.slugEn !== undefined && <label className="admin-field"><span>{e('slugEn')}</span><input name="slugEn" defaultValue={product.slugEn} maxLength={100} spellCheck={false} autoCapitalize="none" placeholder={productSlug(product.copy.en.name || product.copy.tr.name)}/><small>{e('slugEnHint')}</small></label>}
             <label className="admin-field"><span>{t('productSummary')}</span><textarea name={`summary${suffix}`} defaultValue={copy.summary} rows={3} maxLength={10000}/><small>{e('summaryHint')}</small></label>
             <label className="admin-field"><span>{t('productDescription')}</span><textarea name={`description${suffix}`} defaultValue={copy.description} rows={8} maxLength={10000}/></label>
           </div>;

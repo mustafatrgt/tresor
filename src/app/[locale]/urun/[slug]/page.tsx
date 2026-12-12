@@ -12,7 +12,8 @@ import {ProductAssurances} from '@/components/shop/product-assurances';
 import {ProductCard} from '@/components/shop/product-card';
 import {ProductGrid} from '@/components/shop/product-grid';
 import {PriceTag,ProductBadges} from '@/components/shop/merch';
-import {Link} from '@/i18n/navigation';
+import {Link, redirect} from '@/i18n/navigation';
+import {findBySlug, localizedSlug, productHref} from '@/lib/product-path';
 import {FavoriteButton} from '@/components/shop/favorites-provider';
 import {ProductShare} from '@/components/shop/product-share';
 import {RecentlyViewed} from '@/components/shop/recently-viewed';
@@ -25,17 +26,19 @@ export function generateStaticParams() {return staticProducts.map(p => ({slug: p
 export async function generateMetadata({params}: PageProps<'/[locale]/urun/[slug]'>) {
   const {locale, slug} = await params;
   const {products} = await storeCatalogue();
-  const product = products.find(p=>p.slug===slug);
+  const product = findBySlug(products, slug, locale);
   if (!product) notFound();
   const t = await getTranslations({locale, namespace: 'Products'});
-  return pageMetadata(locale, `/urun/${slug}`, t.raw(`${product.id}.name`), t.raw(`${product.id}.description`), product.image ? productImageUrl(product.image) : '/images/logo.webp');
+  return pageMetadata(locale, code => productHref(product, code), t.raw(`${product.id}.name`), t.raw(`${product.id}.description`), product.image ? productImageUrl(product.image) : '/images/logo.webp');
 }
 export default async function ProductPage({params}: PageProps<'/[locale]/urun/[slug]'>) {
   const {locale, slug} = await params;
   setRequestLocale(locale);
   const {products,addons,sets:allSets} = await storeCatalogue();
-  const product = products.find(p=>p.slug===slug);
+  const product = findBySlug(products, slug, locale);
   if (!product) notFound();
+  // The other language's address (an old link, a language switch) forwards to this language's own one.
+  if (localizedSlug(product, locale) !== slug) redirect({href: productHref(product, locale), locale});
   const sets = allSets.filter(set => set.productId === product.id);
   const delivery = await getTranslations('ProductDelivery');
   const hours = await storeSettings();
@@ -54,7 +57,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const [fx, al] = await Promise.all([getTranslations('ProductInfo'), getTranslations('Allergens')]);
   const related = products.filter(p => p.id !== product.id && p.kind === product.kind);
   return <main id="main" className="container page-section" data-product-id={product.id}>
-    <nav className="breadcrumbs" aria-label={t('collection')}><Link href="/">{n('home')}</Link><span>/</span><Link href={standard ? '/koleksiyonlar?category=douceurs' : '/koleksiyonlar'}>{standard ? t('standardProducts') : t('collection')}</Link><span>/</span><span aria-current="page">{name}</span></nav>
+    <nav className="breadcrumbs" aria-label={t('collection')}><Link href="/">{n('home')}</Link><span>/</span><Link href={standard ? {pathname: '/koleksiyonlar', query: {category: 'douceurs'}} : '/koleksiyonlar'}>{standard ? t('standardProducts') : t('collection')}</Link><span>/</span><span aria-current="page">{name}</span></nav>
 {deadline &&     <aside className="product-delivery-signature" aria-label={delivery('label')}>
       <span className="product-delivery-eyebrow">{delivery('label')}</span>
       <p>{delivery.rich('message',{time:deadline,deadline:chunks=><span className="product-delivery-deadline">{chunks}</span>,hour:chunks=><strong>{chunks}</strong>,promise:chunks=><span className="product-delivery-promise">{chunks}</span>})}</p>
@@ -101,6 +104,6 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
     <RecentlyViewed productId={product.id}/>
     <p className="preview-note">{t('preview')}</p>
     {related.length > 0 && <section className="section"><div className="section-heading"><h2>{t('related')}</h2></div><ProductGrid className="related-grid">{related.map(p => <ProductCard key={p.id} product={p}/>)}</ProductGrid></section>}
-    {siteUrl && <><JsonLd data={{'@context': 'https://schema.org', '@type': 'Product', name, description: p.raw(`${product.id}.description`), ...(product.image ? {image: [productImageUrl(product.image).startsWith('https://') ? productImageUrl(product.image) : `${siteUrl}${productImageUrl(product.image)}`]} : {}), sku: product.id, brand: {'@type': 'Brand', name: 'Trésor'}}}/><JsonLd data={{'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{name: n('home'), item: `${siteUrl}${localizedPath(locale)}`}, {name: t('collection'), item: `${siteUrl}${localizedPath(locale, '/koleksiyonlar')}`}, {name, item: `${siteUrl}${localizedPath(locale, `/urun/${slug}`)}`}].map((item, index) => ({'@type': 'ListItem', position: index + 1, ...item}))}}/></>}
+    {siteUrl && <><JsonLd data={{'@context': 'https://schema.org', '@type': 'Product', name, description: p.raw(`${product.id}.description`), ...(product.image ? {image: [productImageUrl(product.image).startsWith('https://') ? productImageUrl(product.image) : `${siteUrl}${productImageUrl(product.image)}`]} : {}), sku: product.id, brand: {'@type': 'Brand', name: 'Trésor'}}}/><JsonLd data={{'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{name: n('home'), item: `${siteUrl}${localizedPath(locale)}`}, {name: t('collection'), item: `${siteUrl}${localizedPath(locale, '/koleksiyonlar')}`}, {name, item: `${siteUrl}${localizedPath(locale, code => productHref(product, code))}`}].map((item, index) => ({'@type': 'ListItem', position: index + 1, ...item}))}}/></>}
   </main>;
 }

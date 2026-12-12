@@ -105,7 +105,7 @@ const newSpecialDayCategories = [
   }
 ];
 // Empty product lists remain explicit until products are assigned to a category.
-export const menuCategories: {id: string; key: string; productIds: readonly string[]; href?: string}[] = [
+export const menuCategories: {id: string; key: string; productIds: readonly string[]; href?: {pathname: '/yardim'; hash: string}}[] = [
   {id: 'sevgiliye-ozel', key: 'forLove', productIds: ['valentine']},
   {id: 'tesekkurler', key: 'thanks', productIds: ['teacher']},
   {id: 'icimden-geldi', key: 'justBecause', productIds: []},
@@ -123,7 +123,7 @@ export const menuCategories: {id: string; key: string; productIds: readonly stri
   {id: 'kurumsal', key: 'corporate', productIds: []},
   {id: 'mesleklere-ozel', key: 'professions', productIds: ['teacher']},
   ...newSpecialDayCategories,
-  {id: 'iletisim', key: 'contact', productIds: [], href: '/yardim#iletisim'}
+  {id: 'iletisim', key: 'contact', productIds: [], href: {pathname: '/yardim', hash: 'iletisim'}}
 ];
 
 export const specialDayGroups = [

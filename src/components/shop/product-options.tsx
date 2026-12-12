@@ -61,7 +61,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
     <DeliverySelector/>
     <label className="field"><span>{t('message')}</span><textarea rows={3} maxLength={120} value={message} onChange={e => setMessage(e.target.value)} aria-describedby="message-hint"/><span className="field-hint" id="message-hint">{t('messageHint')} <span>{message.length}/120</span></span></label>
     <div className="purchase-row"><label className="quantity-select"><span className="sr-only">{t('quantity')}</span><select value={quantity} onChange={e => setQuantity(Number(e.target.value))}>{Array.from({length: 20}, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></label><button disabled={!ready || !delivery.ready || !delivery.complete || total === null} className="button" onClick={buy}>{total === null ? t('pricePending') : `${t('add')} — ${money(total, locale)}`}<Icon name="bag"/></button></div>
-    {product.kind === 'gift' && !product.details && <Link className="text-link" href={`/kutunu-tasarla?occasion=${product.occasion}`}>{t('customize')}<Icon name="arrow"/></Link>}
+    {product.kind === 'gift' && !product.details && <Link className="text-link" href={{pathname: '/kutunu-tasarla', query: {occasion: product.occasion}}}>{t('customize')}<Icon name="arrow"/></Link>}
   </div>;
 }
 

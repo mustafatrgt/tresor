@@ -1,5 +1,5 @@
 import {getTranslations} from 'next-intl/server';
-import {Link} from '@/i18n/navigation';
+import {Link} from '@/i18n/panel-navigation';
 import {periods} from '@/lib/admin/analytics';
 
 /** Period and test-order switches; plain links, so every view can be bookmarked and shared. */

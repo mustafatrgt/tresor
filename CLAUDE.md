@@ -31,6 +31,14 @@ npm run lint     # ESLint
 - `localePrefix: 'as-needed'` → Türkçe `/` üzerinde, İngilizce `/en` üzerinde.
   `/tr` otomatik olarak `/` adresine yönlenir. Simetrik URL istenirse
   `localePrefix`'i `'always'` yapın.
+- Mağaza sayfalarının İngilizce adresleri `routing.ts` içindeki `pathnames` tablosunda
+  (`/koleksiyonlar` → `/en/collections`, `/urun/[slug]` → `/en/product/[slug]`).
+  Bağlantılarda her zaman Türkçe (iç) yolu yazın; sorgu ve `#` için nesne biçimi:
+  `{pathname: '/koleksiyonlar', query: {category}}`. Ürün bağlantıları için
+  `productHref(product, locale)` (`src/lib/product-path.ts`): ürünün İngilizce
+  slug'ı `store_product_translations.slug` (locale `en`) alanındadır.
+- Panel dosyaları `@/i18n/panel-navigation` kullanır (panel yolları iki dilde aynı,
+  düz metin yol yazılabilir); panelden mağazaya giden bağlantı `@/i18n/navigation`.
 - Çeviriler `messages/tr.json` ve `messages/en.json` içinde. **İki dosya her
   zaman aynı anahtar ağacına sahip olmalı.**
 - Dil algılama/yönlendirme `src/proxy.ts` içinde yapılır. Next.js 16'da

@@ -1,13 +1,14 @@
 'use client';
 import Image from 'next/image';
 import {useEffect,useRef,useState} from 'react';
-import {useTranslations} from 'next-intl';
+import {useLocale,useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
+import {productHref} from '@/lib/product-path';
 import {productImageUrl,type Product} from '@/lib/catalog';
 import {ProductVisual} from './product-visual';
 const sizes='(max-width: 599px) 90vw, (max-width: 999px) 45vw, (max-width: 1099px) 30vw, 24vw';
-export function ProductCardGallery({product,name}:{product:Pick<Product,'slug'|'image'|'gallery'>;name:string}){
- const t=useTranslations('CardGallery');
+export function ProductCardGallery({product,name}:{product:Pick<Product,'slug'|'slugEn'|'image'|'gallery'>;name:string}){
+ const t=useTranslations('CardGallery'),locale=useLocale();
  const images=[...new Set([product.image,...product.gallery].filter((path):path is string=>Boolean(path)))].slice(0,5);
  const [active,setActive]=useState(0),[loaded,setLoaded]=useState(false),[coverReady,setCoverReady]=useState(false);
  const buttons=useRef<(HTMLButtonElement|null)[]>([]),root=useRef<HTMLDivElement>(null);
@@ -21,7 +22,7 @@ export function ProductCardGallery({product,name}:{product:Pick<Product,'slug'|'
  const index=Math.min(active,Math.max(0,images.length-1));
  function select(next:number){setLoaded(true);setActive(next);}
  return <div ref={root} className="product-image card-gallery" data-count={images.length} onPointerEnter={()=>setLoaded(true)} onPointerDown={()=>setLoaded(true)} onPointerLeave={event=>{if(event.pointerType==='mouse')setActive(0);}}>
-  <Link href={`/urun/${product.slug}`} className="card-gallery-link" aria-label={name} onPointerMove={event=>{
+  <Link href={productHref(product,locale)} className="card-gallery-link" aria-label={name} onPointerMove={event=>{
    if(event.pointerType!=='mouse'||images.length<2)return;
    const bounds=event.currentTarget.getBoundingClientRect();
    const next=Math.max(0,Math.min(images.length-1,Math.floor((event.clientX-bounds.left)/bounds.width*images.length)));

@@ -1,7 +1,9 @@
 import Image from 'next/image';
 import Form from 'next/form';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {Link, redirect} from '@/i18n/navigation';
+import {Link, redirect} from '@/i18n/panel-navigation';
+import {Link as ShopLink} from '@/i18n/navigation';
+import {productHref} from '@/lib/product-path';
 import {staffSession} from '@/lib/supabase/server';
 import {money} from '@/lib/catalog';
 import {adminProductImage} from '@/lib/admin/product-image';
@@ -26,7 +28,7 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
   const query = await searchParams, raw = (key: string) => typeof query[key] === 'string' ? query[key] as string : '';
 
   const [productResult, categoryResult] = await Promise.all([
-    session.client.from('store_products').select('*,store_product_translations(locale,name,description),store_product_categories(category_id),store_product_media(path,position)').order('created_at', {ascending: false}),
+    session.client.from('store_products').select('*,store_product_translations(*),store_product_categories(category_id),store_product_media(path,position)').order('created_at', {ascending: false}),
     session.client.from('store_categories').select('id,name').order('position')
   ]);
   if (productResult.error || categoryResult.error) return <><AdminPageHeader title={s('products')}/><p className="notice" role="alert">{t('loadError')}</p></>;
@@ -50,7 +52,7 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
     if (!categoryIds.length) missing.push('category');
     if (!copy('tr')?.description.trim()) missing.push('description');
     if (!copy('en')?.name.trim()) missing.push('english');
-    return {...product, name: own?.name || product.id, image, categoryIds, missing};
+    return {...product, name: own?.name || product.id, slugEn: copy('en')?.slug, image, categoryIds, missing};
   });
   type Row = (typeof all)[number];
 
@@ -162,7 +164,7 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
           </span>
           <span role="cell" className="pl-updated"><time dateTime={product.updated_at} title={fullDate.format(new Date(product.updated_at))}>{date.format(new Date(product.updated_at))}</time></span>
           <span role="cell" className="pl-actions">
-            {product.status === 'active' && <Link href={`/urun/${product.slug}`} target="_blank" className="pl-store" title={l('viewInStore')}><AdminIcon name="store"/><span className="sr-only">{l('viewInStoreNamed', {name: product.name})}</span></Link>}
+            {product.status === 'active' && <ShopLink href={productHref(product, locale)} target="_blank" className="pl-store" title={l('viewInStore')}><AdminIcon name="store"/><span className="sr-only">{l('viewInStoreNamed', {name: product.name})}</span></ShopLink>}
             {canEdit && <span className="admin-row-arrow" aria-hidden="true"><AdminIcon name="chevronRight"/></span>}
           </span>
         </div>;

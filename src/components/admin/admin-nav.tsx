@@ -3,7 +3,7 @@ import {useLayoutEffect, useRef, useState} from 'react';
 import type {Permission} from '@/lib/admin/permissions';
 import {allowedNav} from '@/lib/admin/nav';
 import {useTranslations} from 'next-intl';
-import {Link, usePathname} from '@/i18n/navigation';
+import {Link, usePathname} from '@/i18n/panel-navigation';
 
 const paths = {
   overview: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',

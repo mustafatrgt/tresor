@@ -29,11 +29,13 @@ export const storeCatalogue=cache(async()=>{
  ]);
  const rankOf=new Map(r.map(row=>[row.product_id,row.rank])),now=Date.now();
  if(p.error||t.error||c.error||m.error||a.error) throw new Error('Store catalogue is unavailable');
+ // English addresses sit on the English copy (optional until 20261216120000_english_slugs.sql is applied).
+ const slugEn=new Map(t.data.flatMap(row=>row.locale==='en'&&row.slug?[[row.product_id,row.slug] as const]:[]));
  const result:Product[]=p.data.map(row=>{
   const view=object(row.presentation), media=m.data.filter(x=>x.product_id===row.id).map(x=>x.path);
   const details=object(view.details), old=localProducts.find(x=>x.id===row.id);
   const occasion=typeof view.occasion==='string' && occasions.includes(view.occasion as Product['occasion'] & string)?view.occasion as Product['occasion']:null;
-  return {id:row.id,slug:row.slug,kind:row.kind==='standard'?'standard':row.kind==='addon'?'addon':'gift',price:row.price_cents,occasion,size:old?.size??null,
+  return {id:row.id,slug:row.slug,slugEn:slugEn.get(row.id)??null,kind:row.kind==='standard'?'standard':row.kind==='addon'?'addon':'gift',price:row.price_cents,occasion,size:old?.size??null,
    image:media[0]??(typeof view.image==='string'?view.image:null),gallery:media.length?media:(old?.gallery??[]),
    galleryAspectRatio:typeof view.galleryAspectRatio==='string'?view.galleryAspectRatio:undefined,
    galleryFit:view.galleryFit==='backdrop'?'backdrop':undefined,

@@ -1,7 +1,7 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
 import {useSearchParams} from 'next/navigation';
-import {usePathname} from '@/i18n/navigation';
+import {usePathname} from '@/i18n/panel-navigation';
 
 /**
  * Answers a click in the panel at once, before the server does: the clicked link or search form is marked

@@ -2,7 +2,7 @@ import Image from 'next/image';
 import {Suspense} from 'react';
 import {NavProgress} from '@/components/admin/nav-progress';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {Link} from '@/i18n/navigation';
+import {Link} from '@/i18n/panel-navigation';
 import {staffMfa, staffSession} from '@/lib/supabase/server';
 import {StaffMfa} from '@/components/admin/staff-mfa';
 import {cookies} from 'next/headers';

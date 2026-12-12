@@ -6,7 +6,7 @@ import {revalidatePath,updateTag} from 'next/cache';
 import {staffSession} from '@/lib/supabase/server';
 import {productSlug,productPrice} from '@/lib/commerce/product-input';
 import {factsFromForm} from '@/lib/commerce/product-facts';
-import {redirect} from '@/i18n/navigation';
+import {redirect} from '@/i18n/panel-navigation';
 import type {Json} from '@/types/database';
 export type CreateProductState={error:string};
 export async function createProduct(_state:CreateProductState,form:FormData):Promise<CreateProductState> {
@@ -16,6 +16,13 @@ export async function createProduct(_state:CreateProductState,form:FormData):Pro
  const name=text('name'),nameEn=text('nameEn')||name,description=text('description'),descriptionEn=text('descriptionEn')||description;
  const price=productPrice(text('price')), slug=productSlug(text('slug')||name), kind=text('kind'),status=text('status');
  if(!name || name.length>160 || nameEn.length>160 || description.length>10000 || descriptionEn.length>10000 || price===null || !slug || !['gift','standard','addon'].includes(kind) || !['draft','active'].includes(status)) return {error:t('invalid')};
+ // English address: typed, or made from the English name. A typed one must be free; a made one simply falls back to the Turkish address.
+ const typedSlugEn=text('slugEn'),slugEn=productSlug(typedSlugEn||nameEn);
+ if(typedSlugEn){
+  if(!slugEn) return {error:t('invalid')};
+  const {data:taken}=await session.client.from('store_product_translations').select('product_id').eq('locale','en').eq('slug',slugEn).limit(1);
+  if(taken?.length) return {error:t('slugEnTaken')};
+ }
  const files=form.getAll('images').filter((value):value is File=>value instanceof File&&value.size>0);
  if(files.length>5||files.some(f=>f.size>10*1024*1024)||files.reduce((sum,f)=>sum+f.size,0)>20*1024*1024) return {error:t('imageLimit')};
  const categories=[...new Set(form.getAll('categories').map(String))];
@@ -38,6 +45,7 @@ export async function createProduct(_state:CreateProductState,form:FormData):Pro
   const {error}=await session.client.rpc('store_create_product',{input:payload});
   if(error) throw error;
   if(Object.keys(parsedFacts.facts).length) await session.client.from('store_products').update({facts:parsedFacts.facts}).eq('id',id);
+  if(slugEn) await session.client.from('store_product_translations').update({slug:slugEn}).eq('product_id',id).eq('locale','en');
  } catch(error) {
   if(paths.length) await session.client.storage.from('product-media').remove(paths);
   const code=typeof error==='object'&&error&&'code' in error?error.code:'';

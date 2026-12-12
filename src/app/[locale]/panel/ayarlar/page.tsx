@@ -1,5 +1,5 @@
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {redirect} from '@/i18n/navigation';
+import {redirect} from '@/i18n/panel-navigation';
 import {staffSession} from '@/lib/supabase/server';
 import {AdminPageHeader} from '@/components/admin/page-header';
 import {SettingsForm} from '@/components/admin/settings-form';

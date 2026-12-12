@@ -1,6 +1,8 @@
 import {notFound} from 'next/navigation';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {Link, redirect} from '@/i18n/navigation';
+import {Link, redirect} from '@/i18n/panel-navigation';
+import {Link as ShopLink} from '@/i18n/navigation';
+import {productHref} from '@/lib/product-path';
 import {staffSession} from '@/lib/supabase/server';
 import {products, productImageUrl} from '@/lib/catalog';
 import {AdminPageHeader} from '@/components/admin/page-header';
@@ -20,7 +22,7 @@ export default async function ProductEditPage({params, searchParams}: PageProps<
   if (!session || !session.can('catalog.edit')) return redirect({href: '/panel/urunler', locale});
   const [t, s, e] = await Promise.all([getTranslations('Admin'), getTranslations('AdminShell'), getTranslations('ProductEditor')]);
   const [productResult, categoryResult, settingsResult] = await Promise.all([
-    session.client.from('store_products').select('*,store_product_translations(locale,name,summary,description),store_product_categories(category_id),store_product_media(path,position)').eq('id', id).maybeSingle(),
+    session.client.from('store_products').select('*,store_product_translations(*),store_product_categories(category_id),store_product_media(path,position)').eq('id', id).maybeSingle(),
     session.client.from('store_categories').select('id,name').order('position'),
     session.client.from('store_settings').select('*').maybeSingle()
   ]);
@@ -30,6 +32,8 @@ export default async function ProductEditPage({params, searchParams}: PageProps<
 
   const copy = (code: 'tr' | 'en') => {const row = product.store_product_translations.find(r => r.locale === code); return {name: row?.name ?? '', summary: row?.summary ?? '', description: row?.description ?? ''};};
   const name = copy(locale === 'en' ? 'en' : 'tr').name || copy('tr').name || product.id;
+  // The English address, or undefined (field hidden) while the database has no English slug column yet.
+  const english = product.store_product_translations.find(r => r.locale === 'en'), slugEn = english && 'slug' in english ? english.slug ?? '' : undefined;
   const media = [...product.store_product_media].sort((a, b) => a.position - b.position);
   // Products from the original catalogue may still show photos from the code until the first upload.
   const view = product.presentation && typeof product.presentation === 'object' && !Array.isArray(product.presentation) ? product.presentation : {};
@@ -42,12 +46,12 @@ export default async function ProductEditPage({params, searchParams}: PageProps<
       section={<Link href="/panel/urunler" className="pe-back"><AdminIcon name="chevronLeft"/>{s('products')}</Link>}
       title={<span className="pe-title">{name}<span className={`admin-badge admin-badge-${product.status}`}>{t(product.status)}</span></span>}
       intro={e('intro', {sku: product.sku})}
-      actions={product.status === 'active' && <Link href={`/urun/${product.slug}`} target="_blank" className="button button-outline"><AdminIcon name="store"/>{e('viewInStore')}</Link>}/>
+      actions={product.status === 'active' && <ShopLink href={productHref({slug: product.slug, slugEn}, locale)} target="_blank" className="button button-outline"><AdminIcon name="store"/>{e('viewInStore')}</ShopLink>}/>
     {created && <p className="admin-flash" role="status">{t('created')}</p>}
     <ProductEditor
       product={{id: product.id, sku: product.sku, kind: product.kind, status: product.status, price: product.price_cents / 100,
         compareAt: merch && product.compare_at_price_cents ? product.compare_at_price_cents / 100 : null, pinned: merch ? product.bestseller_pinned ?? false : null,
-        copy: {tr: copy('tr'), en: copy('en')}, categories: product.store_product_categories.map(row => row.category_id),
+        copy: {tr: copy('tr'), en: copy('en')}, slugEn, categories: product.store_product_categories.map(row => row.category_id),
         vat: 'vat_rate' in product ? product.vat_rate ?? null : undefined, facts: 'facts' in product ? readFacts(product.facts) : undefined, storeVat: settingsResult.data && 'vat_rate' in settingsResult.data ? settingsResult.data.vat_rate : 20}}
       categories={categories}
       gallery={<ProductGallery id={product.id} name={name} photos={media.map(row => ({url: row.path, src: productImageUrl(row.path)}))} legacy={legacy.map(productImageUrl)}/>}/>

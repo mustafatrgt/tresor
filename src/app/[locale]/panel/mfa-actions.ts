@@ -1,7 +1,7 @@
 'use server';
 import {getLocale, getTranslations} from 'next-intl/server';
 import {revalidatePath} from 'next/cache';
-import {redirect} from '@/i18n/navigation';
+import {redirect} from '@/i18n/panel-navigation';
 import {createStoreClient, staffMfa} from '@/lib/supabase/server';
 
 export type MfaEnrollment = {factorId: string; qr: string; secret: string} | {error: string};

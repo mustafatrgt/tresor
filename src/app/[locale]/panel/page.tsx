@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import {Link} from '@/i18n/navigation';
+import {Link} from '@/i18n/panel-navigation';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {configured, staffSession, createStoreClient} from '@/lib/supabase/server';
 import {money} from '@/lib/catalog';

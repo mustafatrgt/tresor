@@ -14,7 +14,7 @@ export function ProductForm({categories}:{categories:{id:string;name:string}[]})
  <section className="editor-section"><h2>{f('measuresTitle')}</h2><p className="muted">{f('measuresIntro')}</p><MeasureFields facts={{}}/></section>
  <section className="editor-section"><h2>{f('allergensTitle')}</h2><p className="muted">{f('allergensIntro')}</p><AllergenFields facts={{}}/></section>
  <details className="editor-section"><summary>{t('english')}</summary><p className="muted">{t('englishHint')}</p><label className="field">{t('nameEn')}<input name="nameEn" maxLength={160}/></label><label className="field">{t('summaryEn')}<input name="summaryEn" maxLength={240}/></label><label className="field">{t('descriptionEn')}<textarea name="descriptionEn" rows={5} maxLength={10000}/></label></details>
- <details className="editor-section"><summary>{t('advanced')}</summary><label className="field">{t('slug')}<input name="slug" maxLength={100}/></label><label className="field">{t('sku')}<input name="sku" maxLength={100}/></label><p className="muted">{t('automatic')}</p></details>
+ <details className="editor-section"><summary>{t('advanced')}</summary><label className="field">{t('slug')}<input name="slug" maxLength={100}/></label><label className="field">{t('slugEn')}<input name="slugEn" maxLength={100}/></label><label className="field">{t('sku')}<input name="sku" maxLength={100}/></label><p className="muted">{t('automatic')}</p></details>
  <div className="editor-save"><AdminSubmit label={t('save')} pendingLabel={t('pending')}/><p>{t('saveHint')}</p></div>
  </form>;
 }

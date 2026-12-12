@@ -2,7 +2,7 @@
 import {cookies} from 'next/headers';
 import {getLocale, getTranslations} from 'next-intl/server';
 import {revalidatePath, updateTag} from 'next/cache';
-import {redirect} from '@/i18n/navigation';
+import {redirect} from '@/i18n/panel-navigation';
 import {staffSession} from '@/lib/supabase/server';
 import {PREVIEW_COOKIE} from '@/lib/maintenance';
 

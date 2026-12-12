@@ -9,7 +9,34 @@ export const routing = defineRouting({
 
   // 'as-needed' => /  (tr)  ve  /en  (en)
   // Simetrik URL istenirse 'always' yapın: /tr ve /en
-  localePrefix: 'as-needed'
+  localePrefix: 'as-needed',
+
+  // Mağaza sayfalarının dile göre adresleri. Anahtar, src/app/[locale] altındaki klasör yoludur;
+  // İngilizce ziyaretçi aynı sayfayı /en/collections, /en/product/<slug> gibi İngilizce adreslerde görür.
+  // Burada olmayan yollar (panel, auth) iki dilde de aynı kalır: bağlantılar için bkz. @/i18n/panel-navigation.
+  pathnames: {
+    '/': '/',
+    '/koleksiyonlar': {tr: '/koleksiyonlar', en: '/collections'},
+    '/urun/[slug]': {tr: '/urun/[slug]', en: '/product/[slug]'},
+    '/ozel-gunler': {tr: '/ozel-gunler', en: '/occasions'},
+    '/kutunu-tasarla': {tr: '/kutunu-tasarla', en: '/build-your-box'},
+    '/sepet': {tr: '/sepet', en: '/cart'},
+    '/odeme': {tr: '/odeme', en: '/checkout'},
+    '/hesabim': {tr: '/hesabim', en: '/account'},
+    '/favorilerim': {tr: '/favorilerim', en: '/favorites'},
+    '/siparis-takibi': {tr: '/siparis-takibi', en: '/track-order'},
+    '/yardim': {tr: '/yardim', en: '/help'},
+    '/hikayemiz': {tr: '/hikayemiz', en: '/our-story'},
+    '/gizlilik': {tr: '/gizlilik', en: '/legal'},
+    '/gizlilik/[slug]': {tr: '/gizlilik/[slug]', en: '/legal/[slug]'},
+    '/sifremi-unuttum': {tr: '/sifremi-unuttum', en: '/forgot-password'},
+    '/sifre-yenile': {tr: '/sifre-yenile', en: '/reset-password'},
+    '/bakim': {tr: '/bakim', en: '/maintenance'},
+    '/auth/callback': '/auth/callback',
+    '/auth/recovery': '/auth/recovery',
+    '/panel': '/panel'
+  }
 });
 
 export type Locale = (typeof routing.locales)[number];
+export type AppPathname = keyof typeof routing.pathnames;

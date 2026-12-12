@@ -1,6 +1,6 @@
 import {getTranslations,setRequestLocale} from 'next-intl/server';
 import {staffSession} from '@/lib/supabase/server';
-import {Link,redirect} from '@/i18n/navigation';
+import {Link,redirect} from '@/i18n/panel-navigation';
 import {ProductForm} from '@/components/admin/product-form';
 import {AdminPageHeader} from '@/components/admin/page-header';
 export const dynamic='force-dynamic';

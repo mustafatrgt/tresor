@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import {getLocale, getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
+import {productHref} from '@/lib/product-path';
 import {money, productImageUrl, type Product} from '@/lib/catalog';
 import {setCartId, setSaving, type ProductSet} from '@/lib/sets';
 import {Icon} from '@/components/ui';
@@ -17,7 +18,7 @@ export async function SetShowcase({sets, bag}: {sets: readonly ProductSet[]; bag
       if (!main) return null;
       const parts = set.items.map(item => bag.find(product => product.id === item.addonId)).filter((x): x is Product => Boolean(x));
       return <li key={set.id} className="set-card">
-        <Link href={{pathname: `/urun/${main.slug}`, query: {set: set.id}}} className="set-card-link">
+        <Link href={{...productHref(main, locale), query: {set: set.id}}} className="set-card-link">
           <span className="set-card-visual">
             {main.image ? <Image src={productImageUrl(main.image)} alt="" fill sizes="(max-width: 700px) 90vw, 30vw"/> : <Icon name="gift"/>}
             {saving && <span className="set-card-saving">{t('saving', {percent: saving.percent})}</span>}

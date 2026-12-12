@@ -38,7 +38,7 @@ export function withShowcase(products: readonly Product[]): Product[] {
     if (!row) continue;
     const gallery = Array.from({length: box.photos}, (_, i) => `showcase/${box.slug}-${i + 1}.webp`);
     shown.push({
-      ...row, slug: box.slug, kind: 'standard', occasion: null, size: null, image: gallery[0], gallery,
+      ...row, slug: box.slug, slugEn: box.slug, kind: 'standard', occasion: null, size: null, image: gallery[0], gallery,
       galleryAspectRatio: '1 / 1', galleryFit: 'backdrop',
       details: {namespace: namespaceOf(box.slug), specs: [], flavors: box.flavors}
     });

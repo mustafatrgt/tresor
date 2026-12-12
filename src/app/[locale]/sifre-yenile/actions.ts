@@ -16,5 +16,5 @@ export async function saveRecoveredPassword(_previous:{message:string;ok:boolean
  const {data:staff}=await client.from('store_staff').select('role').eq('user_id',user.id).eq('active',true).maybeSingle();
  // Password recovery must end with a fresh sign-in using the new password.
  await client.auth.signOut({scope:'local'});
- return redirect({href:staff?'/panel?passwordReset=1':'/hesabim?passwordReset=1',locale});
+ return redirect({href:{pathname:staff?'/panel':'/hesabim',query:{passwordReset:'1'}},locale});
 }

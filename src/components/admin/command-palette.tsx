@@ -1,7 +1,7 @@
 'use client';
 import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
-import {getPathname, useRouter} from '@/i18n/navigation';
+import {getPathname, useRouter} from '@/i18n/panel-navigation';
 import {AdminIcon, type AdminIconName} from './admin-nav';
 
 export type Command = {id: string; group: 'pages' | 'actions' | 'search'; label: string; icon: AdminIconName; href?: string; external?: boolean; run?: 'logout'; words?: string};

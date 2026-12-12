@@ -9,6 +9,8 @@ export const tiramisuFlavors = ['classicItalian', 'lotus', 'pistachio', 'strawbe
 export type Product = {
   /** `addon`: plush toy, balloon, candle… sold only next to a main product, never listed on its own. */
   id: string; slug: string; kind: 'gift' | 'standard' | 'addon'; price: number | null;
+  /** Address of the English page (/en/product/<slugEn>); without it the English page uses `slug`. */
+  slugEn?: string | null;
   occasion: Occasion | null; image: string | null; gallery: readonly string[];
   size: 'small' | 'medium' | 'large' | null;
   categoryIds?: readonly string[];

@@ -1,7 +1,7 @@
 /** Cookie that lets staff see the shop while it is in maintenance. It only reveals public pages: the database refuses orders either way. */
 export const PREVIEW_COOKIE = 'tresor-preview';
 /** Pages that stay open during maintenance, so staff and customers can still sign in and reset passwords. */
-const open = /^\/(?:en\/)?(?:panel|hesabim|auth|sifremi-unuttum|sifre-yenile|bakim)(?:\/|$)/;
+const open = /^\/(?:en\/)?(?:panel|hesabim|account|auth|sifremi-unuttum|forgot-password|sifre-yenile|reset-password|bakim|maintenance)(?:\/|$)/;
 export const maintenanceExempt = (pathname: string) => open.test(pathname);
 
 let cached: {on: boolean; at: number} | null = null;

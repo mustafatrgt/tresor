@@ -2,6 +2,7 @@
 import {createContext,useContext,useEffect,useRef,useState} from 'react';
 import {useLocale,useTranslations} from 'next-intl';
 import {Link,usePathname} from '@/i18n/navigation';
+import {productHref} from '@/lib/product-path';
 import {money} from '@/lib/catalog';
 import {Icon} from '@/components/ui';
 import {useCart} from './cart-provider';
@@ -58,7 +59,7 @@ function QuickViewBody({productId,close}:{productId:string;close:()=>void}){
      <button type="button" className="button bag-button" disabled={!ready||!delivery.ready||!delivery.complete} onClick={()=>{add({productId:product.id,quantity,message:''});close();}}><Icon name="bag"/>{s('add')} · {money(product.price!*quantity,locale)}</button>
     </div>
    </>}
-   <div className="quick-view-links">{canBuy&&<FavoriteButton productId={product.id} name={name} withLabel/>}<Link href={`/urun/${product.slug}`} className="text-link" onClick={close}>{t('details')}<Icon name="arrow" width={16} height={16}/></Link></div>
+   <div className="quick-view-links">{canBuy&&<FavoriteButton productId={product.id} name={name} withLabel/>}<Link href={productHref(product,locale)} className="text-link" onClick={close}>{t('details')}<Icon name="arrow" width={16} height={16}/></Link></div>
   </div>
  </div>;
 }

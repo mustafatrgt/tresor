@@ -1,5 +1,5 @@
 import {getTranslations} from 'next-intl/server';
-import {Link} from '@/i18n/navigation';
+import {Link} from '@/i18n/panel-navigation';
 import {AdminIcon} from './admin-nav';
 import {CommandTrigger} from './command-palette';
 

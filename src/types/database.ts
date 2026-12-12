@@ -734,6 +734,8 @@ export type Database = {
           locale: string
           name: string
           product_id: string
+          // Address of the English page; optional until 20261216120000_english_slugs.sql is applied.
+          slug?: string | null
           summary: string
         }
         Insert: {
@@ -742,6 +744,7 @@ export type Database = {
           locale: string
           name: string
           product_id: string
+          slug?: string | null
           summary?: string
         }
         Update: {
@@ -750,6 +753,7 @@ export type Database = {
           locale?: string
           name?: string
           product_id?: string
+          slug?: string | null
           summary?: string
         }
         Relationships: [
