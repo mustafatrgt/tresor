@@ -40,7 +40,8 @@ const extra = {
 
 export function AdminIcon({name}: {name: AdminIconName}) {
   const d = name in paths ? paths[name as keyof typeof paths] : extra[name as keyof typeof extra];
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d}/></svg>;
+  // data-icon lets the menu give each icon its own small motion; pathLength lets it redraw the stroke.
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-icon={name}><path d={d} pathLength={1}/></svg>;
 }
 
 /**

@@ -27,28 +27,7 @@ function Head({action, back}: {action?: boolean; back?: boolean}) {
   </div>;
 }
 
-function Toolbar({tabs = 4, search = true}: {tabs?: number; search?: boolean}) {
-  return <div className="sk-toolbar">
-    <div className="sk-tabs">{Array.from({length: tabs}, (_, i) => <i key={i} style={{width: i === 0 ? 64 : 76}}/>)}</div>
-    {search && <i className="sk-search"/>}
-  </div>;
-}
 
-type Column = 'text' | 'money' | 'pill';
-function Table({rows = 7, thumb, columns}: {rows?: number; thumb?: boolean; columns: Column[]}) {
-  const template = `${thumb ? '44px ' : ''}minmax(0, 2.2fr) ${columns.map((c) => c === 'text' ? 'minmax(0, 1fr)' : '96px').join(' ')} 20px`;
-  return <div className="sk-table">
-    <div className="sk-table-head" style={{gridTemplateColumns: template}}>
-      {thumb && <span/>}<i style={{width: 70}}/>{columns.map((c, i) => <i key={i} style={{width: c === 'text' ? 80 : 54}}/>)}<span/>
-    </div>
-    {Array.from({length: rows}, (_, r) => <div key={r} className="sk-row" style={{gridTemplateColumns: template}}>
-      {thumb && <i className="sk-thumb"/>}
-      <div className="sk-stack"><i style={{width: widths[r % widths.length], height: 13}}/><i style={{width: '38%', height: 10}}/></div>
-      {columns.map((c, i) => <i key={i} className={`sk-cell-${c}`} style={c === 'text' ? {width: widths[(r + i + 3) % widths.length]} : undefined}/>)}
-      <i className="sk-chevron"/>
-    </div>)}
-  </div>;
-}
 
 function CardHead({wide}: {wide?: boolean}) {
   return <div className="sk-card-head"><i className="sk-icon"/><div className="sk-stack"><i style={{width: wide ? 150 : 110, height: 15}}/><i style={{width: wide ? 240 : 170, height: 11}}/></div></div>;
@@ -58,61 +37,27 @@ function Field({tall}: {tall?: boolean}) {
   return <div className="sk-field"><i style={{width: 96, height: 11}}/><i className={tall ? 'sk-textarea' : 'sk-input'}/></div>;
 }
 
-export function ListSkeleton({thumb, action, tabs, columns}: {thumb?: boolean; action?: boolean; tabs?: number; columns: Column[]}) {
-  return <Frame>
-    <Head action={action}/>
-    {tabs !== 0 && <Toolbar tabs={tabs}/>}
-    <Table thumb={thumb} columns={columns}/>
-  </Frame>;
-}
 
+/** Product editor: copy, photos, price, measures and allergens on the left; status and code on the right. */
 export function ProductEditorSkeleton() {
   return <Frame>
-    <Head back/>
-    <div className="sk-editor">
-      <div className="sk-col">
-        <div className="sk-card">
-          <div className="sk-card-row"><CardHead wide/><i className="sk-segment"/></div>
-          <Field/><Field tall/><Field tall/>
-        </div>
-        <div className="sk-card">
-          <CardHead wide/>
-          <div className="sk-gallery">{Array.from({length: 5}, (_, i) => <i key={i}/>)}</div>
-        </div>
-        <div className="sk-card">
-          <CardHead/>
-          <div className="sk-two"><Field/><Field/></div>
-          <i className="sk-note"/>
-        </div>
+    <Head back action/>
+    <div className="product-editor">
+      <div className="product-editor-main">
+        <section className="admin-card product-editor-card sk-plain"><div className="sk-card-row"><Heading icon w={150}/><i className="sk-segment"/></div><AField/><AField tall/><AField tall/></section>
+        <section className="admin-card product-editor-card sk-plain"><Heading icon w={110}/><div className="sk-gallery">{Array.from({length: 4}, (_, i) => <i key={i}/>)}</div></section>
+        <section className="admin-card product-editor-card sk-plain"><Heading icon w={100}/><div className="admin-form-grid"><AField/><AField/></div><i className="sk-note"/><AField hint/></section>
+        <section className="admin-card product-editor-card sk-plain"><Heading icon w={150}/><div className="sk-two"><Field/><Field/></div><div className="sk-two"><Field/><Field/></div></section>
+        <section className="admin-card product-editor-card sk-plain"><Heading icon w={130}/><div className="sk-chips">{[80, 96, 70, 88, 76, 92, 66, 84].map((w, i) => <i key={i} style={{width: w}}/>)}</div></section>
       </div>
-      <div className="sk-col">
-        <div className="sk-card">
-          <CardHead/>
-          {Array.from({length: 3}, (_, i) => <div key={i} className="sk-option"><i className="sk-icon"/><div className="sk-stack"><i style={{width: 70, height: 12}}/><i style={{width: 130, height: 10}}/></div></div>)}
-          <Field/>
-        </div>
-        <div className="sk-card">
-          <CardHead/>
-          <Field/>
-          <div className="sk-chips">{[74, 92, 66, 84, 58, 96, 70, 62].map((w, i) => <i key={i} style={{width: w}}/>)}</div>
-        </div>
-      </div>
+      <aside className="product-editor-side">
+        <section className="admin-card product-editor-card sk-plain"><Heading icon w={90}/>{Array.from({length: 3}, (_, i) => <div key={i} className="sk-option"><i className="sk-icon"/><div className="sk-stack"><Plain h={12} w={70}/><Plain h={10} w={130}/></div></div>)}<AField/></section>
+        <section className="admin-card product-editor-card sk-plain"><Heading icon w={110}/><AField/><AField/><div className="sk-chips">{[74, 92, 66, 84, 58, 96].map((w, i) => <i key={i} style={{width: w}}/>)}</div></section>
+      </aside>
     </div>
   </Frame>;
 }
 
-export function FormSkeleton({cards = 3}: {cards?: number}) {
-  return <Frame>
-    <Head/>
-    <div className="sk-col sk-narrow">
-      {Array.from({length: cards}, (_, c) => <div key={c} className="sk-card">
-        <CardHead wide/>
-        <div className="sk-two"><Field/><Field/></div>
-        {c === 0 && <Field tall/>}
-      </div>)}
-    </div>
-  </Frame>;
-}
 
 export function OrderSkeleton() {
   return <Frame>
@@ -174,13 +119,22 @@ export function DashboardSkeleton() {
   </Frame>;
 }
 
+/** Analytics: the six-figure tile strip, visitors chart, heatmap and sources, three splits, the product table, pages and coupons. */
 export function AnalyticsSkeleton() {
   return <Frame>
-    <Head/>
-    <Toolbar tabs={3} search={false}/>
-    <div className="sk-grid sk-grid-4">{Array.from({length: 4}, (_, i) => <div key={i} className="sk-card sk-kpi"><i style={{width: 80, height: 11}}/><i style={{width: 90, height: 26}}/><i style={{width: '100%', height: 26}}/></div>)}</div>
-    <div className="sk-card"><CardHead wide/><i className="sk-chart"/></div>
-    <div className="sk-grid">{Array.from({length: 2}, (_, i) => <div key={i} className="sk-card"><CardHead/><i className="sk-block-chart"/></div>)}</div>
+    <Head action/>
+    <Tiles count={6}/>
+    <section className="admin-card sk-plain"><Heading/><i className="sk-chart" style={{height: 220}}/></section>
+    <div className="admin-grid admin-grid-wide">
+      <section className="admin-card sk-plain"><Heading intro={false}/><div className="sk-heat">{Array.from({length: 7 * 24}, (_, i) => <i key={i}/>)}</div></section>
+      <section className="admin-card sk-plain"><Heading intro={false}/>{Array.from({length: 5}, (_, i) => <div key={i} className="sk-bar-row"><Plain h={11} w={widths[i]}/><i className="sk-meter" style={{width: `${90 - i * 15}%`}}/></div>)}</section>
+    </div>
+    <div className="admin-grid admin-grid-3">{Array.from({length: 3}, (_, i) => <section key={i} className="admin-card sk-plain"><Heading intro={false} w={110}/><i className="sk-segbar"/><div className="sk-legend"><Plain h={10} w={70}/><Plain h={10} w={60}/></div></section>)}</div>
+    <section className="admin-card sk-plain"><Heading/>{Array.from({length: 5}, (_, i) => <div key={i} className="sk-line-item"><i className="sk-thumb"/><div className="sk-stack"><Plain h={13} w={widths[i]}/><Plain h={10} w="30%"/></div><span className="sk-nums">{Array.from({length: 4}, (_, j) => <i key={j}/>)}</span></div>)}</section>
+    <div className="admin-grid admin-grid-wide">
+      <section className="admin-card sk-plain"><Heading intro={false}/>{Array.from({length: 5}, (_, i) => <div key={i} className="sk-bar-row"><Plain h={11} w={widths[i + 2]}/><i className="sk-meter" style={{width: `${85 - i * 14}%`}}/></div>)}</section>
+      <section className="admin-card sk-plain"><Heading intro={false}/>{Array.from({length: 3}, (_, i) => <div key={i} className="sk-total"><i style={{width: 80}}/><i style={{width: 56}}/></div>)}</section>
+    </div>
   </Frame>;
 }
 
@@ -191,13 +145,40 @@ function Plain({h = 15, w = 150}: {h?: number; w?: number | string}) { return <i
 function Select() { return <div className="sk-field"><i style={{width: 80, height: 11}}/><i className="sk-input"/></div>; }
 function Switch() { return <div className="sk-switch"><div className="sk-stack"><Plain h={13} w={160}/><Plain h={10} w="min(320px, 70%)"/></div><i className="sk-toggle"/></div>; }
 
+/* ---- Pieces drawn with the pages' own classes, so cards, grids and rows land where the real ones will ---- */
+
+/** A card title with its muted intro line, as admin-card-head renders it. */
+function Heading({intro = true, icon, w = 140, children}: {intro?: boolean; icon?: boolean; w?: number; children?: React.ReactNode}) {
+  const text = <div className="sk-stack"><Plain h={16} w={w}/>{intro && <Plain h={11} w="min(300px, 70%)"/>}</div>;
+  return <header className={`admin-card-head${icon ? ' pe-head' : ''}`}>
+    {icon ? <div className="pe-head-title"><span className="pe-icon sk-plain"><i style={{width: 18, height: 18}}/></span>{text}</div> : text}
+    {children}
+  </header>;
+}
+/** A labelled input as admin-field lays it out. */
+function AField({span, tall, hint}: {span?: boolean; tall?: boolean; hint?: boolean}) {
+  return <div className={`admin-field${span ? ' admin-span-2' : ''}`}><Plain h={11} w={90}/><i className={tall ? 'sk-textarea' : 'sk-input'}/>{hint && <Plain h={10} w="55%"/>}</div>;
+}
+/** The switch row used on the settings and payment pages. */
+function SettingSwitch() {
+  return <div className="settings-switch sk-plain"><span className="settings-switch-text"><Plain h={13} w={170}/><Plain h={10} w="min(340px, 75%)"/></span><i className="sk-toggle"/></div>;
+}
+/** The sticky save bar at the bottom of the settings forms. */
+function SaveBar() {
+  return <div className="settings-bar sk-plain"><Plain h={11} w={200}/><i className="sk-button"/></div>;
+}
+/** Summary tiles in the admin-tiles strip. */
+function Tiles({count, className = ''}: {count: number; className?: string}) {
+  return <div className={`admin-tiles ${className} sk-plain`}>{Array.from({length: count}, (_, i) => <div key={i}><Plain h={11} w={[90, 110, 80, 100, 96, 70][i % 6]}/><Plain h={26} w={[70, 56, 90, 64, 80, 60][i % 6]}/></div>)}</div>;
+}
+
 /** Orders: filter card, result count, one card per order with reference, state and total. */
 /** Orders: four work-queue tiles, status tabs, search with the live/test switch, then the order table. */
 export function OrdersSkeleton() {
   return <Frame>
     <Head action/>
     <div className="ol-tiles">{['pending_payment', 'confirmed', 'preparing', 'today'].map(key => <div key={key} className={`ol-tile ol-tile-${key} sk-plain`}><Plain h={11} w={96}/><Plain h={26} w={40}/><Plain h={10} w={130}/></div>)}</div>
-    <Toolbar tabs={7} search={false}/>
+    <div className="pl-toolbar"><div className="sk-tabs">{[56, 110, 86, 96, 84, 92, 80, 76].map((w, i) => <i key={i} style={{width: w}}/>)}</div></div>
     <div className="pl-filters"><i className="sk-input sk-grow"/><div className="sk-tabs">{[48, 96, 84].map((w, i) => <i key={i} style={{width: w}}/>)}</div><i className="sk-input" style={{width: 72}}/></div>
     <Plain h={11} w={190}/>
     <div className="pl-table ol-table sk-plain">
@@ -252,57 +233,68 @@ function rows(count: number, row: (index: number, style: React.CSSProperties) =>
   return Array.from({length: count}, (_, r) => <Fragment key={r}>{row(r, {opacity: 1 - r * (0.55 / count)})}</Fragment>);
 }
 
-/** Form on the left, saved records on the right (coupons, sets, cross-sells). */
-function Split({form, children}: {form: React.ReactNode; children: React.ReactNode}) {
-  return <div className="sk-split">
-    <div className="sk-card"><Plain h={16} w={130}/>{form}</div>
-    <div className="sk-card sk-flush"><div className="sk-flush-head"><Plain h={16} w={120}/><Plain h={11} w={80}/></div>{children}</div>
-  </div>;
-}
 
+/** Coupons: the new-coupon form beside the coupon list, each row with code, value, usage, dates and state. */
 export function CouponsSkeleton() {
   return <Frame>
     <Head/>
-    <Split form={<><Field/><div className="sk-two"><Select/><Field/></div><div className="sk-two"><Field/><Field/></div><div className="sk-two"><Field/><Field/></div><i className="sk-button"/></>}>
-      {Array.from({length: 6}, (_, i) => <div key={i} className="sk-coupon">
-        <div className="sk-stack"><i className="sk-code"/><Plain h={10} w={widths[i]}/></div>
-        <div className="sk-stack"><Plain h={14} w={60}/><Plain h={10} w={90}/></div>
-        <div className="sk-stack"><Plain h={11} w={70}/><i className="sk-meter"/></div>
-        <Pill/><i className="sk-chevron"/>
-      </div>)}
-    </Split>
+    <div className="admin-columns admin-columns-form">
+      <section className="admin-card sk-plain"><Heading intro={false} w={120}/>
+        <div className="admin-form-grid"><AField span hint/><div className="admin-field admin-span-2"><Plain h={11} w={70}/><div className="sk-two"><i className="sk-input"/><i className="sk-input"/></div></div><AField/><AField/><AField/><AField hint/><AField/><AField/>
+          <div className="admin-span-2 sk-checks"><i className="sk-toggle"/><Plain h={12} w={150}/><i className="sk-toggle"/><Plain h={12} w={90}/></div>
+          <div className="admin-span-2"><i className="sk-button"/></div></div>
+      </section>
+      <section className="admin-card admin-card-flush sk-plain"><Heading intro={false} w={110}><Plain h={11} w={80}/></Heading>
+        <ul className="admin-coupons">{rows(6, (i, style) => <li style={style}><details><summary>
+          <span className="admin-coupon-code"><i className="sk-code"/><Plain h={10} w={widths[i]}/></span>
+          <span className="admin-coupon-value"><Plain h={14} w={60}/><Plain h={10} w={90}/></span>
+          <span className="admin-coupon-use"><Plain h={11} w={70}/><i className="sk-meter"/></span>
+          <span className="admin-coupon-dates"><Plain h={11} w={120}/></span>
+          <Pill w={70}/><span className="admin-chevron" aria-hidden="true"/>
+        </summary></details></li>)}</ul>
+      </section>
+    </div>
   </Frame>;
 }
 
+/** Sets: the add-on list card, then the new-set form beside the saved sets. */
 export function SetsSkeleton() {
   return <Frame>
     <Head/>
-    <div className="sk-card">
-      <div className="sk-stack"><Plain h={16} w={150}/><Plain h={11} w="min(380px, 80%)"/></div>
-      <div className="sk-addons">{Array.from({length: 6}, (_, i) => <div key={i} className="sk-addon"><i className="sk-thumb"/><div className="sk-stack"><Plain h={13} w={widths[i]}/><Plain h={10} w={56}/></div><i className="sk-ghost"/></div>)}</div>
+    <section className="admin-card sk-plain"><Heading w={130}/>
+      <ul className="admin-addon-list">{Array.from({length: 4}, (_, i) => <li key={i}><i className="sk-thumb sk-thumb-lg"/><div className="sk-stack"><Plain h={13} w={widths[i]}/><Plain h={10} w={56}/></div><i className="sk-ghost"/></li>)}</ul>
+    </section>
+    <div className="admin-columns admin-columns-form">
+      <section className="admin-card sk-plain"><Heading intro={false} w={110}/>
+        <div className="admin-form-grid"><AField span/><div className="admin-field admin-span-2"><Plain h={11} w={80}/><div className="sk-picks">{Array.from({length: 4}, (_, i) => <i key={i}/>)}</div></div><AField/><AField/><AField/><div className="admin-field"><Plain h={11} w={120}/><Plain h={11} w={100}/><Plain h={11} w={80}/></div>
+          <div className="admin-span-2 sk-checks"><i className="sk-toggle"/><Plain h={12} w={110}/><i className="sk-toggle"/><Plain h={12} w={130}/></div>
+          <div className="admin-span-2"><i className="sk-button"/></div></div>
+      </section>
+      <section className="admin-card admin-card-flush sk-plain"><Heading intro={false} w={100}/>
+        <ul className="admin-sets">{rows(4, (i, style) => <li style={style}><details><summary>
+          <span className="admin-set-visual"><i className="sk-thumb sk-thumb-lg"/><span className="admin-set-addons"><i/><i/><i/></span></span>
+          <span className="admin-set-copy"><Plain h={14} w={widths[i]}/><Plain h={10} w="80%"/></span>
+          <span className="admin-set-price"><Plain h={10} w={56}/><Plain h={14} w={70}/></span>
+          <span className="admin-set-flags"><Pill w={64}/></span><span className="admin-chevron" aria-hidden="true"/>
+        </summary></details></li>)}</ul>
+      </section>
     </div>
-    <Split form={<><Select/><Field/><div className="sk-two"><Field/><Field/></div><div className="sk-chips">{[90, 110, 80, 100].map((w, i) => <i key={i} style={{width: w}}/>)}</div><i className="sk-button"/></>}>
-      {Array.from({length: 4}, (_, i) => <div key={i} className="sk-set">
-        <div className="sk-set-visual"><i className="sk-thumb sk-thumb-lg"/><div><i/><i/><i/></div></div>
-        <div className="sk-stack"><Plain h={14} w={widths[i]}/><Plain h={10} w="80%"/></div>
-        <div className="sk-stack sk-end"><Plain h={10} w={56}/><Plain h={14} w={70}/></div>
-        <Pill w={64}/><i className="sk-chevron"/>
-      </div>)}
-    </Split>
   </Frame>;
 }
 
+/** Cross-sells: the three-select rule form beside the rule table. */
 export function CrossSellSkeleton() {
   return <Frame>
     <Head/>
-    <Split form={<><Select/><Select/><Select/><i className="sk-button"/></>}>
-      <div className="sk-table sk-bare">
-        <div className="sk-table-head" style={{gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) 96px'}}><i style={{width: 60}}/><i style={{width: 60}}/><i style={{width: 50}}/></div>
-        {Array.from({length: 5}, (_, i) => <div key={i} className="sk-row sk-row-short" style={{gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) 96px'}}>
-          <Plain h={13} w={widths[i]}/><Plain h={13} w={widths[(i + 3) % 8]}/><Pill w={70}/>
-        </div>)}
-      </div>
-    </Split>
+    <div className="admin-columns admin-columns-form">
+      <section className="admin-card sk-plain"><Heading intro={false} w={110}/><div className="sk-col"><Select/><Select/><Select/><i className="sk-button"/></div></section>
+      <section className="admin-card sk-plain"><Heading intro={false} w={90}/>
+        <div className="sk-table sk-bare">
+          <div className="sk-table-head" style={{gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) 96px'}}><i style={{width: 60}}/><i style={{width: 60}}/><i style={{width: 50}}/></div>
+          {Array.from({length: 5}, (_, i) => <div key={i} className="sk-row sk-row-short" style={{gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) 96px'}}><Plain h={13} w={widths[i]}/><Plain h={13} w={widths[(i + 3) % 8]}/><Pill w={70}/></div>)}
+        </div>
+      </section>
+    </div>
   </Frame>;
 }
 
@@ -311,7 +303,7 @@ export function CrossSellSkeleton() {
 export function CustomersSkeleton() {
   return <Frame>
     <Head/>
-    <div className="sk-tiles">{Array.from({length: 4}, (_, i) => <div key={i} className="sk-stack"><Plain h={11} w={90}/><Plain h={26} w={i === 1 || i === 3 ? 64 : 100}/><Plain h={10} w={120}/></div>)}</div>
+    <Tiles count={4} className="cl-tiles"/>
     <div className="pl-toolbar"><div className="sk-tabs">{[56, 104, 56, 64, 82].map((w, i) => <i key={i} style={{width: w}}/>)}</div><i className="sk-chip-button" style={{width: 190}}/></div>
     <Filters selects={1}/>
     <Plain h={11} w={170}/>
@@ -330,81 +322,91 @@ export function CustomersSkeleton() {
   </Frame>;
 }
 
-/** Delivery: coverage tiles, filter and search, then one row per district with coverage bar and switch. */
+/** Delivery: the delivery hours card, coverage tiles, filter and search, then one row per district. */
 export function DeliverySkeleton() {
   return <Frame>
     <Head/>
-    <div className="sk-tiles">{Array.from({length: 3}, (_, i) => <div key={i} className="sk-stack"><Plain h={11} w={130}/><Plain h={26} w={i === 2 ? 90 : 70}/>{i === 1 && <i className="sk-meter"/>}</div>)}</div>
-    <Toolbar tabs={3}/>
-    <div className="sk-card sk-flush">{Array.from({length: 7}, (_, i) => <div key={i} className="sk-dz-row">
-      <i className="sk-pin"/>
-      <div className="sk-stack"><Plain h={14} w={widths[i]}/><Plain h={10} w="45%"/></div>
-      <div className="sk-stack"><Plain h={11} w={54}/><i className="sk-meter"/></div>
-      <Pill w={92}/><i className="sk-toggle-lg"/><i className="sk-chevron"/>
-    </div>)}</div>
+    <section className="admin-card settings-card dh-card sk-plain"><Heading icon w={150}/>
+      <div className="dh-preview"><Plain h={11} w={70}/><Pill w={110}/><Pill w={110}/></div>
+      <div className="dh-rows"><ol>{Array.from({length: 2}, (_, i) => <li key={i}><i className="pay-account-number sk-num"/><AField/><i className="dh-dash" style={{width: 10, height: 2}}/><AField/><i className="admin-icon-button sk-icon"/></li>)}</ol>
+        <i className="sk-button pay-add" style={{width: 170}}/><div className="admin-field pay-window"><Plain h={11} w={90}/><i className="sk-input"/><Plain h={10} w="55%"/></div></div>
+      <div className="dh-actions"><i className="sk-button"/></div>
+    </section>
+    <div className="dz">
+      <Tiles count={3} className="dz-tiles"/>
+      <div className="admin-toolbar"><div className="sk-tabs">{[56, 70, 70].map((w, i) => <i key={i} style={{width: w}}/>)}</div><i className="sk-search"/></div>
+      <section className="admin-card admin-card-flush dz-card sk-plain"><ul className="dz-list">{rows(7, (i, style) => <li className="dz-district" style={style}><div className="dz-row">
+        <span className="dz-expand"><span className="dz-pin"><i style={{width: 18, height: 18}}/></span><span className="dz-name sk-stack"><Plain h={14} w={widths[i]}/><Plain h={10} w="45%"/></span></span>
+        <div className="dz-coverage"><Plain h={11} w={54}/><i className="sk-meter"/></div>
+        <Pill w={92}/><i className="sk-toggle-lg"/><i className="sk-chevron"/>
+      </div></li>)}</ul></section>
+    </div>
   </Frame>;
 }
 
-/** Team: members and invite side by side, then the role cards. */
+/** Team: members beside the invite form, then the role cards. */
 export function TeamSkeleton() {
   return <Frame>
     <Head/>
-    <div className="sk-team">
-      <div className="sk-card sk-flush">
-        <div className="sk-flush-head"><Plain h={16} w={90}/><Plain h={11} w={60}/></div>
-        <div className="sk-members">{Array.from({length: 4}, (_, i) => <div key={i} className="sk-member">
-          <i className="sk-avatar"/><div className="sk-stack"><Plain h={13} w={widths[i]}/><Plain h={10} w="60%"/></div><Pill w={84}/><i className="sk-dot"/>
-        </div>)}</div>
-      </div>
-      <div className="sk-card"><Plain h={16} w={110}/><Plain h={11} w="90%"/><Field/><Select/><i className="sk-button"/></div>
+    <div className="admin-grid team-layout">
+      <section className="admin-card admin-card-flush sk-plain"><Heading intro={false} w={90}><Plain h={11} w={60}/></Heading>
+        <ul className="team-list">{Array.from({length: 4}, (_, i) => <li key={i} className="team-member">
+          <i className="sk-avatar"/><div className="team-who sk-stack"><Plain h={13} w={widths[i]}/><Plain h={10} w="55%"/></div>
+          <div className="team-controls"><i className="sk-input" style={{width: 150}}/><i className="sk-toggle"/></div>
+        </li>)}</ul>
+      </section>
+      <section className="admin-card team-invite-card sk-plain"><Heading intro={false} w={110}/><Plain h={11} w="90%"/><div className="team-invite"><AField/><AField/><i className="sk-button"/></div></section>
     </div>
-    <div className="sk-stack"><Plain h={28} w={170}/><Plain h={12} w="min(520px, 90%)"/></div>
-    <div className="sk-roles">{Array.from({length: 4}, (_, i) => <div key={i} className="sk-card">
-      <div className="sk-card-row"><div className="sk-stack"><Plain h={16} w={100}/><Plain h={10} w={140}/></div><Pill w={56}/></div>
-      <div className="sk-chips">{[80, 96, 70, 88, 64].slice(0, 3 + (i % 3)).map((w, j) => <i key={j} style={{width: w}}/>)}</div>
-    </div>)}</div>
+    <section className="team-roles">
+      <header className="team-roles-head sk-stack"><Plain h={26} w={170}/><Plain h={12} w="min(520px, 90%)"/></header>
+      <div className="team-role-grid">{Array.from({length: 4}, (_, i) => <article key={i} className="team-role-card sk-plain">
+        <div className="sk-card-row"><div className="sk-stack"><Plain h={16} w={100}/><Plain h={10} w={140}/></div><Plain h={11} w={90}/></div>
+        <Plain h={11} w="70%"/><Plain h={13} w={110}/>
+      </article>)}</div>
+    </section>
   </Frame>;
 }
 
-/** New product: the long one-column form with titled sections, two folded sections and the save row. */
+/** New product: the one-column form with titled sections, two folded sections and the save row. */
 export function NewProductSkeleton() {
   return <Frame>
     <Head action/>
-    <div className="sk-col sk-form-wide">
-      <div className="sk-card"><Plain h={18} w={140}/><div className="sk-two"><Field/><Field/></div><div className="sk-two"><Field/><Field/></div><Field tall/></div>
-      <div className="sk-card"><Plain h={18} w={110}/><Field/><Plain h={10} w="60%"/></div>
-      <div className="sk-card"><Plain h={18} w={120}/><div className="sk-chips">{[90, 110, 80, 100, 96, 84].map((w, i) => <i key={i} style={{width: w}}/>)}</div></div>
-      <div className="sk-card"><Plain h={18} w={150}/><div className="sk-two"><Field/><Field/></div></div>
-      <div className="sk-card sk-folded"><Plain h={15} w={130}/></div>
-      <div className="sk-card sk-folded"><Plain h={15} w={110}/></div>
-      <i className="sk-button"/>
+    <div className="product-editor">
+      <section className="editor-section sk-plain"><Plain h={18} w={140}/><div className="editor-grid"><Field/><Field/><Field/><Field/></div><Field tall/><Field tall/></section>
+      <section className="editor-section sk-plain"><Plain h={18} w={110}/><Field/><Plain h={10} w="60%"/></section>
+      <section className="editor-section sk-plain"><Plain h={18} w={120}/><div className="sk-chips">{[90, 110, 80, 100, 96, 84].map((w, i) => <i key={i} style={{width: w}}/>)}</div></section>
+      <section className="editor-section sk-plain"><Plain h={18} w={150}/><Plain h={10} w="70%"/><div className="sk-two"><Field/><Field/></div><div className="sk-two"><Field/><Field/></div></section>
+      <section className="editor-section sk-plain"><Plain h={18} w={130}/><Plain h={10} w="70%"/><div className="sk-chips">{[80, 96, 70, 88, 76, 92, 66, 84].map((w, i) => <i key={i} style={{width: w}}/>)}</div></section>
+      <div className="editor-section sk-plain sk-folded"><Plain h={15} w={130}/></div>
+      <div className="editor-section sk-plain sk-folded"><Plain h={15} w={110}/></div>
+      <div className="editor-save"><i className="sk-button"/><Plain h={11} w={220}/></div>
     </div>
   </Frame>;
 }
 
-/** Store settings: switch rows that reveal text fields, then plain field cards; sticky save bar. */
+/** Store settings: shop status with its switches, the announcement, contact details, then the save bar. */
 export function SettingsSkeleton() {
   return <Frame>
     <Head/>
-    <div className="sk-col sk-narrow">
-      <div className="sk-card"><CardHead wide/><Switch/><div className="sk-two"><Field/><Field/></div><Switch/></div>
-      <div className="sk-card"><CardHead wide/><div className="sk-two"><Field/><Field/></div></div>
-      <div className="sk-card"><CardHead wide/><div className="sk-two"><Field/><Field/></div><div className="sk-two"><Field/><Field/></div><Field/></div>
-      <div className="sk-savebar"><Plain h={11} w={180}/><i className="sk-button"/></div>
+    <div className="settings-form">
+      <section className="admin-card settings-card sk-plain"><Heading w={130}><Pill w={90}/></Heading><SettingSwitch/><SettingSwitch/></section>
+      <section className="admin-card settings-card sk-plain"><Heading w={110}/><div className="admin-form-grid"><AField/><AField/></div></section>
+      <section className="admin-card settings-card sk-plain"><Heading w={140}/><div className="admin-form-grid"><AField/><AField/><AField hint/><AField hint/></div><AField tall/></section>
+      <SaveBar/>
     </div>
   </Frame>;
 }
 
-/** Payments: VAT chips, the method list, bank accounts and card on delivery. */
+/** Payments: VAT chips, the card method, bank transfer with its accounts, cash on delivery, then the save bar. */
 export function PaymentsSkeleton() {
   return <Frame>
     <Head/>
-    <div className="sk-col sk-narrow">
-      <div className="sk-card"><CardHead wide/><div className="sk-chips">{[56, 56, 56, 56].map((w, i) => <i key={i} className="sk-chip-sq" style={{width: w}}/>)}<i className="sk-chip-sq" style={{width: 110}}/></div><i className="sk-note"/></div>
-      <div className="sk-card"><div className="sk-card-row"><CardHead wide/><Pill w={90}/></div>{Array.from({length: 3}, (_, i) => <div key={i} className="sk-option"><i className="sk-icon"/><div className="sk-stack"><Plain h={12} w={110}/><Plain h={10} w={220}/></div><Pill w={110}/></div>)}</div>
-      <div className="sk-card"><CardHead wide/><Switch/><div className="sk-account"><i className="sk-avatar sk-avatar-sm"/><Field/><Field/><Field/></div><i className="sk-button"/><div className="sk-two"><Field tall/><Field tall/></div></div>
-      <div className="sk-card"><CardHead wide/><Switch/></div>
-      <div className="sk-savebar"><Plain h={11} w={180}/><i className="sk-button"/></div>
+    <div className="settings-form payments-form">
+      <section className="admin-card settings-card sk-plain"><Heading icon w={110}/><div className="sk-chips">{[56, 56, 56, 56].map((w, i) => <i key={i} className="sk-chip-sq" style={{width: w}}/>)}<i className="sk-chip-sq" style={{width: 130}}/></div><Plain h={12} w="60%"/><i className="sk-note"/></section>
+      <section className="admin-card settings-card sk-plain"><Heading icon w={140}><Pill w={90}/></Heading><div className="sk-option"><i className="sk-icon"/><div className="sk-stack sk-fill"><Plain h={12} w={110}/><Plain h={10} w="min(240px, 90%)"/></div><Pill w={90}/></div></section>
+      <section className="admin-card settings-card sk-plain"><Heading icon w={120}/><SettingSwitch/><div className="sk-account"><i className="sk-avatar sk-avatar-sm"/><Field/><Field/><Field/></div><i className="sk-button" style={{width: 150}}/><AField hint/><div className="admin-form-grid"><AField tall/><AField tall/></div></section>
+      <section className="admin-card settings-card sk-plain"><Heading icon w={130}/><SettingSwitch/></section>
+      <SaveBar/>
     </div>
   </Frame>;
 }
@@ -413,15 +415,15 @@ export function PaymentsSkeleton() {
 export function ProfileSkeleton() {
   return <Frame>
     <Head/>
-    <div className="sk-col sk-narrow">
-      <div className="sk-card">
-        <Plain h={17} w={110}/><Plain h={11} w="min(360px, 80%)"/>
+    <div className="panel-profile">
+      <section className="account-section sk-plain">
+        <Plain h={20} w={110}/><Plain h={11} w="min(360px, 80%)"/>
         <div className="sk-avatar-row"><i className="sk-avatar sk-avatar-lg"/><div className="sk-stack"><Plain h={13} w={110}/><Plain h={10} w={220}/><i className="sk-button sk-button-sm"/></div></div>
         <div className="sk-two"><Field/><Field/></div><div className="sk-two"><Select/></div><Switch/><i className="sk-button"/>
-      </div>
-      <div className="sk-card"><Plain h={17} w={140}/>
-        <div className="sk-two sk-top"><div className="sk-col"><Plain h={15} w={100}/><Field/><i className="sk-button"/></div><div className="sk-col"><Plain h={15} w={110}/><Field/><div className="sk-two"><Field/><Field/></div><i className="sk-button"/></div></div>
-      </div>
+      </section>
+      <section className="account-section sk-plain"><Plain h={20} w={140}/>
+        <div className="account-security"><div className="sk-col"><Plain h={15} w={100}/><Field/><i className="sk-button"/></div><div className="sk-col"><Plain h={15} w={110}/><Field/><div className="sk-two"><Field/><Field/></div><i className="sk-button"/></div></div>
+      </section>
     </div>
   </Frame>;
 }

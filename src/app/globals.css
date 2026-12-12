@@ -2018,7 +2018,6 @@ body:has(.admin-app, .admin-auth) :is(.site-footer, .back-to-top) { display: non
 .admin-nav[data-ready] a[aria-current="page"] { background: transparent; }
 .admin-nav[data-ready] a[aria-current="page"]::before { content: none; }
 .admin-nav a svg { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
-.admin-nav a:hover svg { transform: translateX(2px); }
 
 /* Üst araç çubuğu */
 .admin-topbar { position: sticky; top: 0; z-index: 15; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px clamp(18px, 3vw, 44px); background: color-mix(in srgb, var(--admin-canvas) 90%, transparent); backdrop-filter: blur(20px) saturate(1.3); border-bottom: 1px solid var(--admin-line); }
@@ -3576,3 +3575,71 @@ a.admin-product-link:hover .admin-row-arrow { transform: translateX(3px); }
 .ov-plan-foot { align-self: end; }
 .admin-app .od-side .order-workflow h2 { display: flex; align-items: center; gap: 10px; }
 .od-side .order-workflow h2 > svg { width: 18px; height: 18px; padding: 7px; box-sizing: content-box; border-radius: 10px; color: var(--color-cream); background: var(--color-bordo); }
+
+/* ── Yükleme iskeletleri: sayfaların kendi sınıflarıyla çizilen parçalar ── */
+.admin-skeleton .admin-card-head .sk-stack { gap: 8px; }
+.admin-skeleton .pe-icon i { border-radius: 6px; }
+.admin-skeleton summary { list-style: none; pointer-events: none; }
+.admin-skeleton summary::-webkit-details-marker { display: none; }
+.sk-heat { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; padding-left: 34px; }
+.admin-skeleton .sk-heat i { height: auto; aspect-ratio: 1; min-height: 12px; border-radius: 3px; }
+.sk-bar-row { display: grid; grid-template-columns: minmax(80px, 30%) minmax(0, 1fr); align-items: center; gap: 14px; padding: 8px 0; }
+.admin-skeleton .sk-bar-row .sk-meter { height: 10px; }
+.admin-skeleton .sk-segbar { height: 14px; border-radius: 999px; }
+.sk-legend { display: flex; gap: 16px; margin-top: 14px; }
+.sk-nums { display: flex; gap: 18px; }
+.admin-skeleton .sk-nums i { width: 44px; height: 12px; }
+.sk-checks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.sk-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.admin-skeleton .sk-picks i { height: 48px; border-radius: 12px; }
+.admin-skeleton .sk-num { width: 28px; height: 28px; border-radius: 50%; }
+.admin-skeleton .dh-rows .sk-icon { width: 36px; height: 36px; }
+.admin-skeleton .dh-rows .admin-field { width: 160px; max-width: 100%; }
+.admin-skeleton .dh-rows .dh-dash { align-self: center; margin-top: 22px; }
+.admin-skeleton .team-member .sk-avatar { width: 40px; height: 40px; }
+.admin-skeleton .team-controls { display: flex; align-items: center; gap: 12px; }
+.admin-skeleton .team-role-card { display: grid; gap: 12px; }
+.admin-skeleton .editor-section { display: grid; gap: 16px; }
+.admin-skeleton .settings-switch { pointer-events: none; }
+.admin-skeleton .admin-coupons summary, .admin-skeleton .admin-sets summary { cursor: default; }
+.admin-skeleton .dz-name { flex: 1; min-width: 0; }
+.admin-skeleton .sk-fill { flex: 1; min-width: 0; }
+.admin-skeleton { grid-template-columns: minmax(0, 1fr); }
+.admin-skeleton .pl-toolbar .sk-tabs { flex-wrap: nowrap; overflow: hidden; max-width: 100%; }
+
+/* ── Yan menü ikonları: her ikon kendi işine göre bir kez kıpırdar, seçilen ikon kendini yeniden çizer ── */
+@media (prefers-reduced-motion: no-preference) {
+  .admin-nav a svg, .admin-store-link svg { transform-origin: 50% 50%; }
+  :is(.admin-nav a, .admin-store-link):is(:hover, :focus-visible) svg { animation: .62s cubic-bezier(.3, .7, .3, 1) both var(--icon-move, ic-lift); }
+  .admin-nav svg[data-icon="overview"] { --icon-move: ic-pop; }
+  .admin-nav svg[data-icon="analytics"] { --icon-move: ic-grow; transform-origin: 50% 88%; }
+  .admin-nav svg[data-icon="orders"] { --icon-move: ic-print; }
+  .admin-nav svg[data-icon="customers"] { --icon-move: ic-nod; transform-origin: 50% 90%; }
+  .admin-nav svg[data-icon="coupons"] { --icon-move: ic-tilt; }
+  .admin-nav svg[data-icon="products"] { --icon-move: ic-lift; }
+  .admin-nav svg[data-icon="sets"] { --icon-move: ic-jiggle; transform-origin: 50% 85%; }
+  .admin-nav svg[data-icon="crossSells"] { --icon-move: ic-turn; }
+  .admin-nav svg[data-icon="newProduct"] { --icon-move: ic-spin; }
+  .admin-nav svg[data-icon="delivery"] { --icon-move: ic-drive; }
+  .admin-nav svg[data-icon="team"] { --icon-move: ic-pulse; }
+  .admin-nav svg[data-icon="settings"] { --icon-move: ic-slide; }
+  .admin-nav svg[data-icon="payments"] { --icon-move: ic-flip; }
+  .admin-store-link svg { --icon-move: ic-out; }
+  /* The page that was just opened draws its icon in, like a pen stroke. */
+  .admin-nav a[aria-current="page"] svg path { stroke-dasharray: 1; animation: ic-draw .7s cubic-bezier(.45, 0, .2, 1) .12s both; }
+}
+@keyframes ic-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ic-lift { 40% { transform: translateY(-3px); } 70% { transform: translateY(.5px); } }
+@keyframes ic-pop { 35% { transform: scale(.82); } 70% { transform: scale(1.08); } }
+@keyframes ic-grow { 0% { transform: scaleY(1); } 30% { transform: scaleY(.45); } 70% { transform: scaleY(1.1); } }
+@keyframes ic-print { 30% { transform: translateY(2px); } 65% { transform: translateY(-2.5px); } }
+@keyframes ic-nod { 25% { transform: rotate(-8deg); } 55% { transform: rotate(6deg); } 80% { transform: rotate(-2deg); } }
+@keyframes ic-tilt { 35% { transform: rotate(-14deg) scale(1.06); } 70% { transform: rotate(4deg); } }
+@keyframes ic-jiggle { 20% { transform: rotate(-9deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(2deg); } }
+@keyframes ic-turn { 60% { transform: rotate(-200deg); } 100% { transform: rotate(-180deg); } }
+@keyframes ic-spin { 70% { transform: rotate(200deg); } 100% { transform: rotate(180deg); } }
+@keyframes ic-drive { 30% { transform: translateX(-2px); } 60% { transform: translateX(4px); } 80% { transform: translateX(-1px); } }
+@keyframes ic-pulse { 35% { transform: scale(1.16); } 65% { transform: scale(.96); } }
+@keyframes ic-slide { 30% { transform: translateX(-2.5px); } 65% { transform: translateX(2.5px); } }
+@keyframes ic-flip { 75% { transform: perspective(60px) rotateY(380deg); } 100% { transform: perspective(60px) rotateY(360deg); } }
+@keyframes ic-out { 45% { transform: translate(3px, -3px); } 70% { transform: translate(-.5px, .5px); } }
