@@ -325,7 +325,8 @@
     "messageRemove": "Remove the note",
     "decrease": "Decrease quantity",
     "increase": "Increase quantity",
-    "deliveryCheck": "Delivery"
+    "deliveryCheck": "Delivery",
+    "deliveryHint": "Made to order · Courier delivery or in-store collection"
   },
   "Builder": {
     "allOccasions": "All special occasions",
@@ -2821,7 +2822,11 @@
     "storage": "Storage:",
     "note": "Our kitchen also prepares products with allergens. If you have a serious allergy, write to us before ordering.",
     "boxWeight": "Boxed weight",
-    "size": "Product size"
+    "size": "Product size",
+    "measures": "Size and weight",
+    "hintContains": "Contains: {list}",
+    "hintTraces": "May contain traces of: {list}",
+    "hintNone": "No declared allergens"
   },
   "DeliveryHours": {
     "title": "Delivery hours",

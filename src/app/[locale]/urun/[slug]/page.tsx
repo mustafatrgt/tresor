@@ -25,6 +25,7 @@ import {ProductShare} from '@/components/shop/product-share';
 import {RecentlyViewed} from '@/components/shop/recently-viewed';
 import {formatSize, formatWeight, hasMeasures} from '@/lib/commerce/product-facts';
 import {FactIcon} from '@/components/fact-icons';
+import {InfoSummary} from '@/components/shop/info-summary';
 import {storeSettings} from '@/lib/settings';
 import {readCutoff, readWindows, sameDayDeadline} from '@/lib/commerce/delivery-windows';
 
@@ -64,6 +65,11 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   // The score beside the price links down to the reviews; it shows once a review is approved.
   const reviewCount = reviews.data?.count ?? 0, reviewAverage = reviews.data?.average ?? 0;
   const score = new Intl.NumberFormat(locale === 'tr' ? 'tr-TR' : 'en-GB', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  // One line under the allergen heading, so the answer shows before the panel is opened.
+  const list = new Intl.ListFormat(locale === 'en' ? 'en-GB' : 'tr-TR', {style: 'long', type: 'conjunction'});
+  const allergenHint = facts.allergens && (facts.allergens.contains.length
+    ? fx('hintContains', {list: list.format(facts.allergens.contains.map(x => al(`${x}.name`)))})
+    : facts.allergens.traces.length ? fx('hintTraces', {list: list.format(facts.allergens.traces.map(x => al(`${x}.name`)))}) : fx('hintNone'));
   const related = products.filter(p => p.id !== product.id && p.kind === product.kind);
   const deliveryNote = deadline ? <p className="product-delivery-note"><Icon name="clock"/><span>{delivery.rich('compact', {time: deadline, strong: chunks => <strong>{chunks}</strong>})}</span></p> : null;
   return <main id="main" className="container page-section" data-product-id={product.id}>
@@ -80,17 +86,17 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
         </div>
         <div className="product-utility">{product.price !== null && <FavoriteButton productId={product.id} name={name} withLabel/>}<ProductShare name={name}/></div>
         <p className="product-description">{p.raw(`${product.id}.description`)}</p>
-        {measures && <dl className="product-specs product-specs-facts">
-          {facts.weight && <div><dt><FactIcon name="weight"/>{fx('weight')}</dt><dd>{formatWeight(facts.weight, locale)}</dd></div>}
-          {facts.boxWeight && <div><dt><FactIcon name="boxWeight"/>{fx('boxWeight')}</dt><dd>{formatWeight(facts.boxWeight, locale)}</dd></div>}
-          {facts.size && <div><dt><FactIcon name="size"/>{fx('size')}</dt><dd>{formatSize(facts.size, locale)}</dd></div>}
+        {measures && <dl className="product-measures" aria-label={fx('measures')}>
+          {facts.weight && <div><FactIcon name="weight"/><dt>{fx('weight')}</dt><dd>{formatWeight(facts.weight, locale)}</dd></div>}
+          {facts.boxWeight && <div><FactIcon name="boxWeight"/><dt>{fx('boxWeight')}</dt><dd>{formatWeight(facts.boxWeight, locale)}</dd></div>}
+          {facts.size && <div><FactIcon name="size"/><dt>{fx('size')}</dt><dd>{formatSize(facts.size, locale)}</dd></div>}
         </dl>}
         {details ? <>{!measures && details.specs.length > 0 && <dl className="product-specs">{details.specs.map(key => <div key={key}><dt>{c.raw(key)}</dt><dd>{c.raw(`${key}Value`)}</dd></div>)}</dl>}{details.seasonalNote && <p className="product-description">{c.raw('seasonalNote')}</p>}{details.candleNote && <p className="candle-note">{c.raw('candleNote')}</p>}</> : <p className="product-facts">✧ {t('handmade')} <span>·</span> {t('personalize')}</p>}
         <Suspense fallback={<ProductOptions product={product} sets={sets} addons={addons} note={deliveryNote}/>}><ProductOptionsFromUrl product={product} sets={sets} addons={addons} note={deliveryNote}/></Suspense>
         <div className="product-accordions">
-          {!standard && !details && <details open><summary>{t('contents')}</summary><p>{p.raw(`${product.id}.summary`)}. {t('inBox')}</p>{product.size && <p>{t('size')}: {t(product.size)}</p>}</details>}
+          {!standard && !details && <details open><InfoSummary icon={<Icon name="gift"/>} title={t('contents')}/><p>{p.raw(`${product.id}.summary`)}. {t('inBox')}</p>{product.size && <p>{t('size')}: {t(product.size)}</p>}</details>}
           {facts.allergens || storage
-            ? <details><summary>{fx('title')}</summary>
+            ? <details><InfoSummary icon={<Icon name="label"/>} title={fx('title')} hint={allergenHint}/>
               <div className="product-facts">
                 {facts.allergens && (facts.allergens.contains.length || facts.allergens.traces.length
                   ? <>{facts.allergens.contains.length > 0 && <div className="product-allergens"><strong>{fx('contains')}</strong><ul>{facts.allergens.contains.map(x => <li key={x}><FactIcon name={x}/>{al(`${x}.name`)}</li>)}</ul></div>}
@@ -101,8 +107,8 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
                 {facts.allergens && <p className="product-facts-note">{fx('note')}</p>}
               </div>
             </details>
-            : <details><summary>{details && c.has('careTitle') ? c.raw('careTitle') : t('care')}</summary><p>{details ? c.raw('allergenNote') : t('careText')}</p></details>}
-          <details><summary>{t('delivery')}</summary><p>{t('deliveryText')}</p></details>
+            : <details><InfoSummary icon={<Icon name="label"/>} title={details && c.has('careTitle') ? c.raw('careTitle') : t('care')}/><p>{details ? c.raw('allergenNote') : t('careText')}</p></details>}
+          <details><InfoSummary icon={<Icon name="courier"/>} title={t('delivery')} hint={t('deliveryHint')}/><p>{t('deliveryText')}</p></details>
         </div>
         <ProductAssurances/>
       </div>

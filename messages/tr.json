@@ -325,7 +325,8 @@
     "messageRemove": "Notu kaldır",
     "decrease": "Adedi azalt",
     "increase": "Adedi artır",
-    "deliveryCheck": "Teslimat"
+    "deliveryCheck": "Teslimat",
+    "deliveryHint": "Siparişe özel hazırlanır · Kurye ya da mağazadan teslim"
   },
   "Builder": {
     "allOccasions": "Tüm özel günler",
@@ -2821,7 +2822,11 @@
     "storage": "Saklama:",
     "note": "Ürünlerimiz alerjen içeren ürünlerin de hazırlandığı bir mutfakta üretilir. Ciddi bir alerjiniz varsa sipariş öncesinde bize yazın.",
     "boxWeight": "Kutu ağırlığı",
-    "size": "Ürün boyutu"
+    "size": "Ürün boyutu",
+    "measures": "Ölçüler ve ağırlık",
+    "hintContains": "İçerir: {list}",
+    "hintTraces": "Eser miktarda içerebilir: {list}",
+    "hintNone": "Beyan edilen alerjen yok"
   },
   "DeliveryHours": {
     "title": "Teslimat saatleri",
