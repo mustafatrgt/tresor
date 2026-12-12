@@ -40,7 +40,7 @@ export async function ProductReviews({productId, locale}: {productId: string; lo
               <span className="reviews-bar-count">{amount}</span>
             </li>;})}
           </ol>
-        </> : <p className="reviews-lead">{t('rule')}</p>}
+        </> : null}
         <div className="reviews-action">{action}</div>
       </div>
 
@@ -56,9 +56,14 @@ export async function ProductReviews({productId, locale}: {productId: string; lo
         </article>;})}
         {count > 50 && <p className="reviews-note">{t('latest')}</p>}
       </div> : <div className="reviews-empty">
-        <span className="reviews-empty-mark" aria-hidden="true">“</span>
+        <Stars value={0} size="lg"/>
         <p className="reviews-empty-title">{t('emptyTitle')}</p>
-        <p>{t('emptyText')}</p>
+        <p className="reviews-empty-text">{t('emptyText')}</p>
+        <ul className="reviews-points">
+          <li><Icon name="shield"/>{t('points.verified')}</li>
+          <li><Icon name="courier"/>{t('points.delivered')}</li>
+          <li><Icon name="check"/>{t('points.read')}</li>
+        </ul>
       </div>}
     </div>
   </section>;

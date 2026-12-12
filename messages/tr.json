@@ -1902,7 +1902,6 @@
   "Reviews": {
     "eyebrow": "Deneyiminiz bizim için değerli",
     "title": "Müşteri değerlendirmeleri",
-    "rule": "Yalnızca bu ürünü satın alıp teslim alan müşterilerimiz değerlendirme yazabilir. Her yorum yayından önce ekibimizce okunur.",
     "count": "{count, plural, one {# değerlendirme} other {# değerlendirme}}",
     "average": "5 üzerinden {average} puan",
     "spread": "Puan dağılımı",
@@ -1937,7 +1936,12 @@
     "signIn": "Satın aldığınız ürünü değerlendirmek için hesabınıza giriş yapın.",
     "login": "Hesabıma giriş yap",
     "unavailable": "Değerlendirmeler şu anda yüklenemiyor. Lütfen daha sonra tekrar deneyin.",
-    "latest": "En son 50 değerlendirme gösteriliyor."
+    "latest": "En son 50 değerlendirme gösteriliyor.",
+    "points": {
+      "verified": "Yalnızca doğrulanmış alıcılar",
+      "delivered": "Teslimattan sonra yazılır",
+      "read": "Yayından önce ekibimizce okunur"
+    }
   },
   "ProductFaq": {
     "title": "Sıkça sorulan sorular",

@@ -1,5 +1,9 @@
 import {getTranslations} from 'next-intl/server';
+import type {ReactNode} from 'react';
 import {Link} from '@/i18n/navigation';
+import {Icon} from '@/components/ui';
+import {FactIcon} from '@/components/fact-icons';
+import {InfoSummary} from './info-summary';
 import {money} from '@/lib/catalog';
 import {PICKUP_DISCOUNT, type DeliveryArea} from '@/lib/delivery';
 import type {Allergen} from '@/lib/commerce/product-facts';
@@ -35,6 +39,12 @@ export function listFormat(locale: string) {
 export function FaqJsonLd({items}: {items: readonly FaqItem[]}) {
   return siteUrl ? <JsonLd data={{'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(item => ({'@type': 'Question', name: item.question, acceptedAnswer: {'@type': 'Answer', text: item.answer}}))}}/> : null;
 }
+
+/** One icon per question, so the list can be scanned by topic. */
+const faqIcons: Record<string, ReactNode> = {
+  'same-day': <Icon name="clock"/>, areas: <Icon name="pin"/>, pickup: <Icon name="store"/>, flavors: <Icon name="spark"/>,
+  allergens: <Icon name="label"/>, storage: <FactIcon name="storage"/>, note: <Icon name="mail"/>, tracking: <Icon name="courier"/>
+};
 
 type Props = {
   name: string; locale: string;
@@ -73,11 +83,11 @@ export async function ProductFaq({name, locale, deadline, areas, flavors = [], a
         <span className="eyebrow">{name}</span>
         <h2 id="faq-title">{t('title')}</h2>
         <p>{t('more')}</p>
-        <Link href={{pathname: '/yardim', hash: 'iletisim'}} className="text-link">{t('contact')}</Link>
+        <Link href={{pathname: '/yardim', hash: 'iletisim'}} className="button button-outline faq-contact"><Icon name="mail"/><span>{t('contact')}</span><Icon name="arrow"/></Link>
       </div>
       <div className="product-faq-list">
         {items.map((item, index) => <details key={item.id} open={index === 0}>
-          <summary>{item.question}</summary>
+          <InfoSummary className="faq-summary" icon={faqIcons[item.id] ?? <Icon name="spark"/>} title={item.question}/>
           <p>{item.answer}</p>
         </details>)}
       </div>

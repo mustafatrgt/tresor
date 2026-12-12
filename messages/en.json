@@ -1902,7 +1902,6 @@
   "Reviews": {
     "eyebrow": "Your experience matters to us",
     "title": "Customer reviews",
-    "rule": "Only customers who bought and received this product can review it. Our team reads every review before it is published.",
     "count": "{count, plural, one {# review} other {# reviews}}",
     "average": "{average} out of 5",
     "spread": "Rating breakdown",
@@ -1937,7 +1936,12 @@
     "signIn": "Sign in to your account to review a product you bought.",
     "login": "Sign in to my account",
     "unavailable": "Reviews cannot be loaded right now. Please try again later.",
-    "latest": "Showing the latest 50 reviews."
+    "latest": "Showing the latest 50 reviews.",
+    "points": {
+      "verified": "Verified buyers only",
+      "delivered": "Written after delivery",
+      "read": "Read by our team before publishing"
+    }
   },
   "ProductFaq": {
     "title": "Frequently asked questions",
