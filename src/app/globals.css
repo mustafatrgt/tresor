@@ -4445,3 +4445,9 @@ body:has(.admin-app, .admin-auth) .cookie-notice { display:none; }
 .product-personalizer [data-state=current] .builder-step-bar { background:linear-gradient(90deg, var(--color-bordo) 0 30%, var(--color-cream-dark) 30%); }
 .product-personalizer .builder-steps button { min-height:0; border-top:0; padding:0; flex-direction:row; align-items:center; font-size:13px; font-weight:400; }
 .product-personalizer .builder-steps button span:first-child { font-family:inherit; font-size:inherit; }
+
+/* Fiyatlar her yerde aynı yazı tipinde: Inter, kalın, sabit genişlikli rakamlar */
+.builder-bottom strong, .summary-total strong, .personalizer-preview-total strong { font-family:var(--font-sans); font-weight:600; letter-spacing:.01em; font-variant-numeric:tabular-nums lining-nums; white-space:nowrap; }
+.builder-bottom strong { font-size:24px; }
+.summary-total strong { font-size:26px; }
+.personalizer-preview-total strong { font-size:22px; }
