@@ -1461,7 +1461,41 @@
     "rank": "{rank}. sıra",
     "settings": "Mağaza ayarları",
     "payments": "Ödeme ve KDV",
-    "profile": "Profilim"
+    "profile": "Profilim",
+    "productList": {
+      "needsWork": "Eksik bilgili",
+      "category": "Kategori",
+      "allCategories": "Tüm kategoriler",
+      "uncategorized": "Kategorisiz",
+      "sort": "Sırala",
+      "sorts": {
+        "newest": "En yeni eklenen",
+        "updated": "Son güncellenen",
+        "name": "Ada göre (A–Z)",
+        "priceHigh": "Fiyat: yüksekten düşüğe",
+        "priceLow": "Fiyat: düşükten yükseğe"
+      },
+      "showing": "{total} üründen {count} tanesi gösteriliyor",
+      "clearFilters": "Filtreleri temizle",
+      "colProduct": "Ürün",
+      "colCategories": "Kategoriler",
+      "colPrice": "Fiyat",
+      "colStatus": "Durum",
+      "colReadiness": "Hazırlık",
+      "colUpdated": "Güncellendi",
+      "colActions": "İşlemler",
+      "wasPrice": "Önceki fiyat:",
+      "ready": "Hazır",
+      "missing": {
+        "photo": "Fotoğraf yok",
+        "category": "Kategori seçilmemiş",
+        "description": "Açıklama yazılmamış",
+        "english": "İngilizce içerik yok"
+      },
+      "viewInStore": "Mağazada gör",
+      "viewInStoreNamed": "{name} ürününü mağazada gör",
+      "emptyCatalog": "Henüz ürün yok. İlk ürünü eklemek için Yeni ürün düğmesini kullanın."
+    }
   },
   "Admin": {
     "nameEnHint": "Boşsa Türkçe ad kullanılır",

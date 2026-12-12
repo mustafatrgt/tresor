@@ -1461,7 +1461,41 @@
     "rank": "Rank {rank}",
     "settings": "Shop settings",
     "payments": "Payments and VAT",
-    "profile": "My profile"
+    "profile": "My profile",
+    "productList": {
+      "needsWork": "Needs attention",
+      "category": "Category",
+      "allCategories": "All categories",
+      "uncategorized": "Uncategorized",
+      "sort": "Sort",
+      "sorts": {
+        "newest": "Newest first",
+        "updated": "Recently updated",
+        "name": "Name (A–Z)",
+        "priceHigh": "Price: high to low",
+        "priceLow": "Price: low to high"
+      },
+      "showing": "Showing {count} of {total} products",
+      "clearFilters": "Clear filters",
+      "colProduct": "Product",
+      "colCategories": "Categories",
+      "colPrice": "Price",
+      "colStatus": "Status",
+      "colReadiness": "Readiness",
+      "colUpdated": "Updated",
+      "colActions": "Actions",
+      "wasPrice": "Was:",
+      "ready": "Ready",
+      "missing": {
+        "photo": "No photo",
+        "category": "No category chosen",
+        "description": "No description",
+        "english": "No English content"
+      },
+      "viewInStore": "View in shop",
+      "viewInStoreNamed": "View {name} in the shop",
+      "emptyCatalog": "No products yet. Use the New product button to add the first one."
+    }
   },
   "Admin": {
     "nameEnHint": "Uses the Turkish name if left blank",
