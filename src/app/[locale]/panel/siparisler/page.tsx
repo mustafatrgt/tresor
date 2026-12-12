@@ -1,27 +1,175 @@
-import {getTranslations,setRequestLocale} from 'next-intl/server';
-import {Link,redirect} from '@/i18n/navigation';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {Link, redirect} from '@/i18n/navigation';
 import {staffSession} from '@/lib/supabase/server';
 import {money} from '@/lib/catalog';
-import {OrderFilterSelect} from '@/components/admin/order-filter-select';
+import {formatNumber} from '@/lib/admin/format';
 import {RefreshOrders} from '@/components/admin/refresh-orders';
 import {AdminPageHeader} from '@/components/admin/page-header';
-import {orderStatuses,orderAddress,orderDate} from '@/lib/commerce/order-display';
+import {AdminIcon} from '@/components/admin/admin-nav';
+import {orderStatuses, orderAddress} from '@/lib/commerce/order-display';
+import {formatWindow, parseWindowKey} from '@/lib/commerce/delivery-windows';
 import {paymentOverdue} from '@/lib/commerce/payment';
-export const dynamic='force-dynamic';
-export const metadata={robots:{index:false,follow:false}};
-export default async function OrdersPage({params,searchParams}:{params:Promise<{locale:string}>;searchParams:Promise<Record<string,string|undefined>>}){
- const {locale}=await params;setRequestLocale(locale);
- const session=await staffSession();if(!session?.can('orders.view')) return redirect({href:'/panel',locale});
- const t=await getTranslations('OrderAdmin'),a=await getTranslations('Admin'),pickup=await getTranslations('Pickup'),p=await getTranslations('OrderPayment'),q=await searchParams;
- const status=orderStatuses.includes(q.status as typeof orderStatuses[number])?q.status!:'',kind=['test','live'].includes(q.kind??'')?q.kind!:'',number=/^\d{1,12}$/.test(q.number??'')?q.number!:'',page=Math.min(100000,Math.max(1,Number.parseInt(q.page??'1',10)||1));
- let query=session.client.from('store_orders').select('id,number,status,payment_status,total_cents,email,delivery_address,fulfillment_method,is_test,created_at,payment_method,payment_due_at',{count:'exact'}).order('created_at',{ascending:false}).order('id');
- if(status) query=query.eq('status',status);
- if(kind) query=query.eq('is_test',kind==='test');
- if(number) query=query.eq('number',Number(number));
- const {data:orders,error,count}=await query.range((page-1)*20,page*20-1);
- const href=(next:number)=>{const search=new URLSearchParams({page:String(next)});if(status) search.set('status',status);if(kind) search.set('kind',kind);if(number) search.set('number',number);return `/panel/siparisler?${search}`;};
- return <><AdminPageHeader section={a('title')} title={t('title')} intro={t('intro')} actions={<RefreshOrders/>}/><p className="admin-note">{t('testNote')}</p>
- <form className="order-filters admin-card" method="get"><label className="field">{t('number')}<input name="number" type="text" inputMode="numeric" pattern="[0-9]{1,12}" maxLength={12} defaultValue={number} placeholder={t('numberHint')}/></label><OrderFilterSelect key={`status-${status}`} name="status" label={t('status')} defaultValue={status} options={[{value:'',label:t('allStatuses')},...orderStatuses.map(s=>({value:s,label:a(`orderStatus.${s}`)}))]}/><OrderFilterSelect key={`kind-${kind}`} name="kind" label={t('kind')} defaultValue={kind} options={[{value:'',label:t('allKinds')},{value:'live',label:t('live')},{value:'test',label:t('test')}]}/><button className="button" type="submit">{t('filter')}</button><Link href="/panel/siparisler" className="text-link">{t('reset')}</Link></form>
- {error?<p className="notice" role="alert">{t('loadError')}</p>:<><p role="status" className="result-count">{t('results',{count:count??0})}</p>{orders?.length?<div className="order-admin-list">{orders.map(order=>{const address=orderAddress(order.delivery_address);return <article key={order.id}><div className="order-row-top"><Link className="order-reference" href={`/panel/siparisler/${order.id}`}>{order.is_test?'TEST-':'#'}{order.number}</Link><span className={`order-state order-state-${order.status}`}>{a(`orderStatus.${order.status}`)}</span><strong>{money(order.total_cents??0,locale)}</strong></div><div className="order-row-meta"><span>{address.name||order.email}</span><time dateTime={order.created_at}>{orderDate(order.created_at,locale)}</time><span>{t(`payment.${order.payment_status}`)}{order.payment_method==='transfer'||order.payment_method==='cod'?` · ${p(`method.${order.payment_method}`)}`:''}</span>{paymentOverdue(order)&&<span className="order-payment-flag">{p('overdueFlag')}</span>}<span>{order.fulfillment_method==='pickup'?pickup('pickup'):pickup('delivery')}</span></div><Link className="text-link" href={`/panel/siparisler/${order.id}`}>{t('detail')} →</Link></article>;})}</div>:<p className="notice">{t('empty')}</p>}<nav className="order-pagination" aria-label={t('pagination')}>{page>1&&<Link className="button" href={href(page-1)}>← {t('previous')}</Link>}<span>{t('page',{page})}</span>{page*20<(count??0)&&<Link className="button" href={href(page+1)}>{t('next')} →</Link>}</nav></>}
- </>;
+export const dynamic = 'force-dynamic';
+export const metadata = {robots: {index: false, follow: false}};
+
+const perPage = 20;
+const kinds = ['live', 'test'] as const;
+/** Open orders the team still has to act on, in the order work happens. */
+const open = ['pending_payment', 'confirmed', 'preparing', 'out_for_delivery'] as const;
+
+export default async function OrdersPage({params, searchParams}: {params: Promise<{locale: string}>; searchParams: Promise<Record<string, string | undefined>>}) {
+  const {locale} = await params;
+  setRequestLocale(locale);
+  const session = await staffSession();
+  if (!session?.can('orders.view')) return redirect({href: '/panel', locale});
+  const t = await getTranslations('OrderAdmin'), l = await getTranslations('OrderAdmin.list'), a = await getTranslations('Admin'), p = await getTranslations('OrderPayment'), s = await getTranslations('AdminShell');
+  const q = await searchParams;
+
+  const status = orderStatuses.find(value => value === q.status) ?? '';
+  const kind = kinds.find(value => value === q.kind) ?? '';
+  const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul'}).format(new Date());
+  const day = q.day === 'today' ? today : '';
+  // Older links used ?number=12; the search box now takes a number, a name or an e-mail.
+  const search = (q.q ?? q.number ?? '').trim().slice(0, 80);
+  const page = Math.min(100000, Math.max(1, Number.parseInt(q.page ?? '1', 10) || 1));
+
+  let list = session.client.from('store_orders')
+    .select('id,number,status,payment_status,total_cents,email,delivery_address,fulfillment_method,is_test,created_at,payment_method,payment_due_at,store_order_items(name_snapshot,quantity)', {count: 'exact'})
+    .order('created_at', {ascending: false}).order('id');
+  if (status) list = list.eq('status', status);
+  if (kind) list = list.eq('is_test', kind === 'test');
+  if (day) list = list.eq('delivery_address->>date', day).neq('status', 'cancelled');
+  if (/^#?\d{1,12}$/.test(search)) list = list.eq('number', Number(search.replace('#', '')));
+  else if (search) {
+    // PostgREST filter syntax: keep only characters that cannot break out of the pattern.
+    const safe = search.replace(/[^\p{L}\p{N}@._+\- ]/gu, '').trim();
+    if (safe) list = list.or(`email.ilike.*${safe}*,delivery_address->>name.ilike.*${safe}*`);
+  }
+
+  // A light second read for the counters: every order's status, kind, payment state and delivery day.
+  let summary = session.client.from('store_orders').select('status,is_test,payment_method,payment_status,payment_due_at,delivery_address').limit(5000);
+  if (kind) summary = summary.eq('is_test', kind === 'test');
+  const [{data: orders, error, count}, {data: counted}] = await Promise.all([list.range((page - 1) * perPage, page * perPage - 1), summary]);
+
+  const all = counted ?? [];
+  const countOf = (value: string) => all.filter(order => !value || order.status === value).length;
+  const tiles = [
+    {key: 'pending_payment', count: countOf('pending_payment'), note: all.filter(order => paymentOverdue(order)).length, href: {status: 'pending_payment'}},
+    {key: 'confirmed', count: countOf('confirmed'), href: {status: 'confirmed'}},
+    {key: 'preparing', count: countOf('preparing'), href: {status: 'preparing'}},
+    {key: 'today', count: all.filter(order => order.status !== 'cancelled' && orderAddress(order.delivery_address).date === today).length, href: {day: 'today'}}
+  ];
+
+  const href = (next: Record<string, string>) => {
+    const state: Record<string, string> = {status, kind, day: day ? 'today' : '', q: search, ...next};
+    const params = new URLSearchParams(Object.entries(state).filter(([, value]) => value));
+    const text = params.toString();
+    return text ? `/panel/siparisler?${text}` : '/panel/siparisler';
+  };
+  const total = count ?? 0, from = total ? (page - 1) * perPage + 1 : 0, to = Math.min(total, page * perPage);
+  const filtered = Boolean(status || kind || day || search);
+  const placed = new Intl.DateTimeFormat(locale, {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul'});
+  const deliveryDay = new Intl.DateTimeFormat(locale, {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
+  const dayLabel = (value: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+    if (value === today) return l('today');
+    const tomorrow = new Date(`${today}T00:00:00Z`); tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+    if (value === tomorrow.toISOString().slice(0, 10)) return l('tomorrow');
+    return deliveryDay.format(new Date(`${value}T00:00:00Z`));
+  };
+
+  return <>
+    <AdminPageHeader section={s('groupSales')} title={t('title')} intro={t('intro')} actions={<RefreshOrders/>}/>
+
+    <div className="ol-tiles">
+      {tiles.map(tile => <Link key={tile.key} href={href({status: '', day: '', page: '', ...tile.href})} className={`ol-tile ol-tile-${tile.key}`} aria-current={(tile.key === 'today' ? day : status === tile.key) ? 'true' : undefined}>
+        <span>{l(`tiles.${tile.key}`)}</span>
+        <strong className="admin-num">{formatNumber(tile.count, locale)}</strong>
+        {tile.note ? <small className="ol-tile-alert"><AdminIcon name="alert"/>{l('overdueCount', {count: tile.note})}</small> : <small>{l(`tiles.${tile.key}Hint`)}</small>}
+      </Link>)}
+    </div>
+
+    <div className="pl-toolbar ol-toolbar">
+      <nav className="admin-segments" aria-label={l('statusFilter')}>
+        {(['', ...open, 'delivered', 'cancelled'] as const).map(value => <Link key={value || 'all'} href={href({status: value, day: '', page: ''})} aria-current={status === value && !day ? 'page' : undefined}>
+          {value ? a(`orderStatus.${value}`) : s('filterAll')}<span>{countOf(value)}</span>
+        </Link>)}
+      </nav>
+    </div>
+
+    <form method="get" className="pl-filters" role="search">
+      {status && <input type="hidden" name="status" value={status}/>}
+      {day && <input type="hidden" name="day" value="today"/>}
+      <label className="pl-search">
+        <span className="sr-only">{l('searchLabel')}</span>
+        <AdminIcon name="search"/>
+        <input name="q" type="search" defaultValue={search} placeholder={l('searchPlaceholder')} maxLength={80}/>
+      </label>
+      <nav className="admin-segments ol-kind" aria-label={t('kind')}>
+        {(['', ...kinds] as const).map(value => <Link key={value || 'all'} href={href({kind: value, page: ''})} aria-current={kind === value ? 'page' : undefined}>{value ? t(value) : t('allKinds')}</Link>)}
+      </nav>
+      <button className="button button-outline">{s('search')}</button>
+    </form>
+
+    {error ? <p className="notice" role="alert">{t('loadError')}</p> : <>
+      <p className="pl-summary" role="status">
+        <span>{total ? l('range', {from, to, total}) : t('results', {count: 0})}{day && <> · {l('todayOnly')}</>}</span>
+        {filtered && <Link href="/panel/siparisler" className="text-link">{t('reset')}</Link>}
+      </p>
+
+      {orders?.length ? <div className="pl-table ol-table" role="table" aria-label={t('title')}>
+        <div className="ol-head" role="row">
+          <span role="columnheader">{l('colOrder')}</span>
+          <span role="columnheader">{l('colCustomer')}</span>
+          <span role="columnheader" className="ol-col-items">{l('colItems')}</span>
+          <span role="columnheader">{l('colDelivery')}</span>
+          <span role="columnheader" className="ol-col-payment">{l('colPayment')}</span>
+          <span role="columnheader">{l('colStatus')}</span>
+          <span role="columnheader" className="ol-col-total">{l('colTotal')}</span>
+          <span role="columnheader"><span className="sr-only">{l('colOpen')}</span></span>
+        </div>
+        {orders.map(order => {
+          const address = orderAddress(order.delivery_address), name = address.name || order.email;
+          const items = order.store_order_items ?? [], pieces = items.reduce((sum, item) => sum + item.quantity, 0);
+          const window = address.window && parseWindowKey(address.window);
+          const overdue = paymentOverdue(order);
+          return <div key={order.id} role="row" className="ol-row">
+            <span role="cell" className="ol-ref">
+              <Link href={`/panel/siparisler/${order.id}`}>{order.is_test ? <><span className="ol-test" title={t('testNote')}>{l('testTag')}</span>{order.number}</> : `#${order.number}`}</Link>
+              <small><time dateTime={order.created_at}>{placed.format(new Date(order.created_at))}</time></small>
+            </span>
+            <span role="cell" className="ol-customer">
+              <span className="admin-avatar-sm" aria-hidden="true">{name.charAt(0).toLocaleUpperCase(locale)}</span>
+              <span><strong>{name}</strong>{address.name && <small>{order.email}</small>}</span>
+            </span>
+            <span role="cell" className="ol-items">
+              {items.length ? <><span>{items[0].quantity > 1 && <b>{items[0].quantity}× </b>}{items[0].name_snapshot}</span>{items.length > 1 && <small>{l('moreItems', {count: items.length - 1})}</small>}</> : <span className="pl-empty">—</span>}
+              <span className="sr-only">{l('pieces', {count: pieces})}</span>
+            </span>
+            <span role="cell" className="ol-delivery">
+              {order.fulfillment_method === 'pickup' ? <><strong><AdminIcon name="store"/>{l('pickup')}</strong><small>{dayLabel(address.date)}</small></>
+                : <><strong className={address.date === today ? 'ol-today' : undefined}>{dayLabel(address.date) || l('noDate')}{window && <span> · {formatWindow(window)}</span>}</strong><small>{[address.neighborhood, address.district].filter(Boolean).join(', ')}</small></>}
+            </span>
+            <span role="cell" className="ol-payment">
+              <span className={`ol-pay ol-pay-${order.payment_status}`}>{t(`payment.${order.payment_status}`)}</span>
+              {overdue ? <small className="ol-overdue">{p('overdueFlag')}</small> : order.payment_method === 'transfer' || order.payment_method === 'cod' ? <small>{p(`method.${order.payment_method}`)}</small> : null}
+            </span>
+            <span role="cell" className="ol-status"><span className={`order-state order-state-${order.status}`}>{a(`orderStatus.${order.status}`)}</span></span>
+            <span role="cell" className="ol-total admin-num">{money(order.total_cents ?? 0, locale)}</span>
+            <span role="cell" className="admin-row-arrow" aria-hidden="true"><AdminIcon name="chevronRight"/></span>
+          </div>;
+        })}
+      </div> : <div className="pl-none admin-card">
+        <span className="ol-empty-icon" aria-hidden="true"><AdminIcon name="orders"/></span>
+        <p>{filtered ? t('empty') : l('emptyAll')}</p>
+        {filtered && <Link href="/panel/siparisler" className="button button-outline">{t('reset')}</Link>}
+      </div>}
+
+      {total > perPage && <nav className="ol-pages" aria-label={t('pagination')}>
+        {page > 1 ? <Link className="button button-outline" href={href({page: String(page - 1)})}><AdminIcon name="chevronLeft"/>{t('previous')}</Link> : <span/>}
+        <span>{t('page', {page})}</span>
+        {page * perPage < total ? <Link className="button button-outline" href={href({page: String(page + 1)})}>{t('next')}<AdminIcon name="chevronRight"/></Link> : <span/>}
+      </nav>}
+    </>}
+  </>;
 }

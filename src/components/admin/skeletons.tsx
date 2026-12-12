@@ -1,4 +1,5 @@
 'use client';
+import {Fragment} from 'react';
 import {useTranslations} from 'next-intl';
 
 /**
@@ -174,27 +175,64 @@ function Select() { return <div className="sk-field"><i style={{width: 80, heigh
 function Switch() { return <div className="sk-switch"><div className="sk-stack"><Plain h={13} w={160}/><Plain h={10} w="min(320px, 70%)"/></div><i className="sk-toggle"/></div>; }
 
 /** Orders: filter card, result count, one card per order with reference, state and total. */
+/** Orders: four work-queue tiles, status tabs, search with the live/test switch, then the order table. */
 export function OrdersSkeleton() {
   return <Frame>
     <Head action/>
-    <i className="sk-note-line"/>
-    <div className="sk-card sk-filters"><Field/><Select/><Select/><i className="sk-button"/></div>
-    <Plain h={11} w={90}/>
-    <div className="sk-col sk-tight">{Array.from({length: 5}, (_, i) => <div key={i} className="sk-card sk-order">
-      <div className="sk-order-top"><Plain h={16} w={84}/><Pill w={96}/><i className="sk-cell-money"/></div>
-      <div className="sk-order-meta">{[110, 120, 90, 70].map((w, j) => <Plain key={j} h={11} w={w}/>)}</div>
-      <Plain h={12} w={70}/>
-    </div>)}</div>
+    <div className="ol-tiles">{['pending_payment', 'confirmed', 'preparing', 'today'].map(key => <div key={key} className={`ol-tile ol-tile-${key} sk-plain`}><Plain h={11} w={96}/><Plain h={26} w={40}/><Plain h={10} w={130}/></div>)}</div>
+    <Toolbar tabs={7} search={false}/>
+    <div className="pl-filters"><i className="sk-input sk-grow"/><div className="sk-tabs">{[48, 96, 84].map((w, i) => <i key={i} style={{width: w}}/>)}</div><i className="sk-input" style={{width: 72}}/></div>
+    <Plain h={11} w={190}/>
+    <div className="pl-table ol-table sk-plain">
+      <div className="ol-head">{[54, 70, 48, 62, 50, 46, 44].map((w, i) => <i key={i} className={['', '', 'ol-col-items', '', 'ol-col-payment', '', 'ol-col-total'][i]} style={{width: w, height: 10}}/>)}<span/></div>
+      {rows(6, (r, style) => <div className="ol-row" style={style}>
+        <span className="ol-ref"><Plain h={14} w={56}/><Plain h={10} w={74}/></span>
+        <span className="ol-customer"><i className="sk-avatar sk-avatar-sm"/><span className="sk-stack" style={{flex: 1}}><Plain h={12} w={widths[r]}/><Plain h={10} w="70%"/></span></span>
+        <span className="ol-items"><Plain h={12} w={widths[(r + 2) % widths.length]}/></span>
+        <span className="ol-delivery"><Plain h={12} w={110}/><Plain h={10} w={84}/></span>
+        <span className="ol-payment"><Plain h={12} w={70}/><Plain h={10} w={56}/></span>
+        <span className="ol-status"><Pill w={88}/></span>
+        <i className="ol-total sk-cell-money"/>
+        <i className="sk-chevron"/>
+      </div>)}
+    </div>
   </Frame>;
 }
 
-/** Products list: status tabs with counts, search, then rows with photo, name/code, price, status and categories. */
+/** Products list: status tabs and the attention filter, search with category and sort, then the product table. */
 export function ProductsSkeleton() {
   return <Frame>
     <Head action/>
-    <Toolbar tabs={4}/>
-    <Table thumb columns={['money', 'pill', 'text']}/>
+    <div className="pl-toolbar"><div className="sk-tabs">{[64, 88, 70, 62].map((w, i) => <i key={i} style={{width: w}}/>)}</div><i className="sk-chip-button"/></div>
+    <Filters selects={2}/>
+    <Plain h={11} w={170}/>
+    <div className="pl-table sk-plain">
+      <div className="pl-head">{[54, 70, 40, 44, 58, 66].map((w, i) => <i key={i} className={['', 'pl-col-categories', 'pl-col-price', '', '', 'pl-col-updated'][i]} style={{width: w, height: 10}}/>)}<span/></div>
+      {rows(7, (r, style) => <div className="pl-row" style={style}>
+        <span className="pl-product"><i className="sk-thumb sk-thumb-lg"/><span className="sk-stack" style={{flex: 1}}><Plain h={13} w={widths[r]}/><Plain h={10} w="42%"/></span></span>
+        <span className="pl-categories"><Pill w={r % 3 ? 92 : 70}/></span>
+        <span className="pl-price"><i className="sk-cell-money"/></span>
+        <span className="pl-status"><Pill w={78}/></span>
+        <span className="pl-ready">{r % 3 === 0 ? <span className="sk-squares"><i/><i/><i/></span> : <Plain h={12} w={52}/>}</span>
+        <span className="pl-updated"><Plain h={11} w={44}/></span>
+        <span className="pl-actions"><i className="sk-chevron"/></span>
+      </div>)}
+    </div>
   </Frame>;
+}
+
+/** The search row shared by the list pages: a wide search box, labelled selects and the search button. */
+function Filters({selects}: {selects: number}) {
+  return <div className="pl-filters">
+    <i className="sk-input sk-grow"/>
+    {Array.from({length: selects}, (_, i) => <div key={i} className="pl-select"><Plain h={9} w={54}/><i className="sk-input"/></div>)}
+    <i className="sk-input" style={{width: 72}}/>
+  </div>;
+}
+
+/** Rows fade towards the bottom so the outline reads as "more below" rather than a fixed count. */
+function rows(count: number, row: (index: number, style: React.CSSProperties) => React.ReactElement) {
+  return Array.from({length: count}, (_, r) => <Fragment key={r}>{row(r, {opacity: 1 - r * (0.55 / count)})}</Fragment>);
 }
 
 /** Form on the left, saved records on the right (coupons, sets, cross-sells). */
@@ -252,18 +290,24 @@ export function CrossSellSkeleton() {
 }
 
 /** Customers: three summary tiles, sort tabs and search, then a table led by an initial circle. */
+/** Customers: four summary tiles, group tabs, search and sort, then one row per customer. */
 export function CustomersSkeleton() {
-  const template = 'minmax(0, 2fr) 84px repeat(3, 80px) repeat(2, minmax(0, 1fr))';
   return <Frame>
     <Head/>
-    <div className="sk-tiles">{Array.from({length: 3}, (_, i) => <div key={i} className="sk-stack"><Plain h={11} w={90}/><Plain h={26} w={i === 1 ? 64 : 100}/></div>)}</div>
-    <Toolbar tabs={4}/>
-    <div className="sk-table">
-      <div className="sk-table-head" style={{gridTemplateColumns: template}}>{[70, 50, 44, 44, 44, 60, 60].map((w, i) => <i key={i} style={{width: w}}/>)}</div>
-      {Array.from({length: 7}, (_, r) => <div key={r} className="sk-row sk-row-wide" style={{gridTemplateColumns: template}}>
-        <div className="sk-person"><i className="sk-avatar"/><div className="sk-stack"><Plain h={13} w={widths[r]}/><Plain h={10} w="70%"/></div></div>
-        <Pill w={60}/>{Array.from({length: 3}, (_, i) => <i key={i} className="sk-cell-money" style={{width: i === 0 ? 24 : 60}}/>)}
-        <Plain h={11} w={72}/><Plain h={11} w={72}/>
+    <div className="sk-tiles">{Array.from({length: 4}, (_, i) => <div key={i} className="sk-stack"><Plain h={11} w={90}/><Plain h={26} w={i === 1 || i === 3 ? 64 : 100}/><Plain h={10} w={120}/></div>)}</div>
+    <div className="pl-toolbar"><div className="sk-tabs">{[56, 104, 56, 64, 82].map((w, i) => <i key={i} style={{width: w}}/>)}</div><i className="sk-chip-button" style={{width: 190}}/></div>
+    <Filters selects={1}/>
+    <Plain h={11} w={170}/>
+    <div className="pl-table cl-table sk-plain">
+      <div className="cl-head">{[70, 52, 44, 56, 56, 72].map((w, i) => <i key={i} className={['', 'cl-col-place', 'cl-col-num', 'cl-col-num', 'cl-col-num cl-col-avg', ''][i]} style={{width: w, height: 10}}/>)}<span/></div>
+      {rows(6, (r, style) => <div className="cl-row" style={style}>
+        <span className="cl-person"><i className="sk-avatar sk-avatar-md"/><span className="sk-stack" style={{flex: 1}}><Plain h={13} w={widths[r]}/><Plain h={10} w="64%"/><span className="sk-pills"><i/>{r % 2 === 0 && <i/>}</span></span></span>
+        <span className="cl-place"><Plain h={12} w={90}/></span>
+        <i className="cl-num sk-cell-money" style={{width: 20}}/>
+        <i className="cl-num cl-spent sk-cell-money"/>
+        <i className="cl-num cl-avg sk-cell-money"/>
+        <span className="cl-last sk-stack"><Plain h={12} w={70}/><Plain h={10} w={110}/></span>
+        <i className="sk-chevron"/>
       </div>)}
     </div>
   </Frame>;

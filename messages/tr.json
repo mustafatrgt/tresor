@@ -1495,6 +1495,38 @@
       "viewInStore": "Mağazada gör",
       "viewInStoreNamed": "{name} ürününü mağazada gör",
       "emptyCatalog": "Henüz ürün yok. İlk ürünü eklemek için Yeni ürün düğmesini kullanın."
+    },
+    "customerList": {
+      "newCount": "{count, plural, =0 {Son 30 günde yeni müşteri yok} other {Son 30 günde # yeni}}",
+      "totalSpent": "Toplam {amount}",
+      "memberShare": "Üye oranı",
+      "memberCount": "{count, plural, other {# üye müşteri}}",
+      "segmentLabel": "Müşteri grubu",
+      "segments": {
+        "returning": "Tekrar alanlar",
+        "new": "Yeni",
+        "member": "Üyeler",
+        "guest": "Misafirler"
+      },
+      "includeTests": "Test siparişlerini dahil et",
+      "searchPlaceholder": "Ad, e-posta veya telefon",
+      "sort": "Sırala",
+      "sorts": {
+        "spent": "En çok harcayan",
+        "orders": "En çok sipariş veren",
+        "recent": "En son sipariş veren",
+        "name": "Ada göre (A–Z)"
+      },
+      "showing": "{total} müşteriden {count} tanesi gösteriliyor",
+      "clearFilters": "Filtreleri temizle",
+      "colPlace": "Konum",
+      "colOpen": "Siparişlerini aç",
+      "loyal": "Sadık müşteri",
+      "new": "Yeni",
+      "test": "Test",
+      "since": "İlk sipariş {date}",
+      "showTests": "{count, plural, other {Test siparişlerinden # müşteriyi göster}}",
+      "rowHint": "Bir müşteriye tıklayınca o müşterinin siparişleri açılır."
     }
   },
   "Admin": {
@@ -2039,7 +2071,41 @@
       "partially_refunded": "Kısmi iade",
       "refunded": "İade edildi"
     },
-    "window": "Teslimat saati"
+    "window": "Teslimat saati",
+    "list": {
+      "tiles": {
+        "pending_payment": "Ödeme bekleyen",
+        "pending_paymentHint": "Onay için ödeme bekleniyor",
+        "confirmed": "Hazırlanacak",
+        "confirmedHint": "Onaylandı, sıradaki işler",
+        "preparing": "Hazırlanıyor",
+        "preparingHint": "Atölyede hazırlanan siparişler",
+        "today": "Bugün teslim",
+        "todayHint": "Bugün teslim edilecek siparişler"
+      },
+      "overdueCount": "{count, plural, one {# siparişin ödeme süresi geçti} other {# siparişin ödeme süresi geçti}}",
+      "statusFilter": "Duruma göre filtrele",
+      "searchLabel": "Sipariş ara",
+      "searchPlaceholder": "Sipariş no, müşteri adı veya e-posta",
+      "range": "{total} siparişten {from}–{to} arası gösteriliyor",
+      "todayOnly": "yalnızca bugün teslim edilecekler",
+      "colOrder": "Sipariş",
+      "colCustomer": "Müşteri",
+      "colItems": "İçerik",
+      "colDelivery": "Teslimat",
+      "colPayment": "Ödeme",
+      "colStatus": "Durum",
+      "colTotal": "Tutar",
+      "colOpen": "Aç",
+      "testTag": "TEST",
+      "moreItems": "{count, plural, other {+# ürün daha}}",
+      "pieces": "{count, plural, other {toplam # adet}}",
+      "pickup": "Mağazadan teslim",
+      "noDate": "Tarih seçilmedi",
+      "today": "Bugün",
+      "tomorrow": "Yarın",
+      "emptyAll": "Henüz sipariş yok. İlk sipariş geldiğinde burada görünecek."
+    }
   },
   "Tracking": {
     "title": "Sipariş takibi",

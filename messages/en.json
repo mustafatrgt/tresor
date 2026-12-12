@@ -1495,6 +1495,38 @@
       "viewInStore": "View in shop",
       "viewInStoreNamed": "View {name} in the shop",
       "emptyCatalog": "No products yet. Use the New product button to add the first one."
+    },
+    "customerList": {
+      "newCount": "{count, plural, =0 {No new customers in the last 30 days} other {# new in the last 30 days}}",
+      "totalSpent": "{amount} in total",
+      "memberShare": "Member share",
+      "memberCount": "{count, plural, one {# member customer} other {# member customers}}",
+      "segmentLabel": "Customer group",
+      "segments": {
+        "returning": "Returning",
+        "new": "New",
+        "member": "Members",
+        "guest": "Guests"
+      },
+      "includeTests": "Include test orders",
+      "searchPlaceholder": "Name, e-mail or phone",
+      "sort": "Sort",
+      "sorts": {
+        "spent": "Top spenders",
+        "orders": "Most orders",
+        "recent": "Most recent order",
+        "name": "Name (A–Z)"
+      },
+      "showing": "Showing {count} of {total} customers",
+      "clearFilters": "Clear filters",
+      "colPlace": "Location",
+      "colOpen": "Open their orders",
+      "loyal": "Loyal customer",
+      "new": "New",
+      "test": "Test",
+      "since": "First order {date}",
+      "showTests": "{count, plural, one {Show # customer from test orders} other {Show # customers from test orders}}",
+      "rowHint": "Click a customer to open their orders."
     }
   },
   "Admin": {
@@ -2039,7 +2071,41 @@
       "partially_refunded": "Partially refunded",
       "refunded": "Refunded"
     },
-    "window": "Delivery time"
+    "window": "Delivery time",
+    "list": {
+      "tiles": {
+        "pending_payment": "Awaiting payment",
+        "pending_paymentHint": "Waiting for payment to confirm",
+        "confirmed": "To prepare",
+        "confirmedHint": "Confirmed and next in line",
+        "preparing": "Preparing",
+        "preparingHint": "Being made in the atelier",
+        "today": "Delivering today",
+        "todayHint": "Orders due for delivery today"
+      },
+      "overdueCount": "{count, plural, one {# order is past its payment deadline} other {# orders are past their payment deadline}}",
+      "statusFilter": "Filter by status",
+      "searchLabel": "Search orders",
+      "searchPlaceholder": "Order no., customer name or e-mail",
+      "range": "Showing {from}–{to} of {total} orders",
+      "todayOnly": "delivering today only",
+      "colOrder": "Order",
+      "colCustomer": "Customer",
+      "colItems": "Items",
+      "colDelivery": "Delivery",
+      "colPayment": "Payment",
+      "colStatus": "Status",
+      "colTotal": "Total",
+      "colOpen": "Open",
+      "testTag": "TEST",
+      "moreItems": "{count, plural, other {+# more}}",
+      "pieces": "{count, plural, one {# piece in total} other {# pieces in total}}",
+      "pickup": "Shop pickup",
+      "noDate": "No date chosen",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "emptyAll": "No orders yet. The first order will appear here."
+    }
   },
   "Tracking": {
     "title": "Track your order",
