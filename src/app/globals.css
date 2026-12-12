@@ -15,6 +15,10 @@
   --color-gold: #c9a24a;
   --color-gold-bright: #e4c376;
   --color-gold-deep: #9a7431;
+  /* Şampanya altını — vitrin mimarisi (korniş, sütun, kemer süslemesi) için mat, açık altın çizgi */
+  --color-champagne: #cf9656;
+  --color-champagne-soft: #d6a364;
+  --color-champagne-pale: #ddae72;
 
   /* Nötr — içerik: katalog, konfigüratör */
   --color-cream: #f7f1e6;
@@ -177,7 +181,7 @@ img { max-width: 100%; }
 .category-caption > span { display: flex; align-items: center; gap: 12px; color: var(--color-gold-bright); font-size: 10px; letter-spacing: .1em; }
 .category-caption svg { width: 17px; }
 .section-heading { display: flex; flex-wrap: wrap; gap: 18px; align-items: end; justify-content: space-between; margin-bottom: 30px; }
-.section-heading h2, .faq-section h2 { font-size: clamp(32px, 3vw, 43px); line-height: 1.14; margin: 10px 0 0; }
+.section-heading h2 { font-size: clamp(32px, 3vw, 43px); line-height: 1.14; margin: 10px 0 0; }
 .section-heading > p { margin: 0; color: var(--color-bordo-light); font-size: 12px; max-width: 280px; }
 .occasion-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .occasion-card { min-width: 0; container-type: inline-size; display: flex; flex-direction: column; padding: 20px; min-height: 225px; position: relative; }
@@ -225,7 +229,6 @@ img { max-width: 100%; }
 .custom-grid p { font-size: 14px; max-width: 440px; color: var(--color-bordo-light); margin-bottom: 25px; }
 .custom-image { position: relative; aspect-ratio: 5/4; }
 .custom-image img { object-fit: cover; }
-.faq-section { display: grid; gap: 30px; }
 details { border-bottom: 1px solid var(--hairline); }
 summary { cursor: pointer; font-size: 14px; padding: 20px 30px 20px 0; position: relative; list-style: none; }
 summary::-webkit-details-marker { display: none; }
@@ -457,7 +460,6 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .custom-grid { grid-template-columns: 1fr 1fr; gap: 90px; }
  .custom-section { padding-block: 70px; }
  .custom-image { aspect-ratio: 1.2; }
- .faq-section { grid-template-columns: 1fr 1.2fr; gap: 80px; }
  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
  .footer-brand { grid-column: auto; }
  .site-footer { padding-top: 65px; }
@@ -1098,36 +1100,61 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .personalizer-review>div strong { white-space:nowrap; }
 @media(max-width:399px) { .personalizer-products { grid-template-columns:1fr; } }
 
-/* Revak: product cards as a colonnade. The cards stand side by side as arched windows, and one Ionic
-   column at each end carries every row without a break; an architrave runs above, a stylobate below. */
-.colonnade { --colw:26px; --proj:3px; --ent:14px; --stb:10px; position:relative; padding:calc(var(--ent) + 26px) calc(var(--colw) + var(--proj)) var(--stb) calc(var(--colw) + var(--proj) + 1px); }
-.colonnade::before,.colonnade::after { content:""; position:absolute; left:0; right:0; border-block:1px solid var(--color-gold-deep); pointer-events:none; }
-.colonnade::before { top:0; height:var(--ent); border-color:var(--color-gold); background:linear-gradient(var(--color-gold),var(--color-gold)) 0 3px/100% 1px no-repeat,linear-gradient(var(--color-gold),var(--color-gold)) 0 7px/100% 1px no-repeat; }
-.colonnade::after { bottom:0; height:var(--stb); background:linear-gradient(var(--color-gold-deep),var(--color-gold-deep)) 0 3px/100% 1px no-repeat; }
-.colonnade > .product-grid { gap:40px 0; align-items:stretch; }
-/* Filters and sorting under the architrave; the space below leaves room for the hexagon on each arch. */
-.colonnade-header { min-width:0; margin:-12px 0 46px; }
+/* Revak: product cards as the bays of a stoa. Every photo is an arched window between two fluted Ionic
+   columns; each row carries its own entablature (architrave, meander frieze, dentils, a cornice with a
+   palmette over every column) and stands on a podium whose piers frame the product's name. The drawing is
+   arch-ornament.tsx, in units of one bay: 346 wide, photo 298, gap 48. */
+/* The side padding is the room the cornice needs past the last column (26.7 of a bay's 346 units). */
+.colonnade { position:relative; padding-inline:3.7%; }
+/* No column gap: each card's side padding is the gap (half on each side), so a column always stands in the
+   middle of it. The row gap is the air between one row's podium and the next row's antefixes. */
+.colonnade > .product-grid { gap:18px 0; align-items:stretch; }
+.colonnade-header { min-width:0; }
 .colonnade-header .notice { margin:16px 0 0; }
 .colonnade > .empty-state { margin-block:8px 24px; }
-.ionic-column { position:absolute; top:var(--ent); bottom:var(--stb); width:var(--colw); display:flex; flex-direction:column; color:var(--color-gold); pointer-events:none; }
-.ionic-column-start { left:var(--proj); }
-.ionic-column-end { right:var(--proj); }
-.ionic-column svg { display:block; width:100%; flex:none; fill:none; stroke:currentColor; stroke-width:1px; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
-.ionic-column .ionic-shaft { flex:1 1 0; height:0; min-height:0; }
-/* Phones: the columns stand in the page's side margin, so they take no width from the cards. */
-@media(max-width:599px) { .colonnade { --colw:40px; --proj:2px; margin-inline:-18px; } }
-@media(min-width:600px) { .colonnade { --colw:50px; --proj:4px; } .colonnade > .product-grid { row-gap:48px; } }
-@media(min-width:900px) { .colonnade { --colw:70px; --proj:5px; } .colonnade > .product-grid { row-gap:54px; } }
-@media(min-width:1100px) { .product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+/* --s and --e are 1 on the first and last card of a row: they show the ends of the entablature and the
+   row's last column. The counts follow the grid's columns: two, then three and four on wide screens. */
+.colonnade > .product-grid > * { --s:0; --e:0; }
+.colonnade > .product-grid > :nth-child(2n+1) { --s:1; }
+.colonnade > .product-grid > :is(:nth-child(2n),:last-child) { --e:1; }
+/* Phones: the cornice's ends reach into the page's side margin, so they take no width from the cards. */
+@media(max-width:599px) { .colonnade { margin-inline:-14px; } }
+@media(min-width:900px) {
+ .colonnade:not(.related-grid) { padding-inline:2.5%; }
+ .colonnade:not(.related-grid) > .product-grid > :nth-child(n) { --s:0; --e:0; }
+ .colonnade:not(.related-grid) > .product-grid > :nth-child(3n+1) { --s:1; }
+ .colonnade:not(.related-grid) > .product-grid > :is(:nth-child(3n),:last-child) { --e:1; }
+}
+@media(min-width:1100px) {
+ .product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+ .colonnade:not(.related-grid) { padding-inline:1.9%; }
+ .colonnade:not(.related-grid) > .product-grid > :nth-child(n) { --s:0; --e:0; }
+ .colonnade:not(.related-grid) > .product-grid > :nth-child(4n+1) { --s:1; }
+ .colonnade:not(.related-grid) > .product-grid > :is(:nth-child(4n),:last-child) { --e:1; }
+}
 
-/* Each card is one arched window: the photo fades into the window tone and the label continues below it. */
-.product-card { --window:color-mix(in srgb,var(--color-cream-dark) 62%,var(--color-cream)); position:relative; display:flex; flex-direction:column; min-width:0; margin-left:-1px; padding:6px 6px 13px; border:1px solid var(--color-gold-deep); border-bottom:0; border-radius:999px 999px 0 0; text-align:center; }
-/* String course: a floor line under each row that stops at the columns instead of crossing them. */
-.product-card::after { content:""; position:absolute; left:-1px; right:-1px; bottom:0; height:7px; border-block:1px solid var(--color-gold-deep); background:linear-gradient(var(--color-gold-deep),var(--color-gold-deep)) 0 2px/100% 1px no-repeat,var(--color-cream); }
-.product-card-window { flex:1; display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid color-mix(in srgb,var(--color-gold-deep) 45%,transparent); border-radius:999px 999px 0 0; background:var(--window); }
+/* Each card is one bay. Side padding 6.9364% of the grid track makes the gap between two photos (both
+   paddings) exactly 48/298 of a photo's width; the top margin is the height of the entablature, which the
+   drawing sets above the photo (96 of the bay's 346 units). */
+.product-card { position:relative; display:flex; flex-direction:column; min-width:0; margin-top:28%; padding:0 6.9364%; text-align:center; }
+/* The foot of the podium: two lines under the whole bay, a step wider at the ends of a row. */
+.product-card::after { content:""; position:absolute; left:calc(var(--s) * -7.4%); right:calc(var(--e) * -7.4%); bottom:0; height:5px; border-block:1px solid var(--color-champagne); pointer-events:none; }
+.product-card-window { position:relative; flex:1; display:flex; flex-direction:column; min-width:0; container-type:inline-size; }
+.arch-ornament { position:absolute; top:0; left:0; width:100%; height:auto; aspect-ratio:4/5; overflow:visible; fill:none; stroke:var(--color-champagne); stroke-width:1px; stroke-linejoin:round; stroke-linecap:round; pointer-events:none; }
+.arch-ornament :is(path,rect,circle) { vector-effect:non-scaling-stroke; }
+.arch-ornament-fan { stroke:var(--color-champagne-soft); stroke-width:.85px; }
+.arch-ornament-fine { stroke:var(--color-champagne-soft); stroke-width:.75px; }
+.arch-ornament-contour { stroke:var(--color-champagne-pale); }
+.arch-ornament-leaf { fill:color-mix(in srgb,var(--color-champagne) 14%,transparent); stroke-width:.75px; }
+.arch-ornament-tone { fill:color-mix(in srgb,var(--color-champagne) 9%,transparent); stroke:none; }
+.arch-ornament-dentils { fill:var(--color-champagne-soft); stroke:none; opacity:.8; }
+.arch-ornament-eye { fill:var(--color-champagne); stroke:none; }
+.arch-ornament stop { stop-color:var(--color-champagne); }
+.arch-ornament-start { opacity:var(--s); }
+.arch-ornament-end { opacity:var(--e); }
+@media(max-width:599px) { .arch-ornament-flute-outer { display:none; } }
 .product-card-media { position:relative; flex:none; }
-.product-card-media::after { content:""; position:absolute; z-index:1; left:0; right:0; bottom:0; height:1px; background:color-mix(in srgb,var(--color-gold-deep) 45%,transparent); pointer-events:none; }
-.product-card .product-image { aspect-ratio:4/5; background:transparent; }
+.product-card .product-image { aspect-ratio:4/5; border-radius:999px 999px 0 0; background:var(--color-cream-dark); }
 .product-card .product-image>img { object-fit:cover; object-position:center; padding:0; }
 .product-card .product-image:hover img { transform:none; }
 .product-card .product-placeholder { min-height:0; padding:32px 18px 12px; gap:12px; background:transparent; }
@@ -1136,30 +1163,26 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .product-card .product-placeholder>small { font-size:10px; letter-spacing:.09em; line-height:1.6; }
 .product-card .card-gallery-link:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:-5px; border-radius:999px 999px 0 0; }
 .product-card .card-gallery-dots { bottom:12px; }
-/* Favourite: a small gold-edged hexagon set into the crown of the arch. */
-.product-card > .favorite-button { position:absolute; z-index:3; top:-22px; left:50%; translate:-50% 0; border:0; border-radius:0; background:none; backdrop-filter:none; color:var(--color-bordo); }
-.product-card > .favorite-button::before,.product-card > .favorite-button::after { content:""; position:absolute; top:50%; left:50%; translate:-50% -50%; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); transition:background-color .2s; }
-.product-card > .favorite-button::before { width:32px; height:36px; background:var(--color-gold-deep); }
-.product-card > .favorite-button::after { width:30px; height:34px; background:var(--color-cream); }
-.product-card > .favorite-button svg { position:relative; z-index:1; width:15px; height:15px; }
-.product-card > .favorite-button:hover:not(:disabled) { background:none; }
-.product-card > .favorite-button:hover:not(:disabled)::after { background:var(--color-cream-dark); }
-.product-card > .favorite-button[aria-pressed=true] { color:var(--color-cream); }
-.product-card > .favorite-button[aria-pressed=true]::after { background:var(--color-bordo); }
+/* Favourite: a small round button set on the crown of the arch. */
+.product-card > .favorite-button { position:absolute; z-index:3; top:-16px; left:50%; translate:-50% 0; width:32px; height:32px; border:1px solid var(--color-champagne); background:var(--color-cream); backdrop-filter:none; color:var(--color-bordo); transition:background-color .2s,color .2s,border-color .2s; }
+.product-card > .favorite-button svg { width:15px; height:15px; }
+.product-card > .favorite-button:hover:not(:disabled) { border-color:var(--color-gold-deep); background:var(--color-cream-dark); }
+.product-card > .favorite-button[aria-pressed=true] { border-color:var(--color-bordo); background:var(--color-bordo); color:var(--color-cream); }
+.product-card > .favorite-button[aria-pressed=true]:hover:not(:disabled) { background:var(--color-bordo-deep); }
 /* Quick view sits on the photo and shows on hover; on touch screens it is always visible. */
 .product-card .quick-view-button { position:absolute; z-index:2; right:14px; bottom:10px; width:34px; height:34px; border-color:color-mix(in srgb,var(--color-gold-deep) 35%,transparent); background:color-mix(in srgb,var(--color-cream) 72%,transparent); backdrop-filter:blur(10px) saturate(1.2); box-shadow:0 4px 14px -6px color-mix(in srgb,var(--color-bordo-deep) 45%,transparent); opacity:0; transform:translateY(4px); transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1),border-color .2s,background-color .2s; }
 .product-card .quick-view-button svg { width:16px; height:16px; }
 .product-card:hover .quick-view-button,.product-card .quick-view-button:focus-visible { opacity:1; transform:none; }
 @media(hover:none) { .product-card .quick-view-button { opacity:1; transform:none; } }
 /* In the capsule the add button is a plain bordo segment; it keeps only its icon until the card is wide. */
-.card-actions .card-add { min-height:0; padding:0 16px 0 14px; gap:7px; border:0; outline:0; }
+.card-actions .card-add { min-height:0; height:clamp(38px,15cqw,46px); padding:0 clamp(12px,7cqw,22px); gap:9px; border:0; border-radius:999px; font-size:12px; letter-spacing:.08em; }
 .card-actions .card-add:focus-visible { outline:2px solid var(--color-gold-bright); outline-offset:-4px; }
 .card-add-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 /* The label shows once the card is wide enough for price and label side by side (wider still with a struck price). */
 .product-card-body { container-type:inline-size; }
-@container (min-width:240px) { .card-actions:not(:has(del)) .card-add-label { position:static; width:auto; height:auto; overflow:visible; clip-path:none; } }
-@container (min-width:300px) { .card-add-label { position:static; width:auto; height:auto; overflow:visible; clip-path:none; } }
-@media(prefers-reduced-motion:reduce) { .product-card > .favorite-button::before,.product-card > .favorite-button::after,.product-card .quick-view-button { transition:none; } }
+@container (min-width:250px) { .card-actions:not(:has(del)) .card-add-label { position:static; width:auto; height:auto; overflow:visible; clip-path:none; } }
+@container (min-width:330px) { .card-add-label { position:static; width:auto; height:auto; overflow:visible; clip-path:none; } }
+@media(prefers-reduced-motion:reduce) { .product-card > .favorite-button,.product-card .quick-view-button { transition:none; } }
 
 .admin-product-media-link { display:block; width:fit-content; margin-top:12px; font-size:12px; }
 .product-media-page { max-width:1000px; }
@@ -1193,10 +1216,10 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .card-gallery-link:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:-5px; }
 .card-gallery .card-gallery-image { object-fit:cover; object-position:center; padding:0; opacity:0; transition:opacity .32s ease; pointer-events:none; }
 .card-gallery .card-gallery-cover,.card-gallery .card-gallery-image[data-active=true] { opacity:1; }
-.card-gallery-dots { position:absolute; z-index:2; bottom:12px; left:50%; transform:translateX(-50%); display:flex; padding:0 5px; border-radius:999px; background:color-mix(in srgb,var(--color-bordo-deep) 62%,transparent); backdrop-filter:blur(10px) saturate(1.4); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-gold) 28%,transparent),0 6px 16px -8px color-mix(in srgb,var(--color-bordo-deep) 70%,transparent); opacity:.9; transition:opacity .3s; }
-.card-gallery-dots button { display:grid; place-items:center; width:20px; height:22px; padding:0; border:0; border-radius:4px; background:none; cursor:pointer; }
-.card-gallery-dots button>span { display:block; width:12px; height:2px; border-radius:2px; background:color-mix(in srgb,var(--color-cream) 42%,transparent); transition:width .35s cubic-bezier(.2,.8,.2,1),background-color .35s; }
-.card-gallery-dots button[aria-pressed=true]>span { width:16px; background:var(--color-gold-bright); }
+.card-gallery-dots { position:absolute; z-index:2; bottom:12px; left:50%; transform:translateX(-50%); display:flex; padding:0; opacity:.9; transition:opacity .3s; }
+.card-gallery-dots button { display:grid; place-items:center; width:16px; height:22px; padding:0; border:0; border-radius:4px; background:none; cursor:pointer; }
+.card-gallery-dots button>span { display:block; width:5px; height:5px; border-radius:50%; background:color-mix(in srgb,var(--color-cream) 55%,transparent); box-shadow:0 0 3px color-mix(in srgb,var(--color-bordo-deep) 55%,transparent); transition:background-color .35s,scale .35s; }
+.card-gallery-dots button[aria-pressed=true]>span { background:var(--color-cream); scale:1.2; }
 .card-gallery:hover .card-gallery-dots,.card-gallery-dots:focus-within { opacity:1; }
 .card-gallery-dots button:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:-3px; }
 @media(prefers-reduced-motion:reduce) { .card-gallery .card-gallery-image,.card-gallery-dots,.card-gallery-dots button>span { transition:none; } }
@@ -1208,9 +1231,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
 @media(max-width:599px) {
  .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .card-gallery-dots { bottom:8px; }
- .card-gallery-dots button { width:16px; height:26px; }
- .card-gallery-dots button>span { width:8px; }
- .card-gallery-dots button[aria-pressed=true]>span { width:13px; }
+ .card-gallery-dots button { width:14px; height:26px; }
 }
 
 /* Product content editor uses the same spacing as the product management form. */
@@ -1272,25 +1293,39 @@ html:has(.cart-drawer[open]) { overflow:hidden; }
 @keyframes toast-in { from { opacity:0; transform:translateY(12px); } }
 @media(min-width:600px) { .toast-region { left:auto; bottom:auto; top:calc(var(--sticky-header-offset) + 16px); width:360px; } @keyframes toast-in { from { opacity:0; transform:translateX(24px); } } }
 
-/* The label continues the window below the photo: occasion or merchandising note in italic, name,
-   what is inside, then one capsule that holds the price and the add button. */
-.product-card-body { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; padding:2px 12px 16px; }
-.product-card-flags { display:flex; flex-wrap:wrap; justify-content:center; gap:0 8px; min-height:21px; font-family:var(--font-display); font-style:italic; font-weight:500; font-size:16px; line-height:21px; color:var(--color-bordo-light); }
+/* The podium: the name stands straight under the stylobate, between the piers that carry the two columns,
+   then what is inside, the price with the add button, and at the foot the band that invites a personal
+   message. The piers (7 units under the foot of the photo, 39 wide on the columns' axes, with a sunk panel
+   and a small boss in its middle) run down to the foot of the podium; the right one shows only on the last
+   card of a row. */
+.product-card-body { position:relative; flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; padding:calc(2.349cqw + 12px) 0 5px; }
+.product-card-body::before,.product-card-body::after { content:""; position:absolute; top:2.349cqw; bottom:5px; width:13.087cqw; border-inline:1px solid var(--color-champagne); outline:.75px solid var(--color-champagne-soft); outline-offset:-1.3cqw; background:radial-gradient(circle,var(--color-champagne) 0 .45cqw,transparent calc(.45cqw + .6px) 1.25cqw,var(--color-champagne-soft) calc(1.25cqw + .5px) calc(1.25cqw + 1.1px),transparent calc(1.25cqw + 1.7px)); pointer-events:none; }
+.product-card-body::before { left:-14.597cqw; }
+.product-card-body::after { right:-14.597cqw; opacity:var(--e); }
+.product-card-flags { display:flex; flex-wrap:wrap; justify-content:center; gap:0 8px; font-family:var(--font-display); font-style:italic; font-weight:500; font-size:16px; line-height:21px; color:var(--color-bordo-light); }
 .product-card-occasion { color:var(--color-gold-deep); }
 .card-flags { display:contents; }
 .card-flags .merch-badge { gap:4px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; color:inherit; font:inherit; letter-spacing:0; }
 .card-flags .merch-badge-discount { color:var(--color-occasion-valentine); }
 .card-flags .merch-badge-bestseller svg { color:var(--color-gold-deep); }
+.product-card-flags:empty { display:none; }
 .product-card-flags > * + *::before,.card-flags .merch-badge + .merch-badge::before { content:"·"; margin-right:8px; color:var(--color-gold-deep); }
-.product-card-name { margin:0; font-size:clamp(21px,1.75vw,25px); line-height:1.15; color:var(--color-bordo-deep); text-wrap:balance; overflow-wrap:break-word; }
+.product-card-name { margin:0; font-size:clamp(22px,2.2vw,32px); line-height:1.15; color:var(--color-bordo-deep); text-wrap:balance; overflow-wrap:break-word; }
 .product-card-name a { background-image:linear-gradient(var(--color-gold),var(--color-gold)); background-size:0 1px; background-position:0 100%; background-repeat:no-repeat; transition:background-size .3s ease; }
 .product-card-name a:hover { background-size:100% 1px; }
 .product-card-name a:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:4px; }
-.product-card-summary { max-width:100%; margin:0 0 12px; font-size:12px; line-height:1.6; color:var(--color-bordo-light); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-.card-actions { margin-top:auto; display:inline-flex; align-items:stretch; max-width:100%; height:40px; border:1px solid var(--color-bordo); border-radius:999px; overflow:hidden; }
-.card-actions:not(:has(.card-add)) { height:auto; border:0; }
+.product-card-summary { max-width:100%; margin:2px 0 0; font-size:clamp(12px,1.1vw,16px); line-height:1.6; color:var(--color-bordo-light); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+/* The description under a short gold rule, cut to three lines; the whole text is in the quick view and on
+   the product page. */
+.product-card-description { max-width:34ch; margin:10px 0 18px; padding-top:10px; background:linear-gradient(var(--color-champagne),var(--color-champagne)) top center / 28px 1px no-repeat; font-size:clamp(12px,.95vw,14px); line-height:1.65; color:color-mix(in srgb,var(--color-ink) 78%,transparent); text-wrap:pretty; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.card-actions { margin-top:auto; margin-bottom:16px; display:inline-flex; align-items:center; justify-content:center; gap:clamp(10px,6cqw,20px); max-width:100%; }
+/* The message band: the podium's last course, from pier to pier (they stand 4.5 units from the text). */
+.card-message { align-self:stretch; display:flex; align-items:center; justify-content:center; gap:7px; min-height:40px; margin-inline:-1.51cqw; padding:7px 6px; border-top:.75px solid var(--color-champagne-soft); background:color-mix(in srgb,var(--color-champagne) 7%,transparent); font-family:var(--font-display); font-style:italic; font-weight:500; font-size:clamp(15px,1.2vw,18px); line-height:1.15; color:var(--color-bordo); text-wrap:balance; transition:background-color .2s,color .2s; }
+.card-message svg { flex:none; width:15px; height:15px; color:var(--color-gold-deep); }
+.card-message:hover { background:color-mix(in srgb,var(--color-champagne) 18%,transparent); color:var(--color-bordo-deep); }
+.card-message:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:-3px; }
 .card-price { font-size:15px; font-weight:500; line-height:1; letter-spacing:.02em; color:var(--color-bordo); font-variant-numeric:tabular-nums; white-space:nowrap; }
-.card-actions .card-price { flex-direction:row; align-items:center; gap:6px; padding:0 12px 0 16px; background:var(--color-cream); }
+.card-actions .card-price { flex-direction:row; align-items:baseline; gap:6px; font-size:clamp(17px,8cqw,24px); font-weight:600; letter-spacing:.01em; }
 .card-price-pending { font-family:var(--font-sans); font-size:12px; letter-spacing:.04em; color:var(--color-bordo-light); }
 
 /* The add button echoes the gift box: bordo with an inner gold line. */
@@ -1302,21 +1337,26 @@ html:has(.cart-drawer[open]) { overflow:hidden; }
 .card-add[data-added=true] svg { color:var(--color-gold-bright); }
 
 @media(max-width:599px) {
- .product-card { padding:4px 4px 11px; }
- .product-card-body { padding:0 4px 12px; }
- .product-card-flags { min-height:19px; font-size:14px; line-height:19px; }
+ .product-card-body { padding:calc(2.349cqw + 8px) 0 5px; }
+ .card-actions { margin-bottom:12px; }
+ .card-message { gap:5px; min-height:36px; padding-inline:2px; font-size:14px; }
+ .card-message svg { width:13px; height:13px; }
+ .product-card-flags { font-size:14px; line-height:19px; }
+ /* A smaller favourite on the narrow arch, so it stays clear of the architrave; its touch area stays large. */
+ .product-card > .favorite-button { top:-14px; width:28px; height:28px; }
+ .product-card > .favorite-button::after { content:""; position:absolute; inset:-8px; }
+ .product-card > .favorite-button svg { width:13px; height:13px; }
  .product-card-name { font-size:18px; line-height:1.2; text-wrap:pretty; }
- .product-card-summary { font-size:11px; margin-bottom:10px; }
- .card-actions { height:36px; }
- .card-actions .card-price { padding:0 8px 0 10px; font-size:14px; }
+ .product-card-summary { font-size:11px; }
+ .product-card-description { margin:8px 0 12px; padding-top:8px; font-size:11px; line-height:1.55; }
  .card-actions .card-price del { display:none; }
- .card-actions .card-add { padding:0 10px 0 8px; }
  /* The photo dots take the whole foot of a narrow photo, so quick view moves up the right side. */
  .product-card .quick-view-button { top:28%; right:6px; bottom:auto; width:30px; height:30px; }
 }
-@media(prefers-reduced-motion:reduce) { .card-icon-button,.bag-button,.product-card-name a { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .card-icon-button,.bag-button,.product-card-name a,.card-message { transition:none; } }
 
-/* Quick view: a centred modal with the photo beside the buying essentials. */
+/* Quick view: a centred modal with the photo beside the buying essentials; on phones a sheet from the foot
+   of the screen whose buying row stays in reach while the rest scrolls. */
 .quick-view { margin:auto; width:min(860px,calc(100vw - 32px)); max-height:min(88dvh,760px); padding:0; overflow-y:auto; overscroll-behavior:contain; border:1px solid var(--color-gold-deep); background:var(--color-cream); color:var(--color-ink); opacity:0; transform:translateY(16px); transition:opacity 240ms ease,transform 240ms cubic-bezier(.22,.75,.3,1),overlay 240ms allow-discrete,display 240ms allow-discrete; }
 .quick-view[open] { opacity:1; transform:none; }
 @starting-style { .quick-view[open] { opacity:0; transform:translateY(16px); } }
@@ -1327,17 +1367,31 @@ html:has(.quick-view[open]) { overflow:hidden; }
 .quick-view-image { position:relative; aspect-ratio:4/5; max-height:46dvh; width:100%; background:var(--color-cream-dark); border-radius:0 0 50% 50% / 0 0 40px 40px; overflow:hidden; }
 .quick-view-image img { object-fit:cover; }
 .quick-view-info { display:flex; flex-direction:column; gap:10px; padding:24px; min-width:0; }
-.quick-view-info h2 { margin:0; font-size:clamp(30px,4vw,40px); line-height:1.1; color:var(--color-bordo-deep); }
+.quick-view-info h2 { margin:0; padding-right:44px; font-size:clamp(30px,4vw,40px); line-height:1.1; color:var(--color-bordo-deep); text-wrap:balance; }
+.quick-view-info h2:focus { outline:none; }
 .quick-view-price { margin:0; font-size:20px; font-weight:500; letter-spacing:.02em; color:var(--color-bordo); font-variant-numeric:tabular-nums; }
 .quick-view-summary { margin:0; font-size:13px; line-height:1.7; color:var(--color-bordo-light); }
+.quick-view-description { margin:0; font-size:14px; line-height:1.7; color:color-mix(in srgb,var(--color-ink) 82%,transparent); text-wrap:pretty; }
 .quick-view-buy { display:flex; gap:10px; margin-top:8px; }
+.quick-view-buy .purchase-button { min-width:0; }
 .quick-view-links { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px; }
 .quick-view-links .text-link { gap:8px; }
 @media(min-width:700px) {
- .quick-view-inner { grid-template-columns:minmax(0,.9fr) minmax(0,1fr); align-items:start; }
+ .quick-view-inner { grid-template-columns:minmax(0,.9fr) minmax(0,1fr); align-items:center; }
  .quick-view-image { max-height:none; border-radius:50% 50% 0 0 / 120px 120px 0 0; margin:24px 0 24px 24px; }
  .quick-view-info { padding:40px 32px 28px; }
  .quick-view-image { position:sticky; top:24px; }
+}
+@media(max-width:699px) {
+ .quick-view { margin:auto 0 0; width:100%; max-width:100%; max-height:calc(100dvh - 40px); border-width:1px 0 0; border-radius:22px 22px 0 0; transform:translateY(48px); }
+ @starting-style { .quick-view[open] { opacity:0; transform:translateY(48px); } }
+ .quick-view-image { aspect-ratio:auto; height:min(36dvh,300px); max-height:none; border-radius:0 0 50% 50% / 0 0 32px 32px; }
+ .quick-view-info { gap:9px; padding:20px 18px 0; }
+ .quick-view-info h2 { font-size:28px; padding-right:0; }
+ .quick-view-links { order:1; }
+ .quick-view-buy { order:2; position:sticky; bottom:0; z-index:2; margin:6px -18px 0; padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--hairline); background:var(--color-cream); box-shadow:0 -12px 24px -18px color-mix(in srgb,var(--color-bordo-deep) 45%,transparent); }
+ .quick-view-buy .qty-stepper { --qty-button:38px; padding:4px; }
+ .quick-view-buy .purchase-button { min-height:50px; }
 }
 @media(prefers-reduced-motion:reduce) { .quick-view { transition:none; } }
 
@@ -3790,33 +3844,33 @@ details[open] > .info-summary .info-summary-icon { color:var(--color-cream); bac
  .purchase-total { padding-left:10px; }
 }
 
-/* Product FAQ: the heading and a contact link beside the questions, like the reviews above it. */
-.product-faq { border-top:1px solid var(--hairline); }
-.product-faq-layout { display:grid; gap:28px; }
-.product-faq-intro { display:grid; align-content:start; gap:12px; justify-items:start; }
-.product-faq-intro h2 { margin:6px 0 0; font-size:clamp(32px,3vw,43px); line-height:1.14; text-wrap:balance; }
-.product-faq-intro p { margin:0; max-width:40ch; font-size:14px; line-height:1.7; color:var(--color-bordo-light); }
+/* FAQ blocks (home, product, help): the heading and one link beside the questions. */
+.faq-block { border-top:1px solid var(--hairline); }
+.faq-block-layout { display:grid; gap:28px; }
+.faq-block-intro { display:grid; align-content:start; gap:12px; justify-items:start; }
+.faq-block-intro h2 { margin:6px 0 0; font-size:clamp(32px,3vw,43px); line-height:1.14; text-wrap:balance; }
+.faq-block-intro p { margin:0; max-width:40ch; font-size:14px; line-height:1.7; color:var(--color-bordo-light); }
 /* Questions as separate cards with an icon each; the open one is tinted and its answer lines up with the title. */
-.product-faq-list { display:grid; gap:10px; min-width:0; }
-.product-faq-list details { border:1px solid var(--hairline); border-radius:10px; padding-inline:18px; background:var(--color-cream); transition:background-color .25s, border-color .25s, box-shadow .25s; }
-.product-faq-list details:hover { border-color:color-mix(in srgb,var(--color-gold-deep) 45%,transparent); }
-.product-faq-list details[open] { border-color:color-mix(in srgb,var(--color-gold-deep) 40%,transparent); background:color-mix(in srgb,var(--color-cream-dark) 45%,var(--color-cream)); box-shadow:0 14px 30px -26px color-mix(in srgb,var(--color-bordo-deep) 80%,transparent); }
+.faq-list { display:grid; gap:10px; min-width:0; }
+.faq-list details { border:1px solid var(--hairline); border-radius:10px; padding-inline:18px; background:var(--color-cream); transition:background-color .25s, border-color .25s, box-shadow .25s; }
+.faq-list details:hover { border-color:color-mix(in srgb,var(--color-gold-deep) 45%,transparent); }
+.faq-list details[open] { border-color:color-mix(in srgb,var(--color-gold-deep) 40%,transparent); background:color-mix(in srgb,var(--color-cream-dark) 45%,var(--color-cream)); box-shadow:0 14px 30px -26px color-mix(in srgb,var(--color-bordo-deep) 80%,transparent); }
 .faq-summary { padding-block:16px; }
 .faq-summary .info-summary-text > span { font-family:var(--font-display); font-size:clamp(19px,1.7vw,22px); font-weight:500; line-height:1.3; }
-.product-faq-list details > p { max-width:64ch; margin:-2px 0 20px 54px; font-size:15px; line-height:1.75; color:var(--color-ink); }
-.product-faq-list details::details-content { transition:block-size .35s cubic-bezier(.3,.7,.3,1), content-visibility .35s allow-discrete; }
+.faq-list details > p { max-width:64ch; margin:-2px 0 20px 54px; font-size:15px; line-height:1.75; color:var(--color-ink); }
+.faq-list details::details-content { transition:block-size .35s cubic-bezier(.3,.7,.3,1), content-visibility .35s allow-discrete; }
 @supports (interpolate-size: allow-keywords) {
- .product-faq-list { interpolate-size:allow-keywords; }
- .product-faq-list details::details-content { block-size:0; overflow:hidden; }
- .product-faq-list details[open]::details-content { block-size:auto; }
+ .faq-list { interpolate-size:allow-keywords; }
+ .faq-list details::details-content { block-size:0; overflow:hidden; }
+ .faq-list details[open]::details-content { block-size:auto; }
 }
-@media(max-width:480px) { .product-faq-list details { padding-inline:14px; } .product-faq-list details > p { margin-left:0; } }
-@media(prefers-reduced-motion:reduce) { .product-faq-list details::details-content { transition:none; } }
+@media(max-width:480px) { .faq-list details { padding-inline:14px; } .faq-list details > p { margin-left:0; } }
+@media(prefers-reduced-motion:reduce) { .faq-list details::details-content { transition:none; } }
 .faq-contact { justify-self:start; gap:10px; margin-top:6px; min-height:46px; padding-inline:18px; }
 .faq-contact svg { width:17px; height:17px; }
 @media(min-width:900px) {
- .product-faq-layout { grid-template-columns:minmax(280px,360px) minmax(0,1fr); gap:clamp(40px,6vw,96px); align-items:start; }
- .product-faq-intro { position:sticky; top:calc(var(--sticky-header-offset) + 24px); }
+ .faq-block-layout { grid-template-columns:minmax(280px,360px) minmax(0,1fr); gap:clamp(40px,6vw,96px); align-items:start; }
+ .faq-block-intro { position:sticky; top:calc(var(--sticky-header-offset) + 24px); }
 }
 
 /* Help page: delivery facts as label and value, contact channels as links. */
@@ -3827,7 +3881,6 @@ details[open] > .info-summary .info-summary-icon { color:var(--color-cream); bac
 @media(min-width:640px) { .help-facts > div { grid-template-columns:minmax(180px,240px) minmax(0,1fr); gap:24px; align-items:baseline; } }
 .help-contact { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:14px; font-style:normal; font-size:15px; }
 .help-contact a { color:var(--color-bordo); border-bottom:1px solid var(--color-gold); }
-.help-content details > p { font-size:14.5px; line-height:1.75; color:var(--color-ink); }
 
 /* Mini bag: header, delivery method and same-day countdown, lines, totals and the checkout button. */
 .cart-drawer { width:min(460px,100vw); box-shadow:-24px 0 60px -30px color-mix(in srgb,var(--color-bordo-deep) 55%,transparent); }
@@ -3951,7 +4004,7 @@ details[open] > .info-summary .info-summary-icon { color:var(--color-cream); bac
 .strip-arrow-previous svg { transform:rotate(180deg); }
 .category-strip[data-start] .strip-arrow-previous, .category-strip[data-end] .strip-arrow-next { opacity:0; pointer-events:none; transform:scale(.8); }
 @media(hover:none) { .strip-arrow { display:none; } }
-.catalog-bar { display:flex; align-items:center; gap:16px; padding-bottom:14px; border-bottom:1px solid var(--hairline); }
+.catalog-bar { display:flex; align-items:center; gap:16px; }
 .catalog-bar .category-strip { flex:1; margin:0; }
 .catalog-bar .sort-field { flex:none; width:220px; }
 .catalog-count { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }

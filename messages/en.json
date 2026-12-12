@@ -326,7 +326,9 @@
     "decrease": "Decrease quantity",
     "increase": "Increase quantity",
     "deliveryCheck": "Delivery",
-    "deliveryHint": "Made to order · Courier delivery or in-store collection"
+    "deliveryHint": "Made to order · Courier delivery or in-store collection",
+    "messageInvite": "Add a personal message",
+    "messageInviteNamed": "{name} — add a personal message"
   },
   "Builder": {
     "allOccasions": "All special occasions",
@@ -1947,6 +1949,7 @@
     "title": "Frequently asked questions",
     "more": "If your question is not answered here, write to us; we answer every question about your order.",
     "contact": "Contact us",
+    "all": "See all questions",
     "cityDistricts": "{city} ({districts})",
     "sameDay": {
       "q": "Can {name} be delivered the same day?",

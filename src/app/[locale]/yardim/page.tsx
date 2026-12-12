@@ -6,6 +6,7 @@ import {bankAccounts, localized, storeSettings, whatsappHref} from '@/lib/settin
 import {money} from '@/lib/catalog';
 import {PICKUP_DISCOUNT} from '@/lib/delivery';
 import {FaqJsonLd, listFormat, orderingFaq, type FaqItem} from '@/components/shop/product-faq';
+import {FaqList} from '@/components/shop/faq';
 
 export async function generateMetadata({params}: PageProps<'/[locale]/yardim'>) {const {locale} = await params; const t = await getTranslations({locale, namespace: 'Help'}); return pageMetadata(locale, '/yardim', t('label'), t('a1'));}
 
@@ -39,7 +40,7 @@ export default async function HelpPage({params}: PageProps<'/[locale]/yardim'>) 
   return <main id="main" className="container page-section">
     <div className="page-intro"><span className="eyebrow">{t('label')}</span><h1>{t('title')}</h1></div>
     <div className="help-content">
-      {items.map((item, index) => <details key={item.id} open={index === 0}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+      <FaqList items={items}/>
       <section id="teslimat">
         <h2>{t('shippingTitle')}</h2>
         <dl className="help-facts">

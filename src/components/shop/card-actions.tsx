@@ -26,3 +26,12 @@ export function QuickViewButton({productId,name}:{productId:string;name:string})
  const openQuickView=useQuickView(),t=useTranslations('QuickView');
  return <button type="button" className="card-icon-button quick-view-button" aria-label={t('open',{name})} aria-haspopup="dialog" onClick={()=>openQuickView(productId)}><Icon name="eye"/></button>;
 }
+
+/**
+ * The invitation at the foot of a card: every product can carry a personal message, and buyers should learn
+ * that before they add it. Opens the quick view with the message field ready.
+ */
+export function MessageInvite({productId,name}:{productId:string;name:string}){
+ const openQuickView=useQuickView(),t=useTranslations('Shop');
+ return <button type="button" className="card-message" aria-label={t('messageInviteNamed',{name})} aria-haspopup="dialog" onClick={()=>openQuickView(productId,{note:true})}><Icon name="pen"/><span>{t('messageInvite')}</span></button>;
+}

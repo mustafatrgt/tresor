@@ -326,7 +326,9 @@
     "decrease": "Adedi azalt",
     "increase": "Adedi artır",
     "deliveryCheck": "Teslimat",
-    "deliveryHint": "Siparişe özel hazırlanır · Kurye ya da mağazadan teslim"
+    "deliveryHint": "Siparişe özel hazırlanır · Kurye ya da mağazadan teslim",
+    "messageInvite": "Kişiye özel mesaj yazdırın",
+    "messageInviteNamed": "{name} — kişiye özel mesaj yazdırın"
   },
   "Builder": {
     "allOccasions": "Tüm özel günler",
@@ -1947,6 +1949,7 @@
     "title": "Sıkça sorulan sorular",
     "more": "Aradığınız cevap burada yoksa bize yazın; siparişinizle ilgili her soruyu yanıtlıyoruz.",
     "contact": "Bize ulaşın",
+    "all": "Tüm soruları görün",
     "cityDistricts": "{city} ({districts})",
     "sameDay": {
       "q": "{name} aynı gün teslim edilir mi?",
