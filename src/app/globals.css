@@ -1102,14 +1102,20 @@ legend { font-size: 13px; margin-bottom: 18px; }
    column at each end carries every row without a break; an architrave runs above, a stylobate below. */
 .colonnade { --colw:26px; --proj:3px; --ent:14px; --stb:10px; position:relative; padding:calc(var(--ent) + 26px) calc(var(--colw) + var(--proj)) var(--stb) calc(var(--colw) + var(--proj) + 1px); }
 .colonnade::before,.colonnade::after { content:""; position:absolute; left:0; right:0; border-block:1px solid var(--color-gold-deep); pointer-events:none; }
-.colonnade::before { top:0; height:var(--ent); background:linear-gradient(var(--color-gold-deep),var(--color-gold-deep)) 0 3px/100% 1px no-repeat,linear-gradient(var(--color-gold-deep),var(--color-gold-deep)) 0 7px/100% 1px no-repeat; }
+.colonnade::before { top:0; height:var(--ent); border-color:var(--color-gold); background:linear-gradient(var(--color-gold),var(--color-gold)) 0 3px/100% 1px no-repeat,linear-gradient(var(--color-gold),var(--color-gold)) 0 7px/100% 1px no-repeat; }
 .colonnade::after { bottom:0; height:var(--stb); background:linear-gradient(var(--color-gold-deep),var(--color-gold-deep)) 0 3px/100% 1px no-repeat; }
 .colonnade > .product-grid { gap:40px 0; align-items:stretch; }
-.ionic-column { position:absolute; top:var(--ent); bottom:var(--stb); width:var(--colw); display:flex; flex-direction:column; color:var(--color-gold-deep); pointer-events:none; }
+/* Filters and sorting under the architrave; the space below leaves room for the hexagon on each arch. */
+.colonnade-header { min-width:0; margin:-12px 0 46px; }
+.colonnade-header .notice { margin:16px 0 0; }
+.colonnade > .empty-state { margin-block:8px 24px; }
+.ionic-column { position:absolute; top:var(--ent); bottom:var(--stb); width:var(--colw); display:flex; flex-direction:column; color:var(--color-gold); pointer-events:none; }
 .ionic-column-start { left:var(--proj); }
 .ionic-column-end { right:var(--proj); }
 .ionic-column svg { display:block; width:100%; flex:none; fill:none; stroke:currentColor; stroke-width:1px; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
 .ionic-column .ionic-shaft { flex:1 1 0; height:0; min-height:0; }
+/* Phones: the columns stand in the page's side margin, so they take no width from the cards. */
+@media(max-width:599px) { .colonnade { --colw:40px; --proj:2px; margin-inline:-18px; } }
 @media(min-width:600px) { .colonnade { --colw:50px; --proj:4px; } .colonnade > .product-grid { row-gap:48px; } }
 @media(min-width:900px) { .colonnade { --colw:70px; --proj:5px; } .colonnade > .product-grid { row-gap:54px; } }
 @media(min-width:1100px) { .product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
@@ -3928,14 +3934,16 @@ details[open] > .info-summary .info-summary-icon { color:var(--color-cream); bac
 .strip-arrow-previous svg { transform:rotate(180deg); }
 .category-strip[data-start] .strip-arrow-previous, .category-strip[data-end] .strip-arrow-next { opacity:0; pointer-events:none; transform:scale(.8); }
 @media(hover:none) { .strip-arrow { display:none; } }
-.catalog-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:6px 0 24px; padding-top:16px; border-top:1px solid var(--hairline); }
-.result-count { margin:0; font-size:13px; color:var(--color-bordo-light); font-variant-numeric:tabular-nums; }
-.catalog-bar .sort-field { width:min(100%,250px); }
+.catalog-bar { display:flex; align-items:center; gap:16px; padding-bottom:14px; border-bottom:1px solid var(--hairline); }
+.catalog-bar .category-strip { flex:1; margin:0; }
+.catalog-bar .sort-field { flex:none; width:220px; }
+.catalog-count { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .catalog-bar .sort-field > span:first-child { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .catalog-bar .sort-trigger { min-height:44px; padding-block:10px; border-color:var(--color-cream-dark); border-radius:999px; background:var(--color-cream); font-size:13px; }
 .catalog-bar .sort-trigger:hover, .catalog-bar .sort-trigger[aria-expanded=true] { border-color:var(--color-gold-deep); background:color-mix(in srgb,var(--color-gold) 8%,var(--color-cream)); }
 .catalog-bar .sort-options { left:auto; width:max(100%,240px); }
-@media(max-width:480px) { .catalog-bar .sort-field { width:auto; flex:0 1 210px; } }
+/* Narrow screens: the chips take the whole row and the sort menu sits under them at full width. */
+@media(max-width:699px) { .catalog-bar { flex-direction:column; align-items:stretch; gap:10px; } .catalog-bar .sort-field { width:100%; } }
 @property --fade-start { syntax:'<length>'; inherits:false; initial-value:0px; }
 @property --fade-end { syntax:'<length>'; inherits:false; initial-value:0px; }
 @media(prefers-reduced-motion:reduce) { .category-chips, .strip-arrow { transition:none; } }
