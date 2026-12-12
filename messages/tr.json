@@ -45,7 +45,8 @@
     "tickerMessage": "Unutulmayacak bir an isteyenler Trésor gönderiyor.",
     "tickerPause": "Kayan yazıyı duraklat",
     "tickerPlay": "Kayan yazıyı devam ettir",
-    "backToTop": "Sayfanın başına dön"
+    "backToTop": "Sayfanın başına dön",
+    "breadcrumb": "Sayfa konumu"
   },
   "Home": {
     "eyebrow": "Özel günler için, özenle",
@@ -1884,7 +1885,9 @@
     "change": "Seçimi düzenle",
     "date": "Tercih edilen teslim alma tarihi",
     "dateHint": "Tercih ettiğiniz tarihtir; hazırlık onayı anlamına gelmez.",
-    "saved": "Teslim alma seçiminiz güncellendi."
+    "saved": "Teslim alma seçiminiz güncellendi.",
+    "optionDelivery": "Adrese teslim",
+    "optionPickup": "Mağazadan al"
   },
   "Assurances": {
     "title": "Trésor teslimat ve paketleme özeni",
@@ -2399,7 +2402,15 @@
   "CartDrawer": {
     "title": "Sepetiniz",
     "close": "Sepeti kapat",
-    "viewCart": "Sepeti görüntüle"
+    "viewCart": "Sepeti görüntüle",
+    "count": "{count, plural, one {# ürün} other {# ürün}}",
+    "sameDayLeft": "Aynı gün teslimat için <strong>{time}</strong> içinde siparişinizi tamamlayın.",
+    "sameDayClosed": "Bugünkü aynı gün teslimat kapandı; siparişiniz en erken yarın teslim edilir.",
+    "hours": "{hours} sa {minutes} dk",
+    "minutes": "{minutes} dk",
+    "shippingPickup": "Mağazadan teslim",
+    "continue": "Alışverişe devam et",
+    "design": "ya da kendi kutunu tasarla"
   },
   "Favorites": {
     "label": "Favorilerim",

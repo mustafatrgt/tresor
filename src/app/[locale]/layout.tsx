@@ -80,7 +80,7 @@ export default async function LocaleLayout({
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas}><CartProvider catalogue={catalogue.products} bag={bag}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><PreviewBar/><Announcement/><Header deadline={deadline}/>{children}<Footer/><CartDrawer/><Toaster/><BackToTop/><AnalyticsBeacon/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
+        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas}><CartProvider catalogue={catalogue.products} bag={bag}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><PreviewBar/><Announcement/><Header deadline={deadline}/>{children}<Footer/><CartDrawer deadline={deadline}/><Toaster/><BackToTop/><AnalyticsBeacon/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
       </body>
     </html>
   );

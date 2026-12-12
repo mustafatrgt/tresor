@@ -9,6 +9,7 @@ import {useCart} from './cart-provider';
 import {FavoriteButton} from './favorites-provider';
 import {ProductVisual} from './product-visual';
 import {PriceTag,ProductBadges} from './merch';
+import {QuantityStepper} from './quantity-stepper';
 
 // One shared dialog for the whole page, opened from any product card.
 const Context=createContext<((productId:string)=>void)|null>(null);
@@ -42,7 +43,7 @@ function QuickViewBody({productId,close}:{productId:string;close:()=>void}){
  const name=p.raw(`${product.id}.name`) as string;
  const canBuy=product.price!==null;
  return <div className="quick-view-inner">
-  <button type="button" className="icon-button quick-view-close" onClick={close} aria-label={t('close')}><Icon name="close"/></button>
+  <button type="button" className="round-button quick-view-close" onClick={close} aria-label={t('close')}><Icon name="close"/></button>
   <div className="quick-view-image"><ProductVisual image={product.image} name={name} sizes="(max-width: 699px) 92vw, 380px"/></div>
   <div className="quick-view-info">
    {product.occasion&&<p className="product-card-occasion">{o(product.occasion)}</p>}
@@ -52,8 +53,8 @@ function QuickViewBody({productId,close}:{productId:string;close:()=>void}){
    <p className="quick-view-summary">{p.raw(`${product.id}.summary`)}</p>
    {canBuy&&<>
     <div className="quick-view-buy">
-     <label className="quantity-select"><span className="sr-only">{s('quantity')}</span><select value={quantity} onChange={event=>setQuantity(Number(event.target.value))}>{Array.from({length:20},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}</select></label>
-     <button type="button" className="button bag-button" disabled={!ready} onClick={()=>{add({productId:product.id,quantity,message:''});close();}}><Icon name="bag"/>{s('add')} · {money(product.price!*quantity,locale)}</button>
+     <QuantityStepper value={quantity} onChange={setQuantity} size="lg"/>
+     <button type="button" className="button purchase-button" disabled={!ready} onClick={()=>{add({productId:product.id,quantity,message:''});close();}}><Icon name="bag"/>{s('add')}<span className="purchase-total">{money(product.price!*quantity,locale)}</span></button>
     </div>
    </>}
    <div className="quick-view-links">{canBuy&&<FavoriteButton productId={product.id} name={name} withLabel/>}<Link href={productHref(product,locale)} className="text-link" onClick={close}>{t('details')}<Icon name="arrow" width={16} height={16}/></Link></div>

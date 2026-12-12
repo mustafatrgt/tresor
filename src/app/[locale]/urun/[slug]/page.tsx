@@ -17,7 +17,8 @@ import {ProductAssurances} from '@/components/shop/product-assurances';
 import {ProductCard} from '@/components/shop/product-card';
 import {ProductGrid} from '@/components/shop/product-grid';
 import {PriceTag,ProductBadges} from '@/components/shop/merch';
-import {Link, redirect} from '@/i18n/navigation';
+import {redirect} from '@/i18n/navigation';
+import {Breadcrumbs} from '@/components/breadcrumbs';
 import {findBySlug, localizedSlug, productHref} from '@/lib/product-path';
 import {FavoriteButton} from '@/components/shop/favorites-provider';
 import {ProductShare} from '@/components/shop/product-share';
@@ -66,7 +67,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const related = products.filter(p => p.id !== product.id && p.kind === product.kind);
   const deliveryNote = deadline ? <p className="product-delivery-note"><Icon name="clock"/><span>{delivery.rich('compact', {time: deadline, strong: chunks => <strong>{chunks}</strong>})}</span></p> : null;
   return <main id="main" className="container page-section" data-product-id={product.id}>
-    <nav className="breadcrumbs" aria-label={t('collection')}><Link href="/">{n('home')}</Link><span>/</span><Link href={standard ? {pathname: '/koleksiyonlar', query: {category: 'douceurs'}} : '/koleksiyonlar'}>{standard ? t('standardProducts') : t('collection')}</Link><span>/</span><span aria-current="page">{name}</span></nav>
+    <Breadcrumbs label={n('breadcrumb')} items={[{label: n('home'), href: '/'}, {label: t('collection'), href: '/koleksiyonlar'}, ...(standard ? [{label: t('standardProducts'), href: {pathname: '/koleksiyonlar' as const, query: {category: 'douceurs'}}}] : []), {label: name}]}/>
     <div className="product-detail">
       <ProductGallery key={product.id} product={product}/>
       <div className="product-info">

@@ -7,6 +7,7 @@ import {Link} from '@/i18n/navigation';
 import {money, productImageUrl, type Product} from '@/lib/catalog';
 import {setCartId, setSaving, type ProductSet} from '@/lib/sets';
 import {DeliverySelector} from './delivery-selector';
+import {QuantityStepper} from './quantity-stepper';
 import {useCart} from './cart-provider';
 import {Icon} from '@/components/ui';
 type Props = {product: Product; sets?: readonly ProductSet[]; addons?: readonly Product[]; initialSet?: string | null;
@@ -71,11 +72,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
       </label> : <button type="button" className="gift-note-toggle" onClick={() => setWriting(true)}><Icon name="gift"/>{t('messageAdd')}<small>{t('messageHint')}</small></button>}
     </div>
     <div className="purchase-row">
-      <div className="quantity-stepper" role="group" aria-label={t('quantity')}>
-        <button type="button" onClick={() => setQuantity(q => Math.max(1, q - 1))} disabled={quantity <= 1} aria-label={t('decrease')}>−</button>
-        <output aria-live="polite">{quantity}</output>
-        <button type="button" onClick={() => setQuantity(q => Math.min(20, q + 1))} disabled={quantity >= 20} aria-label={t('increase')}>+</button>
-      </div>
+      <QuantityStepper value={quantity} onChange={setQuantity} size="lg"/>
       <button disabled={!ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
     </div>
     {note}

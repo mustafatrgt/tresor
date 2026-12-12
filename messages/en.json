@@ -45,7 +45,8 @@
     "tickerMessage": "Those who want an unforgettable moment send Trésor.",
     "tickerPause": "Pause scrolling message",
     "tickerPlay": "Resume scrolling message",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "breadcrumb": "Breadcrumb"
   },
   "Home": {
     "eyebrow": "For your special moments",
@@ -272,7 +273,7 @@
     "featured": "Recommended",
     "priceAsc": "Price: low to high",
     "priceDesc": "Price: high to low",
-    "results": "{count} gift boxes",
+    "results": "{count, plural, one {# gift box} other {# gift boxes}}",
     "empty": "We couldn’t find that gift box.",
     "reset": "Clear filters",
     "view": "Discover the box",
@@ -1884,7 +1885,9 @@
     "change": "Change selection",
     "date": "Preferred collection date",
     "dateHint": "This is your preferred date, not confirmation that your order is ready.",
-    "saved": "Your collection choice was updated."
+    "saved": "Your collection choice was updated.",
+    "optionDelivery": "Deliver",
+    "optionPickup": "Collect"
   },
   "Assurances": {
     "title": "Trésor delivery and packaging care",
@@ -2399,7 +2402,15 @@
   "CartDrawer": {
     "title": "Your bag",
     "close": "Close bag",
-    "viewCart": "View bag"
+    "viewCart": "View bag",
+    "count": "{count, plural, one {# item} other {# items}}",
+    "sameDayLeft": "Complete your order within <strong>{time}</strong> for same-day delivery.",
+    "sameDayClosed": "Same-day delivery has closed for today; the earliest delivery is tomorrow.",
+    "hours": "{hours} h {minutes} min",
+    "minutes": "{minutes} min",
+    "shippingPickup": "Collected from the shop",
+    "continue": "Continue shopping",
+    "design": "or design your own box"
   },
   "Favorites": {
     "label": "My favourites",
