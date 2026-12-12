@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 const folder = mkdtempSync(join(tmpdir(), 'tresor-tests-'));
-for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures','password-recovery','product-lists','merchandising']) {
+for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures','password-recovery','product-lists','merchandising','consent','legal-pages']) {
  const code = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), 'utf8');
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -304,4 +304,39 @@ test('delivery windows are checked, sorted and close before same-day start',()=>
  assert.equal(windowOpen({start:'12:00',end:'15:00'},'2026-12-13',600,evening),true);
  assert.equal(firstDeliveryDate(defaultWindows,60,morning),'2026-12-12');
  assert.equal(firstDeliveryDate(defaultWindows,60,evening),'2026-12-13');
+});
+test('cookie consent is off until chosen, survives a round trip and expires',()=>{
+ const {parseConsent,serializeConsent,allows,consentFromCookies,acceptAll,rejectAll,CONSENT_COOKIE,CONSENT_MAX_AGE}=require(join(folder,'consent.js'));
+ const now=Date.UTC(2026,11,13);
+ for(const category of ['analytics','marketing']) assert.equal(allows(null,category),false);
+ assert.equal(allows(null,'necessary'),true);
+ assert.deepEqual(parseConsent(serializeConsent(acceptAll(now)),now),{analytics:true,marketing:true,at:now});
+ assert.deepEqual(parseConsent(serializeConsent({analytics:true,marketing:false,at:now}),now),{analytics:true,marketing:false,at:now});
+ assert.equal(allows(parseConsent(serializeConsent(rejectAll(now)),now),'analytics'),false);
+ for(const bad of ['','1.1.1','2.1.1.'+now,'1.2.0.'+now,'1.1.0.'+(now+3_600_000),'1.1.0.'+(now-CONSENT_MAX_AGE*1000-1),'x.1.1.1',null,undefined]) assert.equal(parseConsent(bad,now),null);
+ assert.deepEqual(consentFromCookies(`a=1; ${CONSENT_COOKIE}=${encodeURIComponent(serializeConsent(rejectAll(now)))}; b=2`,now),rejectAll(now));
+ assert.equal(consentFromCookies('a=1',now),null);
+});
+test('every legal page has unique addresses and a translated, well-formed text in both languages',()=>{
+ const {legalPages,findLegalPage,readSections,fillLegal,seller}=require(join(folder,'legal-pages.js'));
+ const slugs=legalPages.flatMap(page=>[page.slug,page.slugEn]);
+ assert.equal(new Set(slugs).size,slugs.length);
+ for(const page of legalPages){assert.equal(findLegalPage(page.slug),page);assert.equal(findLegalPage(page.slugEn),page);}
+ assert.equal(findLegalPage('missing'),undefined);
+ const known=new Set(['seller','brand','address','taxOffice','taxNumber','email','phone','kep','updated','pickup','pendingCancel','transferBasis','logRetention']);
+ for(const locale of ['tr','en']){
+  const legal=JSON.parse(readFileSync(new URL(`../messages/${locale}.json`,import.meta.url),'utf8')).Legal;
+  for(const page of legalPages){
+   const text=legal.pages[page.key];
+   assert.ok(text?.title&&text.intro,`${locale} ${page.key}`);
+   const sections=readSections(text.sections);
+   assert.equal(sections.length,text.sections.length,`${locale} ${page.key} has malformed sections`);
+   assert.equal(new Set(sections.map(s=>s.id)).size,sections.length);
+   for(const piece of [text.intro,...sections.flatMap(s=>s.blocks.flat())]) for(const [,name] of piece.matchAll(/\{(\w+)\}/g)) assert.ok(known.has(name),`${locale} ${page.key}: unknown {${name}}`);
+  }
+ }
+ assert.equal(fillLegal('{seller} · {nope}',{seller:seller.name}),`${seller.name} · {nope}`);
+ assert.deepEqual(readSections([{id:'ok',title:'T',blocks:['a',['b']]},{id:'Bad id',title:'T',blocks:[]},{title:'x'}]),[{id:'ok',title:'T',blocks:['a',['b']]}]);
+ // The owner's national ID number must never reach the site.
+ for(const file of ['messages/tr.json','messages/en.json','src/lib/legal-pages.ts']) assert.ok(!/\b\d{11}\b/.test(readFileSync(new URL(`../${file}`,import.meta.url),'utf8').replace(/\d{12,}/g,'')),file);
 });

@@ -31,6 +31,8 @@ export async function checkCoupon(code:string,subtotal:number):Promise<{coupon:A
 export async function createTestOrder(form:FormData) {
  const t=await getTranslations('Checkout'),client=await createStoreClient();
  if(!client) return {error:t('saveError')};
+ // The pre-contract information form and the distance sales agreement must be accepted before an order (6502 / Mesafeli Sözleşmeler Yönetmeliği).
+ if(form.get('legalConsent')!=='on') return {error:t('legalConsentRequired')};
  const raw=String(form.get('items')??'');
  if(raw.length>100000) return {error:t('required')};
  let items:Json;

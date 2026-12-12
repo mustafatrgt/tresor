@@ -579,11 +579,28 @@ export function createStageCurtain({root, cloth, light, valance, image, onReady,
     resizeTimer = window.setTimeout(() => {
       if (!alive || !panels.length) return;
       const rect = root.getBoundingClientRect();
-      if (Math.abs(rect.width - builtWidth) < 1 && Math.abs(rect.height - builtHeight) / builtHeight < 0.02) return;
+      if (Math.abs(rect.width - builtWidth) < 1 && Math.abs(rect.height - builtHeight) / builtHeight < 0.02) {
+        // Küçük oynamada kumaş yeniden kurulmaz (perde zıplamasın) ama tuval ölçüsü güncellenir; yoksa çizim
+        // eski ölçüden esnetilir ve kıvrımlar hafifçe yamuk görünür.
+        if (Math.round(rect.height * Math.min(window.devicePixelRatio || 1, 2)) !== cloth.height) { build(); draw(); wake(); }
+        return;
+      }
       build(); draw(); wake();
     }, 180);
   });
   sizes.observe(root);
+
+  // Pencere başka yoğunlukta bir ekrana taşınınca (Retina dizüstü ↔ harici monitör) ya da sayfa yakınlaştırılınca
+  // piksel yoğunluğu değişir; CSS boyutu aynı kalabildiği için ResizeObserver bunu görmez. Tuval eski
+  // çözünürlükte kalırsa kumaş bulanık, saçak ve kıvrımlar kırık çizgili görünür; burada yeniden kurulur.
+  let density: MediaQueryList | null = null;
+  const onDensity = () => { if (!alive || !panels.length) return; build(); draw(); wake(); watchDensity(); };
+  const watchDensity = () => {
+    density?.removeEventListener('change', onDensity);
+    density = matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    density.addEventListener('change', onDensity, {signal});
+  };
+  watchDensity();
 
   cloth.addEventListener('webglcontextlost', event => { event.preventDefault(); if (!alive) return; alive = false; cancelAnimationFrame(frame); onLost?.(); }, {signal});
 

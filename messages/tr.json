@@ -487,7 +487,10 @@
     "windowClosed": "Bugün için kapandı",
     "windowHint": "Aynı gün teslimat için sipariş, saat aralığı başlamadan en az {minutes} dakika önce verilmelidir.",
     "windowRequired": "Lütfen bir teslimat saati seçin.",
-    "windowUnavailable": "Seçtiğiniz teslimat saati artık uygun değil. Lütfen başka bir saat ya da tarih seçin."
+    "windowUnavailable": "Seçtiğiniz teslimat saati artık uygun değil. Lütfen başka bir saat ya da tarih seçin.",
+    "legalConsent": "<preinfo>Ön Bilgilendirme Formu</preinfo>'nu ve <sales>Mesafeli Satış Sözleşmesi</sales>'ni okudum, onaylıyorum.",
+    "legalConsentRequired": "Siparişi tamamlamak için Ön Bilgilendirme Formu'nu ve Mesafeli Satış Sözleşmesi'ni onaylayın.",
+    "legalNotice": "Kişisel verileriniz <kvkk>KVKK Aydınlatma Metni</kvkk> kapsamında işlenir."
   },
   "Footer": {
     "description": "Küçük bir kutuda büyük duygular. Adana’dan, hediye etme sanatına zarif bir yorum.",
@@ -1732,7 +1735,22 @@
     "avatarInvalid": "Bu dosya okunamadı. JPG, PNG, WebP veya HEIC biçiminde, en fazla 8 MB bir fotoğraf seçin.",
     "avatarFailed": "Fotoğraf kaydedilemedi. Lütfen yeniden deneyin.",
     "avatarSaved": "Profil fotoğrafınız güncellendi.",
-    "avatarRemoved": "Profil fotoğrafınız kaldırıldı."
+    "avatarRemoved": "Profil fotoğrafınız kaldırıldı.",
+    "memberEyebrow": "Trésor üyeliği",
+    "authLead": "Hediyelerinizi, adreslerinizi ve özel günlerinizi tek bir yerde toplayın.",
+    "perkOrders": "Siparişlerinizi takip kodu girmeden izleyin",
+    "perkAddresses": "Adreslerinizi kaydedin, ödemeyi hızlandırın",
+    "perkNews": "Yeni koleksiyonlardan ve özel günlerden ilk siz haberdar olun",
+    "optional": "Üyelik isteğe bağlıdır; dilerseniz üye olmadan da sipariş verebilirsiniz.",
+    "or": "veya",
+    "authTabs": "Giriş veya kayıt",
+    "loginLead": "E-posta adresiniz ve parolanızla giriş yapın.",
+    "registerLead": "Hesabınızı oluşturun; adresinizi doğrulamanız için size bir e-posta göndereceğiz.",
+    "showPassword": "Parolayı göster",
+    "hidePassword": "Parolayı gizle",
+    "statOrders": "Sipariş",
+    "statActive": "Devam eden",
+    "statAddresses": "Kayıtlı adres"
   },
   "ProductEditor": {
     "title": "Yeni ürün ekle",
@@ -2016,126 +2034,590 @@
     }
   },
   "Legal": {
-    "title": "Gizlilik",
-    "intro": "Trésor’da kişisel bilgileriniz, alışveriş güvenliği ve teslimat süreçleri hakkında açık bilgi.",
-    "draft": "Taslak bilgilendirme · Mağaza test ortamındadır. Resmi şirket unvanı, adresi ve başvuru kanalı henüz eklenmemiştir. Bu metinler nihai aydınlatma metni veya kurulmuş bir satış sözleşmesi yerine geçmez; canlı satış öncesinde tamamlanıp hukuki incelemeden geçirilmelidir.",
+    "title": "Yasal Bilgiler",
+    "intro": "Sipariş, teslimat, iade ve kişisel verilerinize ilişkin tüm metinler bir arada. Her metin yazdırılabilir ve PDF olarak kaydedilebilir.",
+    "eyebrow": "Yasal bilgiler",
+    "draft": "Taslak metin · Bu metinler yayın öncesi hukuki incelemeden geçirilmektedir. Köşeli parantez içindeki bilgiler henüz tamamlanmamıştır.",
+    "updated": "Son güncelleme",
+    "contents": "İçindekiler",
+    "print": "Yazdır / PDF",
+    "allPages": "Tüm yasal metinler",
+    "read": "Metni okuyun",
+    "backToTop": "Başa dön",
+    "sellerTitle": "Satıcı bilgileri",
+    "controllerTitle": "Veri sorumlusu",
+    "fields": {
+      "name": "Ad soyad",
+      "brand": "Marka",
+      "type": "İşletme türü",
+      "typeValue": "Şahıs işletmesi",
+      "address": "Adres",
+      "tax": "Vergi dairesi / VKN",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "kep": "KEP adresi",
+      "mersis": "MERSİS no"
+    },
+    "placeholder": {
+      "email": "[e-posta adresi eklenecek]",
+      "phone": "[telefon numarası eklenecek]",
+      "kep": "[KEP adresi — varsa eklenecek]",
+      "transferBasis": "[aktarım dayanağı eklenecek: standart sözleşme ve Kurul'a bildirim]",
+      "logRetention": "[süre belirlenecek]",
+      "pickup": "[mağaza adresi ve teslim alma saatleri eklenecek]",
+      "pendingCancel": "[karar bekleniyor: hazırlık başlamadan ücretsiz iptal]"
+    },
+    "cookieTable": {
+      "caption": "Sitemizde kullanılan çerezler ve cihaz depolaması",
+      "name": "Ad",
+      "category": "Kategori",
+      "purpose": "Amaç",
+      "duration": "Süre",
+      "rows": [
+        {
+          "name": "sb-…-auth-token",
+          "category": "Zorunlu",
+          "purpose": "Giriş yaptığınızda oturumunuzu sürdürür (Supabase).",
+          "duration": "Çıkış yapana kadar, en fazla 400 gün"
+        },
+        {
+          "name": "NEXT_LOCALE",
+          "category": "Zorunlu",
+          "purpose": "Seçtiğiniz dili (Türkçe / İngilizce) hatırlar.",
+          "duration": "Tarayıcı kapanana kadar"
+        },
+        {
+          "name": "tresor-consent",
+          "category": "Zorunlu",
+          "purpose": "Çerez tercihinizi saklar.",
+          "duration": "6 ay"
+        },
+        {
+          "name": "tresor-preview, tresor-rail",
+          "category": "Zorunlu",
+          "purpose": "Yalnızca yetkili personel: bakım önizlemesi ve panel görünümü.",
+          "duration": "En fazla 1 yıl"
+        },
+        {
+          "name": "tresor-bag-v1, tresor-favorites-v1, tresor-delivery-v1, tresor-recent-v1",
+          "category": "Zorunlu (cihaz depolaması)",
+          "purpose": "Sepetiniz, favorileriniz, teslimat bölgeniz ve son baktığınız ürünler. Cihazınızda kalır, bize gönderilmez.",
+          "duration": "Siz silene kadar"
+        },
+        {
+          "name": "tresor-delivery-address-v1, tresor-coupon-v1",
+          "category": "Zorunlu (sekme depolaması)",
+          "purpose": "Ödeme adımında yazdığınız adres ve indirim kodu.",
+          "duration": "Sekme kapanana kadar"
+        },
+        {
+          "name": "Ziyaret sayacı (/api/t)",
+          "category": "Analitik",
+          "purpose": "Sayfa, cihaz türü, dil ve yönlendiren site bilgisiyle anonim ziyaret sayımı. Çerez bırakmaz; IP adresi saklanmaz, günlük değişen anonim bir özete dönüştürülür.",
+          "duration": "Anonim istatistik olarak"
+        }
+      ]
+    },
     "sources": "Resmi kaynaklar ve iletişim",
     "kvkkSource": "KVKK — Aydınlatma yükümlülüğü",
     "rightsSource": "KVKK — İlgili kişinin hakları",
     "salesSource": "Ticaret Bakanlığı — Mesafeli sözleşmeler",
+    "complaintSource": "Ticaret Bakanlığı — Tüketici şikâyeti (TÜBİS)",
     "contact": "İletişim bilgileri",
     "pages": {
-      "security": {
-        "title": "Güvenli Alışveriş",
-        "intro": "Hediyenizi seçerken bilgilerinizi ve alışveriş adımlarını kontrol edebilmeniz bizim için önemlidir.",
+      "preinfo": {
+        "title": "Ön Bilgilendirme Formu",
+        "intro": "6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, siparişinizi onaylamadan önce bilmeniz gerekenler.",
         "sections": [
           {
-            "title": "Şeffaf test alışverişi",
-            "text": "Trésor şu anda test mağazası olarak çalışır. Gerçek kart ödemesi alınmaz. Test siparişi kaydı, tahsilat yapıldığı veya ürünün teslimata çıkarıldığı anlamına gelmez. Kart numarası, son kullanma tarihi ve güvenlik kodunuzu hediye notlarına veya diğer metin alanlarına yazmayın."
+            "id": "satici",
+            "title": "Satıcı",
+            "blocks": [
+              "Satıcı: {seller} ({brand} markasıyla faaliyet gösteren şahıs işletmesi). Adres: {address}. Vergi dairesi / VKN: {taxOffice} / {taxNumber}. Telefon: {phone}. E-posta: {email}.",
+              "Sipariş, teslimat, cayma, iade ve şikâyetlerinizi bu kanallardan bize iletebilirsiniz."
+            ]
           },
           {
-            "title": "Hesabınız ve siparişiniz",
-            "text": "Üyelik isteğe bağlıdır; üye olmadan da test siparişi oluşturabilirsiniz. Hesapla verilen siparişler ilgili kullanıcıya bağlanır. Yönetim paneli yetkili hesaplarla sınırlıdır. Parolanızı başkalarıyla paylaşmayın ve ortak cihazlarda hesabınızdan çıkın."
+            "id": "urun",
+            "title": "Ürünün temel nitelikleri",
+            "blocks": [
+              "Siparişinizdeki ürünlerin adı, içeriği, adedi, boyutu ve kişiselleştirme seçenekleri ürün sayfasında ve ödeme adımındaki sipariş özetinde gösterilir.",
+              [
+                "Tatlılarımız el yapımıdır; renk, süsleme ve sunumda görsellerden küçük farklılıklar olabilir.",
+                "Görselde yer alan çiçek, balon, peluş gibi ürünlerin pakete dahil olup olmadığı ürün açıklamasında belirtilir.",
+                "İçindekiler ve alerjen bilgisi ürün sayfasındadır. Alerjiniz varsa siparişten önce bize danışın."
+              ]
+            ]
           },
           {
-            "title": "Fiyatı ve adresi kontrol edin",
-            "text": "Sepetinizde ürün adedini ve adresinizi kontrol edebilirsiniz. Tutarlar sipariş kaydında sunucuda yeniden hesaplanır. Mağazadan teslim seçeneğindeki 100 TL indirim sipariş başına uygulanır. Canlı ödeme sağlayıcısı seçildiğinde ödeme ve güvenlik açıklamaları güncellenecektir."
-          }
-        ]
-      },
-      "kvkk": {
-        "title": "KVKK Bilgilendirmesi",
-        "intro": "Trésor, hediyeleşme deneyiminizin bir parçası olan kişisel bilgilerinizi anlaşılır biçimde açıklamayı amaçlar. Bu taslak, 6698 sayılı Kanun kapsamındaki veri işleme faaliyetlerinin açıklanması için hazırlanmıştır.",
-        "sections": [
-          {
-            "title": "Veri sorumlusu ve kapsam",
-            "text": "Trésor bir marka adıdır. Veri sorumlusunun resmi ticaret unvanı, adresi ve başvuru iletişim bilgileri bu sayfaya henüz eklenmemiştir. Marka adı tek başına veri sorumlusunun kimliğini tamamlamaz. Metin, mevcut üyelik, test siparişi ve değerlendirme akışını esas alır."
+            "id": "fiyat",
+            "title": "Fiyat ve ödeme",
+            "blocks": [
+              [
+                "Fiyatlar Türk lirası cinsindendir ve KDV dahildir.",
+                "Teslimat ücreti, indirimler ve ödenecek toplam tutar siparişi onaylamadan önce sipariş özetinde gösterilir.",
+                "Ödeme, ödeme adımında sunulan yöntemlerle yapılır (ör. havale/EFT, kapıda kartla ödeme). Havale/EFT ile ödemede ödeme belirtilen süre içinde ulaşmazsa sipariş iptal edilebilir.",
+                "Siparişi onaylamanız ödeme yükümlülüğü doğurur."
+              ]
+            ]
           },
           {
-            "title": "Hangi bilgiler işlenir?",
-            "text": "Kullandığınız işlemlere göre ad-soyad, e-posta, telefon, teslimat ve alıcı bilgileri, hesap kimliği, sipariş içeriği, teslim alma tercihi ve hediye notu işlenebilir. Hesapla paylaştığınız puan ve yorum, ürün sayfasında herkese açık görünür; e-posta ve sipariş numarası yayınlanmaz. Mevcut formlar T.C. kimlik numarası veya banka kartı bilgisi istemez. Başkasına hediye gönderiyorsanız alıcı bilgilerini yalnızca teslimat için gerekli ölçüde paylaşın."
+            "id": "teslimat",
+            "title": "Teslimat",
+            "blocks": [
+              "Kargo ile gönderim yapmıyoruz. Ürün, ödeme adımında seçtiğiniz Adana içindeki adrese, seçtiğiniz gün ve saat aralığında kendi kuryemizle elden teslim edilir. Dilerseniz siparişinizi mağazamızdan teslim alabilirsiniz: {pickup}. Teslimat hiçbir durumda sipariş tarihinden itibaren 30 günü aşmaz.",
+              "Ayrıntılar Teslimat, İptal ve İade sayfasındadır."
+            ]
           },
           {
-            "title": "Amaçlar, yöntem ve hukuki sebepler",
-            "text": "Bilgiler web formları ve oturum işlemleri üzerinden elektronik ortamda alınır; hesap yönetimi, test siparişinin kaydı, adres seçimi, yetki kontrolü ve satın alma doğrulaması için kullanılır. Üyelik ve sipariş faaliyetleri için sözleşmenin kurulması veya ifasıyla bağlantılı işleme şartları; güvenlik ve kanuni yükümlülükler için ilgili diğer KVKK şartları işlem bazında değerlendirilmelidir. Açık rıza gereken bir kullanım ayrı olarak sunulmalıdır. Bu metni okumak pazarlama izni vermek anlamına gelmez."
+            "id": "cayma",
+            "title": "Cayma hakkı ve iade",
+            "blocks": [
+              "Ürünlerimiz çabuk bozulan tatlılar ve taze çiçeklerdir; her sipariş sizin için, seçtiğiniz gün, içerik ve notla hazırlanır. Bu nedenle Mesafeli Sözleşmeler Yönetmeliği'nin 15. maddesi uyarınca cayma hakkı yoktur ve teslim edilen ürün iade alınmaz:",
+              [
+                "Tatlılar, pastalar ve diğer gıda ürünleri — çabuk bozulabilen ürünler.",
+                "Taze çiçekler — çabuk bozulabilen ürünler.",
+                "Kişiye özel not, isim, tasarım veya içerik seçimiyle hazırlanan kutu ve setler — kişiye özel hazırlanan ürünler."
+              ],
+              "Gıda içermeyen, ayrı satılan ve kişiselleştirilmemiş ürünlerde (ör. tek başına satılan peluş oyuncak) yasal 14 günlük cayma hakkınız saklıdır; bildiriminizi {email} adresine iletebilirsiniz."
+            ]
           },
           {
-            "title": "Alıcı grupları ve yurt dışı altyapı",
-            "text": "Mevcut hesap, veritabanı ve dosya saklama altyapısında Supabase kullanılır; e-ticaret projesinin veritabanı Frankfurt bölgesindedir. Bu nedenle verilerin yalnızca Türkiye’de tutulduğu söylenemez. Yurt dışı aktarımın hukuki dayanağı ve gerekli güvenceleri ayrıca belirlenmelidir; bu taslak aktarım için açık rıza veya güvence belgesi değildir. Canlı ödeme ve lojistik hizmetleri etkinleştirildiğinde ilgili hizmet sağlayıcılar ve paylaşılacak veri kapsamı açıklanacaktır."
+            "id": "teslim-kontrolu",
+            "title": "Teslim kontrolü",
+            "blocks": [
+              "Siparişiniz kendi aracımızla, özenle elden teslim edilir. Teslim anında ürünü kuryemizin yanında kontrol edebilirsiniz; bir sorun görürseniz {phone} veya {email} üzerinden bize hemen bildirin. 6502 sayılı Kanun'dan doğan yasal haklarınız saklıdır."
+            ]
           },
           {
-            "title": "Saklama ve güvenlik",
-            "text": "Veriler amaçla sınırlı kullanılmalı; erişim görev ve yetkiyle sınırlandırılmalıdır. Üretim ortamına geçmeden hesap, sipariş, işlem kaydı ve başvuru kayıtları için ayrı saklama süreleri ile silme süreçleri belirlenmelidir. Süresiz saklama izni talep edilmez. Hediye notlarına, yorumlara veya adres açıklamalarına gereksiz hassas bilgiler eklemeyin."
+            "id": "sikayet",
+            "title": "Şikâyet ve uyuşmazlık",
+            "blocks": [
+              "Talep ve şikâyetlerinizi {email} veya {phone} üzerinden iletebilirsiniz.",
+              "Uyuşmazlık hâlinde, Ticaret Bakanlığınca her yıl ilan edilen parasal sınırlar içinde yerleşim yerinizdeki veya işlemi yaptığınız yerdeki Tüketici Hakem Heyeti'ne, bu sınırları aşan uyuşmazlıklarda Tüketici Mahkemesi'ne başvurabilirsiniz. Başvurunuzu e-Devlet üzerinden Tüketici Bilgi Sistemi (TÜBİS) ile de yapabilirsiniz."
+            ]
           },
           {
-            "title": "Haklarınız ve başvuru",
-            "text": "KVKK’nın 11. maddesi kapsamında işleme yapılıp yapılmadığını öğrenme, bilgi alma, kullanım amacını ve aktarılan kişileri öğrenme; yanlış veya eksik verileri düzelttirme, koşulları oluştuğunda silme veya yok etme ve bu işlemlerin aktarılan kişilere bildirilmesini isteme haklarınız bulunur. Yalnızca otomatik analizle aleyhinize sonuç doğmasına itiraz edebilir, hukuka aykırı işleme nedeniyle zarar oluşursa giderim talep edebilirsiniz. Başvuru için kullanılacak resmi adres ve e-posta henüz doğrulanmamıştır; bu bilgiler eklenmeden başvuru mekanizması tamamlanmış sayılmaz."
+            "id": "onay",
+            "title": "Onay ve kayıt",
+            "blocks": [
+              "Bu form siparişinizi onaylamadan önce size sunulur. Siparişe özel bilgiler (ürünler, teslimat adresi, toplam tutar, teslimat tarihi) sipariş özetinde ve size iletilen sipariş onayında yer alır. Siparişinizi onaylamanızla bu formu okuduğunuzu ve bilgilendirildiğinizi kabul etmiş olursunuz."
+            ]
           }
         ]
       },
       "sales": {
-        "title": "Mesafeli Satış Sözleşmesi ve İade Politikası",
-        "intro": "Siparişten önce ürün, fiyat, teslimat ve haklarınıza ilişkin koşulların açık olması gerekir. Bu sayfa Trésor için hazırlanmış sözleşme taslağıdır.",
+        "title": "Mesafeli Satış Sözleşmesi",
+        "intro": "Bu sözleşme, {brand} internet sitesi üzerinden verdiğiniz siparişe ilişkin hak ve yükümlülükleri düzenler ve siparişi onaylamanızla elektronik ortamda kurulur.",
         "sections": [
           {
-            "title": "Taraflar ve sipariş kapsamı",
-            "text": "Satıcının resmi unvanı, açık adresi, vergi ve iletişim bilgileri henüz tamamlanmamıştır. Nihai sözleşmede alıcı, ürün, adet, toplam bedel, teslimat gideri ve teslimat bilgileri siparişe özel olarak yer almalıdır. Mevcut test akışında satış bedeli tahsil edilmez; bu sayfa tek başına bir satış sözleşmesi kurmaz."
+            "id": "taraflar",
+            "title": "Taraflar",
+            "blocks": [
+              "SATICI: {seller} — {brand}. Adres: {address}. Vergi dairesi / VKN: {taxOffice} / {taxNumber}. Telefon: {phone}. E-posta: {email}.",
+              "ALICI: Siparişi veren ve sipariş formunda adı, iletişim ve teslimat bilgileri yer alan kişi. Ürünü başkasına hediye olarak gönderdiğinizde sözleşmenin tarafı siz olursunuz; hediye alıcısı yalnızca teslimatın yapılacağı kişidir."
+            ]
           },
           {
-            "title": "Ürün, ödeme ve teslimat",
-            "text": "Tatlı, çiçek, balon ve peluş seçeneklerinin içerikleri ürün sayfalarındadır. Görselde yer alan aksesuarların ürüne dahil olup olmadığı açıklamadan kontrol edilmelidir. Canlı satışta toplam tutar ve varsa teslimat bedeli onay öncesinde gösterilmelidir. Ödeme sağlayıcısı, nihai teslim süresi ve sipariş onay prosedürü henüz tanımlı değildir."
+            "id": "konu",
+            "title": "Sözleşmenin konusu",
+            "blocks": [
+              "Sözleşmenin konusu, ALICI'nın internet sitesi üzerinden elektronik ortamda sipariş verdiği ve nitelikleri ile satış fiyatı sipariş özetinde belirtilen ürünlerin satışı ve teslimidir. Taraflar 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği hükümlerine tabidir."
+            ]
           },
           {
-            "title": "Cayma hakkı ve istisnalar",
-            "text": "Mesafeli satışlarda kural olarak 14 günlük cayma hakkı bulunur. Çabuk bozulabilen ürünler ile tüketicinin kişisel talebine göre hazırlanan ürünlerde kanuni istisnalar uygulanabilir. Her ürün aynı kapsamda değerlendirilmez; peluş veya balon gibi ürünler için genel bir iade yasağı konulmaz. İstisnalar, ayıplı ürün nedeniyle doğan hakları ortadan kaldırmaz."
+            "id": "urun-fiyat",
+            "title": "Ürün, fiyat ve ödeme",
+            "blocks": [
+              "Ürünlerin türü, adedi, kişiselleştirme seçenekleri, KDV dahil satış fiyatı, teslimat ücreti, uygulanan indirimler ve toplam tutar sipariş özetinde gösterilir ve bu sözleşmenin ayrılmaz parçasıdır.",
+              [
+                "Ödeme, ödeme adımında seçtiğiniz yöntemle yapılır.",
+                "Havale/EFT ile ödemede ödeme belirtilen süre içinde ulaşmazsa SATICI siparişi iptal edebilir; bu durumda ALICI'ya bilgi verilir.",
+                "Kişiye özel not, isim veya tasarım bilgileri ALICI'nın yazdığı biçimde hazırlanır."
+              ]
+            ]
           },
           {
-            "title": "İade ve uyuşmazlık",
-            "text": "İade bildirimi kanalı, iade adresi, taşıyıcı, süreç ve ücret koşulları canlı satıştan önce tamamlanacaktır. İade bedeli ve yöntemi yürürlükteki mevzuata uygun olarak belirlenmelidir. Tüketicinin yetkili tüketici hakem heyetleri ve tüketici mahkemelerine başvuru hakları saklıdır."
+            "id": "teslimat",
+            "title": "Teslimat",
+            "blocks": [
+              "Ürün kargo ile gönderilmez. SATICI'nın kendi kuryesi tarafından ALICI'nın sipariş sırasında belirttiği Adana içindeki adrese, seçilen gün ve saat aralığında elden teslim edilir. Mağazadan teslim seçeneğinde ALICI ürünü seçtiği gün SATICI'nın mağazasından teslim alır: {pickup}. Teslimat süresi hiçbir durumda sipariş tarihinden itibaren 30 günü aşamaz.",
+              "Teslimat adresinde kimse bulunmaması veya adresin eksik ya da hatalı olması hâlinde SATICI, ALICI ile iletişime geçerek çözüm arar. SATICI siparişi yerine getiremeyeceğini anlarsa bunu ALICI'ya en geç 3 gün içinde bildirir ve ödenen tutarı bildirim tarihinden itibaren en geç 14 gün içinde iade eder."
+            ]
+          },
+          {
+            "id": "cayma",
+            "title": "Cayma hakkı ve iade",
+            "blocks": [
+              "Satılan ürünler çabuk bozulabilen tatlılar ve taze çiçeklerdir ve ALICI'nın siparişine göre hazırlanır. Mesafeli Sözleşmeler Yönetmeliği'nin 15. maddesi uyarınca bu ürünlerde cayma hakkı bulunmaz ve teslim edilen ürün iade alınmaz:",
+              [
+                "Tatlılar, pastalar ve taze çiçekler gibi çabuk bozulabilen ürünler.",
+                "ALICI'nın isteğine göre hazırlanan ürünler (not, isim, tasarım veya içerik seçimi içeren kutu ve setler)."
+              ],
+              "Gıda içermeyen, ayrı satılan ve kişiselleştirilmemiş ürünlerde ALICI'nın yasal 14 günlük cayma hakkı saklıdır. Ayıplı ürüne ilişkin haklar bu maddeden etkilenmez."
+            ]
+          },
+          {
+            "id": "teslim-kontrolu",
+            "title": "Teslim kontrolü ve sorumluluk",
+            "blocks": [
+              "SATICI, ürünün sipariş özetindeki niteliklere uygun, sağlam ve gıda mevzuatına uygun olarak teslim edilmesinden sorumludur. Ürün SATICI'nın kendi aracıyla, özenle elden teslim edilir; ALICI teslim anında ürünü kuryenin yanında kontrol edebilir ve bir sorun görürse SATICI'ya hemen bildirir. ALICI'nın 6502 sayılı Kanun'dan doğan yasal hakları saklıdır."
+            ]
+          },
+          {
+            "id": "iptal",
+            "title": "Siparişin iptali",
+            "blocks": [
+              "ALICI, ürün hazırlanmaya başlanmadan önce siparişini {email} veya {phone} üzerinden ücretsiz iptal edebilir; ödenen tutar 14 gün içinde iade edilir. Hazırlanmaya başlanmış siparişler iptal edilemez. {pendingCancel}"
+            ]
+          },
+          {
+            "id": "uyusmazlik",
+            "title": "Uyuşmazlıkların çözümü",
+            "blocks": [
+              "Bu sözleşmeden doğan uyuşmazlıklarda, Ticaret Bakanlığınca ilan edilen parasal sınırlar içinde ALICI'nın yerleşim yerindeki veya işlemin yapıldığı yerdeki Tüketici Hakem Heyetleri, bu sınırları aşan uyuşmazlıklarda Tüketici Mahkemeleri yetkilidir."
+            ]
+          },
+          {
+            "id": "yururluk",
+            "title": "Yürürlük",
+            "blocks": [
+              "ALICI, siparişi onaylamadan önce Ön Bilgilendirme Formu'nu ve bu sözleşmeyi okuduğunu, siparişe özel bilgileri sipariş özetinde gördüğünü kabul eder. Sözleşme siparişin onaylanmasıyla kurulur; bir örneği ALICI'nın e-posta adresine iletilir ve SATICI tarafından en az 3 yıl saklanır."
+            ]
           }
         ]
       },
       "delivery": {
-        "title": "Teslimat ve İade",
-        "intro": "Seçtiğiniz hediyenin nereye ve nasıl ulaşacağını, siparişinizi tamamlamadan önce bilmenizi isteriz.",
+        "title": "Teslimat, İptal ve İade",
+        "intro": "Hediyenizin nereye, ne zaman ve nasıl ulaşacağı; bir sorun olduğunda neler yapabileceğiniz.",
         "sections": [
           {
-            "title": "Hizmet bölgemiz",
-            "text": "Mevcut teslimat seçimi Adana’nın Seyhan, Çukurova, Yüreğir ve Sarıçam ilçelerindeki açık mahallelerle sınırlıdır. İl, ilçe, mahalle ve sokak/cadde bilgileri ürün sayfasında seçilir; kapı, kat ve daire bilgileri eklenebilir. Adres sepetten güncellenebilir. Şehir dışı gönderim henüz etkin değildir."
+            "id": "bolge",
+            "title": "Teslimat bölgesi",
+            "blocks": [
+              "Kargo ile gönderim ve şehir dışına teslimat yapmıyoruz; tüm siparişleri Adana'da, ödeme adımında listelenen ilçe ve mahallelere kendi kuryemizle elden teslim ederiz. Güncel bölge listesi ürün sayfasındaki teslimat seçicisinde ve Yardım sayfasında yer alır."
+            ]
           },
           {
-            "title": "Aynı gün ve mağazadan teslim",
-            "text": "Teslimat her gün ödeme sayfasında gösterilen saat aralıklarında yapılır; aynı gün teslimat için sipariş, seçilen aralık başlamadan önce verilmelidir. Ancak test ortamında gerçek teslimat yapılmaz. Canlı satış öncesinde bölge ve kapasite koşulları kesinleştirilecektir. Mağazadan teslim seçiminde sipariş başına 100 TL indirim hesaplanır; mağaza adresi ve teslim alma saatleri henüz açıklanmamıştır."
+            "id": "zaman",
+            "title": "Teslimat günü ve saati",
+            "blocks": [
+              "Teslimat, ödeme adımında seçtiğiniz gün ve saat aralığında yapılır. Aynı gün teslimat için siparişin, seçilen aralık başlamadan Yardım sayfasında belirtilen süre önce verilmesi gerekir. Özel günlerde kapasite sınırlı olabilir; dolu aralıklar ödeme adımında kapalı görünür."
+            ]
           },
           {
-            "title": "Eksik, hasarlı veya yanlış ürün",
-            "text": "Teslimat sırasında ürün ve paket kontrolü yapmanız önerilir. Sorun varsa sipariş bilgisi ve mümkünse görselle bildirim yapılması incelemeyi kolaylaştırır. Fotoğraf sunamamak veya kurye yanında kontrol etmemek tek başına kanuni hakları kaldırmaz. Destek kanalı ve iade adresi canlı satıştan önce eklenecektir."
+            "id": "ucret",
+            "title": "Teslimat ücreti ve mağazadan teslim",
+            "blocks": [
+              "Varsa teslimat ücreti, siparişi onaylamadan önce sipariş özetinde gösterilir. Siparişinizi mağazamızdan teslim almayı seçerseniz sipariş başına indirim uygulanır; tutarı ödeme adımında görünür.",
+              "Mağaza adresi ve teslim alma saatleri: {pickup}."
+            ]
           },
           {
-            "title": "Ürüne göre iade değerlendirmesi",
-            "text": "Tatlı ve taze çiçek gibi çabuk bozulabilen ürünler ile kişiye özel hazırlanan ürünler cayma hakkı istisnaları kapsamında olabilir. İade değerlendirmesi ürün türüne göre yapılır; kusurlu veya sözleşmeye aykırı teslimatta tüketici hakları ayrıca korunur. Nihai koşullar Mesafeli Satış Sözleşmesi sayfasında tamamlanacaktır."
+            "id": "teslim",
+            "title": "Teslim alırken",
+            "blocks": [
+              "Hediye gönderimlerinde ürün adresteki alıcıya teslim edilir. «Fiyatı gizle» seçiliyse pakette fiyat bilgisi yer almaz.",
+              "Siparişiniz kendi aracımızla, özenle elden teslim edilir. Teslim anında ürünü kuryemizin yanında kontrol edebilirsiniz; bir sorun görürseniz {phone} veya {email} üzerinden bize hemen bildirin. 6502 sayılı Kanun'dan doğan yasal haklarınız saklıdır."
+            ]
+          },
+          {
+            "id": "iptal",
+            "title": "Sipariş iptali",
+            "blocks": [
+              "Ürün hazırlanmaya başlanmadan önce siparişinizi ücretsiz iptal edebilirsiniz; ödediğiniz tutar 14 gün içinde iade edilir. Hazırlanmaya başlanmış siparişler iptal edilemez. {pendingCancel}"
+            ]
+          },
+          {
+            "id": "cayma",
+            "title": "Cayma hakkı ve iade",
+            "blocks": [
+              "Tatlılarımız ve çiçeklerimiz çabuk bozulur; her kutu sizin seçiminize ve notunuza göre hazırlanır. Bu nedenle teslim edilen ürünlerde cayma hakkı yoktur ve iade alınmaz.",
+              "Yalnızca gıda içermeyen, ayrı satılan ve kişiselleştirilmemiş ürünlerde (ör. tek başına satılan peluş oyuncak) teslimattan itibaren 14 gün içinde {email} adresine yazarak yasal cayma hakkınızı kullanabilirsiniz."
+            ]
+          },
+          {
+            "id": "para-iadesi",
+            "title": "Para iadesi",
+            "blocks": [
+              "İptal edilen siparişlerde ve yasal haklarınız kapsamında yapılan bedel iadelerinde:",
+              [
+                "Havale/EFT ile yapılan ödemeler, ödemeyi yapan kişi adına bildireceğiniz IBAN'a iade edilir.",
+                "Kapıda veya mağazada kartla yapılan ödemeler aynı karta iade edilir; tutarın hesabınıza yansıma süresi bankanıza bağlıdır."
+              ]
+            ]
+          }
+        ]
+      },
+      "kvkk": {
+        "title": "KVKK Aydınlatma Metni",
+        "intro": "6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi ve Aydınlatma Yükümlülüğü Tebliği uyarınca, kişisel verilerinizin nasıl işlendiğini açıklarız.",
+        "sections": [
+          {
+            "id": "veri-sorumlusu",
+            "title": "Veri sorumlusu",
+            "blocks": [
+              "Kişisel verileriniz, veri sorumlusu sıfatıyla {seller} ({brand}) tarafından işlenir. Adres: {address}. E-posta: {email}. KEP: {kep}."
+            ]
+          },
+          {
+            "id": "veriler",
+            "title": "İşlenen kişisel veriler",
+            "blocks": [
+              [
+                "Kimlik: ad, soyad.",
+                "İletişim: e-posta, telefon, teslimat adresi.",
+                "Müşteri işlem: sipariş içeriği ve numarası, teslimat tarihi ve saat aralığı, hediye notu, kupon kullanımı, cayma, iade ve şikâyet kayıtları.",
+                "Hediye alıcısı: alıcının adı, telefonu ve adresi — yalnızca teslimat için.",
+                "Finans: ödeme yöntemi, havale/EFT açıklaması, iade için bildirdiğiniz IBAN. Kart bilgileriniz tarafımızca alınmaz ve saklanmaz.",
+                "İşlem güvenliği: hesap kimliği, giriş kayıtları, IP adresi, oturum çerezleri.",
+                "Görsel: hesabınıza isteğe bağlı yüklediğiniz profil fotoğrafı.",
+                "Değerlendirme: ürün puanınız ve yorumunuz (adınızla birlikte yayınlanır)."
+              ],
+              "T.C. kimlik numarası, sağlık verisi veya başka bir özel nitelikli kişisel veri istemiyoruz. Lütfen hediye notlarına ve yorumlara bu tür bilgiler yazmayın."
+            ]
+          },
+          {
+            "id": "amaclar",
+            "title": "İşleme amaçları ve hukuki sebepler",
+            "blocks": [
+              [
+                "Üyelik hesabının yönetimi; siparişin alınması, hazırlanması, teslimatı ve ödemenin alınması — KVKK m. 5/2-c: sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması.",
+                "Hediye alıcısının bilgileriyle teslimatın yapılması — KVKK m. 5/2-f: siparişi veren kişiyle kurulan sözleşmenin ifasındaki meşru menfaatimiz.",
+                "Fatura, muhasebe ve tüketici mevzuatı kapsamındaki kayıtlar — KVKK m. 5/2-ç: hukuki yükümlülüğün yerine getirilmesi.",
+                "Talep, şikâyet, cayma ve iade süreçlerinin yürütülmesi; uyuşmazlıklarda hakların korunması — KVKK m. 5/2-c, 5/2-ç ve 5/2-e.",
+                "Bilgi güvenliği; sahtecilik ve kötüye kullanımın önlenmesi — KVKK m. 5/2-f: meşru menfaat.",
+                "Ürün değerlendirmelerinin yayınlanması — KVKK m. 5/2-d ve 5/2-f.",
+                "Onay vermeniz hâlinde anonim ziyaret istatistiği — KVKK m. 5/1: açık rıza (çerez tercihleriniz)."
+              ],
+              "Verileriniz internet sitesi, hesap ve ödeme formları ile iletişim kanallarımız aracılığıyla elektronik ortamda, kısmen otomatik yollarla toplanır. Ticari elektronik ileti göndermiyoruz; ileride gönderilecekse ayrıca onayınız alınır."
+            ]
+          },
+          {
+            "id": "aktarim",
+            "title": "Kişisel verilerin aktarılması",
+            "blocks": [
+              "Teslimatı kendi kuryemiz yaptığından teslimat bilgileriniz bir kargo veya kurye firmasına aktarılmaz. Verileriniz yalnızca yukarıdaki amaçlar için gerekli olduğu ölçüde şu alıcı gruplarına aktarılır:",
+              [
+                "Barındırma ve altyapı: internet sitesi Vercel Inc. (ABD), hesap, sipariş ve dosya verileri Supabase Inc. (ABD) altyapısında; her ikisi de Frankfurt (Almanya) bölgesindeki sunucularda.",
+                "Ödeme: havale/EFT için bankalar; kartla ödemede POS hizmeti veren banka. Çevrim içi kart ödemesi eklenirse kart bilgileri doğrudan ödeme kuruluşu tarafından işlenir ve bu metin güncellenir.",
+                "Mali müşavir ile yetkili kamu kurum ve kuruluşları: hukuki yükümlülükler kapsamında (ör. vergi daireleri, tüketici hakem heyetleri, mahkemeler)."
+              ],
+              "Vercel ve Supabase yurt dışında yerleşik şirketler olduğundan bu aktarım KVKK m. 9 kapsamında yurt dışına aktarımdır ve {transferBasis} ile yapılır."
+            ]
+          },
+          {
+            "id": "saklama",
+            "title": "Saklama süreleri",
+            "blocks": [
+              [
+                "Sipariş, fatura ve muhasebe kayıtları: Türk Ticaret Kanunu ve Vergi Usul Kanunu uyarınca 10 yıla kadar.",
+                "Mesafeli sözleşme ve tüketici işlem kayıtları: Mesafeli Sözleşmeler Yönetmeliği uyarınca 3 yıl.",
+                "Üyelik bilgileri: hesabınız açık olduğu sürece; kapatıldığında yasal saklama gerektirmeyen veriler silinir.",
+                "Güvenlik ve giriş kayıtları: {logRetention}.",
+                "Ziyaret istatistiği: IP adresi saklanmaz; yalnızca anonim sayım tutulur.",
+                "Çerez tercihiniz: 6 ay."
+              ],
+              "Süresi dolan veriler, Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik uyarınca silinir, yok edilir veya anonim hâle getirilir."
+            ]
+          },
+          {
+            "id": "haklar",
+            "title": "Haklarınız",
+            "blocks": [
+              "KVKK'nın 11. maddesi uyarınca veri sorumlusuna başvurarak:",
+              [
+                "Kişisel verilerinizin işlenip işlenmediğini öğrenme,",
+                "İşlenmişse buna ilişkin bilgi talep etme,",
+                "İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,",
+                "Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,",
+                "Eksik veya yanlış işlenmişse düzeltilmesini isteme,",
+                "KVKK m. 7'deki şartlar çerçevesinde silinmesini veya yok edilmesini isteme,",
+                "Düzeltme, silme ve yok etme işlemlerinin aktarıldığı üçüncü kişilere bildirilmesini isteme,",
+                "Münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme,",
+                "Kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz."
+              ]
+            ]
+          },
+          {
+            "id": "basvuru",
+            "title": "Başvuru yolu",
+            "blocks": [
+              "Taleplerinizi Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca Türkçe ve yazılı olarak; kimliğinizi doğrulayan bilgilerle birlikte {address} adresine elden veya noter aracılığıyla, {kep} KEP adresine ya da sistemimizde kayıtlı e-posta adresinizden {email} adresine iletebilirsiniz.",
+              "Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır; işlem ayrıca bir maliyet gerektirirse Kurul'un belirlediği tarifedeki ücret alınabilir. Başvurunuz reddedilirse, cevabı yetersiz bulursanız veya süresinde cevap verilmezse, cevabı öğrendiğiniz tarihten itibaren 30 gün ve her hâlde başvuru tarihinden itibaren 60 gün içinde Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz."
+            ]
           }
         ]
       },
       "privacy": {
         "title": "Gizlilik Politikası",
-        "intro": "Bir hediye bazen yalnızca size ve sevdiklerinize ait bir hikâye taşır. Trésor’da hangi bilgiyi neden paylaştığınızı bilmenizi isteriz.",
+        "intro": "Trésor'da paylaştığınız bilgileri nasıl kullandığımızı ve koruduğumuzu sade bir dille anlatır. Hukuki ayrıntılar KVKK Aydınlatma Metni'ndedir.",
         "sections": [
           {
-            "title": "Bilgilerinizin kullanımı",
-            "text": "Üyelik, adres ve test siparişi alanlarına yazdığınız bilgiler ilgili işlemleri yürütmek için kullanılır. Hediye alıcısının telefon ve adres bilgileri de kişisel veridir. Yalnızca gerekli bilgileri paylaşın. Sağlık bilgisi, kimlik numarası veya kart bilgisi gibi gereksiz verileri hediye notuna ve değerlendirmelere eklemeyin."
+            "id": "kapsam",
+            "title": "Kapsam",
+            "blocks": [
+              "Bu politika, {seller} tarafından işletilen {brand} internet sitesi ve sipariş süreçleri için geçerlidir."
+            ]
           },
           {
-            "title": "Tarayıcıda saklanan bilgiler",
-            "text": "Sepet ürünleri ve teslimat bölgesi tercihi cihazın yerel depolamasında tutulur. Ayrıntılı sokak, kapı, kat ve daire alanları mevcut akışta oturum içi bellekte tutulur; kayıtlı müşteri adresleri hesap altyapısında saklanabilir. Giriş oturumunun sürdürülmesinde kimlik doğrulama çerezleri kullanılır. Ortak cihaz kullanıyorsanız sepetinizi ve oturumunuzu kontrol edin."
+            "id": "topladiklarimiz",
+            "title": "Topladığımız bilgiler",
+            "blocks": [
+              [
+                "Bize verdikleriniz: hesap bilgileri, sipariş ve teslimat bilgileri, hediye alıcısının bilgileri, hediye notu, ürün değerlendirmeleri ve isteğe bağlı profil fotoğrafı.",
+                "Kendiliğinden oluşanlar: oturum çerezleri, giriş ve güvenlik kayıtları; cihazınızda tutulan sepet, favori ve teslimat bölgesi tercihleri.",
+                "Yalnızca izninizle: anonim ziyaret istatistiği."
+              ],
+              "T.C. kimlik numarası veya kart bilgisi istemiyoruz."
+            ]
           },
           {
-            "title": "Yorumlar ve üçüncü taraf hizmetler",
-            "text": "Ürün değerlendirmeleriniz herkese açık olabilir; kişisel iletişim bilgilerinizi yorumlara yazmayın. Supabase hesap ve veri altyapısında kullanılır. Altyapı ve yurt dışı aktarım açıklamaları KVKK sayfasında ayrıca yer alır. Pazarlama veya analiz araçları eklenecekse amaçları, sağlayıcıları ve gerekli tercih yönetimi ayrıca açıklanmalıdır."
+            "id": "kullanim",
+            "title": "Bilgileri nasıl kullanırız",
+            "blocks": [
+              [
+                "Siparişinizi hazırlamak, teslim etmek ve sizinle bu konuda iletişim kurmak,",
+                "Hesabınızı, adreslerinizi ve sipariş geçmişinizi yönetmek,",
+                "Fatura ve yasal kayıt yükümlülüklerini yerine getirmek,",
+                "Siteyi güvende tutmak ve kötüye kullanımı önlemek,",
+                "İzin verirseniz, hangi sayfaların ilgi gördüğünü anonim olarak ölçmek."
+              ]
+            ]
           },
           {
-            "title": "Değişiklikler ve başvuru",
-            "text": "Bu politika kullanılan hizmetlere göre güncellenmelidir. Veri sorumlusunun resmi bilgileri, başvuru kanalı ve saklama süreleri henüz tamamlanmamıştır. Ayrıntılı işleme açıklaması ve haklarınız için KVKK Bilgilendirmesi sayfasını okuyabilirsiniz."
+            "id": "paylasim",
+            "title": "Kimlerle paylaşırız",
+            "blocks": [
+              "Bilgilerinizi satmayız ve reklam amacıyla kimseye vermeyiz. Yalnızca hizmeti sunmak için gerekli olduğu ölçüde barındırma sağlayıcılarımız (Vercel, Supabase), ödemeye aracılık eden bankalar ve yasal olarak yetkili kurumlarla paylaşırız. Teslimatı kendi kuryemiz yaptığından adres bilgileriniz bir kargo firmasına verilmez. Ayrıntılar ve yurt dışı aktarım bilgisi KVKK Aydınlatma Metni'ndedir."
+            ]
+          },
+          {
+            "id": "hediye",
+            "title": "Hediye alıcıları",
+            "blocks": [
+              "Bir başkasına hediye gönderdiğinizde alıcının adını, telefonunu ve adresini bize vermiş olursunuz. Bu bilgileri yalnızca teslimat için kullanırız ve pazarlama amacıyla işlemeyiz."
+            ]
+          },
+          {
+            "id": "guvenlik",
+            "title": "Güvenlik",
+            "blocks": [
+              "Site yalnızca şifreli bağlantı (HTTPS) üzerinden çalışır. Parolanız şifrelenmiş olarak saklanır ve bizim tarafımızdan görülemez. Sipariş verilerine yalnızca yetkili personel, iki aşamalı doğrulamayla erişir. Bir veri ihlali olursa KVKK uyarınca Kurul'a ve etkilenen kişilere bildirim yaparız."
+            ]
+          },
+          {
+            "id": "tercihler",
+            "title": "Tercihleriniz",
+            "blocks": [
+              [
+                "Çerez tercihlerinizi sayfanın altındaki «Çerez tercihleri» bağlantısından istediğiniz zaman değiştirebilirsiniz.",
+                "Tarayıcınızın «Do Not Track» veya «Global Privacy Control» ayarı açıksa analitik sayım yapılmaz.",
+                "Hesap bilgilerinizi Hesabım sayfasından güncelleyebilir, hesabınızın kapatılmasını {email} adresinden isteyebilirsiniz."
+              ]
+            ]
+          },
+          {
+            "id": "degisiklik",
+            "title": "Değişiklikler ve iletişim",
+            "blocks": [
+              "Bu politikayı kullandığımız hizmetler değiştikçe güncelleriz; son güncelleme tarihi sayfanın başındadır. Sorularınız için {email} adresine yazabilirsiniz."
+            ]
+          }
+        ]
+      },
+      "cookies": {
+        "title": "Çerez Politikası",
+        "intro": "Sitemizde hangi çerezleri ve benzeri teknolojileri neden kullandığımızı ve tercihlerinizi nasıl yönetebileceğinizi açıklar.",
+        "sections": [
+          {
+            "id": "nedir",
+            "title": "Çerez nedir?",
+            "blocks": [
+              "Çerezler, ziyaret ettiğiniz sitenin tarayıcınıza kaydettiği küçük metin dosyalarıdır. Benzer amaçla tarayıcının yerel depolaması da kullanılabilir. Bu politikada ikisine birlikte «çerez» diyoruz."
+            ]
+          },
+          {
+            "id": "liste",
+            "title": "Kullandığımız çerezler",
+            "blocks": [
+              "Aşağıdaki tablo sitemizdeki tüm çerezleri ve cihaz depolamasını gösterir. Üçüncü taraf reklam, sosyal medya veya izleme çerezi kullanmıyoruz."
+            ]
+          },
+          {
+            "id": "zorunlu",
+            "title": "Zorunlu çerezler",
+            "blocks": [
+              "Oturumunuzu açık tutmak, sepetinizi hatırlamak, dil seçiminizi ve çerez tercihinizi saklamak için gereklidir. Bunlar olmadan site çalışmaz; bu nedenle onayınıza bağlı değildir (KVKK m. 5/2-c ve 5/2-f). Tarayıcınızdan engelleyebilirsiniz ancak bu durumda giriş ve sepet çalışmayabilir."
+            ]
+          },
+          {
+            "id": "analitik",
+            "title": "Analitik",
+            "blocks": [
+              "İzin verirseniz Trésor'un kendi ziyaret sayacı hangi sayfaların görüntülendiğini sayar. Sayaç çerez bırakmaz, üçüncü bir tarafa veri göndermez; IP adresiniz saklanmaz, yalnızca günlük değişen anonim bir özete dönüştürülür. İzin vermezseniz hiçbir sayım isteği gönderilmez."
+            ]
+          },
+          {
+            "id": "pazarlama",
+            "title": "Pazarlama",
+            "blocks": [
+              "Şu an pazarlama veya reklam çerezi kullanmıyoruz; reklam ağları ve sosyal medya pikselleri yüklenmez. İleride eklenirse yalnızca bu kategoriye izin verdiğinizde çalışır ve bu politika güncellenir."
+            ]
+          },
+          {
+            "id": "yonetim",
+            "title": "Tercihlerinizi yönetme",
+            "blocks": [
+              [
+                "İlk ziyaretinizde «Kabul et», «Reddet» veya «Tercihler» seçeneklerinden birini seçersiniz. Seçim yapana kadar yalnızca zorunlu çerezler çalışır.",
+                "Tercihinizi istediğiniz zaman sayfanın altındaki «Çerez tercihleri» bağlantısından ya da aşağıdaki düğmeden değiştirebilirsiniz.",
+                "Tercihiniz 6 ay saklanır; süre dolunca veya kategoriler değişince yeniden sorarız.",
+                "Tarayıcınızın «Do Not Track» veya «Global Privacy Control» ayarına uyarız.",
+                "Çerezleri tarayıcı ayarlarınızdan da silebilir veya engelleyebilirsiniz."
+              ]
+            ]
+          },
+          {
+            "id": "baglantilar",
+            "title": "Dış bağlantılar",
+            "blocks": [
+              "WhatsApp veya Instagram gibi dış bağlantılara tıkladığınızda ilgili hizmetin kendi çerez ve gizlilik kuralları geçerli olur. Bu hizmetler siz tıklamadan sitemizde yüklenmez."
+            ]
+          }
+        ]
+      },
+      "security": {
+        "title": "Güvenli Alışveriş",
+        "intro": "Hediyenizi seçerken bilgilerinizi ve alışveriş adımlarını kontrol edebilmeniz bizim için önemlidir.",
+        "sections": [
+          {
+            "id": "odeme",
+            "title": "Ödeme güvenliği",
+            "blocks": [
+              "Kart bilgileriniz sitemizde alınmaz ve saklanmaz. Havale/EFT ile ödemede yalnızca ödeme adımında gösterilen hesaplara ödeme yapın ve açıklamaya sipariş numaranızı yazın. Kart numaranızı, son kullanma tarihini ve güvenlik kodunuzu hediye notlarına veya diğer metin alanlarına yazmayın."
+            ]
+          },
+          {
+            "id": "hesap",
+            "title": "Hesabınız ve siparişiniz",
+            "blocks": [
+              "Üyelik isteğe bağlıdır; üye olmadan da sipariş verebilirsiniz. Hesapla verilen siparişler yalnızca o hesaba bağlanır. Yönetim paneli iki aşamalı doğrulamayla korunan yetkili hesaplarla sınırlıdır. Parolanızı kimseyle paylaşmayın ve ortak cihazlarda hesabınızdan çıkın."
+            ]
+          },
+          {
+            "id": "kontrol",
+            "title": "Fiyatı ve adresi kontrol edin",
+            "blocks": [
+              "Sepetinizde ürün adedini ve adresinizi kontrol edebilirsiniz. Tutarlar sipariş kaydında sunucuda yeniden hesaplanır; ekranda gördüğünüz toplamla kayıttaki toplam farklıysa sipariş oluşturulmaz."
+            ]
+          },
+          {
+            "id": "dolandiricilik",
+            "title": "Sahte mesajlara dikkat",
+            "blocks": [
+              "Sizden hiçbir zaman parola, kart bilgisi veya tek kullanımlık kod istemeyiz. Trésor adına gelen şüpheli bir mesajı {email} adresine iletin."
+            ]
           }
         ]
       }
@@ -2280,7 +2762,11 @@
     "testNote": "Test siparişi: ödeme alınmadı; gerçek hazırlık veya teslimat başlamadı.",
     "notStarted": "Test kaydı oluşturuldu. Hazırlık ve teslimat aşamaları başlatılmadı.",
     "cancelled": "Sipariş iptal edildi.",
-    "waiting": "Sipariş kaydınız alındı. Ödeme ve onay aşaması bekleniyor."
+    "waiting": "Sipariş kaydınız alındı. Ödeme ve onay aşaması bekleniyor.",
+    "total": "Toplam",
+    "method": "Teslimat",
+    "items": "Sipariş içeriği",
+    "memberTitle": "Üye misiniz?"
   },
   "OrderWorkflow": {
     "title": "Sipariş durumunu yönet",
@@ -2339,7 +2825,11 @@
     "extraCount": "{count} ek hediye seçildi",
     "demo": "Yeni ürün bazlı kişiselleştirme denemesi.",
     "oldFlow": "Önceki kutu tasarımını görüntüle",
-    "tryNew": "Yeni akışı dene"
+    "tryNew": "Yeni akışı dene",
+    "noteHint": "İsteğe bağlı · siparişinizle birlikte iletilir.",
+    "suggestions": "Bir başlangıç ister misiniz?",
+    "addNote": "Not ekle",
+    "previewLabel": "Hediye önizlemesi"
   },
   "ProductMedia": {
     "fileTypes": "JPG · PNG · WebP · AVIF",
@@ -2405,7 +2895,9 @@
     "saveError": "Şifre kaydedilemedi. Öncekinden farklı bir şifre seçin veya yeni bir sıfırlama bağlantısı isteyin.",
     "expired": "Sıfırlama bağlantısı geçersiz veya süresi dolmuş. Yeni bir bağlantı isteyin ve aynı tarayıcıda açın.",
     "requestAgain": "Yeni bağlantı iste",
-    "saved": "Şifreniz yenilendi. Yeni şifrenizle giriş yapabilirsiniz."
+    "saved": "Şifreniz yenilendi. Yeni şifrenizle giriş yapabilirsiniz.",
+    "perkMail": "Bağlantı yalnızca hesabınıza kayıtlı adrese gönderilir",
+    "perkSafe": "Bağlantıyı isteği yaptığınız cihazda ve tarayıcıda açın"
   },
   "CartDrawer": {
     "title": "Sepetiniz",
@@ -2862,5 +3354,27 @@
       "count": "En fazla 6 saat aralığı ekleyebilirsiniz.",
       "cutoff": "Son sipariş süresi geçersiz."
     }
+  },
+  "Cookies": {
+    "title": "Çerez tercihleriniz",
+    "text": "Sitenin çalışması için yalnızca zorunlu çerezleri kullanıyoruz. İzin verirseniz ziyaretleri anonim olarak sayarız; reddetmeniz alışverişinizi etkilemez.",
+    "policy": "Çerez Politikası",
+    "accept": "Kabul et",
+    "reject": "Reddet",
+    "preferences": "Tercihler",
+    "dialogTitle": "Çerez tercihleri",
+    "dialogText": "Hangi kategorilere izin verdiğinizi seçin. Tercihinizi istediğiniz zaman sayfanın altındaki «Çerez tercihleri» bağlantısından değiştirebilirsiniz.",
+    "necessary": "Zorunlu",
+    "alwaysOn": "Her zaman açık",
+    "necessaryText": "Oturum, sepet, dil seçimi ve güvenlik için gereklidir; kapatılamaz.",
+    "analytics": "Analitik",
+    "analyticsText": "Hangi sayfaların ziyaret edildiğini anonim olarak sayar. Çerez bırakmaz, IP adresinizi saklamaz.",
+    "marketing": "Pazarlama",
+    "marketingText": "Kişiselleştirilmiş reklam ve kampanya ölçümü içindir. Şu an bu amaçla bir araç kullanmıyoruz; ileride eklenirse yalnızca bu izinle çalışır.",
+    "save": "Seçimleri kaydet",
+    "close": "Kapat",
+    "manage": "Çerez tercihleri",
+    "acceptAll": "Tümünü kabul et",
+    "rejectAll": "Tümünü reddet"
   }
 }

@@ -1,5 +1,6 @@
 import {bagCatalogue,storeCatalogue} from '@/lib/commerce/catalogue';
 import {AnalyticsBeacon} from '@/components/analytics-beacon';
+import {CookieConsent} from '@/components/consent/cookie-consent';
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {Cormorant_Garamond, Inter} from 'next/font/google';
@@ -80,7 +81,7 @@ export default async function LocaleLayout({
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas}><CartProvider catalogue={catalogue.products} bag={bag}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><PreviewBar/><Announcement/><Header deadline={deadline}/>{children}<Footer/><CartDrawer deadline={deadline}/><Toaster/><BackToTop/><AnalyticsBeacon/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
+        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas}><CartProvider catalogue={catalogue.products} bag={bag}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><CookieConsent/><PreviewBar/><Announcement/><Header deadline={deadline}/>{children}<Footer/><CartDrawer deadline={deadline}/><Toaster/><BackToTop/><AnalyticsBeacon/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
       </body>
     </html>
   );

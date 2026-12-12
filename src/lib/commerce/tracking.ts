@@ -1,5 +1,5 @@
 import {orderStatuses} from './order-display';
-export type TrackedOrder={reference:string;status:string;paymentStatus:string;total:number;isTest:boolean;method:string;createdAt:string;preferredDate:string|null;preferredWindow?:string|null;items:{name:string;quantity:number}[]};
+export type TrackedOrder={reference:string;status:string;paymentStatus:string;total:number;isTest:boolean;method:string;createdAt:string;preferredDate:string|null;preferredWindow?:string|null;items:{name:string;quantity:number;image?:string|null}[]};
 export function trackingCredentials(reference:string,code:string){return /^(TEST-|#)\d{1,15}$/.test(reference)&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(code);}
 export function isTrackedOrder(data:unknown):data is TrackedOrder{
  if(!data||typeof data!=='object')return false;

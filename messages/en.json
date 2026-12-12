@@ -487,7 +487,10 @@
     "windowClosed": "Closed for today",
     "windowHint": "For same-day delivery, order at least {minutes} minutes before the window starts.",
     "windowRequired": "Please choose a delivery time.",
-    "windowUnavailable": "The delivery time you chose is no longer available. Please choose another time or date."
+    "windowUnavailable": "The delivery time you chose is no longer available. Please choose another time or date.",
+    "legalConsent": "I have read and accept the <preinfo>Pre-Contract Information Form</preinfo> and the <sales>Distance Sales Agreement</sales>.",
+    "legalConsentRequired": "To place the order, please accept the Pre-Contract Information Form and the Distance Sales Agreement.",
+    "legalNotice": "Your personal data is processed as described in the <kvkk>Personal Data Notice</kvkk>."
   },
   "Footer": {
     "description": "Big feelings in a little box. A thoughtful take on the art of giving, from Adana.",
@@ -1732,7 +1735,22 @@
     "avatarInvalid": "This file could not be read. Choose a JPG, PNG, WebP or HEIC photo up to 8 MB.",
     "avatarFailed": "The photo could not be saved. Please try again.",
     "avatarSaved": "Your profile photo was updated.",
-    "avatarRemoved": "Your profile photo was removed."
+    "avatarRemoved": "Your profile photo was removed.",
+    "memberEyebrow": "Trésor membership",
+    "authLead": "Keep your gifts, addresses and special days in one place.",
+    "perkOrders": "Follow your orders without a tracking code",
+    "perkAddresses": "Save your addresses for a quicker checkout",
+    "perkNews": "Hear first about new collections and special days",
+    "optional": "Membership is optional; you can also order as a guest.",
+    "or": "or",
+    "authTabs": "Sign in or register",
+    "loginLead": "Sign in with your email address and password.",
+    "registerLead": "Create your account; we will email you a link to confirm your address.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "statOrders": "Orders",
+    "statActive": "In progress",
+    "statAddresses": "Saved addresses"
   },
   "ProductEditor": {
     "title": "Add a new product",
@@ -2016,126 +2034,590 @@
     }
   },
   "Legal": {
-    "title": "Privacy",
-    "intro": "Clear information about your data, shopping security and delivery at Trésor.",
-    "draft": "Draft information · This is a test store. The legal business name, registered address and request channel are not yet supplied. These drafts are not a completed privacy notice or a concluded sales contract. They need completion and legal review before live sales.",
+    "title": "Legal",
+    "intro": "Every text about orders, delivery, returns and your personal data in one place. Each one can be printed or saved as a PDF.",
+    "eyebrow": "Legal",
+    "draft": "Draft · These texts are being reviewed by a lawyer before launch. Details in square brackets are not complete yet. The Turkish version prevails.",
+    "updated": "Last updated",
+    "contents": "Contents",
+    "print": "Print / PDF",
+    "allPages": "All legal texts",
+    "read": "Read",
+    "backToTop": "Back to top",
+    "sellerTitle": "Seller",
+    "controllerTitle": "Data controller",
+    "fields": {
+      "name": "Name",
+      "brand": "Brand",
+      "type": "Business type",
+      "typeValue": "Sole proprietorship",
+      "address": "Address",
+      "tax": "Tax office / tax no.",
+      "phone": "Phone",
+      "email": "E-mail",
+      "kep": "Registered e-mail (KEP)",
+      "mersis": "MERSIS no."
+    },
+    "placeholder": {
+      "email": "[e-mail address to be added]",
+      "phone": "[phone number to be added]",
+      "kep": "[KEP address — to be added if any]",
+      "transferBasis": "[legal basis to be added: standard contract notified to the Board]",
+      "logRetention": "[period to be set]",
+      "pickup": "[shop address and collection hours to be added]",
+      "pendingCancel": "[decision pending: free cancellation before preparation]"
+    },
+    "cookieTable": {
+      "caption": "Cookies and device storage used on this site",
+      "name": "Name",
+      "category": "Category",
+      "purpose": "Purpose",
+      "duration": "Duration",
+      "rows": [
+        {
+          "name": "sb-…-auth-token",
+          "category": "Necessary",
+          "purpose": "Keeps you signed in (Supabase).",
+          "duration": "Until you sign out, at most 400 days"
+        },
+        {
+          "name": "NEXT_LOCALE",
+          "category": "Necessary",
+          "purpose": "Remembers your language (Turkish / English).",
+          "duration": "Until the browser closes"
+        },
+        {
+          "name": "tresor-consent",
+          "category": "Necessary",
+          "purpose": "Stores your cookie choice.",
+          "duration": "6 months"
+        },
+        {
+          "name": "tresor-preview, tresor-rail",
+          "category": "Necessary",
+          "purpose": "Authorised staff only: maintenance preview and panel layout.",
+          "duration": "At most 1 year"
+        },
+        {
+          "name": "tresor-bag-v1, tresor-favorites-v1, tresor-delivery-v1, tresor-recent-v1",
+          "category": "Necessary (device storage)",
+          "purpose": "Your bag, favourites, delivery area and recently viewed products. Stays on your device and is not sent to us.",
+          "duration": "Until you clear it"
+        },
+        {
+          "name": "tresor-delivery-address-v1, tresor-coupon-v1",
+          "category": "Necessary (tab storage)",
+          "purpose": "The address and discount code you typed at checkout.",
+          "duration": "Until the tab closes"
+        },
+        {
+          "name": "Visit counter (/api/t)",
+          "category": "Analytics",
+          "purpose": "Anonymous visit count with the page, device type, language and referring site. Sets no cookie; your IP address is not kept but turned into an anonymous summary that changes daily.",
+          "duration": "As anonymous statistics"
+        }
+      ]
+    },
     "sources": "Official sources and contact",
-    "kvkkSource": "KVKK — Information obligation",
-    "rightsSource": "KVKK — Rights of the data subject",
-    "salesSource": "Ministry of Trade — Distance contracts",
-    "contact": "Contact information",
+    "kvkkSource": "KVKK — Duty to inform (Turkish)",
+    "rightsSource": "KVKK — Rights of the data subject (Turkish)",
+    "salesSource": "Ministry of Trade — Distance contracts (Turkish)",
+    "complaintSource": "Ministry of Trade — Consumer complaints (TÜBİS)",
+    "contact": "Contact details",
     "pages": {
-      "security": {
-        "title": "Secure Shopping",
-        "intro": "Understand each step and check the information you share while choosing a gift.",
+      "preinfo": {
+        "title": "Pre-Contract Information Form",
+        "intro": "What you need to know before confirming your order, under Consumer Protection Law No. 6502 and the Distance Contracts Regulation.",
         "sections": [
           {
-            "title": "A transparent test checkout",
-            "text": "Trésor currently runs as a test store. No real card payment is taken. A test order does not mean a payment or dispatch has occurred. Never enter card numbers, expiry dates or security codes in gift messages or other text fields."
+            "id": "satici",
+            "title": "Seller",
+            "blocks": [
+              "Seller: {seller} (a sole proprietorship trading as {brand}). Address: {address}. Tax office / tax no.: {taxOffice} / {taxNumber}. Phone: {phone}. E-mail: {email}.",
+              "You can reach us through these channels about orders, delivery, withdrawal, returns and complaints."
+            ]
           },
           {
-            "title": "Your account and order",
-            "text": "Membership is optional; guests can also create test orders. Account orders are linked to their owner. The management panel is restricted to authorised accounts. Keep passwords private and sign out on shared devices."
+            "id": "urun",
+            "title": "Main characteristics of the products",
+            "blocks": [
+              "The name, contents, quantity, size and personalisation options of the products you order are shown on the product page and in the order summary at checkout.",
+              [
+                "Our desserts are handmade; colour, decoration and presentation may differ slightly from the photos.",
+                "Whether flowers, balloons or plush toys shown in a photo are included is stated in the product description.",
+                "Ingredients and allergens are listed on the product page. If you have an allergy, please ask us before ordering."
+              ]
+            ]
           },
           {
-            "title": "Check totals and addresses",
-            "text": "You can review quantities and edit your address in your bag. Order totals are recalculated on the server. The TRY 100 collection discount applies once per order. Payment information will be updated when a live provider is selected."
-          }
-        ]
-      },
-      "kvkk": {
-        "title": "KVKK Information Notice",
-        "intro": "Trésor aims to explain the personal data involved in your gifting experience. This draft describes current processing under Turkish Law No. 6698.",
-        "sections": [
-          {
-            "title": "Controller and scope",
-            "text": "Trésor is a brand name. The controller’s legal business name, address and request contact have not yet been provided. A brand name alone does not complete identification of the controller. This draft covers current membership, test order and review flows."
+            "id": "fiyat",
+            "title": "Price and payment",
+            "blocks": [
+              [
+                "Prices are in Turkish lira and include VAT.",
+                "Any delivery fee, discounts and the total to pay are shown in the order summary before you confirm.",
+                "Payment is made with the methods offered at checkout (e.g. bank transfer, card on delivery). If a bank transfer does not arrive within the stated time, the order may be cancelled.",
+                "Confirming the order creates an obligation to pay."
+              ]
+            ]
           },
           {
-            "title": "Data involved",
-            "text": "Depending on the action, names, email, telephone, recipient and delivery details, account identifiers, order contents, collection preferences and gift messages may be processed. Ratings and comments can be public; order numbers and email addresses are not published with reviews. Current forms do not request national identity numbers or payment card details. Provide a recipient’s information only to the extent needed for delivery."
+            "id": "teslimat",
+            "title": "Delivery",
+            "blocks": [
+              "We do not ship by cargo. The order is hand-delivered by our own courier to the address in Adana you chose at checkout, on the day and in the time window you selected. You may also collect it from our shop: {pickup}. Delivery never takes longer than 30 days from the order date.",
+              "Details are on the Delivery, Cancellation and Returns page."
+            ]
           },
           {
-            "title": "Purposes, collection and legal grounds",
-            "text": "Data is collected electronically through forms and sessions for account administration, test order records, address selection, access control and purchase verification. Contract-related processing conditions and other applicable KVKK grounds for security or legal duties must be assessed by activity. Any consent-based use needs a separate choice. Reading this notice does not grant marketing permission."
+            "id": "cayma",
+            "title": "Withdrawal and returns",
+            "blocks": [
+              "Our products are quickly perishable desserts and fresh flowers, and every order is prepared for you with the day, contents and note you chose. Under Article 15 of the Distance Contracts Regulation there is therefore no right of withdrawal and delivered products are not taken back:",
+              [
+                "Desserts, cakes and other food — quickly perishable goods.",
+                "Fresh flowers — quickly perishable goods.",
+                "Boxes and sets prepared with a personal note, name, design or choice of contents — goods made to your specifications."
+              ],
+              "For products that contain no food, are sold separately and are not personalised (e.g. a plush toy sold on its own), your legal 14-day right of withdrawal remains; send your notice to {email}."
+            ]
           },
           {
-            "title": "Recipients and overseas infrastructure",
-            "text": "Supabase supports accounts, the database and file storage. The ecommerce database is hosted in Frankfurt; data cannot therefore be described as stored only in Turkey. Applicable international transfer grounds and safeguards must be established separately. This draft is neither consent to transfer nor a safeguard document. Payment and logistics recipients and data categories must be disclosed when those services are activated."
+            "id": "teslim-kontrolu",
+            "title": "Checking on delivery",
+            "blocks": [
+              "Your order is hand-delivered with care in our own vehicle. You can check the product with our courier on delivery; if you see a problem, tell us right away at {phone} or {email}. Your statutory rights under Law No. 6502 remain unaffected."
+            ]
           },
           {
-            "title": "Retention and security",
-            "text": "Use should be limited to the purpose, with access restricted by role. Separate retention periods and deletion processes for accounts, orders, logs and requests must be set before production. No indefinite retention permission is requested. Avoid unnecessary sensitive information in gift messages, comments and address notes."
+            "id": "sikayet",
+            "title": "Complaints and disputes",
+            "blocks": [
+              "You can send requests and complaints to {email} or {phone}.",
+              "In a dispute you may apply to the Consumer Arbitration Committee where you live or where you made the purchase, within the monetary limits announced each year by the Ministry of Trade, and to the Consumer Court above those limits. You can also apply online through e-Devlet with the Consumer Information System (TÜBİS)."
+            ]
           },
           {
-            "title": "Your rights and requests",
-            "text": "Article 11 gives rights to learn whether data is processed, request information, understand purposes and recipients, seek corrections, and request deletion or destruction where conditions are met, including notification to recipients. You may object to adverse outcomes arising solely from automated analysis and seek compensation for harm from unlawful processing. An official request address and email remain unverified, so the request mechanism is not complete."
+            "id": "onay",
+            "title": "Confirmation and record",
+            "blocks": [
+              "This form is shown to you before you confirm your order. Order-specific details (products, delivery address, total, delivery date) appear in the order summary and in the order confirmation sent to you. By confirming the order you accept that you have read this form and been informed."
+            ]
           }
         ]
       },
       "sales": {
-        "title": "Distance Sales Contract and Returns Policy",
-        "intro": "Product, price, delivery and consumer terms should be clear before ordering. This is a draft for Trésor.",
+        "title": "Distance Sales Agreement",
+        "intro": "This agreement sets out the rights and obligations for an order placed on the {brand} website. It is concluded electronically when you confirm the order.",
         "sections": [
           {
-            "title": "Parties and scope",
-            "text": "The seller’s legal name, registered address, tax and contact details remain incomplete. A final order-specific contract needs buyer, item, quantity, total, delivery cost and delivery details. Test checkout takes no payment; this page alone does not conclude a sale."
+            "id": "taraflar",
+            "title": "Parties",
+            "blocks": [
+              "SELLER: {seller} — {brand}. Address: {address}. Tax office / tax no.: {taxOffice} / {taxNumber}. Phone: {phone}. E-mail: {email}.",
+              "BUYER: The person who places the order and whose name, contact and delivery details appear in the order form. When you send a product to someone else as a gift, you are the party to the agreement; the gift recipient is only the person delivered to."
+            ]
           },
           {
-            "title": "Products, payment and delivery",
-            "text": "Product pages describe sweets, flowers, balloons and soft toys. Check descriptions for included accessories. A live checkout must show the total and any delivery charge before confirmation. The live payment provider, final delivery period and confirmation process are not yet defined."
+            "id": "konu",
+            "title": "Subject",
+            "blocks": [
+              "The subject of this agreement is the sale and delivery of the products ordered electronically by the BUYER on the website, whose characteristics and sale price are shown in the order summary. The parties are bound by Consumer Protection Law No. 6502 and the Distance Contracts Regulation."
+            ]
           },
           {
-            "title": "Withdrawal and exceptions",
-            "text": "Distance sales generally carry a 14-day withdrawal right. Statutory exceptions can apply to perishable or personally customised goods. Products need individual assessment; no blanket returns ban is imposed on soft toys or balloons. Exceptions do not remove rights concerning defective goods."
+            "id": "urun-fiyat",
+            "title": "Products, price and payment",
+            "blocks": [
+              "The type, quantity and personalisation of the products, the sale price including VAT, any delivery fee, discounts applied and the total are shown in the order summary, which forms part of this agreement.",
+              [
+                "Payment is made with the method chosen at checkout.",
+                "If a bank transfer does not arrive within the stated time, the SELLER may cancel the order and will inform the BUYER.",
+                "Personal notes, names or designs are prepared exactly as the BUYER wrote them."
+              ]
+            ]
           },
           {
-            "title": "Returns and disputes",
-            "text": "The request channel, returns address, carrier, process and cost conditions need completion before live sales. Refund timing and method must follow applicable law. Consumer rights to apply to competent consumer arbitration committees and courts are reserved."
+            "id": "teslimat",
+            "title": "Delivery",
+            "blocks": [
+              "The product is not shipped by cargo. It is hand-delivered by the SELLER's own courier to the address in Adana the BUYER gave, on the day and in the time window selected. With shop collection, the BUYER collects it from the SELLER's shop on the chosen day: {pickup}. Delivery never takes longer than 30 days from the order date.",
+              "If nobody is at the address, or the address is incomplete or wrong, the SELLER contacts the BUYER to find a solution. If the SELLER finds it cannot fulfil the order, it tells the BUYER within 3 days at the latest and refunds the amount paid within 14 days of that notice."
+            ]
+          },
+          {
+            "id": "cayma",
+            "title": "Withdrawal and returns",
+            "blocks": [
+              "The products sold are quickly perishable desserts and fresh flowers, prepared to the BUYER's order. Under Article 15 of the Distance Contracts Regulation there is no right of withdrawal for them and delivered products are not taken back:",
+              [
+                "Quickly perishable goods such as desserts, cakes and fresh flowers.",
+                "Goods made to the BUYER's request (boxes and sets with a note, name, design or choice of contents)."
+              ],
+              "For products that contain no food, are sold separately and are not personalised, the BUYER's legal 14-day right of withdrawal remains. Rights concerning defective products are not affected by this clause."
+            ]
+          },
+          {
+            "id": "teslim-kontrolu",
+            "title": "Delivery check and liability",
+            "blocks": [
+              "The SELLER is responsible for delivering the product sound, as described in the order summary and in line with food regulations. The product is hand-delivered with care in the SELLER's own vehicle; the BUYER can check it with the courier on delivery and tells the SELLER right away if there is a problem. The BUYER's statutory rights under Law No. 6502 remain unaffected."
+            ]
+          },
+          {
+            "id": "iptal",
+            "title": "Cancelling an order",
+            "blocks": [
+              "The BUYER may cancel free of charge at {email} or {phone} before preparation starts; the amount paid is refunded within 14 days. Orders already in preparation cannot be cancelled. {pendingCancel}"
+            ]
+          },
+          {
+            "id": "uyusmazlik",
+            "title": "Disputes",
+            "blocks": [
+              "Consumer Arbitration Committees where the BUYER lives or where the purchase was made have jurisdiction within the monetary limits announced by the Ministry of Trade, and Consumer Courts above those limits."
+            ]
+          },
+          {
+            "id": "yururluk",
+            "title": "Entry into force",
+            "blocks": [
+              "The BUYER confirms having read the Pre-Contract Information Form and this agreement and having seen the order-specific details in the order summary before confirming. The agreement is concluded when the order is confirmed; a copy is sent to the BUYER's e-mail address and kept by the SELLER for at least 3 years."
+            ]
           }
         ]
       },
       "delivery": {
-        "title": "Delivery and Returns",
-        "intro": "Know where and how a gift can arrive before completing an order.",
+        "title": "Delivery, Cancellation and Returns",
+        "intro": "Where, when and how your gift arrives, and what you can do if something goes wrong.",
         "sections": [
           {
-            "title": "Service area",
-            "text": "Current area selection covers enabled neighbourhoods in Seyhan, Çukurova, Yüreğir and Sarıçam in Adana. Select province, district, neighbourhood and street; building, floor and apartment details can be added. Addresses can be edited in the bag. Shipping beyond Adana is not active."
+            "id": "bolge",
+            "title": "Delivery area",
+            "blocks": [
+              "We do not ship by cargo or deliver outside the city; every order is hand-delivered by our own courier in Adana, to the districts and neighbourhoods listed at checkout. The current list is in the delivery picker on product pages and on the Help page."
+            ]
           },
           {
-            "title": "Same-day and store collection",
-            "text": "Deliveries are made every day in the time windows shown at checkout; for same-day delivery, order before the chosen window starts. No real deliveries take place in the test environment. Area and capacity need confirmation before launch. Store collection deducts TRY 100 once per order; the store address and collection hours remain unpublished."
+            "id": "zaman",
+            "title": "Delivery day and time",
+            "blocks": [
+              "We deliver on the day and in the time window you choose at checkout. For same-day delivery, order before the cut-off shown on the Help page. Capacity may be limited on special days; full windows are shown as closed at checkout."
+            ]
           },
           {
-            "title": "Missing, damaged or wrong goods",
-            "text": "Checking goods and packaging on arrival is recommended. Order details and photographs, where possible, help investigate a problem. Being unable to provide a photograph or inspect with the courier does not by itself remove statutory rights. Support and returns addresses need completion before live sales."
+            "id": "ucret",
+            "title": "Delivery fee and shop collection",
+            "blocks": [
+              "Any delivery fee is shown in the order summary before you confirm. If you collect your order from our shop, a per-order discount applies; the amount is shown at checkout.",
+              "Shop address and collection hours: {pickup}."
+            ]
           },
           {
-            "title": "Product-specific returns",
-            "text": "Perishable sweets, fresh flowers and customised goods may fall within withdrawal exceptions. Returns require product-specific assessment; separate rights remain for defective or non-conforming goods. Final conditions will be completed on the Distance Sales page."
+            "id": "teslim",
+            "title": "On delivery",
+            "blocks": [
+              "Gifts are handed to the recipient at the address. With “Hide price” selected, the package carries no price.",
+              "Your order is hand-delivered with care in our own vehicle. You can check the product with our courier on delivery; if you see a problem, tell us right away at {phone} or {email}. Your statutory rights under Law No. 6502 remain unaffected."
+            ]
+          },
+          {
+            "id": "iptal",
+            "title": "Cancelling an order",
+            "blocks": [
+              "You can cancel free of charge before preparation starts; we refund what you paid within 14 days. Orders already in preparation cannot be cancelled. {pendingCancel}"
+            ]
+          },
+          {
+            "id": "cayma",
+            "title": "Withdrawal and returns",
+            "blocks": [
+              "Our desserts and flowers perish quickly, and every box is prepared to your choice and note. Delivered products therefore carry no right of withdrawal and are not taken back.",
+              "Only for products that contain no food, are sold separately and are not personalised (e.g. a plush toy sold on its own) can you use your legal right of withdrawal, by writing to {email} within 14 days of delivery."
+            ]
+          },
+          {
+            "id": "para-iadesi",
+            "title": "Refunds",
+            "blocks": [
+              "For cancelled orders and refunds made under your statutory rights:",
+              [
+                "Bank transfers are refunded to an IBAN you give us in the name of the person who paid.",
+                "Card payments on delivery or in the shop are refunded to the same card; how soon it shows depends on your bank."
+              ]
+            ]
+          }
+        ]
+      },
+      "kvkk": {
+        "title": "Personal Data Notice (KVKK)",
+        "intro": "How your personal data is processed, under Article 10 of the Turkish Personal Data Protection Law No. 6698 (KVKK) and the Communiqué on the Duty to Inform.",
+        "sections": [
+          {
+            "id": "veri-sorumlusu",
+            "title": "Data controller",
+            "blocks": [
+              "Your personal data is processed by {seller} ({brand}) as data controller. Address: {address}. E-mail: {email}. KEP: {kep}."
+            ]
+          },
+          {
+            "id": "veriler",
+            "title": "Personal data we process",
+            "blocks": [
+              [
+                "Identity: first and last name.",
+                "Contact: e-mail, phone, delivery address.",
+                "Customer transactions: order contents and number, delivery date and window, gift note, coupon use, withdrawal, return and complaint records.",
+                "Gift recipient: the recipient's name, phone and address — for delivery only.",
+                "Finance: payment method, bank transfer reference, an IBAN you give us for a refund. We never receive or store your card details.",
+                "Transaction security: account ID, sign-in records, IP address, session cookies.",
+                "Visual: a profile photo you choose to upload to your account.",
+                "Reviews: your product rating and review (published with your name)."
+              ],
+              "We do not ask for your national ID number, health data or any other special category of personal data. Please do not write such details in gift notes or reviews."
+            ]
+          },
+          {
+            "id": "amaclar",
+            "title": "Purposes and legal grounds",
+            "blocks": [
+              [
+                "Managing your account; taking, preparing and delivering orders and collecting payment — KVKK Art. 5/2-c: necessary to conclude or perform a contract.",
+                "Delivering to a gift recipient with their details — KVKK Art. 5/2-f: our legitimate interest in performing the contract with the person who ordered.",
+                "Invoices, accounting and records required by consumer law — KVKK Art. 5/2-ç: legal obligation.",
+                "Handling requests, complaints, withdrawals and returns; protecting rights in disputes — KVKK Art. 5/2-c, 5/2-ç and 5/2-e.",
+                "Information security; preventing fraud and abuse — KVKK Art. 5/2-f: legitimate interest.",
+                "Publishing product reviews — KVKK Art. 5/2-d and 5/2-f.",
+                "Anonymous visit statistics if you allow them — KVKK Art. 5/1: explicit consent (your cookie choice)."
+              ],
+              "Data is collected electronically, partly by automated means, through the website, account and checkout forms and our contact channels. We do not send commercial electronic messages; if we ever do, we will ask for your consent separately."
+            ]
+          },
+          {
+            "id": "aktarim",
+            "title": "Transfers",
+            "blocks": [
+              "As our own courier makes every delivery, your delivery details are not passed to any cargo or courier company. Your data is shared only as far as needed for the purposes above, with:",
+              [
+                "Hosting and infrastructure: the website on Vercel Inc. (USA), account, order and file data on Supabase Inc. (USA); both on servers in the Frankfurt (Germany) region.",
+                "Payment: banks for transfers; the bank providing the card terminal for card payments. If online card payment is added, card details are processed directly by the payment institution and this notice will be updated.",
+                "Our accountant and authorised public bodies, under legal obligations (e.g. tax offices, consumer arbitration committees, courts)."
+              ],
+              "As Vercel and Supabase are companies based abroad, this is a transfer abroad under KVKK Art. 9 and is made under {transferBasis}."
+            ]
+          },
+          {
+            "id": "saklama",
+            "title": "Retention",
+            "blocks": [
+              [
+                "Order, invoice and accounting records: up to 10 years under the Turkish Commercial Code and Tax Procedure Law.",
+                "Distance contract and consumer transaction records: 3 years under the Distance Contracts Regulation.",
+                "Account data: while your account is open; on closure, data not subject to legal retention is deleted.",
+                "Security and sign-in records: {logRetention}.",
+                "Visit statistics: IP addresses are not kept; only anonymous counts.",
+                "Your cookie choice: 6 months."
+              ],
+              "Data past its retention period is deleted, destroyed or anonymised under the Regulation on the Deletion, Destruction or Anonymisation of Personal Data."
+            ]
+          },
+          {
+            "id": "haklar",
+            "title": "Your rights",
+            "blocks": [
+              "Under Article 11 of KVKK you may apply to the data controller to:",
+              [
+                "learn whether your personal data is processed,",
+                "request information about it if so,",
+                "learn the purpose of processing and whether it is used accordingly,",
+                "know the third parties in Turkey or abroad it is transferred to,",
+                "ask for it to be corrected if incomplete or inaccurate,",
+                "ask for it to be deleted or destroyed under the conditions of KVKK Art. 7,",
+                "ask for corrections, deletions and destructions to be notified to third parties it was transferred to,",
+                "object to a result against you arising solely from automated analysis,",
+                "claim compensation for damage caused by unlawful processing."
+              ]
+            ]
+          },
+          {
+            "id": "basvuru",
+            "title": "How to apply",
+            "blocks": [
+              "Under the Communiqué on Applications to the Data Controller, send your request in Turkish and in writing, with details that verify your identity: by hand or through a notary to {address}, to our KEP address {kep}, or from the e-mail address registered with us to {email}.",
+              "We answer free of charge within 30 days at the latest; if the request involves an additional cost, the fee in the Board's tariff may be charged. If your request is refused, you find the answer insufficient or we do not answer in time, you may complain to the Personal Data Protection Board within 30 days of learning the answer and in any case within 60 days of your application."
+            ]
           }
         ]
       },
       "privacy": {
         "title": "Privacy Policy",
-        "intro": "A gift can hold a story meant just for you and someone you love. Know what information you share with Trésor and why.",
+        "intro": "In plain words: how we use and protect what you share with Trésor. The legal details are in the Personal Data Notice.",
         "sections": [
           {
-            "title": "Use of information",
-            "text": "Account, address and test order information is used for the relevant actions. A recipient’s telephone number and address are personal data too. Share only what is needed. Do not add unnecessary health information, identity numbers or card details to messages or reviews."
+            "id": "kapsam",
+            "title": "Scope",
+            "blocks": [
+              "This policy covers the {brand} website and order process operated by {seller}."
+            ]
           },
           {
-            "title": "Browser storage",
-            "text": "Bag items and delivery area preferences are stored locally on your device. Detailed street, building, floor and apartment fields currently stay in session memory; saved customer addresses can be stored with accounts. Authentication cookies maintain login sessions. Check your bag and sign out on shared devices."
+            "id": "topladiklarimiz",
+            "title": "What we collect",
+            "blocks": [
+              [
+                "What you give us: account details, order and delivery details, gift recipient details, gift notes, product reviews and an optional profile photo.",
+                "What arises as you use the site: session cookies, sign-in and security records; bag, favourites and delivery area kept on your device.",
+                "Only with your permission: anonymous visit statistics."
+              ],
+              "We do not ask for your national ID number or card details."
+            ]
           },
           {
-            "title": "Reviews and external services",
-            "text": "Product reviews may be public; avoid including contact details. Supabase supports account and data infrastructure. The KVKK notice explains infrastructure and overseas processing separately. Any future marketing or analytics tools need their own purpose, provider and preference disclosures."
+            "id": "kullanim",
+            "title": "How we use it",
+            "blocks": [
+              [
+                "To prepare and deliver your order and contact you about it,",
+                "To manage your account, addresses and order history,",
+                "To meet invoicing and record-keeping duties,",
+                "To keep the site secure and prevent abuse,",
+                "If you allow it, to measure anonymously which pages are popular."
+              ]
+            ]
           },
           {
-            "title": "Changes and requests",
-            "text": "This policy needs updating as services change. Legal controller details, the request channel and retention periods remain incomplete. Read the KVKK notice for processing information and your rights."
+            "id": "paylasim",
+            "title": "Who we share it with",
+            "blocks": [
+              "We never sell your data or give it away for advertising. We share it only as far as needed to provide the service: with our hosting providers (Vercel, Supabase), the banks handling payment and authorities legally entitled to it. As our own courier delivers, your address is never given to a cargo company. Details and transfers abroad are in the Personal Data Notice."
+            ]
+          },
+          {
+            "id": "hediye",
+            "title": "Gift recipients",
+            "blocks": [
+              "When you send a gift, you give us the recipient's name, phone and address. We use these only to deliver and never for marketing."
+            ]
+          },
+          {
+            "id": "guvenlik",
+            "title": "Security",
+            "blocks": [
+              "The site works only over an encrypted connection (HTTPS). Your password is stored encrypted and cannot be seen by us. Only authorised staff with two-step verification can access order data. If a data breach occurs, we notify the Board and those affected as KVKK requires."
+            ]
+          },
+          {
+            "id": "tercihler",
+            "title": "Your choices",
+            "blocks": [
+              [
+                "Change your cookie choice at any time from the “Cookie preferences” link at the bottom of every page.",
+                "If your browser sends “Do Not Track” or “Global Privacy Control”, no analytics are counted.",
+                "Update your details on the Account page, and ask us to close your account at {email}."
+              ]
+            ]
+          },
+          {
+            "id": "degisiklik",
+            "title": "Changes and contact",
+            "blocks": [
+              "We update this policy as the services we use change; the date at the top shows the latest revision. Questions are welcome at {email}."
+            ]
+          }
+        ]
+      },
+      "cookies": {
+        "title": "Cookie Policy",
+        "intro": "Which cookies and similar technologies we use, why, and how you can manage your choices.",
+        "sections": [
+          {
+            "id": "nedir",
+            "title": "What are cookies?",
+            "blocks": [
+              "Cookies are small text files a site stores in your browser. The browser's local storage can serve a similar purpose. In this policy we call both “cookies”."
+            ]
+          },
+          {
+            "id": "liste",
+            "title": "Cookies we use",
+            "blocks": [
+              "The table below lists every cookie and every item of device storage on this site. We use no third-party advertising, social media or tracking cookies."
+            ]
+          },
+          {
+            "id": "zorunlu",
+            "title": "Strictly necessary",
+            "blocks": [
+              "Needed to keep you signed in, remember your bag, and store your language and cookie choice. The site does not work without them, so they do not depend on consent (KVKK Art. 5/2-c and 5/2-f). You can block them in your browser, but sign-in and the bag may then stop working."
+            ]
+          },
+          {
+            "id": "analitik",
+            "title": "Analytics",
+            "blocks": [
+              "If you allow it, Trésor's own visit counter counts which pages are viewed. It sets no cookie and sends nothing to third parties; your IP address is not kept but turned into an anonymous summary that changes daily. Without your permission no counting request is sent."
+            ]
+          },
+          {
+            "id": "pazarlama",
+            "title": "Marketing",
+            "blocks": [
+              "We use no marketing or advertising cookies today; no ad networks or social media pixels are loaded. If any are added, they run only when you allow this category and this policy will be updated."
+            ]
+          },
+          {
+            "id": "yonetim",
+            "title": "Managing your choices",
+            "blocks": [
+              [
+                "On your first visit you choose “Accept”, “Reject” or “Preferences”. Until you choose, only strictly necessary cookies run.",
+                "Change your choice at any time from the “Cookie preferences” link at the bottom of every page or with the button below.",
+                "Your choice is kept for 6 months; we ask again when it expires or the categories change.",
+                "We respect your browser's “Do Not Track” and “Global Privacy Control” settings.",
+                "You can also delete or block cookies in your browser settings."
+              ]
+            ]
+          },
+          {
+            "id": "baglantilar",
+            "title": "External links",
+            "blocks": [
+              "When you follow a link to WhatsApp or Instagram, that service's own cookie and privacy rules apply. These services are not loaded on our site until you click."
+            ]
+          }
+        ]
+      },
+      "security": {
+        "title": "Secure Shopping",
+        "intro": "We want you to stay in control of your details and of every step of your purchase.",
+        "sections": [
+          {
+            "id": "odeme",
+            "title": "Payment security",
+            "blocks": [
+              "Card details are never collected or stored on our site. For bank transfers, pay only to the accounts shown at checkout and write your order number in the reference. Never type your card number, expiry date or security code into gift notes or other text fields."
+            ]
+          },
+          {
+            "id": "hesap",
+            "title": "Your account and order",
+            "blocks": [
+              "An account is optional; you can order as a guest. Orders placed with an account are linked only to that account. The admin panel is limited to authorised accounts protected by two-step verification. Do not share your password, and sign out on shared devices."
+            ]
+          },
+          {
+            "id": "kontrol",
+            "title": "Check the price and address",
+            "blocks": [
+              "You can check quantities and your address in the bag. Totals are recalculated on the server when the order is saved; if the total you saw differs from the saved one, no order is created."
+            ]
+          },
+          {
+            "id": "dolandiricilik",
+            "title": "Beware of fake messages",
+            "blocks": [
+              "We never ask for your password, card details or one-time codes. Forward any suspicious message sent in Trésor's name to {email}."
+            ]
           }
         ]
       }
@@ -2280,7 +2762,11 @@
     "testNote": "Test order: no payment was taken and no real preparation or delivery started.",
     "notStarted": "Test record created. Preparation and delivery have not started.",
     "cancelled": "This order was cancelled.",
-    "waiting": "Your order record was received. Payment and confirmation are pending."
+    "waiting": "Your order record was received. Payment and confirmation are pending.",
+    "total": "Total",
+    "method": "Delivery",
+    "items": "In this order",
+    "memberTitle": "Have an account?"
   },
   "OrderWorkflow": {
     "title": "Manage order status",
@@ -2339,7 +2825,11 @@
     "extraCount": "{count} extra gifts selected",
     "demo": "Try the new product-based personalisation flow.",
     "oldFlow": "View the previous box designer",
-    "tryNew": "Try the new flow"
+    "tryNew": "Try the new flow",
+    "noteHint": "Optional · sent along with your order.",
+    "suggestions": "Need a starting point?",
+    "addNote": "Add a note",
+    "previewLabel": "Gift preview"
   },
   "ProductMedia": {
     "fileTypes": "JPG · PNG · WebP · AVIF",
@@ -2405,7 +2895,9 @@
     "saveError": "Your password could not be saved. Choose a different password or request a new reset link.",
     "expired": "The reset link is invalid or expired. Request a new link and open it in the same browser.",
     "requestAgain": "Request a new link",
-    "saved": "Your password has been updated. Sign in with your new password."
+    "saved": "Your password has been updated. Sign in with your new password.",
+    "perkMail": "The link is only sent to the address on your account",
+    "perkSafe": "Open the link on the same device and browser"
   },
   "CartDrawer": {
     "title": "Your bag",
@@ -2862,5 +3354,27 @@
       "count": "You can add up to 6 time windows.",
       "cutoff": "The same-day cut-off is not valid."
     }
+  },
+  "Cookies": {
+    "title": "Your cookie choices",
+    "text": "We only use the cookies the site needs to work. If you allow it, we count visits anonymously; saying no does not affect your shopping.",
+    "policy": "Cookie Policy",
+    "accept": "Accept",
+    "reject": "Reject",
+    "preferences": "Preferences",
+    "dialogTitle": "Cookie preferences",
+    "dialogText": "Choose which categories you allow. You can change your choice at any time from the “Cookie preferences” link at the bottom of every page.",
+    "necessary": "Strictly necessary",
+    "alwaysOn": "Always on",
+    "necessaryText": "Needed for your session, bag, language and security; cannot be switched off.",
+    "analytics": "Analytics",
+    "analyticsText": "Counts which pages are visited, anonymously. Sets no cookie and does not keep your IP address.",
+    "marketing": "Marketing",
+    "marketingText": "For personalised advertising and campaign measurement. We use no such tool today; anything added later runs only with this permission.",
+    "save": "Save choices",
+    "close": "Close",
+    "manage": "Cookie preferences",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all"
   }
 }

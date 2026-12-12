@@ -9,6 +9,7 @@ import {money} from '@/lib/catalog';
 import {payableTotal, pickupDiscount} from '@/lib/delivery';
 import {localDate, validPhone, type TestReceipt} from '@/lib/checkout';
 import {Divider, Icon} from '@/components/ui';
+import {legalHref, legalPage} from '@/lib/legal-pages';
 import {DeliverySelector} from './delivery-selector';
 import {useDelivery} from './delivery-provider';
 import {createTestOrder} from '@/app/[locale]/odeme/actions';
@@ -53,6 +54,7 @@ export function Checkout({customer,payment,hours}:{customer:CheckoutCustomer;pay
    if (!validPhone(String(data.get('phone')))) {setError(t('phoneError')); return;}
    if (String(data.get('date')) < localDate()) {setError(t('dateError')); return;}
    if(!delivery.pickup&&hours.windows.length&&!slot){setError(t('windowRequired'));return;}
+   if(data.get('legalConsent')!=='on'){setError(t('legalConsentRequired'));return;}
    submitLock.current = true; setBusy(true);
    try {
     if (!live && scenario === 'declined') {setError(t('failed'));return;}
@@ -78,5 +80,5 @@ export function Checkout({customer,payment,hours}:{customer:CheckoutCustomer;pay
 {payment.cod&&<label className="payment-choice payment-method"><input type="radio" name="paymentMethod" value="cod" checked={method==='cod'} onChange={()=>setMethod('cod')}/><span className="payment-text"><strong>{delivery.pickup?t('method.codPickup'):t('method.cod')}</strong><small>{delivery.pickup?t('codPickupHint'):t('codHint')}</small></span></label>}
 {payment.cod&&method==='cod'&&payment.cod.note&&<div className="payment-detail"><p>{payment.cod.note}</p></div>}
 {payment.codSignIn&&<p className="field-hint">{t('codSignInHint')} <Link href={{pathname:'/hesabim',query:{next:'checkout'}}} className="text-link">{t('codSignInLink')}</Link></p>}
-</div></>:<><p className="muted">{t('methodHint')}</p><div className="payment-options">{['approved', 'declined'].map(value => <label key={value} className="payment-choice"><input type="radio" name="scenario" value={value} checked={scenario === value} onChange={() => setScenario(value)}/><span>{t(value)}</span></label>)}</div></>}</fieldset><p className="form-error" role="alert">{error}</p><button type="submit" disabled={busy||!delivery.ready||!delivery.complete} className="button button-block checkout-submit"><Icon name="lock"/><span>{busy ? t('processing') : t('review')}</span><Icon name="arrow"/></button><p className="field-hint">{t('privacy')} {t('testShipping')}</p></form><OrderSummary checkout/></div></>;
+</div></>:<><p className="muted">{t('methodHint')}</p><div className="payment-options">{['approved', 'declined'].map(value => <label key={value} className="payment-choice"><input type="radio" name="scenario" value={value} checked={scenario === value} onChange={() => setScenario(value)}/><span>{t(value)}</span></label>)}</div></>}</fieldset><div className="checkout-consent"><label className="checkbox-field"><input type="checkbox" name="legalConsent" required disabled={busy}/><span>{t.rich('legalConsent',{preinfo:(chunks:React.ReactNode)=><Link href={legalHref(legalPage('preinfo'),locale)} target="_blank" rel="noopener">{chunks}</Link>,sales:(chunks:React.ReactNode)=><Link href={legalHref(legalPage('sales'),locale)} target="_blank" rel="noopener">{chunks}</Link>})}</span></label><p className="field-hint">{t.rich('legalNotice',{kvkk:(chunks:React.ReactNode)=><Link href={legalHref(legalPage('kvkk'),locale)} target="_blank" rel="noopener">{chunks}</Link>})}</p></div><p className="form-error" role="alert">{error}</p><button type="submit" disabled={busy||!delivery.ready||!delivery.complete} className="button button-block checkout-submit"><Icon name="lock"/><span>{busy ? t('processing') : t('review')}</span><Icon name="arrow"/></button><p className="field-hint">{t('privacy')} {t('testShipping')}</p></form><OrderSummary checkout/></div></>;
 }

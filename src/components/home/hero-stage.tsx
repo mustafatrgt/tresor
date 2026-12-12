@@ -74,7 +74,9 @@ export function HeroStage({image, skipLabel, children}: {image?: StageImage; ski
       introPlayed = true;
       made.play();
       stage.dataset.state = 'play';
-      timer = window.setTimeout(open, INTRO_MS);
+      // Sayfa arka planda bir sekmede açıldıysa kumaş benzetimi beklemiştir (çizim sekme görünmezken durur) ama
+      // içerik zamanında belirir; perde kapalı kalıp sonradan yazının önünde açılmasın diye açık hâle getirilir.
+      timer = window.setTimeout(() => { open(); if (document.hidden) made.showOpen(); else made.finish(); }, INTRO_MS);
       skip.current = () => { if (stage.dataset.state !== 'play') return; open(); made.finish(); };
       // Kaydırmak ya da bir tuşa basmak beklemeyi keser; perde hızla açılır.
       const {signal} = listeners, hurry = () => skip.current();
