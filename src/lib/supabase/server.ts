@@ -20,8 +20,12 @@ export async function createStoreClient() {
 const staffIdentity = cache(async () => {
  const client = await createStoreClient();
  if (!client) return null;
- const {data: {user}} = await client.auth.getUser();
- if (!user) return null;
+ // The sign-in token is checked against the project's public signing key here, without a round trip to Auth;
+ // the database checks the same token again on every read and write.
+ const {data} = await client.auth.getClaims();
+ const claims = data?.claims;
+ if (!claims?.sub) return null;
+ const user = {id: claims.sub, email: typeof claims.email === 'string' ? claims.email : undefined};
  const access = await client.rpc('store_my_access');
  let role: string, roleName: string | null = null, permissions: Permission[];
  if (!access.error) {
@@ -34,8 +38,8 @@ const staffIdentity = cache(async () => {
   if (!staff || !isSystemRole(staff.role)) return null;
   role = staff.role; permissions = legacyPermissions[staff.role];
  }
- const {data: level} = await client.auth.mfa.getAuthenticatorAssuranceLevel();
- return {client, user, role, roleName, permissions, verified: level?.currentLevel === 'aal2'};
+ // The token also says whether the authenticator code was given in this sign-in.
+ return {client, user, role, roleName, permissions, verified: claims.aal === 'aal2'};
 });
 
 export type StaffSession = NonNullable<Awaited<ReturnType<typeof staffSession>>>;

@@ -1,4 +1,5 @@
 import {getTranslations, setRequestLocale} from 'next-intl/server';
+import Form from 'next/form';
 import {Link, redirect} from '@/i18n/navigation';
 import {staffSession} from '@/lib/supabase/server';
 import {money} from '@/lib/catalog';
@@ -100,7 +101,7 @@ export default async function CustomersPage({params, searchParams}: PageProps<'/
       </Link>
     </div>
 
-    <form method="get" className="pl-filters" role="search">
+    <Form action="" className="pl-filters" role="search">
       {tests && <input type="hidden" name="test" value="1"/>}
       {segment && <input type="hidden" name="grup" value={segment}/>}
       <label className="pl-search">
@@ -115,7 +116,7 @@ export default async function CustomersPage({params, searchParams}: PageProps<'/
         </AutoSubmitSelect>
       </label>
       <button className="button button-outline">{s('search')}</button>
-    </form>
+    </Form>
 
     <p className="pl-summary" role="status">
       <span>{l('showing', {count: shown.length, total: all.length})}{tests && <> · {s('customersWithTests')}</>}</span>

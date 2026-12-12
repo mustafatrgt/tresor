@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import {Suspense} from 'react';
+import {NavProgress} from '@/components/admin/nav-progress';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {staffMfa, staffSession} from '@/lib/supabase/server';
@@ -47,6 +49,7 @@ export default async function PanelLayout({children, params}: LayoutProps<'/[loc
   ];
   return <div className="admin-app" data-rail={rail ? '' : undefined}>
     <a href="#main" className="skip-link">{t('skip')}</a>
+    <Suspense fallback={null}><NavProgress/></Suspense>
     <aside className="admin-sidebar">
       <div className="admin-sidebar-top">
         <Link href="/panel" className="admin-brand" aria-label={t('overview')}>

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Form from 'next/form';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Link, redirect} from '@/i18n/navigation';
 import {staffSession} from '@/lib/supabase/server';
@@ -94,7 +95,7 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
       </Link>
     </div>
 
-    <form method="get" className="pl-filters" role="search">
+    <Form action="" className="pl-filters" role="search">
       {status && <input type="hidden" name="status" value={status}/>}
       {issuesOnly && <input type="hidden" name="issues" value="1"/>}
       <label className="pl-search">
@@ -117,7 +118,7 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
         </AutoSubmitSelect>
       </label>
       <button className="button button-outline">{s('search')}</button>
-    </form>
+    </Form>
 
     <p className="pl-summary" role="status">
       <span>{l('showing', {count: shown.length, total: all.length})}</span>

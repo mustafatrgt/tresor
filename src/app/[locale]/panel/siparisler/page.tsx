@@ -1,4 +1,5 @@
 import {getTranslations, setRequestLocale} from 'next-intl/server';
+import Form from 'next/form';
 import {Link, redirect} from '@/i18n/navigation';
 import {staffSession} from '@/lib/supabase/server';
 import {money} from '@/lib/catalog';
@@ -97,7 +98,7 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
       </nav>
     </div>
 
-    <form method="get" className="pl-filters" role="search">
+    <Form action="" className="pl-filters" role="search">
       {status && <input type="hidden" name="status" value={status}/>}
       {day && <input type="hidden" name="day" value="today"/>}
       <label className="pl-search">
@@ -109,7 +110,7 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
         {(['', ...kinds] as const).map(value => <Link key={value || 'all'} href={href({kind: value, page: ''})} aria-current={kind === value ? 'page' : undefined}>{value ? t(value) : t('allKinds')}</Link>)}
       </nav>
       <button className="button button-outline">{s('search')}</button>
-    </form>
+    </Form>
 
     {error ? <p className="notice" role="alert">{t('loadError')}</p> : <>
       <p className="pl-summary" role="status">
