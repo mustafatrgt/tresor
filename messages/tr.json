@@ -490,7 +490,8 @@
     "windowUnavailable": "Seçtiğiniz teslimat saati artık uygun değil. Lütfen başka bir saat ya da tarih seçin.",
     "legalConsent": "<preinfo>Ön Bilgilendirme Formu</preinfo>'nu ve <sales>Mesafeli Satış Sözleşmesi</sales>'ni okudum, onaylıyorum.",
     "legalConsentRequired": "Siparişi tamamlamak için Ön Bilgilendirme Formu'nu ve Mesafeli Satış Sözleşmesi'ni onaylayın.",
-    "legalNotice": "Kişisel verileriniz <kvkk>KVKK Aydınlatma Metni</kvkk> kapsamında işlenir."
+    "legalNotice": "Kişisel verileriniz <kvkk>KVKK Aydınlatma Metni</kvkk> kapsamında işlenir.",
+    "windowHintNone": "Aynı gün teslimat için sipariş, seçtiğiniz saat aralığı başlamadan önce verilmelidir; sonra verilen siparişler ertesi gün aynı saat aralıklarında teslim edilir."
   },
   "Footer": {
     "description": "Küçük bir kutuda büyük duygular. Adana’dan, hediye etme sanatına zarif bir yorum.",
@@ -553,7 +554,11 @@
     "text": "Aradığınız sayfa taşınmış veya mevcut olmayabilir.",
     "home": "Ana sayfaya dön",
     "retry": "Yeniden dene",
-    "unexpected": "Bir şeyler yolunda gitmedi."
+    "unexpected": "Bir şeyler yolunda gitmedi.",
+    "metaTitle": "Sayfa bulunamadı",
+    "eyebrow": "Kayıp bir hazine",
+    "collections": "Koleksiyonları keşfet",
+    "elsewhere": "Belki aradığınız şunlardan biridir"
   },
   "CategoryMenu": {
     "teachersDay": "Öğretmenler Günü",
@@ -2056,16 +2061,14 @@
       "phone": "Telefon",
       "email": "E-posta",
       "kep": "KEP adresi",
-      "mersis": "MERSİS no"
+      "mersis": "MERSİS no",
+      "shop": "Mağaza"
     },
     "placeholder": {
       "email": "[e-posta adresi eklenecek]",
       "phone": "[telefon numarası eklenecek]",
       "kep": "[KEP adresi — varsa eklenecek]",
-      "transferBasis": "[aktarım dayanağı eklenecek: standart sözleşme ve Kurul'a bildirim]",
-      "logRetention": "[süre belirlenecek]",
-      "pickup": "[mağaza adresi ve teslim alma saatleri eklenecek]",
-      "pendingCancel": "[karar bekleniyor: hazırlık başlamadan ücretsiz iptal]"
+      "transferBasis": "[aktarım dayanağı eklenecek: standart sözleşme ve Kurul'a bildirim]"
     },
     "cookieTable": {
       "caption": "Sitemizde kullanılan çerezler ve cihaz depolaması",
@@ -2201,7 +2204,7 @@
             "id": "onay",
             "title": "Onay ve kayıt",
             "blocks": [
-              "Bu form siparişinizi onaylamadan önce size sunulur. Siparişe özel bilgiler (ürünler, teslimat adresi, toplam tutar, teslimat tarihi) sipariş özetinde ve size iletilen sipariş onayında yer alır. Siparişinizi onaylamanızla bu formu okuduğunuzu ve bilgilendirildiğinizi kabul etmiş olursunuz."
+              "Bu form siparişinizi tamamlamadan önce size sunulur. Siparişe özel bilgiler (ürünler, teslimat adresi, toplam tutar, teslimat tarihi) sipariş özetinde ve size iletilen sipariş onayında yer alır. Ödeme adımındaki onay kutusunu işaretleyerek bu formu ve Mesafeli Satış Sözleşmesi'ni okuduğunuzu ve kabul ettiğinizi beyan edersiniz; onay zamanı ve metnin sürümü siparişinizle birlikte saklanır."
             ]
           }
         ]
@@ -2268,7 +2271,7 @@
             "id": "iptal",
             "title": "Siparişin iptali",
             "blocks": [
-              "ALICI, ürün hazırlanmaya başlanmadan önce siparişini {email} veya {phone} üzerinden ücretsiz iptal edebilir; ödenen tutar 14 gün içinde iade edilir. Hazırlanmaya başlanmış siparişler iptal edilemez. {pendingCancel}"
+              "ALICI, sipariş SATICI tarafından onaylanana kadar (sipariş durumu «Onaylandı» olana kadar) {email} veya {phone} üzerinden ücretsiz iptal edebilir; ödenmiş bir tutar varsa 14 gün içinde iade edilir. Onaylanıp hazırlanmaya başlanan siparişler iptal edilemez."
             ]
           },
           {
@@ -2282,7 +2285,7 @@
             "id": "yururluk",
             "title": "Yürürlük",
             "blocks": [
-              "ALICI, siparişi onaylamadan önce Ön Bilgilendirme Formu'nu ve bu sözleşmeyi okuduğunu, siparişe özel bilgileri sipariş özetinde gördüğünü kabul eder. Sözleşme siparişin onaylanmasıyla kurulur; bir örneği ALICI'nın e-posta adresine iletilir ve SATICI tarafından en az 3 yıl saklanır."
+              "ALICI, siparişi tamamlamadan önce ödeme adımındaki onay kutusunu işaretleyerek Ön Bilgilendirme Formu'nu ve bu sözleşmeyi okuduğunu, siparişe özel bilgileri sipariş özetinde gördüğünü kabul eder; onay zamanı ve metin sürümü siparişle birlikte kaydedilir. Sözleşme siparişin tamamlanmasıyla kurulur; bir örneği ALICI'nın e-posta adresine iletilir ve SATICI tarafından en az 3 yıl saklanır."
             ]
           }
         ]
@@ -2310,7 +2313,7 @@
             "title": "Teslimat ücreti ve mağazadan teslim",
             "blocks": [
               "Varsa teslimat ücreti, siparişi onaylamadan önce sipariş özetinde gösterilir. Siparişinizi mağazamızdan teslim almayı seçerseniz sipariş başına indirim uygulanır; tutarı ödeme adımında görünür.",
-              "Mağaza adresi ve teslim alma saatleri: {pickup}."
+              "Mağazamız: {pickup}."
             ]
           },
           {
@@ -2325,7 +2328,7 @@
             "id": "iptal",
             "title": "Sipariş iptali",
             "blocks": [
-              "Ürün hazırlanmaya başlanmadan önce siparişinizi ücretsiz iptal edebilirsiniz; ödediğiniz tutar 14 gün içinde iade edilir. Hazırlanmaya başlanmış siparişler iptal edilemez. {pendingCancel}"
+              "Siparişiniz tarafımızca onaylanana kadar (durumu «Onaylandı» olana kadar) {email} veya {phone} üzerinden ücretsiz iptal edebilirsiniz; ödediğiniz bir tutar varsa 14 gün içinde iade edilir. Onaylanıp hazırlanmaya başlanan siparişler iptal edilemez. Siparişinizin durumunu Sipariş Takibi sayfasından görebilirsiniz."
             ]
           },
           {
@@ -2367,7 +2370,7 @@
               [
                 "Kimlik: ad, soyad.",
                 "İletişim: e-posta, telefon, teslimat adresi.",
-                "Müşteri işlem: sipariş içeriği ve numarası, teslimat tarihi ve saat aralığı, hediye notu, kupon kullanımı, cayma, iade ve şikâyet kayıtları.",
+                "Müşteri işlem: sipariş içeriği ve numarası, teslimat tarihi ve saat aralığı, hediye notu, kupon kullanımı, cayma, iade ve şikâyet kayıtları; ön bilgilendirme formu ve sözleşme onayınızın zamanı.",
                 "Hediye alıcısı: alıcının adı, telefonu ve adresi — yalnızca teslimat için.",
                 "Finans: ödeme yöntemi, havale/EFT açıklaması, iade için bildirdiğiniz IBAN. Kart bilgileriniz tarafımızca alınmaz ve saklanmaz.",
                 "İşlem güvenliği: hesap kimliği, giriş kayıtları, IP adresi, oturum çerezleri.",
@@ -2414,7 +2417,7 @@
                 "Sipariş, fatura ve muhasebe kayıtları: Türk Ticaret Kanunu ve Vergi Usul Kanunu uyarınca 10 yıla kadar.",
                 "Mesafeli sözleşme ve tüketici işlem kayıtları: Mesafeli Sözleşmeler Yönetmeliği uyarınca 3 yıl.",
                 "Üyelik bilgileri: hesabınız açık olduğu sürece; kapatıldığında yasal saklama gerektirmeyen veriler silinir.",
-                "Güvenlik ve giriş kayıtları: {logRetention}.",
+                "Güvenlik ve giriş kayıtları: 1 yıl.",
                 "Ziyaret istatistiği: IP adresi saklanmaz; yalnızca anonim sayım tutulur.",
                 "Çerez tercihiniz: 6 ay."
               ],
@@ -2621,7 +2624,8 @@
           }
         ]
       }
-    }
+    },
+    "pickup": "{address} (teslim alma saatleri: {hours})"
   },
   "OrderAdmin": {
     "title": "Siparişler",
@@ -2797,7 +2801,14 @@
     "family": "Sevdiklerimize özel",
     "professions": "Mesleklere özel günler",
     "celebrations": "Kutlamalar ve bayramlar",
-    "eyebrow": "Özel günler"
+    "eyebrow": "Özel günler",
+    "familyLead": "Annenize, babanıza, sevgilinize ya da en yakın dostunuza; sevginizi söylemenin tatlı bir yolu.",
+    "professionsLead": "Emeğiyle hayatımıza dokunanlara, kendi günlerinde zarif bir teşekkür.",
+    "celebrationsLead": "Doğum günlerinden bayramlara, sofrayı ve kalbi bir araya getiren anlar için.",
+    "count": "{count} özel gün",
+    "seeGifts": "Hediyeleri gör",
+    "ctaTitle": "Aradığınız gün listede yok mu?",
+    "ctaText": "Her ana uyan bir kutu tasarlayın: lezzetinizi seçin, notunuzu ekleyin, gerisini biz hazırlayalım."
   },
   "Personalizer": {
     "title": "Hediyeni kişiselleştir",

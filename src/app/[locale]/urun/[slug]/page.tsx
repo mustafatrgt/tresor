@@ -34,7 +34,7 @@ export async function generateMetadata({params}: PageProps<'/[locale]/urun/[slug
   const {locale, slug} = await params;
   const {products} = await storeCatalogue();
   const product = findBySlug(products, slug, locale);
-  if (!product) notFound();
+  if (!product) return {title: (await getTranslations({locale, namespace: 'Error'}))('metaTitle'), robots: {index: false, follow: false}};
   const t = await getTranslations({locale, namespace: 'Products'});
   return pageMetadata(locale, code => productHref(product, code), t.raw(`${product.id}.name`), t.raw(`${product.id}.description`), product.image ? productImageUrl(product.image) : '/images/logo.webp');
 }

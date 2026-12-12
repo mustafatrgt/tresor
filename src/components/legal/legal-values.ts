@@ -1,6 +1,6 @@
 import 'server-only';
 import {getTranslations} from 'next-intl/server';
-import {legalUpdated, legalValues} from '@/lib/legal-pages';
+import {legalUpdated, legalValues, seller} from '@/lib/legal-pages';
 import {storeSettings} from '@/lib/settings';
 
 /** The update date in the reader's language, e.g. "13 Aralık 2026". */
@@ -10,5 +10,5 @@ export const legalDate = (locale: string) => new Intl.DateTimeFormat(locale === 
 export async function loadLegalValues(locale: string) {
   const [t, settings] = await Promise.all([getTranslations({locale, namespace: 'Legal'}), storeSettings()]);
   const values = legalValues({email: settings.contact_email, phone: settings.contact_phone}, field => t(`placeholder.${field}`), legalDate(locale));
-  return {...values, pickup: t('placeholder.pickup'), pendingCancel: t('placeholder.pendingCancel'), transferBasis: t('placeholder.transferBasis'), logRetention: t('placeholder.logRetention')};
+  return {...values, pickup: t('pickup', seller.shop), transferBasis: t('placeholder.transferBasis')};
 }

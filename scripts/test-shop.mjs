@@ -323,7 +323,7 @@ test('every legal page has unique addresses and a translated, well-formed text i
  assert.equal(new Set(slugs).size,slugs.length);
  for(const page of legalPages){assert.equal(findLegalPage(page.slug),page);assert.equal(findLegalPage(page.slugEn),page);}
  assert.equal(findLegalPage('missing'),undefined);
- const known=new Set(['seller','brand','address','taxOffice','taxNumber','email','phone','kep','updated','pickup','pendingCancel','transferBasis','logRetention']);
+ const known=new Set(['seller','brand','address','taxOffice','taxNumber','email','phone','kep','updated','pickup','transferBasis']);
  for(const locale of ['tr','en']){
   const legal=JSON.parse(readFileSync(new URL(`../messages/${locale}.json`,import.meta.url),'utf8')).Legal;
   for(const page of legalPages){

@@ -1,3 +1,4 @@
+import {pageMetadata} from '@/lib/seo';
 import {getTranslations,setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {createStoreClient} from '@/lib/supabase/server';
@@ -6,7 +7,7 @@ import {OrderTrackingCard} from '@/components/shop/order-tracking-card';
 import {Icon} from '@/components/ui';
 import {orderItemImages} from '@/lib/commerce/order-images';
 export const dynamic='force-dynamic';
-export const metadata={robots:{index:false,follow:false}};
+export async function generateMetadata({params}:PageProps<'/[locale]/siparis-takibi'>){const {locale}=await params;const t=await getTranslations({locale,namespace:'Tracking'});return pageMetadata(locale,'/siparis-takibi',t('title'),t('intro'),undefined,true);}
 export default async function TrackingPage({params}:{params:Promise<{locale:string}>}){
  const {locale}=await params;setRequestLocale(locale);const t=await getTranslations('Tracking'),client=await createStoreClient();
  const user=client?(await client.auth.getUser()).data.user:null;

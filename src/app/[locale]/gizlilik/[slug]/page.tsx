@@ -28,7 +28,7 @@ export default async function LegalPage({params}:PageProps<'/[locale]/gizlilik/[
  const sections=readSections(t.raw(`pages.${page.key}.sections`));
  const title=t(`pages.${page.key}.title`),sellerHeading=withSeller[page.key];
  const rows=page.key==='cookies'?t.raw('cookieTable.rows') as {name:string;category:string;purpose:string;duration:string}[]:[];
- const sellerRows:[string,string][]=sellerHeading?[[t('fields.name'),seller.name],[t('fields.brand'),seller.brand],[t('fields.type'),t('fields.typeValue')],[t('fields.address'),seller.address],[t('fields.tax'),`${seller.taxOffice} / ${seller.taxNumber}`],[t('fields.phone'),values.phone],[t('fields.email'),values.email],[t('fields.kep'),values.kep],...(seller.mersis?[[t('fields.mersis'),seller.mersis] as [string,string]]:[])]:[];
+ const sellerRows:[string,string][]=sellerHeading?[[t('fields.name'),seller.name],[t('fields.brand'),seller.brand],[t('fields.type'),t('fields.typeValue')],[t('fields.address'),seller.address],[t('fields.shop'),values.pickup],[t('fields.tax'),`${seller.taxOffice} / ${seller.taxNumber}`],[t('fields.phone'),values.phone],[t('fields.email'),values.email],[t('fields.kep'),values.kep],...(seller.mersis?[[t('fields.mersis'),seller.mersis] as [string,string]]:[])]:[];
 
  return <main id="main" className="container page-section legal-page">
   <Breadcrumbs label={n('breadcrumb')} items={[{label:n('home'),href:'/'},{label:t('title'),href:'/gizlilik'},{label:title}]}/>

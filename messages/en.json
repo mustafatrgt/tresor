@@ -490,7 +490,8 @@
     "windowUnavailable": "The delivery time you chose is no longer available. Please choose another time or date.",
     "legalConsent": "I have read and accept the <preinfo>Pre-Contract Information Form</preinfo> and the <sales>Distance Sales Agreement</sales>.",
     "legalConsentRequired": "To place the order, please accept the Pre-Contract Information Form and the Distance Sales Agreement.",
-    "legalNotice": "Your personal data is processed as described in the <kvkk>Personal Data Notice</kvkk>."
+    "legalNotice": "Your personal data is processed as described in the <kvkk>Personal Data Notice</kvkk>.",
+    "windowHintNone": "For same-day delivery, order before your chosen window starts; later orders are delivered the next day in the same windows."
   },
   "Footer": {
     "description": "Big feelings in a little box. A thoughtful take on the art of giving, from Adana.",
@@ -553,7 +554,11 @@
     "text": "This page may have moved or may not exist.",
     "home": "Back to home",
     "retry": "Try again",
-    "unexpected": "Something went wrong."
+    "unexpected": "Something went wrong.",
+    "metaTitle": "Page not found",
+    "eyebrow": "A lost treasure",
+    "collections": "Explore the collections",
+    "elsewhere": "Perhaps you were looking for one of these"
   },
   "CategoryMenu": {
     "teachersDay": "Teachers’ Day",
@@ -2056,16 +2061,14 @@
       "phone": "Phone",
       "email": "E-mail",
       "kep": "Registered e-mail (KEP)",
-      "mersis": "MERSIS no."
+      "mersis": "MERSIS no.",
+      "shop": "Shop"
     },
     "placeholder": {
       "email": "[e-mail address to be added]",
       "phone": "[phone number to be added]",
       "kep": "[KEP address — to be added if any]",
-      "transferBasis": "[legal basis to be added: standard contract notified to the Board]",
-      "logRetention": "[period to be set]",
-      "pickup": "[shop address and collection hours to be added]",
-      "pendingCancel": "[decision pending: free cancellation before preparation]"
+      "transferBasis": "[legal basis to be added: standard contract notified to the Board]"
     },
     "cookieTable": {
       "caption": "Cookies and device storage used on this site",
@@ -2201,7 +2204,7 @@
             "id": "onay",
             "title": "Confirmation and record",
             "blocks": [
-              "This form is shown to you before you confirm your order. Order-specific details (products, delivery address, total, delivery date) appear in the order summary and in the order confirmation sent to you. By confirming the order you accept that you have read this form and been informed."
+              "This form is shown to you before you complete your order. Order-specific details (products, delivery address, total, delivery date) appear in the order summary and in the order confirmation sent to you. By ticking the box at checkout you declare that you have read and accept this form and the Distance Sales Agreement; the time of acceptance and the version of the text are kept with your order."
             ]
           }
         ]
@@ -2268,7 +2271,7 @@
             "id": "iptal",
             "title": "Cancelling an order",
             "blocks": [
-              "The BUYER may cancel free of charge at {email} or {phone} before preparation starts; the amount paid is refunded within 14 days. Orders already in preparation cannot be cancelled. {pendingCancel}"
+              "The BUYER may cancel free of charge at {email} or {phone} until the SELLER confirms the order (until its status is “Confirmed”); any amount paid is refunded within 14 days. Orders that have been confirmed and are being prepared cannot be cancelled."
             ]
           },
           {
@@ -2282,7 +2285,7 @@
             "id": "yururluk",
             "title": "Entry into force",
             "blocks": [
-              "The BUYER confirms having read the Pre-Contract Information Form and this agreement and having seen the order-specific details in the order summary before confirming. The agreement is concluded when the order is confirmed; a copy is sent to the BUYER's e-mail address and kept by the SELLER for at least 3 years."
+              "Before completing the order, the BUYER ticks the box at checkout to confirm having read the Pre-Contract Information Form and this agreement and having seen the order-specific details in the order summary; the time of acceptance and the version of the text are recorded with the order. The agreement is concluded when the order is completed; a copy is sent to the BUYER's e-mail address and kept by the SELLER for at least 3 years."
             ]
           }
         ]
@@ -2310,7 +2313,7 @@
             "title": "Delivery fee and shop collection",
             "blocks": [
               "Any delivery fee is shown in the order summary before you confirm. If you collect your order from our shop, a per-order discount applies; the amount is shown at checkout.",
-              "Shop address and collection hours: {pickup}."
+              "Our shop: {pickup}."
             ]
           },
           {
@@ -2325,7 +2328,7 @@
             "id": "iptal",
             "title": "Cancelling an order",
             "blocks": [
-              "You can cancel free of charge before preparation starts; we refund what you paid within 14 days. Orders already in preparation cannot be cancelled. {pendingCancel}"
+              "You can cancel free of charge at {email} or {phone} until we confirm your order (until its status is “Confirmed”); any amount you paid is refunded within 14 days. Orders that have been confirmed and are being prepared cannot be cancelled. You can see your order's status on the Track Order page."
             ]
           },
           {
@@ -2367,7 +2370,7 @@
               [
                 "Identity: first and last name.",
                 "Contact: e-mail, phone, delivery address.",
-                "Customer transactions: order contents and number, delivery date and window, gift note, coupon use, withdrawal, return and complaint records.",
+                "Customer transactions: order contents and number, delivery date and window, gift note, coupon use, withdrawal, return and complaint records; when you accepted the pre-contract form and the agreement.",
                 "Gift recipient: the recipient's name, phone and address — for delivery only.",
                 "Finance: payment method, bank transfer reference, an IBAN you give us for a refund. We never receive or store your card details.",
                 "Transaction security: account ID, sign-in records, IP address, session cookies.",
@@ -2414,7 +2417,7 @@
                 "Order, invoice and accounting records: up to 10 years under the Turkish Commercial Code and Tax Procedure Law.",
                 "Distance contract and consumer transaction records: 3 years under the Distance Contracts Regulation.",
                 "Account data: while your account is open; on closure, data not subject to legal retention is deleted.",
-                "Security and sign-in records: {logRetention}.",
+                "Security and sign-in records: 1 year.",
                 "Visit statistics: IP addresses are not kept; only anonymous counts.",
                 "Your cookie choice: 6 months."
               ],
@@ -2621,7 +2624,8 @@
           }
         ]
       }
-    }
+    },
+    "pickup": "{address} (collection hours: {hours})"
   },
   "OrderAdmin": {
     "title": "Orders",
@@ -2797,7 +2801,14 @@
     "family": "For our loved ones",
     "professions": "Professional appreciation days",
     "celebrations": "Celebrations and holidays",
-    "eyebrow": "Special occasions"
+    "eyebrow": "Special occasions",
+    "familyLead": "For your mother, father, partner or dearest friend — a sweet way to say how much they mean.",
+    "professionsLead": "An elegant thank-you, on their own day, for those whose work touches our lives.",
+    "celebrationsLead": "From birthdays to holidays, for the moments that bring the table and the heart together.",
+    "count": "{count} occasions",
+    "seeGifts": "See gifts",
+    "ctaTitle": "Can’t find your occasion?",
+    "ctaText": "Design a box for any moment: choose your treat, add your note, and we will prepare the rest."
   },
   "Personalizer": {
     "title": "Personalise your gift",

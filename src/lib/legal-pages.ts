@@ -32,6 +32,8 @@ export const seller={
  taxOffice:'Ziyapaşa',
  taxNumber:'5340231763',
  activity:'107202',
+ /** The shop customers collect orders from, and its collection hours. */
+ shop:{address:'Devlet Bahçeli Blv., Güzelyalı Mah. No: 37/A, Çukurova / Adana',hours:'10:00–18:00'},
  /** Contact e-mail for orders, complaints and data requests; the shop's saved contact e-mail takes precedence. */
  email:'info@tresor.com.tr' as string|null,
  /** Registered e-mail address (KEP), if the business has one. */

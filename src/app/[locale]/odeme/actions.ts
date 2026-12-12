@@ -8,6 +8,7 @@ import type {AppliedCoupon} from '@/types/shop';
 import {storeCatalogue} from '@/lib/commerce/catalogue';
 import {setIdOf} from '@/lib/sets';
 import {money} from '@/lib/catalog';
+import {legalUpdated} from '@/lib/legal-pages';
 
 const couponReasons=['unknown','inactive','not_started','expired','minimum','used_up','already_used','sign_in','rate_limited'] as const;
 async function couponMessage(reason:unknown,minimum?:unknown) {
@@ -74,6 +75,10 @@ export async function createTestOrder(form:FormData) {
  // A refused coupon is an answer, not an error, so the database can count wrong guesses.
  if(!error&&data&&typeof data==='object'&&!Array.isArray(data)&&data.error==='coupon') return {error:await couponMessage(data.reason)};
  if(error||!data||typeof data!=='object'||Array.isArray(data)||typeof data.reference!=='string'||typeof data.total!=='number'||typeof data.trackingCode!=='string') return {error:t('saveError')};
+ // Keep the acceptance of the pre-contract form and the sales agreement with the order: when, and which revision.
+ // The order already exists, so a failure here is logged rather than shown to the shopper.
+ const consent=await client.rpc('store_record_legal_consent',{p_reference:data.reference,p_code:data.trackingCode,p_version:legalUpdated});
+ if(consent.error||consent.data!==true) console.error('Legal consent was not recorded for order',data.reference,consent.error?.message??'');
  revalidatePath('/[locale]/hesabim','page');revalidatePath('/[locale]/panel','page');revalidatePath('/[locale]/siparis-takibi','page');revalidatePath('/[locale]/panel/siparisler','page');
  const method:'transfer'|'cod'|null=data.payment==='transfer'||data.payment==='cod'?data.payment:null;
  return {receipt:{reference:data.reference,total:data.total,trackingCode:data.trackingCode,payment:method,paymentDue:typeof data.paymentDue==='string'?data.paymentDue:null}};
