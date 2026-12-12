@@ -40,7 +40,8 @@ export function withShowcase(products: readonly Product[]): Product[] {
     shown.push({
       ...row, slug: box.slug, slugEn: box.slug, kind: 'standard', occasion: null, size: null, image: gallery[0], gallery,
       galleryAspectRatio: '1 / 1', galleryFit: 'backdrop',
-      details: {namespace: namespaceOf(box.slug), specs: [], flavors: box.flavors}
+      details: {namespace: namespaceOf(box.slug), specs: [], flavors: box.flavors,
+        flavorImages: Object.fromEntries(box.flavors.map(flavor => [flavor, `showcase/flavors/${box.slug}-${flavor}.webp`]))}
     });
   }
   const boxIds = new Set(boxes.map(box => box.id));

@@ -285,7 +285,7 @@
     "care": "İçerik ve alerjenler",
     "careText": "Makaronlar badem, yumurta ve süt içerir; gluten ve diğer sert kabuklu yemişlerle temas edebilir. Sipariş vermeden önce kesin içerik ve saklama bilgileri teyit edilmelidir.",
     "delivery": "Hazırlık ve teslimat",
-    "deliveryText": "Her kutu siparişe özel planlanır. Teslimat bölgesi, ücret ve uygun tarihler canlı satış açıldığında kesinleşecektir.",
+    "deliveryText": "Her kutu siparişinize özel hazırlanır ve ödeme adımında seçtiğiniz gün ve saat aralığında teslim edilir. Teslimat saatleri, bölgeler ve mağazadan teslim için sayfanın altındaki sıkça sorulan sorulara bakabilirsiniz.",
     "message": "Hediye mesajınız",
     "messageHint": "İsteğe bağlı · en fazla 120 karakter",
     "quantity": "Adet",
@@ -318,7 +318,13 @@
     "discountBadge": "%{percent} indirim",
     "bestsellerBadge": "Çok satan",
     "newBadge": "Yeni",
-    "wasPrice": "İndirimden önceki fiyat: {price}"
+    "wasPrice": "İndirimden önceki fiyat: {price}",
+    "flavorCount": "{count, plural, one {Kutuda # lezzet} other {Kutuda # lezzet}}",
+    "messageAdd": "Hediye notu ekle",
+    "messageRemove": "Notu kaldır",
+    "decrease": "Adedi azalt",
+    "increase": "Adedi artır",
+    "deliveryCheck": "Teslimat"
   },
   "Builder": {
     "allOccasions": "Tüm özel günler",
@@ -519,15 +525,21 @@
     "q2": "Kendi kutumu tasarlayabilir miyim?",
     "a2": "Evet. Özel günü, kutu rengini, boyutunu ve içindekileri seçebilir; 120 karaktere kadar bir hediye mesajı ekleyebilirsiniz. Seçimleriniz ve fiyat özeti sepete aktarılır.",
     "q3": "Şu anda sipariş verebilir miyim?",
-    "a3": "Şu anda test mağazasını keşfedebilir, kutunuzu tasarlayabilir ve test ödemesiyle alışveriş akışını deneyebilirsiniz. Gerçek ödeme, sipariş ve teslimat hizmetleri etkin değildir.",
-    "q4": "Teslimat tarihi nasıl seçilir?",
-    "a4": "Ödeme önizlemesinde tercih edilen tarih seçilebilir. Teslimat bölgeleri ve uygun tarihler canlı satıştan önce kesinleşecektir; önizlemedeki tarih bir teslimat taahhüdü değildir.",
+    "a3": "Şu anda mağazayı keşfedebilir, kutunuzu tasarlayabilir ve alışveriş akışını test ödemesiyle deneyebilirsiniz. Ödeme yöntemleri açılana kadar verilen siparişler test kaydı olarak saklanır; ödeme alınmaz ve teslimat başlatılmaz.",
     "q5": "Alerjen bilgisine nereden ulaşabilirim?",
-    "a5": "Ürün sayfalarında içerik ve alerjen bölümü bulunur. Makaronlar badem, yumurta ve süt içerir. Kesin reçete ve çapraz temas bilgileri satıştan önce teyit edilmelidir.",
+    "a5": "Her ürün sayfasında \"İçerik ve alerjenler\" bölümü bulunur; ürüne girilmiş alerjen ve saklama bilgileri orada yer alır. Alerjiniz varsa ve aradığınız bilgi sayfada yoksa sipariş vermeden önce bize sorun.",
     "contactTitle": "Birlikte konuşalım.",
-    "contactText": "Doğrulanmış iletişim kanalları canlı satış öncesinde bu alanda paylaşılacaktır.",
+    "contactText": "İletişim kanallarımız yakında bu alanda paylaşılacak.",
     "shippingTitle": "Hazırlık ve teslimat",
-    "shippingText": "Kişiye özel kutuların hazırlık süresi, teslimat ücretleri ve hizmet bölgeleri henüz kesinleşmedi. Onaylanmamış aynı gün teslimat veya ücretsiz kargo sözü vermiyoruz."
+    "a3Live": "Evet. Siparişinizi sepetten tamamlayıp ödemeyi {methods} ile yapabilirsiniz. Online kart ödemesi yakında eklenecek.",
+    "methodTransfer": "havale/EFT",
+    "methodCod": "teslimatta kuryeye kartla (üye girişi gerekir)",
+    "shippingHours": "Teslimat saatleri",
+    "shippingHoursNone": "Teslimat günü ve saat aralığını ödeme adımında seçersiniz.",
+    "shippingCutoff": "Aynı gün teslimat için son sipariş",
+    "shippingAreas": "Teslimat bölgeleri",
+    "shippingPickup": "Mağazadan teslim",
+    "shippingPickupText": "Siparişinizi mağazadan teslim alırsanız sepet toplamından {discount} düşülür."
   },
   "Error": {
     "title": "Bu hazineyi bulamadık.",
@@ -1150,6 +1162,8 @@
     "products": "Ürünler",
     "newProduct": "Yeni ürün",
     "crossSells": "Çapraz satış",
+    "reviews": "Yorumlar",
+    "reviewsIntro": "Müşteri yorumları siz onaylayınca ürün sayfasında yayınlanır.",
     "delivery": "Teslimat bölgeleri",
     "viewStore": "Mağazayı görüntüle",
     "logout": "Çıkış yap",
@@ -1228,7 +1242,8 @@
       "out_for_delivery": "{count, plural, one {# sipariş yolda} other {# sipariş yolda}}",
       "drafts": "{count, plural, one {# ürün taslakta} other {# ürün taslakta}}",
       "photos": "{count, plural, one {Yayındaki # ürünün fotoğrafı yok} other {Yayındaki # ürünün fotoğrafı yok}}",
-      "coupons": "{count, plural, one {# kuponun süresi bu hafta bitiyor} other {# kuponun süresi bu hafta bitiyor}}"
+      "coupons": "{count, plural, one {# kuponun süresi bu hafta bitiyor} other {# kuponun süresi bu hafta bitiyor}}",
+      "reviews": "{count, plural, one {# yorum onay bekliyor} other {# yorum onay bekliyor}}"
     },
     "interestTitle": "En çok ilgi gören ürünler",
     "details": "Ayrıntılar",
@@ -1542,6 +1557,31 @@
       "count": "{count, plural, =0 {Boş} one {# teslimat} other {# teslimat}}",
       "summary": "{count, plural, =0 {Bu gün için teslimat yok.} other {# teslimat · {preparing} hazırlanıyor · {ready} yolda ya da teslim edildi}}",
       "viewAll": "Bugünün siparişleri"
+    },
+    "review": {
+      "tabs": {
+        "pending": "Onay bekleyen",
+        "approved": "Yayında",
+        "rejected": "Reddedilen"
+      },
+      "approve": "Onayla ve yayınla",
+      "reject": "Reddet",
+      "unpublish": "Yayından kaldır",
+      "republish": "Yeniden yayınla",
+      "product": "Ürünü düzenle",
+      "stars": "{count} yıldız",
+      "anonymous": "Adı girilmemiş müşteri",
+      "written": "{date} tarihinde yazıldı",
+      "moderated": "{date} tarihinde işlendi",
+      "empty": {
+        "pending": "Onay bekleyen yorum yok. Yeni yorumlar geldiğinde burada görünecek.",
+        "approved": "Henüz yayında yorum yok.",
+        "rejected": "Reddedilen yorum yok."
+      },
+      "loadError": "Yorumlar yüklenemedi. Veritabanı güncellemesi uygulanmamış olabilir.",
+      "saved": "Yorum güncellendi.",
+      "saveError": "Yorum güncellenemedi. Tekrar deneyin.",
+      "listLabel": "Yorumlar"
     }
   },
   "Admin": {
@@ -1776,7 +1816,10 @@
     "required": "Devam etmek için teslimat mahallenizi seçin.",
     "selected": "Seçilen bölge: {area}",
     "unconfigured": "Teslimat bölgeleri henüz tanımlanmadı.",
-    "scope": "Şimdilik Adana: Seyhan, Çukurova, Yüreğir ve Sarıçam."
+    "scope": "Şimdilik Adana: Seyhan, Çukurova, Yüreğir ve Sarıçam.",
+    "checkHint": "Mahallenizi seçin, teslim edip edemediğimizi hemen görün. Açık adresi sepette gireceksiniz.",
+    "checkRequired": "Bölge seçmeden de sepete ekleyebilirsiniz; adres sepette sorulur.",
+    "available": "{area} adresine teslim ediyoruz."
   },
   "DeliveryAdmin": {
     "title": "Teslimat bölgeleri",
@@ -1827,8 +1870,7 @@
     "scope": "Bu adres sepetinizdeki tüm ürünler için geçerlidir. Siparişi tamamlamadan önce değiştirebilirsiniz."
   },
   "ProductDelivery": {
-    "label": "Aynı gün teslimat",
-    "message": "<deadline>Son sipariş saati <hour>{time}</hour>.</deadline><promise>Siparişiniz aynı gün teslim edilsin.</promise>"
+    "compact": "<strong>Aynı gün teslimat</strong> · Son sipariş saati {time}"
   },
   "Pickup": {
     "method": "Teslim alma yöntemi",
@@ -1856,26 +1898,81 @@
   "Reviews": {
     "eyebrow": "Deneyiminiz bizim için değerli",
     "title": "Müşteri değerlendirmeleri",
-    "rule": "Yalnızca bu ürünü satın alan müşteriler değerlendirme yapabilir.",
-    "count": "{count} değerlendirme",
+    "rule": "Yalnızca bu ürünü satın alıp teslim alan müşterilerimiz değerlendirme yazabilir. Her yorum yayından önce ekibimizce okunur.",
+    "count": "{count, plural, one {# değerlendirme} other {# değerlendirme}}",
+    "average": "5 üzerinden {average} puan",
+    "spread": "Puan dağılımı",
+    "starsShort": "{count} yıldız",
+    "stars": "{count, plural, one {# yıldız} other {# yıldız}}",
+    "ratingLine": "{average} · {count, plural, one {# değerlendirme} other {# değerlendirme}}",
+    "write": "Değerlendirmenizi yazın",
     "rating": "Puanınız",
     "choose": "Puan seçin",
-    "stars": "{count} yıldız",
-    "comment": "Deneyiminizi paylaşın",
-    "privacy": "Yorumunuza adres, telefon veya sipariş numarası gibi kişisel bilgiler eklemeyin. Yorumunuz herkese açık görünür.",
-    "submit": "Değerlendirmeyi paylaş",
-    "saving": "Kaydediliyor…",
-    "success": "Değerlendirmeniz yayınlandı. Teşekkür ederiz.",
-    "duplicate": "Bu ürün için zaten değerlendirme yaptınız.",
-    "error": "Değerlendirme kaydedilemedi. Satın alma koşullarını kontrol edip tekrar deneyin.",
-    "empty": "Bu ürün henüz değerlendirilmedi.",
+    "ratingLabels": {
+      "1": "Beğenmedim",
+      "2": "Beklentimin altında",
+      "3": "İdare eder",
+      "4": "Çok beğendim",
+      "5": "Bayıldım"
+    },
+    "comment": "Deneyiminiz",
+    "placeholder": "Lezzeti, sunumu ve teslimatı nasıl buldunuz?",
+    "privacy": "Yorumunuz adınız ve soyadınızın baş harfiyle (ör. Ayşe K.) yayınlanır. Adres, telefon veya sipariş numarası eklemeyin.",
+    "submit": "Değerlendirmeyi gönder",
+    "saving": "Gönderiliyor…",
+    "success": "Değerlendirmeniz alındı. Ekibimiz okuduktan sonra yayınlanacak; teşekkür ederiz.",
+    "pending": "Değerlendirmeniz alındı ve onay bekliyor. Yayınlandığında burada görünecek.",
+    "duplicate": "Bu ürün için zaten değerlendirme gönderdiniz.",
+    "error": "Değerlendirme gönderilemedi. Satın alma koşullarını kontrol edip tekrar deneyin.",
+    "emptyTitle": "Henüz değerlendirme yok",
+    "emptyText": "Bu kutuyu sevdiklerine gönderen müşterilerimizin yorumları onaylandıkça burada yer alacak.",
+    "anonymous": "Trésor müşterisi",
     "verified": "Doğrulanmış satın alma",
-    "already": "Bu ürün için değerlendirmenizi paylaştınız.",
-    "notEligible": "Değerlendirme yapabilmek için bu ürüne ait, hesabınıza bağlı, ödenmiş ve teslim edilmiş bir siparişiniz olmalıdır. Test siparişleri değerlendirme hakkı vermez.",
-    "signIn": "Satın aldığınız ürünü değerlendirmek için hesabınıza giriş yapın. Siparişin hesabınıza bağlı olması gerekir.",
+    "already": "Bu ürün için değerlendirmenizi paylaştınız. Teşekkür ederiz.",
+    "notEligible": "Değerlendirme yazabilmek için bu ürüne ait, hesabınıza bağlı, ödenmiş ve teslim edilmiş bir siparişiniz olmalı.",
+    "signIn": "Satın aldığınız ürünü değerlendirmek için hesabınıza giriş yapın.",
     "login": "Hesabıma giriş yap",
     "unavailable": "Değerlendirmeler şu anda yüklenemiyor. Lütfen daha sonra tekrar deneyin.",
     "latest": "En son 50 değerlendirme gösteriliyor."
+  },
+  "ProductFaq": {
+    "title": "Sıkça sorulan sorular",
+    "more": "Aradığınız cevap burada yoksa bize yazın; siparişinizle ilgili her soruyu yanıtlıyoruz.",
+    "contact": "Bize ulaşın",
+    "cityDistricts": "{city} ({districts})",
+    "sameDay": {
+      "q": "{name} aynı gün teslim edilir mi?",
+      "a": "Evet. Son sipariş saati {time}: bu saate kadar verdiğiniz siparişler aynı gün teslim edilir. Teslimat saat aralığını ödeme adımında seçersiniz; bu saatten sonra verilen siparişler için en erken ertesi gün seçilebilir.",
+      "general": "Aynı gün teslimat yapıyor musunuz?"
+    },
+    "areas": {
+      "q": "Hangi bölgelere teslimat yapıyorsunuz?",
+      "a": "Şu an {coverage} ilçelerine teslimat yapıyoruz. Ürün sayfasındaki teslimat kutusundan mahallenizi seçerek adresinize teslim edip edemediğimizi hemen görebilirsiniz."
+    },
+    "pickup": {
+      "q": "Siparişimi mağazadan teslim alabilir miyim?",
+      "a": "Evet. Teslim alma yöntemi olarak \"Mağazadan teslim alacağım\"ı seçerseniz sepet toplamınızdan {discount} düşülür ve adres girmeniz gerekmez."
+    },
+    "flavors": {
+      "q": "{name} kutusunda hangi lezzetler var?",
+      "a": "Kutuda {count} lezzet bulunur: {flavors}."
+    },
+    "allergens": {
+      "q": "{name} hangi alerjenleri içerir?",
+      "contains": "İçerdiği alerjenler: {list}.",
+      "traces": "Eser miktarda bulunabilir: {list}."
+    },
+    "storage": {
+      "q": "{name} nasıl saklanmalı?"
+    },
+    "note": {
+      "q": "Hediye notu ekleyebilir miyim?",
+      "a": "Evet. Ürün sayfasında \"Hediye notu ekle\"ye dokunup 120 karaktere kadar bir mesaj yazabilirsiniz; notunuz siparişinizle birlikte hazırlanır."
+    },
+    "tracking": {
+      "q": "Siparişimi nasıl takip edebilirim?",
+      "a": "Üyeyseniz hesabınıza giriş yaparak siparişlerinizi görebilirsiniz. Üye olmadan verdiğiniz siparişi Sipariş takibi sayfasında sipariş numaranız ve sipariş sonunda size verilen özel takip koduyla sorgulayabilirsiniz."
+    }
   },
   "CategoryHero": {
     "eyebrow": "Hediye etme sanatı",
@@ -2329,7 +2426,6 @@
   "QuickView": {
     "open": "{name} — hızlı bak",
     "close": "Hızlı bakışı kapat",
-    "deliveryFirst": "Sepete eklemeden önce teslimat şeklini seçin.",
     "added": "Eklendi",
     "details": "Ürün detayları"
   },

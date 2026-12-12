@@ -6,8 +6,6 @@ import {productHref} from '@/lib/product-path';
 import {money} from '@/lib/catalog';
 import {Icon} from '@/components/ui';
 import {useCart} from './cart-provider';
-import {useDelivery} from './delivery-provider';
-import {DeliverySelector} from './delivery-selector';
 import {FavoriteButton} from './favorites-provider';
 import {ProductVisual} from './product-visual';
 import {PriceTag,ProductBadges} from './merch';
@@ -36,7 +34,7 @@ function QuickView({productId,close}:{productId:string|null;close:()=>void}){
 }
 
 function QuickViewBody({productId,close}:{productId:string;close:()=>void}){
- const {catalogue,add,ready}=useCart(),delivery=useDelivery();
+ const {catalogue,add,ready}=useCart();
  const t=useTranslations('QuickView'),s=useTranslations('Shop'),p=useTranslations('Products'),o=useTranslations('Occasions'),locale=useLocale();
  const [quantity,setQuantity]=useState(1);
  const product=catalogue.find(item=>item.id===productId);
@@ -53,10 +51,9 @@ function QuickViewBody({productId,close}:{productId:string;close:()=>void}){
    <PriceTag product={product} className="price-tag quick-view-price"/>
    <p className="quick-view-summary">{p.raw(`${product.id}.summary`)}</p>
    {canBuy&&<>
-    {!delivery.complete&&<><p className="quick-view-delivery-hint">{t('deliveryFirst')}</p><DeliverySelector/></>}
     <div className="quick-view-buy">
      <label className="quantity-select"><span className="sr-only">{s('quantity')}</span><select value={quantity} onChange={event=>setQuantity(Number(event.target.value))}>{Array.from({length:20},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}</select></label>
-     <button type="button" className="button bag-button" disabled={!ready||!delivery.ready||!delivery.complete} onClick={()=>{add({productId:product.id,quantity,message:''});close();}}><Icon name="bag"/>{s('add')} · {money(product.price!*quantity,locale)}</button>
+     <button type="button" className="button bag-button" disabled={!ready} onClick={()=>{add({productId:product.id,quantity,message:''});close();}}><Icon name="bag"/>{s('add')} · {money(product.price!*quantity,locale)}</button>
     </div>
    </>}
    <div className="quick-view-links">{canBuy&&<FavoriteButton productId={product.id} name={name} withLabel/>}<Link href={productHref(product,locale)} className="text-link" onClick={close}>{t('details')}<Icon name="arrow" width={16} height={16}/></Link></div>

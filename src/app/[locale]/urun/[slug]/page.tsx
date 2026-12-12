@@ -5,9 +5,14 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {products as staticProducts,productImageUrl} from '@/lib/catalog';
 import {JsonLd, localizedPath, pageMetadata, siteUrl} from '@/lib/seo';
 import {Suspense} from 'react';
+import Image from 'next/image';
+import {Icon} from '@/components/ui';
+import {Stars} from '@/components/shop/stars';
+import {productReviews} from '@/lib/commerce/reviews';
 import {ProductOptions,ProductOptionsFromUrl} from '@/components/shop/product-options';
 import {ProductGallery} from '@/components/shop/product-gallery';
 import {ProductReviews} from '@/components/shop/product-reviews';
+import {ProductFaq} from '@/components/shop/product-faq';
 import {ProductAssurances} from '@/components/shop/product-assurances';
 import {ProductCard} from '@/components/shop/product-card';
 import {ProductGrid} from '@/components/shop/product-grid';
@@ -34,7 +39,7 @@ export async function generateMetadata({params}: PageProps<'/[locale]/urun/[slug
 export default async function ProductPage({params}: PageProps<'/[locale]/urun/[slug]'>) {
   const {locale, slug} = await params;
   setRequestLocale(locale);
-  const {products,addons,sets:allSets} = await storeCatalogue();
+  const {products,addons,sets:allSets,areas} = await storeCatalogue();
   const product = findBySlug(products, slug, locale);
   if (!product) notFound();
   // The other language's address (an old link, a language switch) forwards to this language's own one.
@@ -54,21 +59,24 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const details = product.details;
   const facts = product.facts ?? {}, measures = hasMeasures(facts);
   const storage = (locale === 'en' ? facts.storage?.en : facts.storage?.tr) ?? facts.storage?.tr ?? facts.storage?.en;
-  const [fx, al] = await Promise.all([getTranslations('ProductInfo'), getTranslations('Allergens')]);
+  const [fx, al, r, reviews] = await Promise.all([getTranslations('ProductInfo'), getTranslations('Allergens'), getTranslations('Reviews'), productReviews(product.id)]);
+  // The score beside the price links down to the reviews; it shows once a review is approved.
+  const reviewCount = reviews.data?.count ?? 0, reviewAverage = reviews.data?.average ?? 0;
+  const score = new Intl.NumberFormat(locale === 'tr' ? 'tr-TR' : 'en-GB', {minimumFractionDigits: 1, maximumFractionDigits: 1});
   const related = products.filter(p => p.id !== product.id && p.kind === product.kind);
+  const deliveryNote = deadline ? <p className="product-delivery-note"><Icon name="clock"/><span>{delivery.rich('compact', {time: deadline, strong: chunks => <strong>{chunks}</strong>})}</span></p> : null;
   return <main id="main" className="container page-section" data-product-id={product.id}>
     <nav className="breadcrumbs" aria-label={t('collection')}><Link href="/">{n('home')}</Link><span>/</span><Link href={standard ? {pathname: '/koleksiyonlar', query: {category: 'douceurs'}} : '/koleksiyonlar'}>{standard ? t('standardProducts') : t('collection')}</Link><span>/</span><span aria-current="page">{name}</span></nav>
-{deadline &&     <aside className="product-delivery-signature" aria-label={delivery('label')}>
-      <span className="product-delivery-eyebrow">{delivery('label')}</span>
-      <p>{delivery.rich('message',{time:deadline,deadline:chunks=><span className="product-delivery-deadline">{chunks}</span>,hour:chunks=><strong>{chunks}</strong>,promise:chunks=><span className="product-delivery-promise">{chunks}</span>})}</p>
-    </aside>}
     <div className="product-detail">
       <ProductGallery key={product.id} product={product}/>
       <div className="product-info">
         <span className={`badge ${product.occasion ? `occasion-${product.occasion}` : 'standard-badge'}`}>{product.occasion ? o(product.occasion) : t(standard ? 'standardProducts' : 'collection')}</span>
         <h1>{name}</h1>
         <ProductBadges product={product}/>
-        <p className="product-price"><PriceTag product={product}/></p>
+        <div className="product-price-row">
+          <p className="product-price"><PriceTag product={product}/></p>
+          {reviewCount > 0 && <a href="#reviews" className="product-rating"><Stars value={reviewAverage} size="sm"/><span>{r('ratingLine', {average: score.format(reviewAverage), count: reviewCount})}</span></a>}
+        </div>
         <div className="product-utility">{product.price !== null && <FavoriteButton productId={product.id} name={name} withLabel/>}<ProductShare name={name}/></div>
         <p className="product-description">{p.raw(`${product.id}.description`)}</p>
         {measures && <dl className="product-specs product-specs-facts">
@@ -76,8 +84,8 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
           {facts.boxWeight && <div><dt><FactIcon name="boxWeight"/>{fx('boxWeight')}</dt><dd>{formatWeight(facts.boxWeight, locale)}</dd></div>}
           {facts.size && <div><dt><FactIcon name="size"/>{fx('size')}</dt><dd>{formatSize(facts.size, locale)}</dd></div>}
         </dl>}
-        {details ? <>{!measures && <dl className="product-specs">{details.specs.map(key => <div key={key}><dt>{c.raw(key)}</dt><dd>{c.raw(`${key}Value`)}</dd></div>)}</dl>}{details.seasonalNote && <p className="product-description">{c.raw('seasonalNote')}</p>}{details.candleNote && <p className="candle-note">{c.raw('candleNote')}</p>}</> : <p className="product-facts">✧ {t('handmade')} <span>·</span> {t('personalize')}</p>}
-        <Suspense fallback={<ProductOptions product={product} sets={sets} addons={addons}/>}><ProductOptionsFromUrl product={product} sets={sets} addons={addons}/></Suspense>
+        {details ? <>{!measures && details.specs.length > 0 && <dl className="product-specs">{details.specs.map(key => <div key={key}><dt>{c.raw(key)}</dt><dd>{c.raw(`${key}Value`)}</dd></div>)}</dl>}{details.seasonalNote && <p className="product-description">{c.raw('seasonalNote')}</p>}{details.candleNote && <p className="candle-note">{c.raw('candleNote')}</p>}</> : <p className="product-facts">✧ {t('handmade')} <span>·</span> {t('personalize')}</p>}
+        <Suspense fallback={<ProductOptions product={product} sets={sets} addons={addons} note={deliveryNote}/>}><ProductOptionsFromUrl product={product} sets={sets} addons={addons} note={deliveryNote}/></Suspense>
         <div className="product-accordions">
           {!standard && !details && <details open><summary>{t('contents')}</summary><p>{p.raw(`${product.id}.summary`)}. {t('inBox')}</p>{product.size && <p>{t('size')}: {t(product.size)}</p>}</details>}
           {facts.allergens || storage
@@ -98,8 +106,16 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
         <ProductAssurances/>
       </div>
     </div>
-    {details && details.flavors.length > 0 && <section className="section cheesecake-flavors"><div className="section-heading"><div><span className="eyebrow">{name}</span><h2>{c.raw('flavorsTitle')}</h2></div></div><div className="flavor-description-grid">{details.flavors.map(id => <article key={id}><h3>{c.raw(`flavors.${id}.name`)}</h3>{c.has(`flavors.${id}.description`) && <p>{c.raw(`flavors.${id}.description`)}</p>}</article>)}</div></section>}
+    {details && details.flavors.length > 0 && <section className="section product-flavors" aria-labelledby="flavors-title">
+      <div className="section-heading"><div><span className="eyebrow">{name}</span><h2 id="flavors-title">{c.raw('flavorsTitle')}</h2></div><p className="product-flavors-count">{t('flavorCount', {count: details.flavors.length})}</p></div>
+      <ul className="flavor-cards">{details.flavors.map(id => {const photo = details.flavorImages?.[id]; return <li key={id} className="flavor-card">
+        <div className="flavor-card-photo" data-empty={photo ? undefined : ''}>{photo ? <Image src={productImageUrl(photo)} alt="" fill sizes="(max-width: 599px) 46vw, (max-width: 1099px) 31vw, 300px"/> : <span aria-hidden="true">✦</span>}</div>
+        <h3>{c.raw(`flavors.${id}.name`)}</h3>
+        {c.has(`flavors.${id}.description`) && <p>{c.raw(`flavors.${id}.description`)}</p>}
+      </li>;})}</ul>
+    </section>}
     <ProductReviews productId={product.id} locale={locale}/>
+    <ProductFaq name={name} locale={locale} deadline={deadline} areas={areas} flavors={details?.flavors.map(id => c.raw(`flavors.${id}.name`) as string)} allergens={facts.allergens} storage={storage}/>
     {recommendations.length > 0 && <section className="section"><div className="section-heading"><h2>{t('crossSellTitle')}</h2></div><ProductGrid className="related-grid">{recommendations.map(item => <ProductCard key={item.id} product={item}/>)}</ProductGrid></section>}
     <RecentlyViewed productId={product.id}/>
     <p className="preview-note">{t('preview')}</p>

@@ -11,5 +11,6 @@ export async function submitReview(_previous:string,form:FormData):Promise<strin
  const {error}=await client.rpc('store_submit_review',{p_product:productId,p_rating:rating,p_body:body});
  if(error) return error.code==='23505'?'duplicate':'error';
  revalidatePath('/[locale]/urun/[slug]','page');
+ revalidatePath('/[locale]/panel/yorumlar','page');
  return 'success';
 }

@@ -427,3 +427,17 @@ export function ProfileSkeleton() {
     </div>
   </Frame>;
 }
+
+/** Reviews: the three state tabs, then review cards with their buttons. */
+export function ReviewsSkeleton() {
+  return <Frame>
+    <Head/>
+    <div className="admin-segments rv-segments sk-plain"><div className="sk-tabs">{[128, 84, 96].map((w, i) => <i key={i} style={{width: w}}/>)}</div></div>
+    <ul className="rv-list">{rows(4, (i, style) => <li className="admin-card rv-card sk-plain" style={style}>
+      <div className="rv-head"><i className="sk-avatar"/><span className="sk-stack" style={{flex: 1}}><Plain h={13} w={120}/><Plain h={10} w={170}/></span><Plain h={14} w={84}/></div>
+      <Plain h={12} w={150}/>
+      <span className="sk-stack"><Plain h={12} w="94%"/><Plain h={12} w={widths[i]}/></span>
+      <div className="rv-actions"><i className="sk-button"/><i className="sk-button"/></div>
+    </li>)}</ul>
+  </Frame>;
+}

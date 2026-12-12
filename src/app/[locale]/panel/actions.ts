@@ -194,3 +194,15 @@ export async function deleteSet(form:FormData) {
  await session.client.from('store_product_sets').delete().eq('id',String(form.get('id')??''));
  refreshShop();
 }
+/** Approves or rejects a customer review; only approved ones show on the product page. */
+export async function moderateReview(form: FormData) {
+ const session=await staffSession(), t=await getTranslations('AdminShell');
+ if(!session || !session.can('catalog.edit')) throw new Error(t('review.saveError'));
+ const id=String(form.get('id')??''), status=String(form.get('status')??'');
+ if(!/^[0-9a-f-]{36}$/i.test(id) || !['approved','rejected'].includes(status)) throw new Error(t('review.saveError'));
+ const {error}=await session.client.rpc('store_moderate_review',{p_id:id,p_status:status});
+ if(error) throw new Error(t('review.saveError'));
+ revalidatePath('/[locale]/urun/[slug]','page');
+ revalidatePath('/[locale]/panel/yorumlar','page');
+ revalidatePath('/[locale]/panel','page');
+}

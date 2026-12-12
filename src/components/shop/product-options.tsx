@@ -1,22 +1,26 @@
 'use client';
 import {useLocale, useTranslations} from 'next-intl';
-import {useState} from 'react';
+import {useId, useState, type ReactNode} from 'react';
 import Image from 'next/image';
 import {useSearchParams} from 'next/navigation';
 import {Link} from '@/i18n/navigation';
 import {money, productImageUrl, type Product} from '@/lib/catalog';
 import {setCartId, setSaving, type ProductSet} from '@/lib/sets';
 import {DeliverySelector} from './delivery-selector';
-import {useDelivery} from './delivery-provider';
 import {useCart} from './cart-provider';
 import {Icon} from '@/components/ui';
-type Props = {product: Product; sets?: readonly ProductSet[]; addons?: readonly Product[]; initialSet?: string | null};
+type Props = {product: Product; sets?: readonly ProductSet[]; addons?: readonly Product[]; initialSet?: string | null;
+  /** Shown under the add-to-bag button (the same-day delivery note). */
+  note?: ReactNode};
 
-/** Package choice (the box alone or one of its sets), optional add-ons, delivery and gift note. */
-export function ProductOptions({product, sets = [], addons = [], initialSet = null}: Props) {
-  const delivery = useDelivery(); const t = useTranslations('Shop'); const u = useTranslations('Purchase'); const p = useTranslations('Products'); const locale = useLocale();
+/**
+ * What goes in the bag, in the order a buyer decides it: package, add-ons, an optional gift note, then quantity and the button.
+ * The delivery area check comes after the button and does not block it: the full address is asked in the bag and at checkout.
+ */
+export function ProductOptions({product, sets = [], addons = [], initialSet = null, note}: Props) {
+  const t = useTranslations('Shop'); const u = useTranslations('Purchase'); const p = useTranslations('Products'); const locale = useLocale();
   const {add, ready, bag} = useCart();
-  const [message, setMessage] = useState(''); const [quantity, setQuantity] = useState(1);
+  const [message, setMessage] = useState(''); const [quantity, setQuantity] = useState(1); const [writing, setWriting] = useState(false); const noteId = useId();
   const [setId, setSetId] = useState<string | null>(sets.some(set => set.id === initialSet) ? initialSet : null);
   const [extras, setExtras] = useState<string[]>([]);
   const chosen = sets.find(set => set.id === setId) ?? null;
@@ -27,7 +31,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
   const total = unit === null ? null : unit * quantity + picked.reduce((sum, addon) => sum + (addon.price ?? 0), 0);
   const toggle = (id: string) => setExtras(old => old.includes(id) ? old.filter(x => x !== id) : [...old, id]);
   const buy = () => {
-    if (unit === null || !delivery.complete) return;
+    if (unit === null) return;
     add({productId: chosen ? setCartId(chosen.id) : product.id, quantity, message}, {product: product.id});
     for (const addon of picked) add({productId: addon.id, quantity: 1, message: ''}, {notify: false});
     setExtras([]);
@@ -58,10 +62,25 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
         <span className="addon-copy"><strong>{p.raw(`${addon.id}.name`)}</strong><small>+{money(addon.price ?? 0, locale)}</small></span>
       </label>)}</div>
     </fieldset>}
-    <DeliverySelector/>
-    <label className="field"><span>{t('message')}</span><textarea rows={3} maxLength={120} value={message} onChange={e => setMessage(e.target.value)} aria-describedby="message-hint"/><span className="field-hint" id="message-hint">{t('messageHint')} <span>{message.length}/120</span></span></label>
-    <div className="purchase-row"><label className="quantity-select"><span className="sr-only">{t('quantity')}</span><select value={quantity} onChange={e => setQuantity(Number(e.target.value))}>{Array.from({length: 20}, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></label><button disabled={!ready || !delivery.ready || !delivery.complete || total === null} className="button" onClick={buy}>{total === null ? t('pricePending') : `${t('add')} — ${money(total, locale)}`}<Icon name="bag"/></button></div>
+    <div className="gift-note">
+      {writing || message ? <label className="field">
+        <span>{t('message')}</span>
+        <textarea id={noteId} rows={3} maxLength={120} value={message} autoFocus={writing && !message} onChange={e => setMessage(e.target.value)} aria-describedby="message-hint"/>
+        <span className="field-hint" id="message-hint">{t('messageHint')} <span>{message.length}/120</span></span>
+        <button type="button" className="gift-note-remove" onClick={() => {setMessage(''); setWriting(false);}}>{t('messageRemove')}</button>
+      </label> : <button type="button" className="gift-note-toggle" onClick={() => setWriting(true)}><Icon name="gift"/>{t('messageAdd')}<small>{t('messageHint')}</small></button>}
+    </div>
+    <div className="purchase-row">
+      <div className="quantity-stepper" role="group" aria-label={t('quantity')}>
+        <button type="button" onClick={() => setQuantity(q => Math.max(1, q - 1))} disabled={quantity <= 1} aria-label={t('decrease')}>−</button>
+        <output aria-live="polite">{quantity}</output>
+        <button type="button" onClick={() => setQuantity(q => Math.min(20, q + 1))} disabled={quantity >= 20} aria-label={t('increase')}>+</button>
+      </div>
+      <button disabled={!ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
+    </div>
+    {note}
     {product.kind === 'gift' && !product.details && <Link className="text-link" href={{pathname: '/kutunu-tasarla', query: {occasion: product.occasion}}}>{t('customize')}<Icon name="arrow"/></Link>}
+    <DeliverySelector addressFields={false}/>
   </div>;
 }
 

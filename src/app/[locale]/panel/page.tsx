@@ -63,7 +63,7 @@ export default async function AdminPage({params, searchParams}: PageProps<'/[loc
   const next = new Date(`${todayKey}T00:00:00Z`); next.setUTCDate(next.getUTCDate() + 1);
   const tomorrowKey = next.toISOString().slice(0, 10);
   const planDay = query.plan === 'yarin' ? tomorrowKey : todayKey;
-  const [analytics, productResult, recentResult, openResult, couponResult, planResult, settingsResult] = await Promise.all([
+  const [analytics, productResult, recentResult, openResult, couponResult, planResult, settingsResult, reviewResult] = await Promise.all([
     seesSales ? loadAnalytics(session.client, days, tests, locale) : Promise.resolve(null),
     session.client.from('store_products').select('id,status,kind,price_cents,sku,presentation,store_product_translations(locale,name),store_product_media(path,position)').order('created_at', {ascending: false}),
     session.client.from('store_orders').select('id,number,status,total_cents,created_at,is_test,fulfillment_method,email,delivery_address,store_order_items(name_snapshot,quantity)').order('created_at', {ascending: false}).limit(6),
@@ -72,7 +72,9 @@ export default async function AdminPage({params, searchParams}: PageProps<'/[loc
     seesOrders ? session.client.from('store_orders').select('id,number,status,is_test,fulfillment_method,email,delivery_address,store_order_items(name_snapshot,quantity)')
       .in('delivery_address->>date', [todayKey, tomorrowKey]).not('status', 'in', '(cancelled,draft)').order('number').limit(300) : Promise.resolve(null),
     // select('*') keeps the page working before the delivery hours migration is applied.
-    seesOrders ? session.client.from('store_settings').select('*').maybeSingle() : Promise.resolve(null)
+    seesOrders ? session.client.from('store_settings').select('*').maybeSingle() : Promise.resolve(null),
+    // Reviews waiting for approval; none before the review moderation migration is applied.
+    session.can('catalog.edit') ? session.client.rpc('store_admin_reviews', {p_status: 'pending'}) : Promise.resolve(null)
   ]);
   if (productResult.error || recentResult.error || openResult.error) return <><AdminPageHeader title={s('overview')}/><p className="notice" role="alert">{t('loadError')}</p></>;
 
@@ -84,6 +86,7 @@ export default async function AdminPage({params, searchParams}: PageProps<'/[loc
   const openCount = (status: typeof openStatuses[number]) => open.filter(o => o.status === status).length;
   const ending = couponResult.error ? [] : couponResult.data;
   const overdue = open.filter(o => paymentOverdue(o)).length;
+  const pendingReviews = reviewResult && !reviewResult.error ? (reviewResult.data as {counts?: {pending?: number}} | null)?.counts?.pending ?? 0 : 0;
   const todo = [
     {key: 'overdue', icon: 'alert', count: overdue, href: '/panel/siparisler?status=pending_payment'},
     {key: 'pending_payment', icon: 'clock', count: openCount('pending_payment') - overdue, href: '/panel/siparisler?status=pending_payment'},
@@ -92,7 +95,8 @@ export default async function AdminPage({params, searchParams}: PageProps<'/[loc
     {key: 'out_for_delivery', icon: 'delivery', count: openCount('out_for_delivery'), href: '/panel/siparisler?status=out_for_delivery'},
     {key: 'drafts', icon: 'edit', count: drafts.length, href: '/panel/urunler?status=draft'},
     {key: 'photos', icon: 'photo', count: withoutPhoto.length, href: '/panel/urunler?status=active'},
-    {key: 'coupons', icon: 'coupons', count: ending.length, href: '/panel/kuponlar'}
+    {key: 'coupons', icon: 'coupons', count: ending.length, href: '/panel/kuponlar'},
+    {key: 'reviews', icon: 'reviews', count: pendingReviews, href: '/panel/yorumlar'}
   ] as const;
   const pendingTodo = todo.filter(item => item.count > 0);
 

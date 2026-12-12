@@ -16,7 +16,9 @@ export type Product = {
   categoryIds?: readonly string[];
   galleryAspectRatio?: string;
   galleryFit?: 'contain' | 'backdrop';
-  details?: {namespace: string; specs: readonly string[]; flavors: readonly string[]; candleNote?: boolean; seasonalNote?: boolean};
+  details?: {namespace: string; specs: readonly string[]; flavors: readonly string[]; candleNote?: boolean; seasonalNote?: boolean;
+    /** A photo of each flavour (same path form as `image`), shown on the flavour cards. */
+    flavorImages?: Readonly<Record<string, string>>};
   /** Struck-through "was" price; shown only while higher than price. */
   compareAtPrice?: number | null;
   /** Position in the best-seller ranking (1 = most popular), or null when unranked. */

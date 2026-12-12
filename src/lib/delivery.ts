@@ -20,5 +20,7 @@ export const emptyDeliveryAddress:DeliveryAddress={street:'',buildingNo:'',floor
 export function validStreet(street:string){return street.trim().length>=2&&street.trim().length<=400;}
 
 // One fixed discount per order; never let a small basket become negative.
-export function pickupDiscount(subtotal:number,pickup:boolean){return pickup?Math.min(10000,Math.max(0,subtotal)):0;}
+/** Taken off the bag total when the order is collected from the shop (kuruş). */
+export const PICKUP_DISCOUNT=10000;
+export function pickupDiscount(subtotal:number,pickup:boolean){return pickup?Math.min(PICKUP_DISCOUNT,Math.max(0,subtotal)):0;}
 export function payableTotal(subtotal:number,pickup:boolean){return subtotal-pickupDiscount(subtotal,pickup);}

@@ -285,7 +285,7 @@
     "care": "Ingredients and allergens",
     "careText": "Macarons contain almonds, eggs and milk, and may come into contact with gluten and other nuts. Final ingredients and storage instructions must be confirmed before ordering.",
     "delivery": "Preparation and delivery",
-    "deliveryText": "Every gift box is planned individually. Service areas, charges and available dates will be confirmed before live sales open.",
+    "deliveryText": "Every box is prepared for your order and delivered on the day and in the time slot you choose at checkout. For delivery hours, areas and collecting from the shop, see the frequently asked questions further down this page.",
     "message": "Your gift message",
     "messageHint": "Optional · up to 120 characters",
     "quantity": "Quantity",
@@ -318,7 +318,13 @@
     "discountBadge": "{percent}% off",
     "bestsellerBadge": "Best seller",
     "newBadge": "New",
-    "wasPrice": "Price before discount: {price}"
+    "wasPrice": "Price before discount: {price}",
+    "flavorCount": "{count, plural, one {# flavour in the box} other {# flavours in the box}}",
+    "messageAdd": "Add a gift note",
+    "messageRemove": "Remove the note",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "deliveryCheck": "Delivery"
   },
   "Builder": {
     "allOccasions": "All special occasions",
@@ -519,15 +525,21 @@
     "q2": "Can I design my own box?",
     "a2": "Yes. Choose the occasion, colour, size and contents, then add a message of up to 120 characters. Your selections and price summary are carried into your bag.",
     "q3": "Can I place an order now?",
-    "a3": "Explore the test store, design your box and try the shopping flow with a simulated payment. Real payments, orders and delivery services are not enabled.",
-    "q4": "How do I choose a delivery date?",
-    "a4": "You can choose a preferred date in the checkout preview. Service areas and available dates will be confirmed before live sales. A preview date is not a delivery promise.",
+    "a3": "For now you can explore the shop, design your box and try the shopping flow with a test payment. Until payment methods are switched on, orders are saved as test records; no payment is taken and no delivery is arranged.",
     "q5": "Where can I find allergen information?",
-    "a5": "Product pages include an ingredients and allergens section. Macarons contain almonds, eggs and milk. Final recipes and cross-contact information must be confirmed before sales open.",
+    "a5": "Every product page has an \"Ingredients and allergens\" section with the allergen and storage details entered for that product. If you have an allergy and the detail you need is not there, ask us before you order.",
     "contactTitle": "Let’s talk.",
-    "contactText": "Verified contact channels will be shared here before live sales open.",
+    "contactText": "Our contact channels will be shared here soon.",
     "shippingTitle": "Preparation and delivery",
-    "shippingText": "Preparation times, delivery charges and service areas have not yet been confirmed. Same-day delivery and free shipping are not currently promised."
+    "a3Live": "Yes. Complete your order from your bag and pay by {methods}. Online card payment is coming soon.",
+    "methodTransfer": "bank transfer",
+    "methodCod": "card to the courier on delivery (sign-in required)",
+    "shippingHours": "Delivery hours",
+    "shippingHoursNone": "You choose the delivery day and time slot at checkout.",
+    "shippingCutoff": "Last order for same-day delivery",
+    "shippingAreas": "Delivery areas",
+    "shippingPickup": "Collect from the shop",
+    "shippingPickupText": "Collect your order from the shop and {discount} comes off your bag total."
   },
   "Error": {
     "title": "We couldn’t find this treasure.",
@@ -1150,6 +1162,8 @@
     "products": "Products",
     "newProduct": "New product",
     "crossSells": "Cross-sells",
+    "reviews": "Reviews",
+    "reviewsIntro": "Customer reviews appear on the product page once you approve them.",
     "delivery": "Delivery areas",
     "viewStore": "View store",
     "logout": "Sign out",
@@ -1228,7 +1242,8 @@
       "out_for_delivery": "{count, plural, one {# order out for delivery} other {# orders out for delivery}}",
       "drafts": "{count, plural, one {# product in draft} other {# products in draft}}",
       "photos": "{count, plural, one {# live product has no photo} other {# live products have no photo}}",
-      "coupons": "{count, plural, one {# coupon ends this week} other {# coupons end this week}}"
+      "coupons": "{count, plural, one {# coupon ends this week} other {# coupons end this week}}",
+      "reviews": "{count, plural, one {# review awaits approval} other {# reviews await approval}}"
     },
     "interestTitle": "Most viewed products",
     "details": "Details",
@@ -1542,6 +1557,31 @@
       "count": "{count, plural, =0 {Empty} one {# delivery} other {# deliveries}}",
       "summary": "{count, plural, =0 {No deliveries on this day.} other {# deliveries · {preparing} being prepared · {ready} on the way or delivered}}",
       "viewAll": "Today's orders"
+    },
+    "review": {
+      "tabs": {
+        "pending": "Awaiting approval",
+        "approved": "Published",
+        "rejected": "Rejected"
+      },
+      "approve": "Approve and publish",
+      "reject": "Reject",
+      "unpublish": "Unpublish",
+      "republish": "Publish again",
+      "product": "Edit product",
+      "stars": "{count} stars",
+      "anonymous": "Customer without a name",
+      "written": "Written on {date}",
+      "moderated": "Handled on {date}",
+      "empty": {
+        "pending": "No reviews are waiting. New ones will appear here.",
+        "approved": "No published reviews yet.",
+        "rejected": "No rejected reviews."
+      },
+      "loadError": "Reviews could not be loaded. The database update may not be applied yet.",
+      "saved": "Review updated.",
+      "saveError": "The review could not be updated. Try again.",
+      "listLabel": "Reviews"
     }
   },
   "Admin": {
@@ -1776,7 +1816,10 @@
     "required": "Choose your delivery neighborhood to continue.",
     "selected": "Selected area: {area}",
     "unconfigured": "Delivery areas have not been configured yet.",
-    "scope": "Currently in Adana: Seyhan, Çukurova, Yüreğir and Sarıçam."
+    "scope": "Currently in Adana: Seyhan, Çukurova, Yüreğir and Sarıçam.",
+    "checkHint": "Pick your neighbourhood to see straight away whether we deliver there. You will enter the full address in your bag.",
+    "checkRequired": "You can add it to your bag without choosing an area; we ask for the address there.",
+    "available": "We deliver to {area}."
   },
   "DeliveryAdmin": {
     "title": "Delivery areas",
@@ -1827,8 +1870,7 @@
     "scope": "This address applies to all items in your bag. You can change it before completing your order."
   },
   "ProductDelivery": {
-    "label": "Same-day delivery",
-    "message": "<deadline>Order by <hour>{time}</hour>.</deadline><promise>Get same-day delivery.</promise>"
+    "compact": "<strong>Same-day delivery</strong> · Order by {time}"
   },
   "Pickup": {
     "method": "How would you like to receive your order?",
@@ -1854,28 +1896,83 @@
     "play": "Play animation"
   },
   "Reviews": {
-    "eyebrow": "Your experience matters",
+    "eyebrow": "Your experience matters to us",
     "title": "Customer reviews",
-    "rule": "Only customers who purchased this product can leave a review.",
-    "count": "{count} reviews",
+    "rule": "Only customers who bought and received this product can review it. Our team reads every review before it is published.",
+    "count": "{count, plural, one {# review} other {# reviews}}",
+    "average": "{average} out of 5",
+    "spread": "Rating breakdown",
+    "starsShort": "{count} stars",
+    "stars": "{count, plural, one {# star} other {# stars}}",
+    "ratingLine": "{average} · {count, plural, one {# review} other {# reviews}}",
+    "write": "Write your review",
     "rating": "Your rating",
     "choose": "Choose a rating",
-    "stars": "{count} stars",
-    "comment": "Share your experience",
-    "privacy": "Do not include personal information such as addresses, phone numbers or order numbers. Your review will be public.",
-    "submit": "Share review",
-    "saving": "Saving…",
-    "success": "Your review has been published. Thank you.",
+    "ratingLabels": {
+      "1": "Disappointing",
+      "2": "Below expectations",
+      "3": "It was fine",
+      "4": "Really liked it",
+      "5": "Loved it"
+    },
+    "comment": "Your experience",
+    "placeholder": "How did you find the taste, the presentation and the delivery?",
+    "privacy": "Your review is published with your first name and last initial (e.g. Ayşe K.). Do not include an address, phone number or order number.",
+    "submit": "Send review",
+    "saving": "Sending…",
+    "success": "Thank you, we have your review. It will appear once our team has read it.",
+    "pending": "We have your review and it is waiting for approval. It will show here once published.",
     "duplicate": "You have already reviewed this product.",
-    "error": "Unable to save your review. Check purchase eligibility and try again.",
-    "empty": "This product has no reviews yet.",
+    "error": "The review could not be sent. Check the purchase requirements and try again.",
+    "emptyTitle": "No reviews yet",
+    "emptyText": "Reviews from customers who sent this box to someone they love will appear here once approved.",
+    "anonymous": "Trésor customer",
     "verified": "Verified purchase",
-    "already": "You have already shared your review for this product.",
-    "notEligible": "Reviews require a paid, delivered order for this product linked to your account. Test orders do not qualify.",
-    "signIn": "Sign in to review your purchase. The order must be linked to your account.",
-    "login": "Sign in",
-    "unavailable": "Reviews are temporarily unavailable. Please try again later.",
+    "already": "You have shared your review of this product. Thank you.",
+    "notEligible": "To review this product you need a paid, delivered order for it, linked to your account.",
+    "signIn": "Sign in to your account to review a product you bought.",
+    "login": "Sign in to my account",
+    "unavailable": "Reviews cannot be loaded right now. Please try again later.",
     "latest": "Showing the latest 50 reviews."
+  },
+  "ProductFaq": {
+    "title": "Frequently asked questions",
+    "more": "If your question is not answered here, write to us; we answer every question about your order.",
+    "contact": "Contact us",
+    "cityDistricts": "{city} ({districts})",
+    "sameDay": {
+      "q": "Can {name} be delivered the same day?",
+      "a": "Yes. Orders placed by {time} are delivered the same day. You choose the delivery time slot at checkout; for orders placed after that time, the earliest date is the next day.",
+      "general": "Do you deliver on the same day?"
+    },
+    "areas": {
+      "q": "Which areas do you deliver to?",
+      "a": "We currently deliver to these districts: {coverage}. Pick your neighbourhood in the delivery box on the product page to see straight away whether we deliver to your address."
+    },
+    "pickup": {
+      "q": "Can I collect my order from the shop?",
+      "a": "Yes. Choose \"I will collect from the store\" as the delivery method and {discount} comes off your bag total, with no address needed."
+    },
+    "flavors": {
+      "q": "Which flavours are in the {name} box?",
+      "a": "{count, plural, one {The box holds # flavour} other {The box holds # flavours}}: {flavors}."
+    },
+    "allergens": {
+      "q": "Which allergens does {name} contain?",
+      "contains": "Contains: {list}.",
+      "traces": "May contain traces of: {list}."
+    },
+    "storage": {
+      "q": "How should {name} be stored?"
+    },
+    "note": {
+      "q": "Can I add a gift note?",
+      "a": "Yes. Tap \"Add a gift note\" on the product page and write a message of up to 120 characters; your note is prepared with your order."
+    },
+    "tracking": {
+      "q": "How can I track my order?",
+      "a": "If you have an account, sign in to see your orders. For an order placed without an account, use the Track order page with your order number and the private tracking code you were given when you placed the order."
+    }
   },
   "CategoryHero": {
     "eyebrow": "The art of giving",
@@ -2329,7 +2426,6 @@
   "QuickView": {
     "open": "{name} — quick view",
     "close": "Close quick view",
-    "deliveryFirst": "Choose how you want it delivered before adding it to your bag.",
     "added": "Added",
     "details": "Product details"
   },
