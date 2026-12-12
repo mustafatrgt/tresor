@@ -116,18 +116,20 @@ export function FormSkeleton({cards = 3}: {cards?: number}) {
 
 export function OrderSkeleton() {
   return <Frame>
-    <Head back/>
-    <div className="sk-editor">
-      <div className="sk-col">
-        <div className="sk-card">
-          <CardHead/>
-          {Array.from({length: 3}, (_, i) => <div key={i} className="sk-line-item"><i className="sk-thumb"/><div className="sk-stack"><i style={{width: widths[i], height: 13}}/><i style={{width: '30%', height: 10}}/></div><i className="sk-cell-money"/></div>)}
+    <Head back action/>
+    <div className="sk-card od-progress sk-plain"><ol>{Array.from({length: 5}, (_, i) => <li key={i}><i className="sk-avatar" style={{width: 44, height: 44}}/><Plain h={12} w={76}/><Plain h={10} w={58}/></li>)}</ol></div>
+    <div className="od-layout">
+      <div className="od-main">
+        <div className="sk-card"><CardHead/>
+          {Array.from({length: 2}, (_, i) => <div key={i} className="sk-line-item"><i className="sk-thumb sk-thumb-lg"/><div className="sk-stack"><i style={{width: widths[i], height: 16}}/><i style={{width: '30%', height: 10}}/><span className="sk-pills"><i/><i/><i/></span></div><i className="sk-cell-money"/></div>)}
+          {Array.from({length: 4}, (_, i) => <div key={i} className="sk-total"><i style={{width: 80}}/><i style={{width: 56}}/></div>)}
         </div>
-        <div className="sk-card"><CardHead/><div className="sk-two"><Field/><Field/></div><Field tall/></div>
+        <div className="sk-card"><CardHead/>{Array.from({length: 3}, (_, i) => <div key={i} className="sk-line-item"><i className="sk-avatar sk-avatar-sm"/><div className="sk-stack"><i style={{width: 120, height: 12}}/><i style={{width: 90, height: 10}}/></div></div>)}</div>
       </div>
-      <div className="sk-col">
-        <div className="sk-card"><CardHead/>{Array.from({length: 4}, (_, i) => <div key={i} className="sk-total"><i style={{width: 80}}/><i style={{width: 56}}/></div>)}</div>
-        <div className="sk-card"><CardHead/><Field/><i className="sk-button sk-block"/></div>
+      <div className="od-side">
+        <div className="sk-card"><CardHead/><Field/><Field tall/><i className="sk-button sk-block"/></div>
+        <div className="sk-card"><CardHead/><div className="sk-line-item"><i className="sk-avatar sk-avatar-md"/><div className="sk-stack"><i style={{width: 120, height: 13}}/><i style={{width: 160, height: 10}}/></div></div>{Array.from({length: 2}, (_, i) => <Field key={i}/>)}</div>
+        <div className="sk-card"><CardHead/>{Array.from({length: 4}, (_, i) => <Field key={i}/>)}</div>
       </div>
     </div>
   </Frame>;
@@ -153,7 +155,22 @@ export function DashboardSkeleton() {
         <i className="sk-input"/>
       </div>
     </div>
+    <div className="sk-dashboard">
+      <div className="sk-card"><CardHead/><div className="sk-plan-slots">{[3, 2].map((count, i) => <div key={i} className="sk-slot sk-plain">
+        <Plain h={14} w={96}/>
+        {Array.from({length: count}, (_, r) => <div key={r} className="sk-row"><Plain h={12} w={32}/><span className="sk-stack" style={{flex: 1}}><Plain h={12} w={widths[r + i]}/><Plain h={10} w="60%"/></span><Pill w={70}/></div>)}
+      </div>)}</div></div>
+      <div className="sk-card"><CardHead/>{Array.from({length: 4}, (_, r) => <div key={r} className="sk-row"><i className="sk-thumb"/><Plain h={12} w={widths[r + 1]}/></div>)}</div>
+    </div>
     <div className="sk-grid">{Array.from({length: 3}, (_, i) => <div key={i} className="sk-card"><CardHead/><i className="sk-block-chart"/></div>)}</div>
+    <div className="sk-card"><CardHead/>{rows(4, (r, style) => <div className="ov-order" style={{...style, padding: '10px 0'}}>
+      <span className="ol-ref"><Plain h={14} w={56}/><Plain h={10} w={74}/></span>
+      <span className="ol-customer"><i className="sk-avatar sk-avatar-sm"/><span className="sk-stack" style={{flex: 1}}><Plain h={12} w={widths[r]}/><Plain h={10} w="60%"/></span></span>
+      <span className="ol-delivery"><Plain h={12} w={110}/><Plain h={10} w={84}/></span>
+      <span className="ol-status"><Pill w={88}/></span>
+      <i className="ol-total sk-cell-money"/>
+      <i className="sk-chevron"/>
+    </div>)}</div>
   </Frame>;
 }
 

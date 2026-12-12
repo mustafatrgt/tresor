@@ -1221,6 +1221,7 @@
     "todoTitle": "Yapılacaklar",
     "todoClear": "Bekleyen iş yok, her şey yolunda.",
     "todo": {
+      "overdue": "{count, plural, one {# siparişin ödeme süresi doldu} other {# siparişin ödeme süresi doldu}}",
       "pending_payment": "{count, plural, one {# sipariş ödeme bekliyor} other {# sipariş ödeme bekliyor}}",
       "confirmed": "{count, plural, one {# sipariş hazırlanmayı bekliyor} other {# sipariş hazırlanmayı bekliyor}}",
       "preparing": "{count, plural, one {# sipariş hazırlanıyor} other {# sipariş hazırlanıyor}}",
@@ -1454,6 +1455,7 @@
     "todayOrders": "Sipariş",
     "todayVisitors": "Ziyaretçi",
     "todayPace": "Günlük ortalamanın {percent} kadarı",
+    "todayPaceTimes": "Günlük ortalamanın {times} katı",
     "todayPaceEmpty": "Karşılaştırma için henüz yeterli veri yok",
     "todayOpen": "{count, plural, =0 {Bekleyen sipariş yok} other {# sipariş işlem bekliyor}}",
     "welcomeTitle": "Hoş geldiniz",
@@ -1527,6 +1529,19 @@
       "since": "İlk sipariş {date}",
       "showTests": "{count, plural, other {Test siparişlerinden # müşteriyi göster}}",
       "rowHint": "Bir müşteriye tıklayınca o müşterinin siparişleri açılır."
+    },
+    "plan": {
+      "title": "Teslimat planı",
+      "dayLabel": "Teslimat günü",
+      "now": "Şimdi",
+      "next": "Sıradaki",
+      "past": "Geçti",
+      "pickup": "Mağazadan teslim",
+      "noWindow": "Saat seçilmemiş",
+      "empty": "Bu aralıkta teslimat yok",
+      "count": "{count, plural, =0 {Boş} one {# teslimat} other {# teslimat}}",
+      "summary": "{count, plural, =0 {Bu gün için teslimat yok.} other {# teslimat · {preparing} hazırlanıyor · {ready} yolda ya da teslim edildi}}",
+      "viewAll": "Bugünün siparişleri"
     }
   },
   "Admin": {
@@ -2105,6 +2120,26 @@
       "today": "Bugün",
       "tomorrow": "Yarın",
       "emptyAll": "Henüz sipariş yok. İlk sipariş geldiğinde burada görünecek."
+    },
+    "view": {
+      "progress": "Sipariş akışı",
+      "homeDelivery": "Adrese teslim",
+      "pieces": "{count, plural, one {# parça} other {# parça}}",
+      "now": "Şu an burada",
+      "waiting": "Bekliyor",
+      "cancelled": "Sipariş iptal edildi · {date}",
+      "itemCount": "{count, plural, one {# kalem} other {# kalem}}",
+      "cardMessage": "Kart mesajı",
+      "giftMessage": "Hediye notu",
+      "free": "Ücretsiz",
+      "call": "Ara",
+      "whatsapp": "WhatsApp",
+      "writeEmail": "E-posta",
+      "otherOrders": "Bu müşterinin tüm siparişleri",
+      "address": "Adres",
+      "building": "No {value}",
+      "floor": "Kat {value}",
+      "apartment": "Daire {value}"
     }
   },
   "Tracking": {

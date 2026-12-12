@@ -1221,6 +1221,7 @@
     "todoTitle": "To do",
     "todoClear": "Nothing waiting. All clear.",
     "todo": {
+      "overdue": "{count, plural, one {# order is past its payment deadline} other {# orders are past their payment deadline}}",
       "pending_payment": "{count, plural, one {# order awaiting payment} other {# orders awaiting payment}}",
       "confirmed": "{count, plural, one {# order to prepare} other {# orders to prepare}}",
       "preparing": "{count, plural, one {# order being prepared} other {# orders being prepared}}",
@@ -1454,6 +1455,7 @@
     "todayOrders": "Orders",
     "todayVisitors": "Visitors",
     "todayPace": "{percent} of the daily average",
+    "todayPaceTimes": "{times}× the daily average",
     "todayPaceEmpty": "Not enough data to compare yet",
     "todayOpen": "{count, plural, =0 {No orders waiting} one {# order needs action} other {# orders need action}}",
     "welcomeTitle": "Welcome",
@@ -1527,6 +1529,19 @@
       "since": "First order {date}",
       "showTests": "{count, plural, one {Show # customer from test orders} other {Show # customers from test orders}}",
       "rowHint": "Click a customer to open their orders."
+    },
+    "plan": {
+      "title": "Delivery plan",
+      "dayLabel": "Delivery day",
+      "now": "Now",
+      "next": "Next",
+      "past": "Done",
+      "pickup": "In-store pickup",
+      "noWindow": "No time chosen",
+      "empty": "No deliveries in this window",
+      "count": "{count, plural, =0 {Empty} one {# delivery} other {# deliveries}}",
+      "summary": "{count, plural, =0 {No deliveries on this day.} other {# deliveries · {preparing} being prepared · {ready} on the way or delivered}}",
+      "viewAll": "Today's orders"
     }
   },
   "Admin": {
@@ -2105,6 +2120,26 @@
       "today": "Today",
       "tomorrow": "Tomorrow",
       "emptyAll": "No orders yet. The first order will appear here."
+    },
+    "view": {
+      "progress": "Order progress",
+      "homeDelivery": "Home delivery",
+      "pieces": "{count, plural, one {# piece} other {# pieces}}",
+      "now": "Here now",
+      "waiting": "Waiting",
+      "cancelled": "Order cancelled · {date}",
+      "itemCount": "{count, plural, one {# line} other {# lines}}",
+      "cardMessage": "Card message",
+      "giftMessage": "Gift note",
+      "free": "Free",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "writeEmail": "Email",
+      "otherOrders": "All orders from this customer",
+      "address": "Address",
+      "building": "No. {value}",
+      "floor": "Floor {value}",
+      "apartment": "Flat {value}"
     }
   },
   "Tracking": {

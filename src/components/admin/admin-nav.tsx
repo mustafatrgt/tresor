@@ -22,6 +22,9 @@ const paths = {
 } as const;
 export type AdminIconName = keyof typeof paths | keyof typeof extra;
 const extra = {
+  user: 'M19 20v-1a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v1M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8', mail: 'M3 6h18v12H3zM3 7l9 6.5L21 7', phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', pin: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5', chat: 'M4 20l1.5-4.2A8 8 0 1 1 8.4 18.8z',
+  note: 'M5 4h14v11l-5 5H5zM14 20v-5h5M9 9h6M9 12.5h3', flag: 'M5 21V4M5 4h12l-2.5 4L17 12H5',
   store: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', logout: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10',
   alert: 'M12 4l9 16H3zM12 10v4M12 17v.01', photo: 'M4 6h16v12H4zM8 14l3-3 5 5M15 10h.01', check: 'M5 12.5l4.5 4.5L19 7.5',
   arrow: 'M5 12h14M13 6l6 6-6 6', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2', edit: 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',
