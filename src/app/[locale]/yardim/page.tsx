@@ -1,5 +1,5 @@
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {pageMetadata} from '@/lib/seo';
+import {BreadcrumbJsonLd, pageMetadata} from '@/lib/seo';
 import {storeCatalogue} from '@/lib/commerce/catalogue';
 import {readCutoff, readWindows, sameDayDeadline} from '@/lib/commerce/delivery-windows';
 import {bankAccounts, localized, storeSettings, whatsappHref} from '@/lib/settings';
@@ -16,7 +16,7 @@ export async function generateMetadata({params}: PageProps<'/[locale]/yardim'>) 
 export default async function HelpPage({params}: PageProps<'/[locale]/yardim'>) {
   const {locale} = await params;
   setRequestLocale(locale);
-  const [t, checkout, settings, {areas}] = await Promise.all([getTranslations('Help'), getTranslations('Checkout'), storeSettings(), storeCatalogue()]);
+  const [t, checkout, n, settings, {areas}] = await Promise.all([getTranslations('Help'), getTranslations('Checkout'), getTranslations('Nav'), storeSettings(), storeCatalogue()]);
   const windows = readWindows(settings.delivery_windows), cutoff = readCutoff(settings.delivery_cutoff_minutes);
   const deadline = sameDayDeadline(windows, cutoff), list = listFormat(locale);
 
@@ -61,5 +61,6 @@ export default async function HelpPage({params}: PageProps<'/[locale]/yardim'>) 
       </section>
     </div>
     <FaqJsonLd items={items}/>
+    <BreadcrumbJsonLd locale={locale} items={[{name: n('home'), page: '/'}, {name: t('label'), page: '/yardim'}]}/>
   </main>;
 }

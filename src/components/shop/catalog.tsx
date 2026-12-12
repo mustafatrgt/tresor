@@ -6,7 +6,7 @@ import {CategoryStrip} from './category-strip';
 import {ProductCard} from './product-card';
 import {ProductGrid} from './product-grid';
 import {SortControl,type SortOrder} from './sort-control';
-import {sortProducts} from '@/lib/merchandising';
+import {filterCatalogue, sortProducts} from '@/lib/merchandising';
 import {Link} from '@/i18n/navigation';
 import {menuCategories} from '@/lib/menu-categories';
 import {Icon} from '@/components/ui';
@@ -16,7 +16,7 @@ export function Catalog({initialOccasion = '', category = ''}: {initialOccasion?
   const [occasion, setOccasion] = useState(initialOccasion); const [sort, setSort] = useState<SortOrder>('featured');
 
   function choose(value: string) {setOccasion(value); const url = new URL(window.location.href); if (value) url.searchParams.set('occasion', value); else url.searchParams.delete('occasion'); window.history.replaceState({}, '', url);}
-  const filtered = useMemo(() => sortProducts(products.filter(product => (!selectedCategory || (product.categoryIds?.includes(selectedCategory.id) ?? selectedCategory.productIds.includes(product.id))) && (category !== 'douceurs' || product.kind === 'standard') && (!occasion || product.occasion === occasion)), sort), [products, occasion, sort, selectedCategory, category]);
+  const filtered = useMemo(() => sortProducts(filterCatalogue(products, category, occasion), sort), [products, occasion, sort, category]);
   // How many boxes each category holds, by the same rule the filter uses.
   const counts = useMemo(() => Object.fromEntries(menuCategories.map(item => [item.id, products.filter(product => product.categoryIds?.includes(item.id) ?? item.productIds.includes(product.id)).length])), [products]);
   // The filters and the sort share one row under the colonnade's architrave; the active chip already shows

@@ -1,4 +1,5 @@
 import type {Product} from './catalog';
+import {menuCategories} from './menu-categories';
 
 type Merch = Pick<Product, 'price' | 'compareAtPrice' | 'bestsellerRank' | 'createdAt' | 'isNew'>;
 
@@ -36,6 +37,15 @@ export function productBadges(product: Merch): Badge[] {
   if (isBestseller(product)) badges.push({kind: 'bestseller'});
   if (product.isNew) badges.push({kind: 'new'});
   return badges.slice(0, 2);
+}
+
+/**
+ * What the collection lists for a category (`?category=`) and an occasion (`?occasion=`): a product's own categories
+ * when the panel set them, otherwise the menu's list; sweets (`douceurs`) are standard products only.
+ */
+export function filterCatalogue<T extends Pick<Product, 'id' | 'kind' | 'occasion' | 'categoryIds'>>(list: readonly T[], category: string, occasion: string): T[] {
+  const selected = menuCategories.find(item => item.id === category);
+  return list.filter(product => (!selected || (product.categoryIds?.includes(selected.id) ?? selected.productIds.includes(product.id))) && (category !== 'douceurs' || product.kind === 'standard') && (!occasion || product.occasion === occasion));
 }
 
 /** Returns a sorted copy. Products without a price always go last; ties keep the shop's own order. */

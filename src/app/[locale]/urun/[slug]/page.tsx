@@ -3,7 +3,7 @@ import {recommendedProducts} from '@/lib/commerce/recommendations';
 import {notFound} from 'next/navigation';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {products as staticProducts,productImageUrl} from '@/lib/catalog';
-import {JsonLd, localizedPath, pageMetadata, siteUrl} from '@/lib/seo';
+import {absoluteAsset, absoluteUrl, BreadcrumbJsonLd, JsonLd, pageMetadata, siteUrl} from '@/lib/seo';
 import {Suspense} from 'react';
 import Image from 'next/image';
 import {Icon} from '@/components/ui';
@@ -71,6 +71,14 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
     ? fx('hintContains', {list: list.format(facts.allergens.contains.map(x => al(`${x}.name`)))})
     : facts.allergens.traces.length ? fx('hintTraces', {list: list.format(facts.allergens.traces.map(x => al(`${x}.name`)))}) : fx('hintNone'));
   const related = products.filter(p => p.id !== product.id && p.kind === product.kind);
+  // Search results show the price, stock and star rating from this record; a field without real data is left out, never filled in.
+  const url = absoluteUrl(locale, code => productHref(product, code));
+  const productJsonLd = {'@context': 'https://schema.org', '@type': 'Product', name, description: p.raw(`${product.id}.description`), url,
+    ...(product.image ? {image: [absoluteAsset(productImageUrl(product.image))]} : {}), sku: product.slug, brand: {'@type': 'Brand', name: 'Trésor'},
+    ...(product.price !== null ? {offers: {'@type': 'Offer', url, price: (product.price / 100).toFixed(2), priceCurrency: 'TRY', itemCondition: 'https://schema.org/NewCondition',
+      // While orders are paused in the panel nothing can be bought, so the listing must not claim stock.
+      availability: !hours.orders_open ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock'}} : {}),
+    ...(reviewCount > 0 ? {aggregateRating: {'@type': 'AggregateRating', ratingValue: Math.round(reviewAverage * 10) / 10, reviewCount, bestRating: 5, worstRating: 1}} : {})};
   const deliveryNote = deadline ? <p className="product-delivery-note"><Icon name="clock"/><span>{delivery.rich('compact', {time: deadline, strong: chunks => <strong>{chunks}</strong>})}</span></p> : null;
   return <main id="main" className="container page-section" data-product-id={product.id}>
     <Breadcrumbs label={n('breadcrumb')} items={[{label: n('home'), href: '/'}, {label: t('collection'), href: '/koleksiyonlar'}, ...(standard ? [{label: t('standardProducts'), href: {pathname: '/koleksiyonlar' as const, query: {category: 'douceurs'}}}] : []), {label: name}]}/>
@@ -127,6 +135,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
     <RecentlyViewed productId={product.id}/>
     <p className="preview-note">{t('preview')}</p>
     {related.length > 0 && <section className="section"><div className="section-heading"><h2>{t('related')}</h2></div><ProductGrid className="related-grid">{related.map(p => <ProductCard key={p.id} product={p}/>)}</ProductGrid></section>}
-    {siteUrl && <><JsonLd data={{'@context': 'https://schema.org', '@type': 'Product', name, description: p.raw(`${product.id}.description`), ...(product.image ? {image: [productImageUrl(product.image).startsWith('https://') ? productImageUrl(product.image) : `${siteUrl}${productImageUrl(product.image)}`]} : {}), sku: product.id, brand: {'@type': 'Brand', name: 'Trésor'}}}/><JsonLd data={{'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{name: n('home'), item: `${siteUrl}${localizedPath(locale)}`}, {name: t('collection'), item: `${siteUrl}${localizedPath(locale, '/koleksiyonlar')}`}, {name, item: `${siteUrl}${localizedPath(locale, code => productHref(product, code))}`}].map((item, index) => ({'@type': 'ListItem', position: index + 1, ...item}))}}/></>}
+    {siteUrl && <JsonLd data={productJsonLd}/>}
+    <BreadcrumbJsonLd locale={locale} items={[{name: n('home'), page: '/'}, {name: t('collection'), page: '/koleksiyonlar'}, {name, page: code => productHref(product, code)}]}/>
   </main>;
 }

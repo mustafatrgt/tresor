@@ -27,6 +27,10 @@ export default async function HomePage({params}: PageProps<'/[locale]'>) {
   <section className="values container">{(['craft', 'personal', 'keep'] as const).map((key, i) => <div key={key}><Icon name={(['flower', 'spark', 'gift'] as const)[i]}/><div><h2>{t(key)}</h2><p>{t(`${key}Text`)}</p></div></div>)}</section>
   <section className="custom-section"><div className="container custom-grid"><div><span className="eyebrow">{t('customLabel')}</span><h2>{t('customTitle')}</h2><p>{t('customText')}</p><Link href="/kutunu-tasarla" className="button">{t('design')}<Icon name="arrow"/></Link></div><div className="custom-image"><Image src="/images/box-mothers.webp" alt={o('mothers')} fill sizes="(max-width: 700px) 90vw, 40vw"/></div></div></section>
   <section className="section container faq-section"><div><span className="eyebrow">Trésor</span><h2>{t('faqTitle')}</h2></div><div>{[1, 2, 3].map(i => <details key={i}><summary>{h(`q${i}`)}</summary><p>{h(`a${i}`)}</p></details>)}<Link className="text-link" href="/yardim">{n('help')}<Icon name="arrow"/></Link></div></section>
-  {siteUrl && <JsonLd data={{'@context': 'https://schema.org', '@type': 'Organization', name: 'Trésor', url: siteUrl, logo: `${siteUrl}/images/logo.webp`, description: (await getTranslations('Metadata'))('description')}}/>}
+  {/* The site record tells search engines the shop's name; it points at the domain's home page in both languages. */}
+  {siteUrl && <JsonLd data={{'@context': 'https://schema.org', '@graph': [
+    {'@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'Trésor', url: siteUrl, logo: `${siteUrl}/images/logo.webp`, description: (await getTranslations('Metadata'))('description')},
+    {'@type': 'WebSite', '@id': `${siteUrl}/#website`, name: 'Trésor', url: `${siteUrl}/`, inLanguage: locale === 'en' ? 'en' : 'tr', publisher: {'@id': `${siteUrl}/#organization`}}
+  ]}}/>}
   </main>;
 }
