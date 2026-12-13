@@ -14,6 +14,6 @@ export default getRequestConfig(async ({requestLocale}) => {
   const commerce = await catalogueMessages(locale);
   return {
     locale,
-    messages: {...base,...commerce,Products:{...base.Products,...commerce.Products,...base.Showcase}} as AbstractIntlMessages
+    messages: {...base,...commerce,Products:{...base.Products,...commerce.Products}} as AbstractIntlMessages
   };
 });

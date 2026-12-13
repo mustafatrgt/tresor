@@ -24,8 +24,8 @@ import {FavoriteButton} from '@/components/shop/favorites-provider';
 import {ProductShare} from '@/components/shop/product-share';
 import {SameDayCountdown} from '@/components/shop/same-day-countdown';
 import {RecentlyViewed} from '@/components/shop/recently-viewed';
-import {formatSize, formatWeight, hasMeasures} from '@/lib/commerce/product-facts';
-import {flavorName} from '@/lib/commerce/product-flavors';
+import {allergens as allergenOrder, formatSize, formatWeight, hasMeasures, pieceWeight} from '@/lib/commerce/product-facts';
+import {flavorName, flavorNote} from '@/lib/commerce/product-flavors';
 import {FactIcon} from '@/components/fact-icons';
 import {InfoSummary} from '@/components/shop/info-summary';
 import {storeSettings} from '@/lib/settings';
@@ -60,7 +60,11 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const name = p.raw(`${product.id}.name`);
   const standard = product.kind === 'standard';
   const details = product.details;
-  const facts = product.facts ?? {}, measures = hasMeasures(facts);
+  const stored = product.facts ?? {}, measures = hasMeasures(stored);
+  // A box contains whatever any of its flavours contains, so the summary can never list less than the flavours do.
+  const flavorAllergens = (product.flavors ?? []).filter(flavor => flavor.allergens.length > 0);
+  const contains = stored.allergens ? allergenOrder.filter(a => stored.allergens!.contains.includes(a) || flavorAllergens.some(flavor => flavor.allergens.includes(a))) : [];
+  const facts = stored.allergens ? {...stored, allergens: {contains, traces: stored.allergens.traces.filter(a => !contains.includes(a))}} : stored;
   const storage = (locale === 'en' ? facts.storage?.en : facts.storage?.tr) ?? facts.storage?.tr ?? facts.storage?.en;
   const [fx, al, r, reviews] = await Promise.all([getTranslations('ProductInfo'), getTranslations('Allergens'), getTranslations('Reviews'), productReviews(product.id)]);
   // The score beside the price links down to the reviews; it shows once a review is approved.
@@ -82,17 +86,20 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
     ...(reviewCount > 0 ? {aggregateRating: {'@type': 'AggregateRating', ratingValue: Math.round(reviewAverage * 10) / 10, reviewCount, bestRating: 5, worstRating: 1}} : {})};
   // Flavours from the panel win; the boxes still described in code fall back to their message texts.
   const flavors = product.flavors?.length
-    ? product.flavors.map((flavor, index) => ({key: `${index}`, name: flavorName(flavor, locale), image: flavor.image}))
-    : (details?.flavors ?? []).map(id => ({key: id, name: c.raw(`flavors.${id}.name`) as string, image: details?.flavorImages?.[id] ?? null}));
+    ? product.flavors.map((flavor, index) => ({key: `${index}`, name: flavorName(flavor, locale), note: flavorNote(flavor, locale), image: flavor.image}))
+    : (details?.flavors ?? []).map(id => ({key: id, name: c.raw(`flavors.${id}.name`) as string, note: '', image: details?.flavorImages?.[id] ?? null}));
   const deliveryNote = deadline ? <SameDayCountdown deadline={deadline}/> : null;
   return <main id="main" className="container page-section" data-product-id={product.id}>
     <Breadcrumbs label={n('breadcrumb')} items={[{label: n('home'), href: '/'}, {label: t('collection'), href: '/koleksiyonlar'}, ...(standard ? [{label: t('standardProducts'), href: {pathname: '/koleksiyonlar' as const, query: {category: 'douceurs'}}}] : []), {label: name}]}/>
     <div className="product-detail">
       <ProductGallery key={product.id} product={product}/>
       <div className="product-info">
-        <span className={`badge ${product.occasion ? `occasion-${product.occasion}` : 'standard-badge'}`}>{product.occasion ? o(product.occasion) : t(standard ? 'standardProducts' : 'collection')}</span>
+        {/* "New", "Bestseller" and discount sit on the category line above the name, not between the name and price. */}
+        <div className="product-eyebrow">
+          <span className={`badge ${product.occasion ? `occasion-${product.occasion}` : 'standard-badge'}`}>{product.occasion ? o(product.occasion) : t(standard ? 'standardProducts' : 'collection')}</span>
+          <ProductBadges product={product}/>
+        </div>
         <h1>{name}</h1>
-        <ProductBadges product={product}/>
         <div className="product-price-row">
           <p className="product-price"><PriceTag product={product} vat/></p>
           {reviewCount > 0 && <a href="#reviews" className="product-rating"><Stars value={reviewAverage} size="sm"/><span>{r('ratingLine', {average: score.format(reviewAverage), count: reviewCount})}</span></a>}
@@ -101,13 +108,15 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
         <p className="product-description product-lead">{p.raw(`${product.id}.description`)}</p>
         {flavors.length > 0 && <section className="product-flavors" aria-labelledby="flavors-title">
           <div className="product-flavors-head"><h2 id="flavors-title">{t('flavorsTitle')}</h2><span>{t('flavorCount', {count: flavors.length})}</span></div>
-          <ul className="flavor-cards" style={{'--cols': flavors.length <= 8 ? flavors.length : Math.ceil(flavors.length / 2), '--phone-cols': flavors.length <= 4 ? flavors.length : [5, 6, 9].includes(flavors.length) ? 3 : 4} as CSSProperties}>{flavors.map(flavor => <li key={flavor.key} className="flavor-card">
+          {/* With what is in each flavour the list reads like a patisserie menu; without it, a row of medallions. */}
+          <ul className={flavors.some(flavor => flavor.note) ? 'flavor-cards flavor-menu' : 'flavor-cards'} style={{'--cols': flavors.length <= 8 ? flavors.length : Math.ceil(flavors.length / 2), '--phone-cols': flavors.length <= 4 ? flavors.length : [5, 6, 9].includes(flavors.length) ? 3 : 4} as CSSProperties}>{flavors.map(flavor => <li key={flavor.key} className="flavor-card">
             <div className="flavor-card-photo" data-empty={flavor.image ? undefined : ''}>{flavor.image ? <Image src={productImageUrl(flavor.image)} alt="" fill sizes="(max-width: 599px) 22vw, 96px"/> : <span aria-hidden="true">✦</span>}</div>
-            <h3>{flavor.name}</h3>
+            {flavor.note ? <div><h3>{flavor.name}</h3><p>{flavor.note}</p></div> : <h3>{flavor.name}</h3>}
           </li>)}</ul>
         </section>}
         {measures && <dl className="product-measures" aria-label={fx('measures')}>
           {facts.weight && <div><FactIcon name="weight"/><dt>{fx('weight')}</dt><dd>{formatWeight(facts.weight, locale)}</dd></div>}
+          {facts.pieces && <div><FactIcon name="pieces"/><dt>{fx('pieces')}</dt><dd>{pieceWeight(facts) ? fx('piecesValue', {count: facts.pieces, weight: formatWeight(pieceWeight(facts)!, locale)}) : fx('piecesCount', {count: facts.pieces})}</dd></div>}
           {facts.boxWeight && <div><FactIcon name="boxWeight"/><dt>{fx('boxWeight')}</dt><dd>{formatWeight(facts.boxWeight, locale)}</dd></div>}
           {facts.size && <div><FactIcon name="size"/><dt>{fx('size')}</dt><dd>{formatSize(facts.size, locale)}</dd></div>}
         </dl>}
@@ -122,6 +131,8 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
                   ? <>{facts.allergens.contains.length > 0 && <div className="product-allergens"><strong>{fx('contains')}</strong><ul>{facts.allergens.contains.map(x => <li key={x}><FactIcon name={x}/>{al(`${x}.name`)}</li>)}</ul></div>}
                     {facts.allergens.traces.length > 0 && <div className="product-allergens" data-level="traces"><strong>{fx('traces')}</strong><ul>{facts.allergens.traces.map(x => <li key={x}><FactIcon name={x}/>{al(`${x}.name`)}</li>)}</ul></div>}</>
                   : <p>{fx('none')}</p>)}
+                {facts.allergens && flavorAllergens.length > 0 && <div className="flavor-allergens"><strong>{fx('byFlavour')}</strong>
+                  <ul>{product.flavors!.map((flavor, index) => <li key={index}><span>{flavorName(flavor, locale)}</span><span>{flavor.allergens.length ? list.format(flavor.allergens.map(x => al(`${x}.name`))) : fx('hintNone')}</span></li>)}</ul></div>}
                 {!facts.allergens && <p>{details ? c.raw('allergenNote') : t('careText')}</p>}
                 {storage && <p className="product-storage"><FactIcon name="storage"/><span><strong>{fx('storage')}</strong> {storage}</span></p>}
                 {facts.allergens && <p className="product-facts-note">{fx('note')}</p>}

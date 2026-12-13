@@ -1,9 +1,10 @@
 import type {Allergen} from '@/lib/commerce/product-facts';
 
 /** Line icons for product facts, shared by the panel and the shop (24 × 24, drawn with the current text colour). */
-const paths: Record<Allergen | 'weight' | 'boxWeight' | 'size' | 'storage', string> = {
+const paths: Record<Allergen | 'weight' | 'boxWeight' | 'pieces' | 'size' | 'storage', string> = {
   weight: 'M6.5 9h11l2 11h-15zM9.5 9a2.5 2.5 0 1 1 5 0M12 13v3',
   boxWeight: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8M8 6l8 4',
+  pieces: 'M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12zM12 12 6 18M15 3.9A8.5 8.5 0 0 1 20.1 9H15z',
   size: 'M3 16 16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2',
   storage: 'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5',
   gluten: 'M12 21V5M12 10c-2.5 0-4-1.5-4-3.5 2.5 0 4 1.5 4 3.5zM12 10c2.5 0 4-1.5 4-3.5-2.5 0-4 1.5-4 3.5zM12 15c-2.5 0-4-1.5-4-3.5 2.5 0 4 1.5 4 3.5zM12 15c2.5 0 4-1.5 4-3.5-2.5 0-4 1.5-4 3.5zM12 5c-.8-1-.8-2 0-3 .8 1 .8 2 0 3z',

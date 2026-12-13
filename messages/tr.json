@@ -284,7 +284,7 @@
     "details": "Kutu hakkında",
     "contents": "İçindekiler",
     "care": "İçerik ve alerjenler",
-    "careText": "Makaronlar badem, yumurta ve süt içerir; gluten ve diğer sert kabuklu yemişlerle temas edebilir. Sipariş vermeden önce kesin içerik ve saklama bilgileri teyit edilmelidir.",
+    "careText": "Bu ürün için alerjen bilgisi girilmemiştir. İçerikle ilgili sorularınız için sipariş vermeden önce bize yazabilirsiniz.",
     "delivery": "Hazırlık ve teslimat",
     "deliveryText": "Her kutu siparişinize özel hazırlanır ve ödeme adımında seçtiğiniz gün ve saat aralığında teslim edilir. Teslimat saatleri, bölgeler ve mağazadan teslim için sayfanın altındaki sıkça sorulan sorulara bakabilirsiniz.",
     "message": "Hediye mesajınız",
@@ -1837,7 +1837,7 @@
     "skuGenerate": "Ürün adından yeni kod oluştur",
     "skuHint": "Yan düğme, ürün adından VOTREPALAIS000001 gibi kısa bir kod üretir.",
     "flavorsTitle": "Lezzetler",
-    "flavorsIntro": "Ürün sayfasında açıklamanın altında yuvarlak fotoğraflarla gösterilir. Kutudaki her lezzet için bir fotoğraf ve ad girin."
+    "flavorsIntro": "Ürün sayfasında açıklamanın altında gösterilir. Kutudaki her lezzet için fotoğraf, ad ve içindekileri girin."
   },
   "Delivery": {
     "title": "Teslimat bölgenizi seçin",
@@ -2892,6 +2892,11 @@
     "nameEn": "Ad (İngilizce)",
     "nameTrPlaceholder": "Örn. Antep Fıstığı",
     "nameEnPlaceholder": "Örn. Pistachio · boşsa Türkçesi gösterilir",
+    "noteTr": "İçindekiler (Türkçe)",
+    "noteEn": "İçindekiler (İngilizce)",
+    "noteTrPlaceholder": "Örn. Petibör bisküvi, imza krema, frambuaz dolgusu",
+    "noteEnPlaceholder": "Örn. Petit beurre biscuit, signature cream, raspberry filling",
+    "allergens": "Bu lezzetin içerdiği alerjenler",
     "choosePhoto": "{name} için fotoğraf seç",
     "changePhoto": "{name} fotoğrafını değiştir",
     "removePhoto": "{number}. lezzetin fotoğrafını kaldır",
@@ -2905,6 +2910,7 @@
     "unsaved": "Kaydedilmemiş lezzet değişiklikleri var.",
     "nameRequired": "Her lezzetin Türkçe adı olmalı.",
     "nameTooLong": "Lezzet adları en fazla {max} karakter olabilir.",
+    "noteTooLong": "İçindekiler en fazla {max} karakter olabilir.",
     "typeSkipped": "Yalnızca JPG, PNG, WebP veya AVIF dosyaları eklenebilir.",
     "limits": "Fotoğraflar JPG, PNG, WebP veya AVIF olmalı ve her biri en fazla 10 MB olabilir.",
     "denied": "Lezzetleri yalnızca yetkili yöneticiler değiştirebilir.",
@@ -2992,133 +2998,6 @@
     "close": "Hızlı bakışı kapat",
     "added": "Eklendi",
     "details": "Ürün detayları"
-  },
-  "Showcase": {
-    "tiramisu": {
-      "name": "Dolce",
-      "summary": "6 lezzet · kare dilimler",
-      "description": "Dolce, altı lezzeti kare dilimler hâlinde tek kutuda buluşturur: bitter çikolata, tiramisu, Antep fıstığı, tuzlu karamel, çilek ve orman meyveleri. Kapağın içindeki alana dilediğiniz ismi ya da kısa bir notu yazdırabilirsiniz."
-    },
-    "baseCheesecake": {
-      "name": "Kaleido",
-      "summary": "8 lezzet · bar dilimler",
-      "description": "Kaleido, sekiz bar tatlıyı bir kaleydoskop gibi yıldız düzeninde dizer: çilek, mango, Antep fıstığı, yaban mersini, limon, tuzlu karamel, vanilya ve bitter çikolata. Kapağın içindeki alana dilediğiniz ismi ya da kısa bir notu yazdırabilirsiniz."
-    },
-    "anadolu": {
-      "name": "Fiesta",
-      "summary": "8 lezzet · üçgen dilimler",
-      "description": "Fiesta, sekiz üçgen dilimi bir kutlama çarkı gibi bir araya getirir: limon, bitter çikolata, crumble, çilek, Antep fıstığı, karamel & fındık, ahududu ve tiramisu. Kapağın içindeki alana dilediğiniz ismi ya da kısa bir notu yazdırabilirsiniz."
-    },
-    "sanSebastianMagnum": {
-      "name": "Votre Palais",
-      "summary": "5 lezzet · saray biçimli kutu",
-      "description": "Votre Palais, kademeli bir saray cephesi biçimindeki kutuda beş lezzeti sunar: çilekli krema, tiramisu, yaban mersini, Antep fıstığı ve bitter çikolata. Ön paneldeki alana dilediğiniz yazıyı yazdırabilirsiniz."
-    }
-  },
-  "ShowcaseDolce": {
-    "flavorsTitle": "Lezzetler",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
-    "flavors": {
-      "darkChocolate": {
-        "name": "Bitter Çikolata"
-      },
-      "tiramisu": {
-        "name": "Tiramisu"
-      },
-      "pistachio": {
-        "name": "Antep Fıstığı"
-      },
-      "saltedCaramel": {
-        "name": "Tuzlu Karamel"
-      },
-      "strawberry": {
-        "name": "Çilek"
-      },
-      "forestFruits": {
-        "name": "Orman Meyveleri"
-      }
-    }
-  },
-  "ShowcaseKaleido": {
-    "flavorsTitle": "Lezzetler",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
-    "flavors": {
-      "strawberry": {
-        "name": "Çilek"
-      },
-      "mango": {
-        "name": "Mango"
-      },
-      "pistachio": {
-        "name": "Antep Fıstığı"
-      },
-      "blueberry": {
-        "name": "Yaban Mersini"
-      },
-      "lemon": {
-        "name": "Limon"
-      },
-      "saltedCaramel": {
-        "name": "Tuzlu Karamel"
-      },
-      "vanilla": {
-        "name": "Vanilya"
-      },
-      "darkChocolate": {
-        "name": "Bitter Çikolata"
-      }
-    }
-  },
-  "ShowcaseFiesta": {
-    "flavorsTitle": "Lezzetler",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
-    "flavors": {
-      "lemon": {
-        "name": "Limon"
-      },
-      "darkChocolate": {
-        "name": "Bitter Çikolata"
-      },
-      "crumble": {
-        "name": "Crumble"
-      },
-      "strawberry": {
-        "name": "Çilek"
-      },
-      "pistachio": {
-        "name": "Antep Fıstığı"
-      },
-      "caramelHazelnut": {
-        "name": "Karamel & Fındık"
-      },
-      "raspberry": {
-        "name": "Ahududu"
-      },
-      "tiramisu": {
-        "name": "Tiramisu"
-      }
-    }
-  },
-  "ShowcaseVotrePalais": {
-    "flavorsTitle": "Lezzetler",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
-    "flavors": {
-      "strawberryCream": {
-        "name": "Çilekli Krema"
-      },
-      "tiramisu": {
-        "name": "Tiramisu"
-      },
-      "blueberry": {
-        "name": "Yaban Mersini"
-      },
-      "pistachio": {
-        "name": "Antep Fıstığı"
-      },
-      "darkChocolate": {
-        "name": "Bitter Çikolata"
-      }
-    }
   },
   "Settings": {
     "title": "Mağaza ayarları",
@@ -3329,6 +3208,10 @@
     "measuresIntro": "Ürün sayfasında ikonlu bilgi listesi olarak görünür. Boş bıraktığınız alanlar gösterilmez.",
     "weight": "Ürün ağırlığı",
     "weightPlaceholder": "Örn. 1200",
+    "pieces": "Dilim sayısı",
+    "piecesHint": "Kutudaki dilim veya parça sayısı",
+    "piecesPlaceholder": "Örn. 8",
+    "piecesUnit": "adet",
     "storageTr": "Saklama koşulları (Türkçe)",
     "storageEn": "Saklama koşulları (İngilizce)",
     "storagePlaceholder": "Örn. Buzdolabında (2–4 °C) saklayın, 3 gün içinde tüketin.",
@@ -3350,7 +3233,8 @@
       "storage": "Saklama koşulları en fazla 300 karakter olabilir.",
       "allergens": "Alerjen seçimi okunamadı. Sayfayı yenileyip tekrar deneyin.",
       "boxWeight": "Kutu ağırlığı 1 ile 50.000 gram arasında tam sayı olmalı.",
-      "size": "Ürün boyutu için en, boy ve yüksekliği 0,1–300 cm arasında birlikte girin."
+      "size": "Ürün boyutu için en, boy ve yüksekliği 0,1–300 cm arasında birlikte girin.",
+      "pieces": "Dilim sayısı 1 ile 100 arasında tam sayı olmalı."
     },
     "savePending": "Ölçüler ve alerjenler kaydedilemedi; diğer değişiklikler kaydedildi. Veritabanı güncellemesi henüz uygulanmamış olabilir.",
     "weightHint": "Kutusuz, net ağırlık",
@@ -3367,12 +3251,16 @@
   },
   "ProductInfo": {
     "weight": "Ürün ağırlığı",
+    "pieces": "Dilim",
+    "piecesValue": "{count} dilim × {weight}",
+    "piecesCount": "{count} dilim",
     "title": "İçerik, alerjen ve saklama",
     "contains": "İçerir:",
     "traces": "Eser miktarda içerebilir:",
+    "byFlavour": "Lezzetlere göre",
     "none": "Yasal 14 alerjenden hiçbirini içermez.",
     "storage": "Saklama:",
-    "note": "Ürünlerimiz alerjen içeren ürünlerin de hazırlandığı bir mutfakta üretilir. Ciddi bir alerjiniz varsa sipariş öncesinde bize yazın.",
+    "note": "Tüm ürünlerimiz Antep fıstığı, fındık, ceviz, badem, yer fıstığı ve susamın da işlendiği aynı mutfakta hazırlanır; bu nedenle bunlarla temas etmiş olabilir. Ciddi bir alerjiniz varsa sipariş vermeden önce bize yazın.",
     "boxWeight": "Kutu ağırlığı",
     "size": "Ürün boyutu",
     "measures": "Ölçüler ve ağırlık",

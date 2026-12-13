@@ -14,6 +14,8 @@ export type ProductFacts = {
   weight?: number;
   /** Weight in its box with the packaging, in grams (used for shipping). */
   boxWeight?: number;
+  /** Number of slices or pieces in the box; with the weight it gives the weight of one piece. */
+  pieces?: number;
   /** Product width × length × height in centimetres. */
   size?: {w: number; l: number; h: number};
   storage?: {tr?: string; en?: string};
@@ -32,6 +34,8 @@ export function readFacts(raw: unknown): ProductFacts {
   const weight = whole(value.weight, 50000), boxWeight = whole(value.boxWeight, 50000);
   if (weight) facts.weight = weight;
   if (boxWeight) facts.boxWeight = boxWeight;
+  const pieces = whole(value.pieces, 100);
+  if (pieces) facts.pieces = pieces;
   const size = value.size as Record<string, unknown> | undefined;
   if (size && typeof size === 'object') {
     const w = centimetres(size.w), l = centimetres(size.l), h = centimetres(size.h);
@@ -66,6 +70,9 @@ export function factsFromForm(form: FormData): {facts: ProductFacts} | {error: s
     if (Number.isNaN(value)) return {error: name};
     if (value) facts[name] = value;
   }
+  const pieces = number('pieces', 100);
+  if (Number.isNaN(pieces)) return {error: 'pieces'};
+  if (pieces) facts.pieces = pieces;
   const sides = (['sizeW', 'sizeL', 'sizeH'] as const).map(name => text(name));
   if (sides.some(Boolean)) {
     const [w, l, h] = sides.map(raw => centimetres(Math.round(Number(raw.replace(',', '.')) * 10) / 10));
@@ -103,4 +110,7 @@ export function formatWeight(grams: number, locale: string) {
   return grams >= 1000 ? `${n.format(grams / 1000)} kg` : `${n.format(grams)} g`;
 }
 
-export const hasMeasures = (facts: ProductFacts) => Boolean(facts.weight || facts.boxWeight || facts.size);
+/** The weight of one piece, when the box has more than one and both numbers are known. */
+export const pieceWeight = (facts: ProductFacts) => facts.weight && facts.pieces && facts.pieces > 1 ? Math.round(facts.weight / facts.pieces) : undefined;
+
+export const hasMeasures = (facts: ProductFacts) => Boolean(facts.weight || facts.boxWeight || facts.pieces || facts.size);

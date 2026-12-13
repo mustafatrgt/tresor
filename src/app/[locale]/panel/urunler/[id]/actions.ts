@@ -4,7 +4,8 @@ import {getTranslations} from 'next-intl/server';
 import {revalidatePath, updateTag} from 'next/cache';
 import {staffSession} from '@/lib/supabase/server';
 import {encodeFlavorPhoto, encodeProductPhoto} from '@/lib/admin/product-photo';
-import {FLAVOR_NAME_LIMIT, MAX_FLAVORS, readFlavors, type ProductFlavor} from '@/lib/commerce/product-flavors';
+import {FLAVOR_NAME_LIMIT, FLAVOR_NOTE_LIMIT, MAX_FLAVORS, readAllergens, readFlavors, storedFlavor, type ProductFlavor} from '@/lib/commerce/product-flavors';
+import type {Allergen} from '@/lib/commerce/product-facts';
 
 export type GalleryState = {ok: boolean; message: string};
 const MAX = 5, FILE_LIMIT = 10 * 1024 * 1024, TOTAL_LIMIT = 20 * 1024 * 1024;
@@ -81,20 +82,22 @@ export async function saveFlavors(_previous: FlavorState, form: FormData): Promi
  if (!session || !session.can('catalog.edit')) return {ok: false, message: t('denied')};
  const id = String(form.get('id') ?? '');
  if (!/^[A-Za-z0-9_-]{1,100}$/.test(id)) return {ok: false, message: t('invalid')};
- let expected: unknown, items: {tr: string; en: string; image: string}[];
+ let expected: unknown, items: {tr: string; en: string; noteTr: string; noteEn: string; allergens: Allergen[]; image: string}[];
  try {
   expected = JSON.parse(String(form.get('expected') ?? ''));
   const raw: unknown = JSON.parse(String(form.get('items') ?? ''));
   if (!Array.isArray(raw) || raw.length > MAX_FLAVORS) throw new Error();
   items = raw.map(item => {
    if (!item || typeof item !== 'object') throw new Error();
-   const {tr, en, image} = item as Record<string, unknown>;
-   if (typeof tr !== 'string' || typeof en !== 'string' || typeof image !== 'string') throw new Error();
-   return {tr: tr.trim(), en: en.trim(), image};
+   const {tr, en, noteTr = '', noteEn = '', allergens = [], image} = item as Record<string, unknown>;
+   if (typeof tr !== 'string' || typeof en !== 'string' || typeof noteTr !== 'string' || typeof noteEn !== 'string' || typeof image !== 'string') throw new Error();
+   if (!Array.isArray(allergens) || readAllergens(allergens).length !== allergens.length) throw new Error();
+   return {tr: tr.trim(), en: en.trim(), noteTr: noteTr.trim(), noteEn: noteEn.trim(), allergens: readAllergens(allergens), image};
   });
  } catch {return {ok: false, message: t('invalid')};}
  if (items.some(item => !item.tr)) return {ok: false, message: t('nameRequired')};
  if (items.some(item => item.tr.length > FLAVOR_NAME_LIMIT || item.en.length > FLAVOR_NAME_LIMIT)) return {ok: false, message: t('nameTooLong', {max: FLAVOR_NAME_LIMIT})};
+ if (items.some(item => item.noteTr.length > FLAVOR_NOTE_LIMIT || item.noteEn.length > FLAVOR_NOTE_LIMIT)) return {ok: false, message: t('noteTooLong', {max: FLAVOR_NOTE_LIMIT})};
  const files = form.getAll('images').filter((value): value is File => value instanceof File && value.size > 0);
  if (files.length > MAX_FLAVORS || files.some(file => file.size > FLAVOR_FILE_LIMIT) || files.reduce((sum, file) => sum + file.size, 0) > FLAVOR_TOTAL_LIMIT) return {ok: false, message: t('limits')};
 
@@ -117,9 +120,9 @@ export async function saveFlavors(_previous: FlavorState, form: FormData): Promi
    uploaded.push(path);
    made.set(n, bucket.getPublicUrl(path).data.publicUrl);
   }
-  flavors = items.map(item => ({name: {tr: item.tr, en: item.en},
+  flavors = items.map(item => ({name: {tr: item.tr, en: item.en}, note: {tr: item.noteTr, en: item.noteEn}, allergens: item.allergens,
    image: item.image === 'none' ? null : item.image.startsWith('new:') ? made.get(Number(item.image.slice(4)))! : item.image.slice(5)}));
-  const {data, error} = await session.client.from('store_products').update({flavors}).eq('id', id).select('id');
+  const {data, error} = await session.client.from('store_products').update({flavors: flavors.map(storedFlavor)}).eq('id', id).select('id');
   if (error || !data?.length) throw error ?? new Error('Product unavailable');
  } catch {
   if (uploaded.length) {

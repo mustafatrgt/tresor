@@ -284,7 +284,7 @@
     "details": "About the box",
     "contents": "What’s inside",
     "care": "Ingredients and allergens",
-    "careText": "Macarons contain almonds, eggs and milk, and may come into contact with gluten and other nuts. Final ingredients and storage instructions must be confirmed before ordering.",
+    "careText": "No allergen information has been entered for this product. If you have a question about what is in it, write to us before ordering.",
     "delivery": "Preparation and delivery",
     "deliveryText": "Every box is prepared for your order and delivered on the day and in the time slot you choose at checkout. For delivery hours, areas and collecting from the shop, see the frequently asked questions further down this page.",
     "message": "Your gift message",
@@ -1837,7 +1837,7 @@
     "skuGenerate": "Create a new code from the product name",
     "skuHint": "The button beside it makes a short code from the name, like VOTREPALAIS000001.",
     "flavorsTitle": "Flavours",
-    "flavorsIntro": "Shown under the description on the product page, each in a round photo. Add a photo and a name for every flavour in the box."
+    "flavorsIntro": "Shown under the description on the product page. Add a photo, a name and what is in it for every flavour in the box."
   },
   "Delivery": {
     "title": "Choose your delivery area",
@@ -2892,6 +2892,11 @@
     "nameEn": "Name (English)",
     "nameTrPlaceholder": "e.g. Antep Fıstığı",
     "nameEnPlaceholder": "e.g. Pistachio · Turkish is shown if empty",
+    "noteTr": "What's in it (Turkish)",
+    "noteEn": "What's in it (English)",
+    "noteTrPlaceholder": "e.g. Petibör bisküvi, imza krema, frambuaz dolgusu",
+    "noteEnPlaceholder": "e.g. Petit beurre biscuit, signature cream, raspberry filling",
+    "allergens": "Allergens in this flavour",
     "choosePhoto": "Choose a photo for {name}",
     "changePhoto": "Change the photo of {name}",
     "removePhoto": "Remove the photo of flavour {number}",
@@ -2905,6 +2910,7 @@
     "unsaved": "There are unsaved flavour changes.",
     "nameRequired": "Every flavour needs a Turkish name.",
     "nameTooLong": "Flavour names can be at most {max} characters.",
+    "noteTooLong": "The ingredients can be at most {max} characters.",
     "typeSkipped": "Only JPG, PNG, WebP or AVIF files can be added.",
     "limits": "Photos must be JPG, PNG, WebP or AVIF and at most 10 MB each.",
     "denied": "Only authorised managers can change flavours.",
@@ -2992,133 +2998,6 @@
     "close": "Close quick view",
     "added": "Added",
     "details": "Product details"
-  },
-  "Showcase": {
-    "tiramisu": {
-      "name": "Dolce",
-      "summary": "6 flavours · square pieces",
-      "description": "Dolce brings six flavours together as square pieces in one box: dark chocolate, tiramisu, pistachio, salted caramel, strawberry and forest fruits. The panel inside the lid can carry a name or a short note of your choice."
-    },
-    "baseCheesecake": {
-      "name": "Kaleido",
-      "summary": "8 flavours · bars",
-      "description": "Kaleido arranges eight dessert bars in a star, like a kaleidoscope: strawberry, mango, pistachio, blueberry, lemon, salted caramel, vanilla and dark chocolate. The panel inside the lid can carry a name or a short note of your choice."
-    },
-    "anadolu": {
-      "name": "Fiesta",
-      "summary": "8 flavours · triangular slices",
-      "description": "Fiesta sets eight triangular slices around a celebration wheel: lemon, dark chocolate, crumble, strawberry, pistachio, caramel & hazelnut, raspberry and tiramisu. The panel inside the lid can carry a name or a short note of your choice."
-    },
-    "sanSebastianMagnum": {
-      "name": "Votre Palais",
-      "summary": "5 flavours · palace-shaped box",
-      "description": "Votre Palais presents five flavours in a box shaped like a tiered palace front: strawberry cream, tiramisu, blueberry, pistachio and dark chocolate. The front panel can carry a message of your choice."
-    }
-  },
-  "ShowcaseDolce": {
-    "flavorsTitle": "Flavours",
-    "allergenNote": "Ingredients vary by flavour. Full allergen and cross-contact information will be added before sales open.",
-    "flavors": {
-      "darkChocolate": {
-        "name": "Dark Chocolate"
-      },
-      "tiramisu": {
-        "name": "Tiramisu"
-      },
-      "pistachio": {
-        "name": "Pistachio"
-      },
-      "saltedCaramel": {
-        "name": "Salted Caramel"
-      },
-      "strawberry": {
-        "name": "Strawberry"
-      },
-      "forestFruits": {
-        "name": "Forest Fruits"
-      }
-    }
-  },
-  "ShowcaseKaleido": {
-    "flavorsTitle": "Flavours",
-    "allergenNote": "Ingredients vary by flavour. Full allergen and cross-contact information will be added before sales open.",
-    "flavors": {
-      "strawberry": {
-        "name": "Strawberry"
-      },
-      "mango": {
-        "name": "Mango"
-      },
-      "pistachio": {
-        "name": "Pistachio"
-      },
-      "blueberry": {
-        "name": "Blueberry"
-      },
-      "lemon": {
-        "name": "Lemon"
-      },
-      "saltedCaramel": {
-        "name": "Salted Caramel"
-      },
-      "vanilla": {
-        "name": "Vanilla"
-      },
-      "darkChocolate": {
-        "name": "Dark Chocolate"
-      }
-    }
-  },
-  "ShowcaseFiesta": {
-    "flavorsTitle": "Flavours",
-    "allergenNote": "Ingredients vary by flavour. Full allergen and cross-contact information will be added before sales open.",
-    "flavors": {
-      "lemon": {
-        "name": "Lemon"
-      },
-      "darkChocolate": {
-        "name": "Dark Chocolate"
-      },
-      "crumble": {
-        "name": "Crumble"
-      },
-      "strawberry": {
-        "name": "Strawberry"
-      },
-      "pistachio": {
-        "name": "Pistachio"
-      },
-      "caramelHazelnut": {
-        "name": "Caramel & Hazelnut"
-      },
-      "raspberry": {
-        "name": "Raspberry"
-      },
-      "tiramisu": {
-        "name": "Tiramisu"
-      }
-    }
-  },
-  "ShowcaseVotrePalais": {
-    "flavorsTitle": "Flavours",
-    "allergenNote": "Ingredients vary by flavour. Full allergen and cross-contact information will be added before sales open.",
-    "flavors": {
-      "strawberryCream": {
-        "name": "Strawberry Cream"
-      },
-      "tiramisu": {
-        "name": "Tiramisu"
-      },
-      "blueberry": {
-        "name": "Blueberry"
-      },
-      "pistachio": {
-        "name": "Pistachio"
-      },
-      "darkChocolate": {
-        "name": "Dark Chocolate"
-      }
-    }
   },
   "Settings": {
     "title": "Shop settings",
@@ -3329,6 +3208,10 @@
     "measuresIntro": "Shown on the product page as a list with icons. Empty fields are left out.",
     "weight": "Product weight",
     "weightPlaceholder": "e.g. 1200",
+    "pieces": "Number of slices",
+    "piecesHint": "Slices or pieces in the box",
+    "piecesPlaceholder": "e.g. 8",
+    "piecesUnit": "pcs",
     "storageTr": "Storage (Turkish)",
     "storageEn": "Storage (English)",
     "storagePlaceholder": "e.g. Buzdolabında (2–4 °C) saklayın, 3 gün içinde tüketin.",
@@ -3350,7 +3233,8 @@
       "storage": "Storage notes can be up to 300 characters.",
       "allergens": "The allergen choices could not be read. Reload the page and try again.",
       "boxWeight": "Boxed weight must be a whole number of grams from 1 to 50,000.",
-      "size": "Enter width, length and height together, each 0.1–300 cm."
+      "size": "Enter width, length and height together, each 0.1–300 cm.",
+      "pieces": "The number of slices must be a whole number from 1 to 100."
     },
     "savePending": "Measures and allergens could not be saved; your other changes were saved. The database update may not be applied yet.",
     "weightHint": "Net, without the box",
@@ -3367,12 +3251,16 @@
   },
   "ProductInfo": {
     "weight": "Product weight",
+    "pieces": "Slices",
+    "piecesValue": "{count} slices × {weight}",
+    "piecesCount": "{count} slices",
     "title": "Ingredients, allergens and storage",
     "contains": "Contains:",
     "traces": "May contain traces of:",
+    "byFlavour": "By flavour",
     "none": "Contains none of the 14 regulated allergens.",
     "storage": "Storage:",
-    "note": "Our kitchen also prepares products with allergens. If you have a serious allergy, write to us before ordering.",
+    "note": "Everything we make is prepared in one kitchen where pistachios, hazelnuts, walnuts, almonds, peanuts and sesame are also handled, so it may have been in contact with them. If you have a serious allergy, write to us before ordering.",
     "boxWeight": "Boxed weight",
     "size": "Product size",
     "measures": "Size and weight",

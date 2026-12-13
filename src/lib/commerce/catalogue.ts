@@ -8,12 +8,12 @@ import type {Database,Json} from '@/types/database';
 import {products as localProducts,occasions,type Product} from '@/lib/catalog';
 import {isRecent} from '@/lib/merchandising';
 import {withDemoMerchandising} from '@/lib/merchandising-demo';
-import {withShowcase,inShowcase} from '@/lib/showcase';
+import {withoutRetired} from '@/lib/commerce/retired';
 import {setAsProduct,setPartsTotal,setCartId,type ProductSet} from '@/lib/sets';
 const object=(v:Json|undefined|null):Record<string,Json|undefined> => v && typeof v==='object' && !Array.isArray(v)?v:{};
 export const storeCatalogue=cache(async()=>{
  const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
- if(!url||!key) return {products:withDemoMerchandising(withShowcase(localProducts)),addons:[] as Product[],sets:[] as ProductSet[],areas:[] as DeliveryArea[],translations:[] as Database['public']['Tables']['store_product_translations']['Row'][]};
+ if(!url||!key) return {products:withDemoMerchandising(withoutRetired(localProducts)),addons:[] as Product[],sets:[] as ProductSet[],areas:[] as DeliveryArea[],translations:[] as Database['public']['Tables']['store_product_translations']['Row'][]};
  const client=createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,next:{revalidate:60,tags:['store-catalog']}})}});
  // Best-seller ranking is optional: if the merchandising migration is not applied yet, the shop simply shows no ranking.
  const ranking=client.rpc('store_bestsellers').then(result=>result.error?[]:result.data??[],()=>[]);
@@ -44,7 +44,7 @@ export const storeCatalogue=cache(async()=>{
    compareAtPrice:row.compare_at_price_cents??null,facts:readFacts(row.facts),flavors:readFlavors(row.flavors),bestsellerRank:rankOf.get(row.id)??null,createdAt:row.created_at,isNew:isRecent(row.created_at,now),
    details:typeof details.namespace==='string'?{namespace:details.namespace,specs:Array.isArray(details.specs)?details.specs.filter((x):x is string=>typeof x==='string'):[],flavors:Array.isArray(details.flavors)?details.flavors.filter((x):x is string=>typeof x==='string'):[],candleNote:details.candleNote===true,seasonalNote:details.seasonalNote===true}:undefined};
  });
- const all=withDemoMerchandising(withShowcase(result));
+ const all=withDemoMerchandising(withoutRetired(result));
  const products=all.filter(product=>product.kind!=='addon'),addons=all.filter(product=>product.kind==='addon');
  // A set is offered only while its main product and every add-on in it are on sale.
  const sets:ProductSet[]=s.map(row=>({id:row.id,productId:row.product_id,name:{tr:row.name_tr,en:row.name_en},price:row.price_cents,featured:row.featured,
@@ -59,7 +59,7 @@ export async function catalogueMessages(locale:string) {
   const row=translations.find(t=>t.product_id===product.id&&t.locale===locale)??translations.find(t=>t.product_id===product.id&&t.locale==='tr');
   if(!row) continue;
   productMessages[product.id]={name:row.name,summary:row.summary,description:row.description};
-  if(product.details && !inShowcase(product.id)) detailMessages[product.details.namespace]=row.details;
+  if(product.details) detailMessages[product.details.namespace]=row.details;
  }
  // Sets get their own entry so the bag can name them like any product; the summary lists the parts.
  const nameOf=(id:string)=>{const value=productMessages[id];return value&&typeof value==='object'&&!Array.isArray(value)&&typeof value.name==='string'?value.name:'';};

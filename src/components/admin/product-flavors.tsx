@@ -3,11 +3,13 @@ import Image from 'next/image';
 import {startTransition, useActionState, useEffect, useRef, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {saveFlavors, type FlavorState} from '@/app/[locale]/panel/urunler/[id]/actions';
-import {FLAVOR_NAME_LIMIT, MAX_FLAVORS, type ProductFlavor} from '@/lib/commerce/product-flavors';
+import {FLAVOR_NAME_LIMIT, FLAVOR_NOTE_LIMIT, MAX_FLAVORS, type ProductFlavor} from '@/lib/commerce/product-flavors';
+import {allergens, type Allergen} from '@/lib/commerce/product-facts';
+import {FactIcon} from '@/components/fact-icons';
 import {AdminIcon} from './admin-nav';
 
 type Photo = {kind: 'keep'; url: string; src: string} | {kind: 'new'; file: File; src: string} | null;
-type Row = {key: string; tr: string; en: string; photo: Photo};
+type Row = {key: string; tr: string; en: string; noteTr: string; noteEn: string; allergens: Allergen[]; photo: Photo};
 const FILE_LIMIT = 10 * 1024 * 1024, TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
 const idle: FlavorState = {ok: false, message: ''};
 // Keys for rows added in the editor; saved rows are keyed by position so server and browser agree.
@@ -20,18 +22,18 @@ const nextKey = () => `new-${++counter}`;
  * circle. Nothing changes until "Save flavours".
  */
 export function ProductFlavors({id, flavors}: {id: string; flavors: (ProductFlavor & {src: string | null})[]}) {
-  const t = useTranslations('ProductFlavors');
-  const initial = (): Row[] => flavors.map((flavor, index) => ({key: `saved-${index}`, tr: flavor.name.tr, en: flavor.name.en,
+  const t = useTranslations('ProductFlavors'), al = useTranslations('Allergens');
+  const initial = (): Row[] => flavors.map((flavor, index) => ({key: `saved-${index}`, tr: flavor.name.tr, en: flavor.name.en, noteTr: flavor.note.tr, noteEn: flavor.note.en, allergens: flavor.allergens,
     photo: flavor.image && flavor.src ? {kind: 'keep', url: flavor.image, src: flavor.src} : null}));
   const [rows, setRows] = useState<Row[]>(initial);
   // After a save the page sends the new list; start again from it.
-  const signature = JSON.stringify(flavors.map(({name, image}) => ({name, image}))), [seen, setSeen] = useState(signature);
+  const signature = JSON.stringify(flavors.map(({name, note, allergens, image}) => ({name, note, allergens, image}))), [seen, setSeen] = useState(signature);
   if (seen !== signature) {setSeen(signature); setRows(initial());}
   const [notice, setNotice] = useState(''), [state, action, pending] = useActionState(saveFlavors, idle);
   const picker = useRef<HTMLInputElement>(null), target = useRef<string | null>(null);
   const dirty = rows.length !== flavors.length || rows.some((row, i) => {
     const before = flavors[i];
-    return !before || row.tr !== before.name.tr || row.en !== before.name.en || (row.photo?.kind === 'new') || (row.photo ? row.photo.kind === 'keep' && row.photo.url !== before.image : before.image !== null);
+    return !before || row.tr !== before.name.tr || row.en !== before.name.en || row.noteTr !== before.note.tr || row.noteEn !== before.note.en || row.allergens.join() !== before.allergens.join() || (row.photo?.kind === 'new') || (row.photo ? row.photo.kind === 'keep' && row.photo.url !== before.image : before.image !== null);
   });
 
   // Object URLs for new photos are released when they leave the list or the page closes.
@@ -57,7 +59,7 @@ export function ProductFlavors({id, flavors}: {id: string; flavors: (ProductFlav
   function add() {
     if (rows.length >= MAX_FLAVORS) return;
     const key = nextKey();
-    setRows(list => [...list, {key, tr: '', en: '', photo: null}]);
+    setRows(list => [...list, {key, tr: '', en: '', noteTr: '', noteEn: '', allergens: [], photo: null}]);
     requestAnimationFrame(() => document.querySelector<HTMLInputElement>(`[data-flavor="${key}"]`)?.focus());
   }
   function save() {
@@ -65,8 +67,8 @@ export function ProductFlavors({id, flavors}: {id: string; flavors: (ProductFlav
     setNotice('');
     const form = new FormData(), files: File[] = [];
     form.set('id', id);
-    form.set('expected', JSON.stringify(flavors.map(({name, image}) => ({name, image}))));
-    form.set('items', JSON.stringify(rows.map(row => ({tr: row.tr, en: row.en,
+    form.set('expected', JSON.stringify(flavors.map(({name, note, allergens, image}) => ({name, note, allergens, image}))));
+    form.set('items', JSON.stringify(rows.map(row => ({tr: row.tr, en: row.en, noteTr: row.noteTr, noteEn: row.noteEn, allergens: row.allergens,
       image: !row.photo ? 'none' : row.photo.kind === 'keep' ? `keep:${row.photo.url}` : `new:${files.push(row.photo.file) - 1}`}))));
     files.forEach(file => form.append('images', file));
     startTransition(() => action(form));
@@ -83,6 +85,16 @@ export function ProductFlavors({id, flavors}: {id: string; flavors: (ProductFlav
         <div className="flavor-editor-names">
           <label className="admin-field"><span>{t('nameTr')}</span><input data-flavor={row.key} value={row.tr} maxLength={FLAVOR_NAME_LIMIT} onChange={event => update(row.key, {tr: event.currentTarget.value})} placeholder={t('nameTrPlaceholder')} disabled={pending}/></label>
           <label className="admin-field"><span>{t('nameEn')}</span><input value={row.en} maxLength={FLAVOR_NAME_LIMIT} onChange={event => update(row.key, {en: event.currentTarget.value})} placeholder={t('nameEnPlaceholder')} disabled={pending}/></label>
+          <label className="admin-field"><span>{t('noteTr')}</span><textarea rows={2} value={row.noteTr} maxLength={FLAVOR_NOTE_LIMIT} onChange={event => update(row.key, {noteTr: event.currentTarget.value})} placeholder={t('noteTrPlaceholder')} disabled={pending}/></label>
+          <label className="admin-field"><span>{t('noteEn')}</span><textarea rows={2} value={row.noteEn} maxLength={FLAVOR_NOTE_LIMIT} onChange={event => update(row.key, {noteEn: event.currentTarget.value})} placeholder={t('noteEnPlaceholder')} disabled={pending}/></label>
+          <fieldset className="flavor-editor-allergens" disabled={pending}>
+            <legend>{t('allergens')}</legend>
+            {allergens.map(allergen => <label key={allergen} className="flavor-allergen-chip">
+              <input type="checkbox" checked={row.allergens.includes(allergen)}
+                onChange={event => {const on = event.currentTarget.checked; update(row.key, {allergens: allergens.filter(a => a === allergen ? on : row.allergens.includes(a))});}}/>
+              <span><FactIcon name={allergen}/>{al(`${allergen}.name`)}</span>
+            </label>)}
+          </fieldset>
         </div>
         <div className="flavor-editor-tools">
           <button type="button" className="admin-icon-button flavor-up" onClick={() => move(index, index - 1)} disabled={index === 0 || pending} aria-label={t('moveUp', {number: index + 1})}><AdminIcon name="chevron"/></button>

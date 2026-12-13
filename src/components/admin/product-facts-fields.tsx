@@ -18,6 +18,10 @@ export function MeasureFields({facts}: {facts: ProductFacts}) {
     <input type="hidden" name="facts" value="1"/>
     <div className="pf-tiles">
       {weight('weight', facts.weight)}
+      <label className="pf-tile">
+        <span className="pf-tile-head"><span className="pf-tile-icon"><FactIcon name="pieces"/></span><span><strong>{t('pieces')}</strong><small>{t('piecesHint')}</small></span></span>
+        <span className="pf-unit"><input name="pieces" type="number" inputMode="numeric" min={1} max={100} step={1} defaultValue={facts.pieces ?? ''} placeholder={t('piecesPlaceholder')}/><i>{t('piecesUnit')}</i></span>
+      </label>
       {weight('boxWeight', facts.boxWeight)}
       <fieldset className="pf-tile pf-size">
         <legend className="pf-tile-head"><span className="pf-tile-icon"><FactIcon name="size"/></span><span><strong>{t('size')}</strong><small>{t('sizeHint')}</small></span></legend>
