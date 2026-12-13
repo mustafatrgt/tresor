@@ -3158,8 +3158,8 @@
     "failed": "Ayarlar kaydedilemedi. Lütfen yeniden deneyin."
   },
   "Maintenance": {
-    "title": "Kısa bir aradayız",
-    "message": "Vitrinimizi sizin için yeniliyoruz. Çok yakında yeniden sipariş almaya başlayacağız.",
+    "title": "Çok yakında sizlerle",
+    "message": "Özel günleriniz için hazırladığımız tatlılar ve hediye kutularıyla web sitemiz çok yakında açılıyor. O güne kadar bize aşağıdaki kanallardan ulaşabilirsiniz.",
     "phone": "Telefon",
     "email": "E-posta",
     "previewing": "Bakım modu açık; siteyi önizleme olarak görüyorsunuz.",
