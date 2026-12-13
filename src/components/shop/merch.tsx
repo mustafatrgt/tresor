@@ -17,13 +17,14 @@ export function ProductBadges({product,className='product-badges'}:{product:Merc
 }
 
 /** Current price, with the earlier price struck through when the product is discounted. */
-export function PriceTag({product,className='price-tag'}:{product:Pick<Product,'price'|'compareAtPrice'>;className?:string}){
+export function PriceTag({product,className='price-tag',vat=false}:{product:Pick<Product,'price'|'compareAtPrice'>;className?:string;vat?:boolean}){
  const t=useTranslations('Shop'),locale=useLocale();
  if(product.price===null)return <span className={`${className} price-pending`}>{t('pricePending')}</span>;
  const discounted=discountPercent(product)>0;
  return <span className={className}>
   {discounted&&<del><span className="sr-only">{t('wasPrice',{price:money(product.compareAtPrice!,locale)})}</span><span aria-hidden="true"><Money cents={product.compareAtPrice!} locale={locale}/></span></del>}
   <Money cents={product.price} locale={locale} className={discounted?'price-now price-sale':'price-now'}/>
+  {vat&&<small className="price-vat">{t('vatIncluded')}</small>}
  </span>;
 }
 

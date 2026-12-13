@@ -4,7 +4,7 @@ import {notFound} from 'next/navigation';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {products as staticProducts,productImageUrl} from '@/lib/catalog';
 import {absoluteAsset, absoluteUrl, BreadcrumbJsonLd, JsonLd, pageMetadata, siteUrl} from '@/lib/seo';
-import {Suspense} from 'react';
+import {Suspense, type CSSProperties} from 'react';
 import Image from 'next/image';
 import {Icon} from '@/components/ui';
 import {Stars} from '@/components/shop/stars';
@@ -22,6 +22,7 @@ import {Breadcrumbs} from '@/components/breadcrumbs';
 import {findBySlug, localizedSlug, productHref} from '@/lib/product-path';
 import {FavoriteButton} from '@/components/shop/favorites-provider';
 import {ProductShare} from '@/components/shop/product-share';
+import {SameDayCountdown} from '@/components/shop/same-day-countdown';
 import {RecentlyViewed} from '@/components/shop/recently-viewed';
 import {formatSize, formatWeight, hasMeasures} from '@/lib/commerce/product-facts';
 import {flavorName} from '@/lib/commerce/product-flavors';
@@ -48,7 +49,6 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   // The other language's address (an old link, a language switch) forwards to this language's own one.
   if (localizedSlug(product, locale) !== slug) redirect({href: productHref(product, locale), locale});
   const sets = allSets.filter(set => set.productId === product.id);
-  const delivery = await getTranslations('ProductDelivery');
   const hours = await storeSettings();
   const deadline = sameDayDeadline(readWindows(hours.delivery_windows), readCutoff(hours.delivery_cutoff_minutes));
   const t = await getTranslations('Shop');
@@ -84,7 +84,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const flavors = product.flavors?.length
     ? product.flavors.map((flavor, index) => ({key: `${index}`, name: flavorName(flavor, locale), image: flavor.image}))
     : (details?.flavors ?? []).map(id => ({key: id, name: c.raw(`flavors.${id}.name`) as string, image: details?.flavorImages?.[id] ?? null}));
-  const deliveryNote = deadline ? <p className="product-delivery-note"><Icon name="clock"/><span>{delivery.rich('compact', {time: deadline, strong: chunks => <strong>{chunks}</strong>})}</span></p> : null;
+  const deliveryNote = deadline ? <SameDayCountdown deadline={deadline}/> : null;
   return <main id="main" className="container page-section" data-product-id={product.id}>
     <Breadcrumbs label={n('breadcrumb')} items={[{label: n('home'), href: '/'}, {label: t('collection'), href: '/koleksiyonlar'}, ...(standard ? [{label: t('standardProducts'), href: {pathname: '/koleksiyonlar' as const, query: {category: 'douceurs'}}}] : []), {label: name}]}/>
     <div className="product-detail">
@@ -94,15 +94,15 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
         <h1>{name}</h1>
         <ProductBadges product={product}/>
         <div className="product-price-row">
-          <p className="product-price"><PriceTag product={product}/></p>
+          <p className="product-price"><PriceTag product={product} vat/></p>
           {reviewCount > 0 && <a href="#reviews" className="product-rating"><Stars value={reviewAverage} size="sm"/><span>{r('ratingLine', {average: score.format(reviewAverage), count: reviewCount})}</span></a>}
         </div>
         <div className="product-utility">{product.price !== null && <FavoriteButton productId={product.id} name={name} withLabel/>}<ProductShare name={name}/></div>
-        <p className="product-description">{p.raw(`${product.id}.description`)}</p>
+        <p className="product-description product-lead">{p.raw(`${product.id}.description`)}</p>
         {flavors.length > 0 && <section className="product-flavors" aria-labelledby="flavors-title">
           <div className="product-flavors-head"><h2 id="flavors-title">{t('flavorsTitle')}</h2><span>{t('flavorCount', {count: flavors.length})}</span></div>
-          <ul className="flavor-cards">{flavors.map(flavor => <li key={flavor.key} className="flavor-card">
-            <div className="flavor-card-photo" data-empty={flavor.image ? undefined : ''}>{flavor.image ? <Image src={productImageUrl(flavor.image)} alt="" fill sizes="(max-width: 599px) 22vw, 120px"/> : <span aria-hidden="true">✦</span>}</div>
+          <ul className="flavor-cards" style={{'--cols': flavors.length <= 8 ? flavors.length : Math.ceil(flavors.length / 2), '--phone-cols': flavors.length <= 4 ? flavors.length : [5, 6, 9].includes(flavors.length) ? 3 : 4} as CSSProperties}>{flavors.map(flavor => <li key={flavor.key} className="flavor-card">
+            <div className="flavor-card-photo" data-empty={flavor.image ? undefined : ''}>{flavor.image ? <Image src={productImageUrl(flavor.image)} alt="" fill sizes="(max-width: 599px) 22vw, 96px"/> : <span aria-hidden="true">✦</span>}</div>
             <h3>{flavor.name}</h3>
           </li>)}</ul>
         </section>}

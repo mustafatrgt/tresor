@@ -313,6 +313,10 @@
     "share": "Paylaş",
     "linkCopied": "Bağlantı kopyalandı.",
     "linkFailed": "Bağlantı kopyalanamadı; adres çubuğundan kopyalayabilirsiniz.",
+    "shareWhatsapp": "WhatsApp ile paylaş",
+    "shareEmail": "E-postayla gönder",
+    "copyLink": "Bağlantıyı kopyala",
+    "shareMore": "Diğer uygulamalarla paylaş",
     "bestsellers": "Çok satanlar",
     "newest": "En yeniler",
     "discount": "En yüksek indirim",
@@ -329,7 +333,8 @@
     "deliveryCheck": "Teslimat",
     "deliveryHint": "Siparişe özel hazırlanır · Kurye ya da mağazadan teslim",
     "messageInvite": "Kişiye özel mesaj yazdırın",
-    "messageInviteNamed": "{name} — kişiye özel mesaj yazdırın"
+    "messageInviteNamed": "{name} — kişiye özel mesaj yazdırın",
+    "vatIncluded": "KDV dahil"
   },
   "Builder": {
     "allOccasions": "Tüm özel günler",
@@ -1900,7 +1905,13 @@
     "scope": "Bu adres sepetinizdeki tüm ürünler için geçerlidir. Siparişi tamamlamadan önce değiştirebilirsiniz."
   },
   "ProductDelivery": {
-    "compact": "<strong>Aynı gün teslimat</strong> · Son sipariş saati {time}"
+    "compact": "<strong>Aynı gün teslimat</strong> · Son sipariş saati {time}",
+    "countdown": "<strong>Aynı gün teslimat</strong> için kalan süre",
+    "closed": "Bugünkü aynı gün teslimat {time}'de kapandı · <strong>Siparişiniz yarın</strong> teslim edilir",
+    "left": "{hours} saat {minutes} dakika kaldı",
+    "h": "sa",
+    "m": "dk",
+    "s": "sn"
   },
   "Pickup": {
     "method": "Teslim alma yöntemi",

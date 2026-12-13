@@ -41,6 +41,6 @@ export function ProductGallery({product}:{product:Product}){
   </div>
   {count>0&&<p className={styles.touchHint}>{t(count>1?'touchHint':'touchZoomHint')}</p>}
   {count>1&&<span className="sr-only" aria-live="polite" aria-atomic="true">{index+1} / {count}</span>}
-  {count>1&&<div className={styles.thumbnails}>{images.map((image,i)=><button key={image} type="button" aria-label={s('gallery',{number:i+1})} aria-pressed={i===index} onClick={()=>select(i)}><Image src={productImageUrl(image)} alt="" width={80} height={80}/></button>)}</div>}
+  {count>1&&<div className={styles.thumbnails}>{images.map((image,i)=><button key={image} type="button" aria-label={s('gallery',{number:i+1})} aria-pressed={i===index} onClick={()=>select(i)}><Image src={productImageUrl(image)} alt="" width={176} height={176} sizes="88px"/></button>)}</div>}
  </section>;
 }

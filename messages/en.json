@@ -313,6 +313,10 @@
     "share": "Share",
     "linkCopied": "Link copied.",
     "linkFailed": "Could not copy the link; you can copy it from the address bar.",
+    "shareWhatsapp": "Share on WhatsApp",
+    "shareEmail": "Send by e-mail",
+    "copyLink": "Copy link",
+    "shareMore": "Share with other apps",
     "bestsellers": "Best sellers",
     "newest": "Newest",
     "discount": "Biggest discount",
@@ -329,7 +333,8 @@
     "deliveryCheck": "Delivery",
     "deliveryHint": "Made to order · Courier delivery or in-store collection",
     "messageInvite": "Add a personal message",
-    "messageInviteNamed": "{name} — add a personal message"
+    "messageInviteNamed": "{name} — add a personal message",
+    "vatIncluded": "VAT included"
   },
   "Builder": {
     "allOccasions": "All special occasions",
@@ -1900,7 +1905,13 @@
     "scope": "This address applies to all items in your bag. You can change it before completing your order."
   },
   "ProductDelivery": {
-    "compact": "<strong>Same-day delivery</strong> · Order by {time}"
+    "compact": "<strong>Same-day delivery</strong> · Order by {time}",
+    "countdown": "Time left for <strong>same-day delivery</strong>",
+    "closed": "Today's same-day delivery closed at {time} · <strong>Your order arrives tomorrow</strong>",
+    "left": "{hours} hours {minutes} minutes left",
+    "h": "h",
+    "m": "m",
+    "s": "s"
   },
   "Pickup": {
     "method": "How would you like to receive your order?",

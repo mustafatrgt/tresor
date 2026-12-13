@@ -2,11 +2,16 @@
 .frame { position:relative; width:100%; height:auto; aspect-ratio:3/4; max-height:min(78svh,600px); overflow:hidden; border:0; border-radius:8px; background:transparent; touch-action:pan-y pinch-zoom; }
 .frame img { object-fit:contain; object-position:center; padding:0; transform-origin:var(--zoom-x,50%) var(--zoom-y,50%); transition:transform 160ms ease; }
 .frame:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:3px; }
-.thumbnails button:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:2px; }
-.thumbnails { display:flex; justify-content:flex-start; gap:10px; overflow-x:auto; padding:4px 2px 8px; margin-top:12px; scrollbar-width:thin; }
-.thumbnails button { position:relative; flex:0 0 62px; width:62px; height:70px; padding:4px; border:1px solid var(--hairline); border-radius:5px; background:var(--color-cream-dark); }
-.thumbnails button[aria-pressed=true] { border-color:var(--color-gold-deep); box-shadow:inset 0 0 0 1px var(--color-gold-deep); }
-.thumbnails img { width:100%; height:100%; object-fit:contain; }
+/* Thumbnails: square crops of each photo, edge to edge; the one on show is ringed in gold, the others rest a little dimmer.
+   Five fit across the gallery; more scroll sideways. */
+.thumbnails { display:grid; grid-auto-flow:column; grid-auto-columns:min(88px, calc((100% - 48px) / 5)); gap:12px; overflow-x:auto; padding:5px 5px 8px; margin:10px -5px 0; scrollbar-width:none; }
+.thumbnails button { position:relative; width:100%; aspect-ratio:1; padding:0; overflow:hidden; border:0; border-radius:10px; background:var(--color-cream-dark); opacity:.72; outline:1px solid transparent; outline-offset:3px; transition:opacity .2s, outline-color .2s; }
+.thumbnails button:hover { opacity:1; }
+.thumbnails button[aria-pressed=true] { opacity:1; outline:1.5px solid var(--color-gold-deep); }
+.thumbnails button:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:3px; }
+.thumbnails img { display:block; width:100%; height:100%; object-fit:cover; }
+@media(max-width:599px) { .thumbnails { gap:10px; grid-auto-columns:calc((100% - 40px) / 5); } }
+@media(prefers-reduced-motion:reduce) { .thumbnails button { transition:none; } }
 @media(min-width:900px) { .gallery { position:sticky; top:calc(var(--sticky-header-offset) + 20px); }.frame { max-height:min(760px,calc(100svh - var(--sticky-header-offset) - 120px)); } }
 
 .frame[data-zoomed=true] { cursor:crosshair; }
