@@ -1,5 +1,5 @@
 import {useLocale,useTranslations} from 'next-intl';
-import {money,type Product} from '@/lib/catalog';
+import {money,moneyParts,type Product} from '@/lib/catalog';
 import {discountPercent,productBadges} from '@/lib/merchandising';
 import {Icon} from '@/components/ui';
 
@@ -22,7 +22,18 @@ export function PriceTag({product,className='price-tag'}:{product:Pick<Product,'
  if(product.price===null)return <span className={`${className} price-pending`}>{t('pricePending')}</span>;
  const discounted=discountPercent(product)>0;
  return <span className={className}>
-  {discounted&&<del><span className="sr-only">{t('wasPrice',{price:money(product.compareAtPrice!,locale)})}</span><span aria-hidden="true">{money(product.compareAtPrice!,locale)}</span></del>}
-  <span className={discounted?'price-now price-sale':'price-now'}>{money(product.price,locale)}</span>
+  {discounted&&<del><span className="sr-only">{t('wasPrice',{price:money(product.compareAtPrice!,locale)})}</span><span aria-hidden="true"><Money cents={product.compareAtPrice!} locale={locale}/></span></del>}
+  <Money cents={product.price} locale={locale} className={discounted?'price-now price-sale':'price-now'}/>
  </span>;
+}
+
+/**
+ * An amount for display: the figures first and the currency sign after them, in its own span so it can sit
+ * a touch smaller than the figures ("1.900 ₺"). Plain strings (cart summary rows, receipts) keep `money()`.
+ */
+export function Money({cents,locale,className}:{cents:number;locale:string;className?:string}){
+ const parts=moneyParts(cents,locale);
+ const sign=parts.find(part=>part.type==='currency')?.value;
+ const figures=parts.filter(part=>part.type!=='currency'&&part.type!=='literal').map(part=>part.value).join('');
+ return <span className={className}>{figures}{sign&&<span className="price-currency">{sign}</span>}</span>;
 }

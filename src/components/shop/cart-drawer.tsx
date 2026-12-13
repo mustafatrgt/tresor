@@ -12,6 +12,7 @@ import {useDelivery} from './delivery-provider';
 import {CartThumbnail,ItemDescription,ItemName} from './cart-view';
 import {FulfillmentChoice} from './fulfillment-choice';
 import {QuantityStepper} from './quantity-stepper';
+import {Money} from './merch';
 
 // Pages that already show the whole bag do not need the side panel.
 export const fullBagPages=new Set(['/sepet','/odeme']);
@@ -72,7 +73,7 @@ export function CartDrawer({deadline}:{deadline:string|null}){
     <ul className="cart-drawer-items">{items.map((item,index)=>{const name=<ItemName item={item}/>;return <li key={item.key} className="cart-drawer-item" data-leaving={leaving.includes(item.key)?'':undefined} style={{'--i':index} as React.CSSProperties}>
      <Link href={href(item.productId)} className="cart-drawer-thumb" onClick={closeDrawer} tabIndex={-1} aria-hidden="true"><CartThumbnail item={item} catalogue={catalogue} compact/></Link>
      <div className="cart-drawer-details">
-      <div className="cart-drawer-line"><h3><Link href={href(item.productId)} onClick={closeDrawer}>{name}</Link></h3><strong key={item.quantity} className="drawer-price">{money(itemPrice(item,catalogue)*item.quantity,locale)}</strong></div>
+      <div className="cart-drawer-line"><h3><Link href={href(item.productId)} onClick={closeDrawer}>{name}</Link></h3><strong key={item.quantity} className="drawer-price"><Money cents={itemPrice(item,catalogue)*item.quantity} locale={locale}/></strong></div>
       <p><ItemDescription item={item}/></p>
       {item.message&&<p className="drawer-note"><Icon name="gift"/><span>“{item.message}”</span></p>}
       <div className="cart-drawer-actions">
@@ -87,7 +88,7 @@ export function CartDrawer({deadline}:{deadline:string|null}){
       <div><dt>{c('shipping')}</dt><dd>{pickup?t('shippingPickup'):c('shippingPending')}</dd></div>
       {discount>0&&<div className="drawer-saving"><dt>{pickupText('discount')}</dt><dd>−{money(discount,locale)}</dd></div>}
       {couponCut>0&&coupon&&<div className="drawer-saving"><dt>{couponText('row',{code:coupon.code})}</dt><dd>−{money(couponCut,locale)}</dd></div>}
-      <div className="cart-drawer-total"><dt>{pickup||couponCut?pickupText('total'):c('total')}</dt><dd key={total}>{money(total,locale)}</dd></div>
+      <div className="cart-drawer-total"><dt>{pickup||couponCut?pickupText('total'):c('total')}</dt><dd key={total}><Money cents={total} locale={locale}/></dd></div>
      </dl>
      <Link href="/odeme" className="button button-block" onClick={closeDrawer}><Icon name="lock"/><span>{c('checkout')}</span><Icon name="arrow"/></Link>
      <div className="drawer-links"><Link href="/sepet" className="text-link" onClick={closeDrawer}>{t('viewCart')}</Link><button type="button" className="text-link" onClick={closeDrawer}>{t('continue')}</button></div>

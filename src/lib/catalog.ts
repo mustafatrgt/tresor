@@ -1,3 +1,4 @@
+import type {ProductFlavor} from '@/lib/commerce/product-flavors';
 import type {ProductFacts} from '@/lib/commerce/product-facts';
 export const occasions = ['teachers', 'mothers', 'valentines', 'birthday', 'anniversary', 'babalar-gunu', 'doktorlar-gunu', 'hemsireler-gunu', 'kadinlar-gunu', 'eczacilar-gunu', 'dis-hekimleri-gunu', 'muhendisler-gunu', 'avukatlar-gunu', 'polisler-gunu', 'veteriner-hekimler-gunu', 'yilbasi', 'ramazan-bayrami', 'kurban-bayrami', 'mezuniyet', 'soz-nisan', 'dugun-nikah', 'dostluk-gunu', 'buyuklerimize-ozel'] as const;
 export type Occasion = (typeof occasions)[number];
@@ -19,6 +20,8 @@ export type Product = {
   details?: {namespace: string; specs: readonly string[]; flavors: readonly string[]; candleNote?: boolean; seasonalNote?: boolean;
     /** A photo of each flavour (same path form as `image`), shown on the flavour cards. */
     flavorImages?: Readonly<Record<string, string>>};
+  /** Flavours entered in the panel (photo and name); when present they replace `details.flavors`. */
+  flavors?: readonly ProductFlavor[];
   /** Struck-through "was" price; shown only while higher than price. */
   compareAtPrice?: number | null;
   /** Position in the best-seller ranking (1 = most popular), or null when unranked. */
@@ -64,8 +67,13 @@ export const products: readonly Product[] = [
 ];
 export function purchasable(product: Product) { return product.price !== null; }
 export function getProduct(slug: string) { return products.find(p => p.slug === slug); }
+const moneyFormat = (locale: string) => new Intl.NumberFormat(locale === 'tr' ? 'tr-TR' : 'en-GB', {style: 'currency', currency: 'TRY', maximumFractionDigits: 0});
 export function money(cents: number, locale: string) {
-  return new Intl.NumberFormat(locale === 'tr' ? 'tr-TR' : 'en-GB', {style: 'currency', currency: 'TRY', maximumFractionDigits: 0}).format(cents / 100);
+  return moneyFormat(locale).format(cents / 100);
+}
+/** The same amount split into its parts (currency sign, figures, separators) for styled display. */
+export function moneyParts(cents: number, locale: string) {
+  return moneyFormat(locale).formatToParts(cents / 100);
 }
 export const boxSizes = {small: {price: 65000, capacity: 2}, medium: {price: 85000, capacity: 3}, large: {price: 105000, capacity: 4}} as const;
 export const contents = {macarons: 45000, chocolate: 35000, flowers: 30000, candle: 25000, rose: 20000} as const;

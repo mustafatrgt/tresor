@@ -24,6 +24,7 @@ import {FavoriteButton} from '@/components/shop/favorites-provider';
 import {ProductShare} from '@/components/shop/product-share';
 import {RecentlyViewed} from '@/components/shop/recently-viewed';
 import {formatSize, formatWeight, hasMeasures} from '@/lib/commerce/product-facts';
+import {flavorName} from '@/lib/commerce/product-flavors';
 import {FactIcon} from '@/components/fact-icons';
 import {InfoSummary} from '@/components/shop/info-summary';
 import {storeSettings} from '@/lib/settings';
@@ -79,6 +80,10 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
       // While orders are paused in the panel nothing can be bought, so the listing must not claim stock.
       availability: !hours.orders_open ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock'}} : {}),
     ...(reviewCount > 0 ? {aggregateRating: {'@type': 'AggregateRating', ratingValue: Math.round(reviewAverage * 10) / 10, reviewCount, bestRating: 5, worstRating: 1}} : {})};
+  // Flavours from the panel win; the boxes still described in code fall back to their message texts.
+  const flavors = product.flavors?.length
+    ? product.flavors.map((flavor, index) => ({key: `${index}`, name: flavorName(flavor, locale), image: flavor.image}))
+    : (details?.flavors ?? []).map(id => ({key: id, name: c.raw(`flavors.${id}.name`) as string, image: details?.flavorImages?.[id] ?? null}));
   const deliveryNote = deadline ? <p className="product-delivery-note"><Icon name="clock"/><span>{delivery.rich('compact', {time: deadline, strong: chunks => <strong>{chunks}</strong>})}</span></p> : null;
   return <main id="main" className="container page-section" data-product-id={product.id}>
     <Breadcrumbs label={n('breadcrumb')} items={[{label: n('home'), href: '/'}, {label: t('collection'), href: '/koleksiyonlar'}, ...(standard ? [{label: t('standardProducts'), href: {pathname: '/koleksiyonlar' as const, query: {category: 'douceurs'}}}] : []), {label: name}]}/>
@@ -94,6 +99,13 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
         </div>
         <div className="product-utility">{product.price !== null && <FavoriteButton productId={product.id} name={name} withLabel/>}<ProductShare name={name}/></div>
         <p className="product-description">{p.raw(`${product.id}.description`)}</p>
+        {flavors.length > 0 && <section className="product-flavors" aria-labelledby="flavors-title">
+          <div className="product-flavors-head"><h2 id="flavors-title">{t('flavorsTitle')}</h2><span>{t('flavorCount', {count: flavors.length})}</span></div>
+          <ul className="flavor-cards">{flavors.map(flavor => <li key={flavor.key} className="flavor-card">
+            <div className="flavor-card-photo" data-empty={flavor.image ? undefined : ''}>{flavor.image ? <Image src={productImageUrl(flavor.image)} alt="" fill sizes="(max-width: 599px) 22vw, 120px"/> : <span aria-hidden="true">✦</span>}</div>
+            <h3>{flavor.name}</h3>
+          </li>)}</ul>
+        </section>}
         {measures && <dl className="product-measures" aria-label={fx('measures')}>
           {facts.weight && <div><FactIcon name="weight"/><dt>{fx('weight')}</dt><dd>{formatWeight(facts.weight, locale)}</dd></div>}
           {facts.boxWeight && <div><FactIcon name="boxWeight"/><dt>{fx('boxWeight')}</dt><dd>{formatWeight(facts.boxWeight, locale)}</dd></div>}
@@ -121,16 +133,8 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
         <ProductAssurances/>
       </div>
     </div>
-    {details && details.flavors.length > 0 && <section className="section product-flavors" aria-labelledby="flavors-title">
-      <div className="section-heading"><div><span className="eyebrow">{name}</span><h2 id="flavors-title">{c.raw('flavorsTitle')}</h2></div><p className="product-flavors-count">{t('flavorCount', {count: details.flavors.length})}</p></div>
-      <ul className="flavor-cards">{details.flavors.map(id => {const photo = details.flavorImages?.[id]; return <li key={id} className="flavor-card">
-        <div className="flavor-card-photo" data-empty={photo ? undefined : ''}>{photo ? <Image src={productImageUrl(photo)} alt="" fill sizes="(max-width: 599px) 46vw, (max-width: 1099px) 31vw, 300px"/> : <span aria-hidden="true">✦</span>}</div>
-        <h3>{c.raw(`flavors.${id}.name`)}</h3>
-        {c.has(`flavors.${id}.description`) && <p>{c.raw(`flavors.${id}.description`)}</p>}
-      </li>;})}</ul>
-    </section>}
     <ProductReviews productId={product.id} locale={locale}/>
-    <ProductFaq name={name} locale={locale} deadline={deadline} areas={areas} flavors={details?.flavors.map(id => c.raw(`flavors.${id}.name`) as string)} allergens={facts.allergens} storage={storage}/>
+    <ProductFaq name={name} locale={locale} deadline={deadline} areas={areas} flavors={flavors.map(flavor => flavor.name)} allergens={facts.allergens} storage={storage}/>
     {recommendations.length > 0 && <section className="section"><div className="section-heading"><h2>{t('crossSellTitle')}</h2></div><ProductGrid className="related-grid">{recommendations.map(item => <ProductCard key={item.id} product={item}/>)}</ProductGrid></section>}
     <RecentlyViewed productId={product.id}/>
     <p className="preview-note">{t('preview')}</p>

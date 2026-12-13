@@ -16,3 +16,12 @@ export async function encodeProductPhoto(file: File) {
   : await resized.flatten({background: '#ffffff'}).jpeg({quality: 88, mozjpeg: true, chromaSubsampling: '4:4:4'}).toBuffer({resolveWithObject: true});
  return {data, width: info.width, height: info.height, extension: transparent ? 'png' : 'jpg', contentType: transparent ? 'image/png' : 'image/jpeg'};
 }
+
+/** A flavour photo: cropped square from its centre, small and in WebP, since it only ever shows as a medallion. */
+export async function encodeFlavorPhoto(file: File) {
+ const image = sharp(Buffer.from(await file.arrayBuffer()), {limitInputPixels: 40_000_000, animated: false});
+ const metadata = await image.metadata();
+ if (!['jpeg', 'png', 'webp', 'avif', 'heif'].includes(metadata.format ?? '')) throw new Error('Unsupported image');
+ const data = await image.rotate().resize({width: 640, height: 640, fit: 'cover', position: 'attention'}).flatten({background: '#ffffff'}).webp({quality: 84}).toBuffer();
+ return {data, extension: 'webp', contentType: 'image/webp'};
+}

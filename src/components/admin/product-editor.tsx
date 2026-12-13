@@ -33,9 +33,9 @@ const statuses = ['active', 'draft', 'archived'] as const, kinds = ['standard', 
 
 /**
  * The product page's main form: copy in two languages, price, status and organisation. Photos sit between these
- * cards (passed in as `gallery`) but save on their own, because they upload files.
+ * cards (passed in as `gallery` and `flavors`) but save on their own, because they upload files.
  */
-export function ProductEditor({product, categories, gallery}: {product: EditableProduct; categories: {id: string; name: string}[]; gallery: React.ReactNode}) {
+export function ProductEditor({product, categories, gallery, flavors}: {product: EditableProduct; categories: {id: string; name: string}[]; gallery: React.ReactNode; flavors?: React.ReactNode}) {
   const t = useTranslations('Admin'), e = useTranslations('ProductEditor'), f = useTranslations('ProductFacts'), locale = useLocale();
   const [state, action] = useActionState(updateProduct, {message: '', ok: false});
   const [language, setLanguage] = useState<'tr' | 'en'>('tr'), [price, setPrice] = useState(String(product.price)), [compare, setCompare] = useState(product.compareAt ? String(product.compareAt) : '');
@@ -69,6 +69,11 @@ export function ProductEditor({product, categories, gallery}: {product: Editable
         <Head id="pe-photos" icon="photo" title={e('photosTitle')} intro={e('photosIntro')}/>
         {gallery}
       </section>
+
+      {flavors && <section className="admin-card product-editor-card" id="flavors" aria-labelledby="pe-flavors">
+        <Head id="pe-flavors" icon="star" title={e('flavorsTitle')} intro={e('flavorsIntro')}/>
+        {flavors}
+      </section>}
 
       <section className="admin-card product-editor-card" aria-labelledby="pe-price">
         <Head id="pe-price" icon="tag" title={e('priceTitle')}/>

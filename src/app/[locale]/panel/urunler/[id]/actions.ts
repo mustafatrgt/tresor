@@ -3,7 +3,8 @@ import {randomUUID} from 'node:crypto';
 import {getTranslations} from 'next-intl/server';
 import {revalidatePath, updateTag} from 'next/cache';
 import {staffSession} from '@/lib/supabase/server';
-import {encodeProductPhoto} from '@/lib/admin/product-photo';
+import {encodeFlavorPhoto, encodeProductPhoto} from '@/lib/admin/product-photo';
+import {FLAVOR_NAME_LIMIT, MAX_FLAVORS, readFlavors, type ProductFlavor} from '@/lib/commerce/product-flavors';
 
 export type GalleryState = {ok: boolean; message: string};
 const MAX = 5, FILE_LIMIT = 10 * 1024 * 1024, TOTAL_LIMIT = 20 * 1024 * 1024;
@@ -57,6 +58,81 @@ export async function saveGallery(_previous: GalleryState, form: FormData): Prom
   const stale = typeof error === 'object' && error && 'code' in error && error.code === '40001';
   return {ok: false, message: t(stale ? 'stale' : 'saveError')};
  }
+ updateTag('store-catalog');
+ revalidatePath('/', 'layout');
+ revalidatePath('/[locale]/urun/[slug]', 'page');
+ revalidatePath('/[locale]/panel/urunler/[id]', 'page');
+ return {ok: true, message: t('saved')};
+}
+
+export type FlavorState = {ok: boolean; message: string};
+const FLAVOR_FILE_LIMIT = 10 * 1024 * 1024, FLAVOR_TOTAL_LIMIT = 40 * 1024 * 1024;
+/** The storage path of a photo this product uploaded for a flavour, or null for anything else (e.g. photos shipped with the site). */
+const uploadedPath = (url: string, id: string) => {const at = url.indexOf('/product-media/'); const path = at < 0 ? '' : url.slice(at + 15); return path.startsWith(`${id}/flavor-`) ? path : null;};
+
+/**
+ * Saves a product's flavours in the order the editor shows them. `items` lists them front to back as
+ * `{tr, en, image}`, where image is `keep:<url>` for a photo the flavour list already has, `new:<n>` for the n-th
+ * uploaded file, or `none`. `expected` is the list the editor started from; the save is refused if someone else
+ * changed it meanwhile. Photos no longer used are removed from storage after the save.
+ */
+export async function saveFlavors(_previous: FlavorState, form: FormData): Promise<FlavorState> {
+ const t = await getTranslations('ProductFlavors'), session = await staffSession();
+ if (!session || !session.can('catalog.edit')) return {ok: false, message: t('denied')};
+ const id = String(form.get('id') ?? '');
+ if (!/^[A-Za-z0-9_-]{1,100}$/.test(id)) return {ok: false, message: t('invalid')};
+ let expected: unknown, items: {tr: string; en: string; image: string}[];
+ try {
+  expected = JSON.parse(String(form.get('expected') ?? ''));
+  const raw: unknown = JSON.parse(String(form.get('items') ?? ''));
+  if (!Array.isArray(raw) || raw.length > MAX_FLAVORS) throw new Error();
+  items = raw.map(item => {
+   if (!item || typeof item !== 'object') throw new Error();
+   const {tr, en, image} = item as Record<string, unknown>;
+   if (typeof tr !== 'string' || typeof en !== 'string' || typeof image !== 'string') throw new Error();
+   return {tr: tr.trim(), en: en.trim(), image};
+  });
+ } catch {return {ok: false, message: t('invalid')};}
+ if (items.some(item => !item.tr)) return {ok: false, message: t('nameRequired')};
+ if (items.some(item => item.tr.length > FLAVOR_NAME_LIMIT || item.en.length > FLAVOR_NAME_LIMIT)) return {ok: false, message: t('nameTooLong', {max: FLAVOR_NAME_LIMIT})};
+ const files = form.getAll('images').filter((value): value is File => value instanceof File && value.size > 0);
+ if (files.length > MAX_FLAVORS || files.some(file => file.size > FLAVOR_FILE_LIMIT) || files.reduce((sum, file) => sum + file.size, 0) > FLAVOR_TOTAL_LIMIT) return {ok: false, message: t('limits')};
+
+ const {data: row, error: readError} = await session.client.from('store_products').select('flavors').eq('id', id).maybeSingle();
+ if (readError || !row) return {ok: false, message: t('saveError')};
+ const current = readFlavors(row.flavors);
+ if (JSON.stringify(current) !== JSON.stringify(readFlavors(expected))) return {ok: false, message: t('stale')};
+ const known = new Set(current.flatMap(flavor => flavor.image ? [flavor.image] : []));
+ const added = items.filter(item => item.image.startsWith('new:')).map(item => Number(item.image.slice(4)));
+ if (items.some(item => !(item.image === 'none' || item.image.startsWith('new:') || (item.image.startsWith('keep:') && known.has(item.image.slice(5)))))
+  || added.length !== files.length || new Set(added).size !== added.length || added.some(n => !Number.isInteger(n) || n < 0 || n >= files.length)) return {ok: false, message: t('invalid')};
+
+ const bucket = session.client.storage.from('product-media'), uploaded: string[] = [], made = new Map<number, string>();
+ let flavors: ProductFlavor[];
+ try {
+  for (const n of added) {
+   const photo = await encodeFlavorPhoto(files[n]), path = `${id}/flavor-${randomUUID()}.${photo.extension}`;
+   const {error} = await bucket.upload(path, photo.data, {contentType: photo.contentType, upsert: false});
+   if (error) throw error;
+   uploaded.push(path);
+   made.set(n, bucket.getPublicUrl(path).data.publicUrl);
+  }
+  flavors = items.map(item => ({name: {tr: item.tr, en: item.en},
+   image: item.image === 'none' ? null : item.image.startsWith('new:') ? made.get(Number(item.image.slice(4)))! : item.image.slice(5)}));
+  const {data, error} = await session.client.from('store_products').update({flavors}).eq('id', id).select('id');
+  if (error || !data?.length) throw error ?? new Error('Product unavailable');
+ } catch {
+  if (uploaded.length) {
+   // A network error may arrive after a committed save; only files the stored list does not use are removed.
+   const {data: now, error: lookupError} = await session.client.from('store_products').select('flavors').eq('id', id).maybeSingle();
+   if (!lookupError) {const stored = new Set(readFlavors(now?.flavors).map(flavor => flavor.image)); const orphans = uploaded.filter(path => !stored.has(bucket.getPublicUrl(path).data.publicUrl)); if (orphans.length) await bucket.remove(orphans);}
+  }
+  return {ok: false, message: t('saveError')};
+ }
+ // Photos this product uploaded for flavours that the new list no longer uses.
+ const used = new Set(flavors.flatMap(flavor => flavor.image ? [flavor.image] : []));
+ const unused = [...known].filter(url => !used.has(url)).flatMap(url => {const path = uploadedPath(url, id); return path ? [path] : [];});
+ if (unused.length) await bucket.remove(unused);
  updateTag('store-catalog');
  revalidatePath('/', 'layout');
  revalidatePath('/[locale]/urun/[slug]', 'page');

@@ -792,6 +792,7 @@ export type Database = {
           vat_rate?: number | null
           // Optional until 20261213140000_product_facts.sql is applied.
           facts?: Json
+          flavors?: Json
         }
         Insert: {
           bestseller_pinned?: boolean
@@ -811,6 +812,7 @@ export type Database = {
           vat_rate?: number | null
           // Optional until 20261213140000_product_facts.sql is applied.
           facts?: Json
+          flavors?: Json
         }
         Update: {
           bestseller_pinned?: boolean
@@ -830,6 +832,7 @@ export type Database = {
           vat_rate?: number | null
           // Optional until 20261213140000_product_facts.sql is applied.
           facts?: Json
+          flavors?: Json
         }
         Relationships: []
       }

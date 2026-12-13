@@ -321,6 +321,7 @@
     "newBadge": "Yeni",
     "wasPrice": "İndirimden önceki fiyat: {price}",
     "flavorCount": "{count, plural, one {Kutuda # lezzet} other {Kutuda # lezzet}}",
+    "flavorsTitle": "Lezzetler",
     "messageAdd": "Hediye notu ekle",
     "messageRemove": "Notu kaldır",
     "decrease": "Adedi azalt",
@@ -1829,7 +1830,9 @@
     "vatHint": "Fiyat KDV dahil girilir. Mağaza oranı Ödeme ve KDV sayfasından değişir.",
     "vatIncluded": "Bu fiyatın içinde {vat} KDV var (%{rate}).",
     "skuGenerate": "Ürün adından yeni kod oluştur",
-    "skuHint": "Yan düğme, ürün adından VOTREPALAIS000001 gibi kısa bir kod üretir."
+    "skuHint": "Yan düğme, ürün adından VOTREPALAIS000001 gibi kısa bir kod üretir.",
+    "flavorsTitle": "Lezzetler",
+    "flavorsIntro": "Ürün sayfasında açıklamanın altında yuvarlak fotoğraflarla gösterilir. Kutudaki her lezzet için bir fotoğraf ve ad girin."
   },
   "Delivery": {
     "title": "Teslimat bölgenizi seçin",
@@ -2869,6 +2872,34 @@
     "typeSkipped": "Yalnızca JPG, PNG, WebP veya AVIF dosyaları eklenebilir.",
     "tooMany": "Bir ürüne en fazla {max} fotoğraf eklenebilir.",
     "legacy": "Bu ürün şu an katalogdaki eski görselleri kullanıyor. Yüklediğiniz fotoğraflar bunların yerini alır."
+  },
+  "ProductFlavors": {
+    "empty": "Bu ürüne henüz lezzet eklenmedi. Lezzet eklemezseniz ürün sayfasında bu bölüm görünmez.",
+    "add": "Lezzet ekle",
+    "hint": "En fazla {max} lezzet · Fotoğraf kare kırpılır, ortası gösterilir · JPG, PNG, WebP, AVIF · 10 MB'a kadar",
+    "nameTr": "Ad (Türkçe)",
+    "nameEn": "Ad (İngilizce)",
+    "nameTrPlaceholder": "Örn. Antep Fıstığı",
+    "nameEnPlaceholder": "Örn. Pistachio · boşsa Türkçesi gösterilir",
+    "choosePhoto": "{name} için fotoğraf seç",
+    "changePhoto": "{name} fotoğrafını değiştir",
+    "removePhoto": "{number}. lezzetin fotoğrafını kaldır",
+    "moveUp": "{number}. lezzeti yukarı al",
+    "moveDown": "{number}. lezzeti aşağı al",
+    "remove": "{number}. lezzeti sil",
+    "save": "Lezzetleri kaydet",
+    "saving": "Lezzetler kaydediliyor…",
+    "saved": "Lezzetler kaydedildi. Ürün sayfası güncellendi.",
+    "discard": "Vazgeç",
+    "unsaved": "Kaydedilmemiş lezzet değişiklikleri var.",
+    "nameRequired": "Her lezzetin Türkçe adı olmalı.",
+    "nameTooLong": "Lezzet adları en fazla {max} karakter olabilir.",
+    "typeSkipped": "Yalnızca JPG, PNG, WebP veya AVIF dosyaları eklenebilir.",
+    "limits": "Fotoğraflar JPG, PNG, WebP veya AVIF olmalı ve her biri en fazla 10 MB olabilir.",
+    "denied": "Lezzetleri yalnızca yetkili yöneticiler değiştirebilir.",
+    "invalid": "Geçersiz ürün veya lezzet bilgisi.",
+    "saveError": "Lezzetler kaydedilemedi. Mevcut lezzetler korunuyor; lütfen tekrar deneyin.",
+    "stale": "Bu ürünün lezzetleri başka bir oturumda değişti. Sayfayı yenileyip tekrar deneyin."
   },
   "CardGallery": {
     "photos": "{name} fotoğrafları",

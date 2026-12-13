@@ -9,6 +9,8 @@ import {AdminPageHeader} from '@/components/admin/page-header';
 import {AdminIcon} from '@/components/admin/admin-nav';
 import {ProductEditor} from '@/components/admin/product-editor';
 import {ProductGallery} from '@/components/admin/product-gallery';
+import {ProductFlavors} from '@/components/admin/product-flavors';
+import {readFlavors} from '@/lib/commerce/product-flavors';
 import {readFacts} from '@/lib/commerce/product-facts';
 export const dynamic = 'force-dynamic';
 export const metadata = {robots: {index: false, follow: false}};
@@ -54,6 +56,7 @@ export default async function ProductEditPage({params, searchParams}: PageProps<
         copy: {tr: copy('tr'), en: copy('en')}, slugEn, categories: product.store_product_categories.map(row => row.category_id),
         vat: 'vat_rate' in product ? product.vat_rate ?? null : undefined, facts: 'facts' in product ? readFacts(product.facts) : undefined, storeVat: settingsResult.data && 'vat_rate' in settingsResult.data ? settingsResult.data.vat_rate : 20}}
       categories={categories}
+      flavors={'flavors' in product ? <ProductFlavors id={product.id} flavors={readFlavors(product.flavors).map(flavor => ({...flavor, src: flavor.image ? productImageUrl(flavor.image) : null}))}/> : undefined}
       gallery={<ProductGallery id={product.id} name={name} photos={media.map(row => ({url: row.path, src: productImageUrl(row.path)}))} legacy={legacy.map(productImageUrl)}/>}/>
   </>;
 }

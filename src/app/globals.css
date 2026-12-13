@@ -366,7 +366,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .order-summary dl > div { display: flex; justify-content: space-between; gap: 18px; margin-bottom: 17px; }
 .order-summary dd { margin: 0; text-align: right; max-width: 170px; }
 .summary-total { display: flex; justify-content: space-between; gap: 15px; align-items: baseline; padding-block: 22px; border-top: 1px solid var(--color-gold-deep); }
-.summary-total span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+.summary-total > span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
 .summary-total strong { font-family: var(--font-display); font-size: 32px; font-weight: 400; }
 .order-summary > .button { width: 100%; }
 .order-summary > p { font-size: 11px; color: var(--color-bordo-light); margin: 20px 0 0; }
@@ -1100,20 +1100,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .product-card > .favorite-button:hover:not(:disabled) { border-color:var(--color-gold-deep); background:var(--color-cream-dark); }
 .product-card > .favorite-button[aria-pressed=true] { border-color:var(--color-bordo); background:var(--color-bordo); color:var(--color-cream); }
 .product-card > .favorite-button[aria-pressed=true]:hover:not(:disabled) { background:var(--color-bordo-deep); }
-/* Quick view sits on the photo and shows on hover; on touch screens it is always visible. */
-.product-card .quick-view-button { position:absolute; z-index:2; right:14px; bottom:10px; width:34px; height:34px; border-color:color-mix(in srgb,var(--color-gold-deep) 35%,transparent); background:color-mix(in srgb,var(--color-cream) 72%,transparent); backdrop-filter:blur(10px) saturate(1.2); box-shadow:0 4px 14px -6px color-mix(in srgb,var(--color-bordo-deep) 45%,transparent); opacity:0; transform:translateY(4px); transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1),border-color .2s,background-color .2s; }
-.product-card .quick-view-button svg { width:16px; height:16px; }
-.product-card:hover .quick-view-button,.product-card .quick-view-button:focus-visible { opacity:1; transform:none; }
-@media(hover:none) { .product-card .quick-view-button { opacity:1; transform:none; } }
-/* In the capsule the add button is a plain bordo segment; it keeps only its icon until the card is wide. */
-.card-actions .card-add { min-height:0; height:clamp(38px,15cqw,46px); padding:0 clamp(12px,7cqw,22px); gap:9px; border:0; border-radius:999px; font-size:12px; letter-spacing:.08em; }
-.card-actions .card-add:focus-visible { outline:2px solid var(--color-gold-bright); outline-offset:-4px; }
-.card-add-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-/* The label shows once the card is wide enough for price and label side by side (wider still with a struck price). */
-.product-card-body { container-type:inline-size; }
-@container (min-width:250px) { .card-actions:not(:has(del)) .card-add-label { position:static; width:auto; height:auto; overflow:visible; clip-path:none; } }
-@container (min-width:330px) { .card-add-label { position:static; width:auto; height:auto; overflow:visible; clip-path:none; } }
-@media(prefers-reduced-motion:reduce) { .product-card > .favorite-button,.product-card .quick-view-button { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .product-card > .favorite-button { transition:none; } }
 
 .admin-product-media-link { display:block; width:fit-content; margin-top:12px; font-size:12px; }
 .product-media-page { max-width:1000px; }
@@ -1229,34 +1216,34 @@ html:has(.cart-drawer[open]) { overflow:hidden; }
    message. The piers (7 units under the foot of the photo, 39 wide on the columns' axes, with a sunk panel
    and a small boss in its middle) run down to the foot of the podium; the right one shows only on the last
    card of a row. */
-.product-card-body { position:relative; flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; padding:calc(2.349cqw + 12px) 0 5px; }
+.product-card-body { position:relative; flex:1; display:flex; flex-direction:column; align-items:center; min-width:0; padding:calc(2.349cqw + 14px) 0 calc(2.349cqw + 18px); container-type:inline-size; }
 .product-card-body::before,.product-card-body::after { content:""; position:absolute; top:2.349cqw; bottom:5px; width:13.087cqw; border-inline:1px solid var(--color-champagne); outline:.75px solid var(--color-champagne-soft); outline-offset:-1.3cqw; background:radial-gradient(circle,var(--color-champagne) 0 .45cqw,transparent calc(.45cqw + .6px) 1.25cqw,var(--color-champagne-soft) calc(1.25cqw + .5px) calc(1.25cqw + 1.1px),transparent calc(1.25cqw + 1.7px)); pointer-events:none; }
 .product-card-body::before { left:-14.597cqw; }
 .product-card-body::after { right:-14.597cqw; opacity:var(--e); }
-.product-card-flags { display:flex; flex-wrap:wrap; justify-content:center; gap:0 8px; font-family:var(--font-display); font-style:italic; font-weight:500; font-size:16px; line-height:21px; color:var(--color-bordo-light); }
-.product-card-occasion { color:var(--color-gold-deep); }
-.card-flags { display:contents; }
-.card-flags .merch-badge { gap:4px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; color:inherit; font:inherit; letter-spacing:0; }
-.card-flags .merch-badge-discount { color:var(--color-occasion-valentine); }
-.card-flags .merch-badge-bestseller svg { color:var(--color-gold-deep); }
-.product-card-flags:empty { display:none; }
-.product-card-flags > * + *::before,.card-flags .merch-badge + .merch-badge::before { content:"·"; margin-right:8px; color:var(--color-gold-deep); }
-.product-card-name { margin:0; font-size:clamp(22px,2.2vw,32px); line-height:1.15; color:var(--color-bordo-deep); text-wrap:balance; overflow-wrap:break-word; }
+.product-card-name { margin:0 0 14px; font-size:clamp(22px,2.2vw,32px); line-height:1.15; color:var(--color-bordo-deep); text-wrap:balance; overflow-wrap:break-word; }
 .product-card-name a { background-image:linear-gradient(var(--color-gold),var(--color-gold)); background-size:0 1px; background-position:0 100%; background-repeat:no-repeat; transition:background-size .3s ease; }
-.product-card-name a:hover { background-size:100% 1px; }
+.product-card-body:hover .product-card-name a { background-size:100% 1px; }
+/* The name's link covers the whole podium, so the price below it leads to the product too. */
+.product-card-name a::after { content:""; position:absolute; inset:0; z-index:1; }
+/* Between name and price a gold hairline with a lozenge at its middle, like the seal on the box. It sits at the
+   foot of the podium, so prices line up along a row even when a name runs to two lines. */
+.product-card-rule { position:relative; flex:none; width:clamp(48px,26cqw,72px); height:1px; margin:auto 0 clamp(10px,5cqw,14px); background:linear-gradient(90deg,transparent,var(--color-gold) 25% 75%,transparent); }
+.product-card-rule::after { content:""; position:absolute; top:50%; left:50%; width:6px; height:6px; border:1px solid var(--color-gold-deep); background:var(--color-cream); translate:-50% -50%; rotate:45deg; }
+/* The price in the shop's price face (see the price rules further down); a discount shows as the struck earlier
+   price before it, the badge above says by how much. */
+.product-card-body > .card-price { flex-direction:row; align-items:baseline; justify-content:center; gap:10px; font-size:clamp(21px,10cqw,26px); line-height:1.1; }
+.product-card-body > .card-price { padding:7px clamp(16px,8cqw,24px) 8px; }
+.product-card-body:hover > .card-price { border-color:var(--color-gold-deep); background:var(--color-cream); }
+.product-card-body > .card-price .price-now { color:inherit; transition:color .2s; }
+.product-card-body:hover > .card-price .price-now { color:var(--color-bordo); }
+.product-card-body > .card-price del { font-size:.72em; font-weight:400; color:var(--color-bordo-light); text-decoration-color:var(--color-gold-deep); opacity:1; }
+/* Badges sit like a seal on the line where the photo meets the podium. */
+.product-badges.card-badges { position:absolute; z-index:2; top:0; left:50%; width:max-content; translate:-50% -50%; flex-wrap:nowrap; gap:4px; pointer-events:none; }
+.card-badges .merch-badge { padding:5px 10px; font-size:10px; letter-spacing:.06em; box-shadow:0 2px 8px color-mix(in srgb,var(--color-bordo-deep) 22%,transparent); }
+.product-card-body:has(.card-badges) { padding-top:calc(2.349cqw + 22px); }
+.product-card:has(.card-badges) .card-gallery-dots { bottom:22px; }
 .product-card-name a:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:4px; }
-.product-card-summary { max-width:100%; margin:2px 0 0; font-size:clamp(12px,1.1vw,16px); line-height:1.6; color:var(--color-bordo-light); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-/* The description under a short gold rule, cut to three lines; the whole text is in the quick view and on
-   the product page. */
-.product-card-description { max-width:34ch; margin:10px 0 18px; padding-top:10px; background:linear-gradient(var(--color-champagne),var(--color-champagne)) top center / 28px 1px no-repeat; font-size:clamp(12px,.95vw,14px); line-height:1.65; color:color-mix(in srgb,var(--color-ink) 78%,transparent); text-wrap:pretty; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-.card-actions { margin-top:auto; margin-bottom:16px; display:inline-flex; align-items:center; justify-content:center; gap:clamp(10px,6cqw,20px); max-width:100%; }
-/* The message band: the podium's last course, from pier to pier (they stand 4.5 units from the text). */
-.card-message { align-self:stretch; display:flex; align-items:center; justify-content:center; gap:7px; min-height:40px; margin-inline:-1.51cqw; padding:7px 6px; border-top:.75px solid var(--color-champagne-soft); background:color-mix(in srgb,var(--color-champagne) 7%,transparent); font-family:var(--font-display); font-style:italic; font-weight:500; font-size:clamp(15px,1.2vw,18px); line-height:1.15; color:var(--color-bordo); text-wrap:balance; transition:background-color .2s,color .2s; }
-.card-message svg { flex:none; width:15px; height:15px; color:var(--color-gold-deep); }
-.card-message:hover { background:color-mix(in srgb,var(--color-champagne) 18%,transparent); color:var(--color-bordo-deep); }
-.card-message:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:-3px; }
 .card-price { font-size:15px; font-weight:500; line-height:1; letter-spacing:.02em; color:var(--color-bordo); font-variant-numeric:tabular-nums; white-space:nowrap; }
-.card-actions .card-price { flex-direction:row; align-items:baseline; gap:6px; font-size:clamp(17px,8cqw,24px); font-weight:600; letter-spacing:.01em; }
 .card-price-pending { font-family:var(--font-sans); font-size:12px; letter-spacing:.04em; color:var(--color-bordo-light); }
 
 /* The add button echoes the gift box: bordo with an inner gold line. */
@@ -1264,27 +1251,21 @@ html:has(.cart-drawer[open]) { overflow:hidden; }
 .bag-button svg { width:17px; height:17px; flex-shrink:0; }
 .bag-button:hover:not(:disabled) { background:var(--color-bordo-deep); }
 .bag-button:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:3px; }
-.card-add[data-added=true] { background:var(--color-bordo-deep); }
-.card-add[data-added=true] svg { color:var(--color-gold-bright); }
 
 @media(max-width:599px) {
- .product-card-body { padding:calc(2.349cqw + 8px) 0 5px; }
- .card-actions { margin-bottom:12px; }
- .card-message { gap:5px; min-height:36px; padding-inline:2px; font-size:14px; }
- .card-message svg { width:13px; height:13px; }
- .product-card-flags { font-size:14px; line-height:19px; }
+ .product-card-body { padding:calc(2.349cqw + 10px) 0 calc(2.349cqw + 12px); }
  /* A smaller favourite on the narrow arch, so it stays clear of the architrave; its touch area stays large. */
  .product-card > .favorite-button { top:-14px; width:28px; height:28px; }
  .product-card > .favorite-button::after { content:""; position:absolute; inset:-8px; }
  .product-card > .favorite-button svg { width:13px; height:13px; }
- .product-card-name { font-size:18px; line-height:1.2; text-wrap:pretty; }
- .product-card-summary { font-size:11px; }
- .product-card-description { margin:8px 0 12px; padding-top:8px; font-size:11px; line-height:1.55; }
- .card-actions .card-price del { display:none; }
- /* The photo dots take the whole foot of a narrow photo, so quick view moves up the right side. */
- .product-card .quick-view-button { top:28%; right:6px; bottom:auto; width:30px; height:30px; }
+ .product-card-name { margin-bottom:10px; font-size:18px; line-height:1.2; text-wrap:pretty; }
+ .card-badges .merch-badge { padding:4px 7px; font-size:9px; letter-spacing:.03em; }
+ .card-badges .merch-badge svg { display:none; }
+ .product-card-body:has(.card-badges) { padding-top:calc(2.349cqw + 16px); }
+ .product-card:has(.card-badges) .card-gallery-dots { bottom:16px; }
+ .product-card-body > .card-price { gap:6px; }
 }
-@media(prefers-reduced-motion:reduce) { .card-icon-button,.bag-button,.product-card-name a,.card-message { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .card-icon-button,.bag-button,.product-card-name a,.card-price .price-now { transition:none; } }
 
 /* Quick view: a centred modal with the photo beside the buying essentials; on phones a sheet from the foot
    of the screen whose buying row stays in reach while the rest scrolls. */
@@ -1338,7 +1319,7 @@ html:has(.quick-view[open]) { overflow:hidden; }
 /* On cards the earlier price sits above the current one, so price and button stay on one line. */
 .card-price { flex-direction:column; align-items:flex-start; gap:3px; }
 .price-tag del,.card-price del { font-size:.72em; font-weight:400; color:var(--color-bordo-light); text-decoration-thickness:1px; opacity:.85; }
-.price-sale { color:var(--color-occasion-valentine); }
+.price-sale { color:inherit; }
 .price-pending { font-size:12px; font-weight:400; letter-spacing:.04em; color:var(--color-bordo-light); }
 @media(max-width:599px) {
  .merch-badge { padding:5px 8px; font-size:10px; }
@@ -2686,6 +2667,39 @@ a.admin-product-link:hover .admin-row-arrow { transform: translateX(3px); }
 .gallery-actions > p { margin: 0 auto 0 0; font-size: 13px; }
 .gallery-actions .button { min-height: 40px; padding: 10px 18px; }
 
+/* Flavours: one row per flavour with its round photo, its two names and the order tools. */
+.flavor-editor { display: grid; gap: 14px; }
+.flavor-editor-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.flavor-editor-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 10px 12px; border: 1px solid var(--admin-line); border-radius: 12px; background: var(--color-paper); }
+.flavor-editor-photo { position: relative; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; overflow: hidden; border: 1px dashed color-mix(in srgb, var(--color-gold-deep) 55%, transparent); border-radius: 50%; background: var(--color-cream); color: var(--color-gold-deep); cursor: pointer; }
+.flavor-editor-photo:has(img) { border-style: solid; outline: 1px solid var(--color-champagne); outline-offset: 3px; }
+.flavor-editor-photo img { object-fit: cover; }
+.flavor-editor-photo svg { width: 22px; height: 22px; }
+.flavor-editor-photo-hint { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--color-bordo-deep) 55%, transparent); color: var(--color-cream); opacity: 0; transition: opacity .2s; }
+.flavor-editor-photo:hover .flavor-editor-photo-hint, .flavor-editor-photo:focus-visible .flavor-editor-photo-hint { opacity: 1; }
+.flavor-editor-photo:not(:has(img)) .flavor-editor-photo-hint { display: none; }
+.flavor-editor-photo:focus-visible { outline: 2px solid var(--color-gold-deep); outline-offset: 3px; }
+.flavor-editor-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.flavor-editor-names .admin-field { margin: 0; }
+.flavor-editor-tools { display: flex; gap: 2px; }
+.flavor-editor-tools .admin-icon-button { width: 34px; height: 34px; color: var(--admin-muted); }
+.flavor-editor-tools .admin-icon-button:hover:not(:disabled) { background: color-mix(in srgb, var(--color-gold) 12%, transparent); color: var(--color-bordo-deep); }
+.flavor-editor-tools .admin-icon-button:disabled { opacity: .35; }
+.flavor-editor-tools .flavor-up svg { rotate: 180deg; }
+.flavor-editor-tools .flavor-remove:hover:not(:disabled) { color: var(--color-occasion-valentine); }
+.flavor-editor-empty { margin: 0; padding: 18px; border: 1px dashed var(--admin-line); border-radius: 12px; text-align: center; font-size: 14px; }
+.flavor-editor-add { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.flavor-editor-add .button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; }
+.flavor-editor-add svg { width: 16px; height: 16px; }
+.flavor-editor-add small { font-size: 12.5px; }
+@media (max-width: 699px) {
+  .flavor-editor-row { grid-template-columns: 56px minmax(0, 1fr); }
+  .flavor-editor-photo { width: 56px; height: 56px; }
+  .flavor-editor-names { grid-template-columns: 1fr; }
+  .flavor-editor-tools { grid-column: 1 / -1; justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) { .flavor-editor-photo-hint { transition: none; } }
+
 /* Ödeme ve KDV ayarları */
 .pay-vat { display: grid; gap: 14px; }
 .pay-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -3569,19 +3583,22 @@ form[data-pending] .pl-search svg { animation: nav-wait 1s ease-in-out infinite;
 .product-delivery-note svg { flex-shrink:0; width:18px; height:18px; color:var(--color-gold-deep); }
 .product-delivery-note strong { font-weight:600; color:var(--color-bordo); }
 
-.product-flavors .section-heading { margin-bottom:24px; }
-.product-flavors-count { font-family:var(--font-display); font-size:20px !important; color:var(--color-bordo) !important; }
-.flavor-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 16px; margin:0; padding:0; list-style:none; }
-.flavor-card { min-width:0; }
-.flavor-card-photo { position:relative; aspect-ratio:4/3; overflow:hidden; border-radius:6px; background:var(--color-cream-dark); }
+/* The flavours, under the description: a row of medallions like the slices set round the lid's seal, each
+   photo in a circle with a gold ring standing just off it and its name beneath in the display face. */
+.product-flavors { margin:4px 0 26px; padding:18px clamp(14px,2.4vw,22px) 20px; border:1px solid var(--color-champagne-soft); border-radius:20px; background:var(--color-paper); }
+.product-flavors-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid color-mix(in srgb,var(--color-champagne) 45%,transparent); }
+.product-flavors-head h2 { margin:0; font-size:24px; line-height:1.1; color:var(--color-bordo-deep); }
+.product-flavors-head span { font-family:var(--font-display); font-style:italic; font-size:17px; color:var(--color-bordo-light); }
+.flavor-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px 12px; margin:0; padding:0; list-style:none; }
+.flavor-card { min-width:0; text-align:center; }
+.flavor-card-photo { position:relative; aspect-ratio:1; margin:5px; border-radius:50%; overflow:hidden; outline:1px solid var(--color-champagne); outline-offset:4px; background:var(--color-cream-dark); box-shadow:0 8px 18px -14px color-mix(in srgb,var(--color-bordo-deep) 70%,transparent); transition:outline-color .3s,outline-offset .3s; }
 .flavor-card-photo img { object-fit:cover; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
-.flavor-card:hover .flavor-card-photo img { transform:scale(1.05); }
-.flavor-card-photo[data-empty] { display:grid; place-items:center; color:var(--color-gold-deep); font-size:22px; }
-.flavor-card h3 { margin:12px 0 0; font-size:clamp(20px,2vw,24px); line-height:1.2; text-wrap:balance; }
-.flavor-card p { margin:6px 0 0; font-size:13px; color:var(--color-bordo-light); }
-@media(min-width:700px) { .flavor-cards { grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 20px; } }
-@media(min-width:1100px) { .flavor-cards { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-@media(prefers-reduced-motion:reduce) { .flavor-card-photo img { transition:none; } .flavor-card:hover .flavor-card-photo img { transform:none; } }
+.flavor-card:hover .flavor-card-photo { outline-color:var(--color-gold-deep); outline-offset:2px; }
+.flavor-card:hover .flavor-card-photo img { transform:scale(1.07); }
+.flavor-card-photo[data-empty] { display:grid; place-items:center; color:var(--color-gold-deep); font-size:20px; }
+.flavor-card h3 { margin:10px 0 0; font-size:16px; line-height:1.2; color:var(--color-bordo-deep); text-wrap:balance; overflow-wrap:break-word; }
+@media(max-width:599px) { .flavor-cards { gap:14px 8px; } .flavor-card-photo { margin:3px; outline-offset:3px; } .flavor-card h3 { margin-top:8px; font-size:14px; } .product-flavors-head h2 { font-size:21px; } .product-flavors-head span { font-size:15px; } }
+@media(prefers-reduced-motion:reduce) { .flavor-card-photo,.flavor-card-photo img { transition:none; } .flavor-card:hover .flavor-card-photo img { transform:none; } }
 
 /* Stars: an empty row with a filled row clipped on top, so 4.6 shows as four and a half. */
 .stars { position:relative; display:inline-flex; flex-shrink:0; color:var(--color-gold-deep); line-height:0; }
@@ -4190,7 +4207,6 @@ details[open] > .info-summary .info-summary-icon { color:var(--color-cream); bac
 .personalizer-thumb .placeholder-brand { font-size:20px; }
 .personalizer-thumb .product-placeholder > span:not(.placeholder-brand), .personalizer-thumb .product-placeholder > small { display:none; }
 .personalizer-product strong { padding-inline:6px; font-family:var(--font-display); font-size:20px; font-weight:500; line-height:1.2; overflow-wrap:break-word; }
-.personalizer-product > span:last-child { margin-top:auto; padding-inline:6px; font-size:13px; color:var(--color-gold-deep); }
 .personalizer-tick { position:absolute; top:10px; right:10px; z-index:2; display:grid; place-items:center; width:28px; height:28px; border:1px solid var(--color-cream); border-radius:50%; background:color-mix(in srgb, var(--color-paper) 75%, transparent); color:transparent; backdrop-filter:blur(4px); transition:background .2s, color .2s; }
 .personalizer-tick svg { width:14px; height:14px; }
 :is(.personalizer-product, .personalizer-extra):has(input:checked) .personalizer-tick { border-color:var(--color-bordo); background:var(--color-bordo); color:var(--color-gold-bright); }
@@ -4436,11 +4452,30 @@ body:has(.admin-app, .admin-auth) .cookie-notice { display:none; }
 .product-personalizer .builder-steps button { min-height:0; border-top:0; padding:0; flex-direction:row; align-items:center; font-size:13px; font-weight:400; }
 .product-personalizer .builder-steps button span:first-child { font-family:inherit; font-size:inherit; }
 
-/* Fiyatlar her yerde aynı yazı tipinde: Inter, kalın, sabit genişlikli rakamlar */
-.builder-bottom strong, .summary-total strong, .personalizer-preview-total strong { font-family:var(--font-sans); font-weight:600; letter-spacing:.01em; font-variant-numeric:tabular-nums lining-nums; white-space:nowrap; }
-.builder-bottom strong { font-size:24px; }
-.summary-total strong { font-size:26px; }
-.personalizer-preview-total strong { font-size:22px; }
+/* Fiyatlar her yerde aynı: ürün adlarıyla aynı serif (Cormorant), dik rakamlar; para işareti biraz küçük, rakamla aynı renkte.
+   Sepet satırları, ödeme ve panel tabloları okunurluk için sans kalır. */
+.card-price, .product-price, .quick-view-price, .builder-bottom strong, .summary-total strong, .personalizer-preview-total strong { font-family:var(--font-display); font-weight:500; letter-spacing:.01em; font-variant-numeric:lining-nums tabular-nums; white-space:nowrap; }
+.price-currency { margin-inline-start:.25em; font-size:.88em; font-weight:600; color:inherit; }
+/* Every shown price sits in the same plaque, like the label on the box: a paper ground, a gold edge and a fine
+   second line just inside it. On the dark total bar the plaque is drawn in gold on bordo. */
+.product-card-body > .card-price, .product-price > .price-tag, .builder-bottom strong, .summary-total strong, .personalizer-preview-total strong, .personalizer-price, .cart-line-price, .drawer-price, .cart-drawer-total dd { position:relative; display:inline-flex; align-items:baseline; justify-content:center; gap:8px; padding:6px 20px 7px; border:1px solid var(--color-champagne); border-radius:999px; background:var(--color-paper); transition:border-color .2s,background-color .2s; }
+.product-card-body > .card-price::before, .product-price > .price-tag::before, .builder-bottom strong::before, .summary-total strong::before, .personalizer-preview-total strong::before, .personalizer-price::before, .cart-line-price::before, .drawer-price::before, .cart-drawer-total dd::before { content:""; position:absolute; inset:3px; border:.75px solid var(--color-champagne-soft); border-radius:inherit; opacity:.6; pointer-events:none; }
+.product-price > .price-tag { padding:8px 26px 9px; }
+.builder-bottom strong { padding:6px 22px 7px; border-color:color-mix(in srgb,var(--color-gold) 65%,transparent); background:color-mix(in srgb,var(--color-cream) 6%,transparent); }
+.builder-bottom strong::before { border-color:color-mix(in srgb,var(--color-gold) 40%,transparent); }
+.personalizer-price { align-self:flex-start; margin:auto 6px 0; padding:4px 14px 5px; font-family:var(--font-display); font-size:19px; font-weight:500; line-height:1.1; color:var(--color-bordo-deep); font-variant-numeric:lining-nums tabular-nums; white-space:nowrap; }
+.cart-line-price, .drawer-price, .cart-drawer-total dd { font-family:var(--font-display); font-weight:500; line-height:1.1; color:var(--color-bordo-deep); font-variant-numeric:lining-nums tabular-nums; white-space:nowrap; }
+.cart-line-price { padding:4px 14px 5px; font-size:21px; }
+.drawer-price { padding:3px 11px 4px; font-size:17px; }
+.cart-drawer-total dd { padding:4px 16px 5px; font-size:24px; }
+@media(prefers-reduced-motion:reduce) { .product-card-body > .card-price { transition:none; } }
+.price-tag del,.card-price del { font-variant-numeric:lining-nums; }
+.price-tag del .price-currency,.card-price del .price-currency { font-weight:inherit; }
+.product-price { font-size:34px; line-height:1; }
+.quick-view-price { font-size:28px; }
+.builder-bottom strong { font-size:30px; line-height:1; }
+.summary-total strong { font-size:32px; line-height:1; }
+.personalizer-preview-total strong { font-size:27px; line-height:1; }
 
 /* ---------- Özel günler ---------- */
 .special-days-page .page-intro { margin-bottom:12px; }

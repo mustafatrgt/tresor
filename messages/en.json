@@ -321,6 +321,7 @@
     "newBadge": "New",
     "wasPrice": "Price before discount: {price}",
     "flavorCount": "{count, plural, one {# flavour in the box} other {# flavours in the box}}",
+    "flavorsTitle": "Flavours",
     "messageAdd": "Add a gift note",
     "messageRemove": "Remove the note",
     "decrease": "Decrease quantity",
@@ -1829,7 +1830,9 @@
     "vatHint": "Prices include VAT. The store rate is set on the Payments and VAT page.",
     "vatIncluded": "This price includes {vat} VAT ({rate}%).",
     "skuGenerate": "Create a new code from the product name",
-    "skuHint": "The button beside it makes a short code from the name, like VOTREPALAIS000001."
+    "skuHint": "The button beside it makes a short code from the name, like VOTREPALAIS000001.",
+    "flavorsTitle": "Flavours",
+    "flavorsIntro": "Shown under the description on the product page, each in a round photo. Add a photo and a name for every flavour in the box."
   },
   "Delivery": {
     "title": "Choose your delivery area",
@@ -2869,6 +2872,34 @@
     "typeSkipped": "Only JPG, PNG, WebP or AVIF files can be added.",
     "tooMany": "A product can have at most {max} photos.",
     "legacy": "This product still uses the original catalogue images. Photos you upload replace them."
+  },
+  "ProductFlavors": {
+    "empty": "No flavours yet. Without flavours this section does not show on the product page.",
+    "add": "Add flavour",
+    "hint": "Up to {max} flavours · Photos are cropped square from the centre · JPG, PNG, WebP, AVIF · up to 10 MB",
+    "nameTr": "Name (Turkish)",
+    "nameEn": "Name (English)",
+    "nameTrPlaceholder": "e.g. Antep Fıstığı",
+    "nameEnPlaceholder": "e.g. Pistachio · Turkish is shown if empty",
+    "choosePhoto": "Choose a photo for {name}",
+    "changePhoto": "Change the photo of {name}",
+    "removePhoto": "Remove the photo of flavour {number}",
+    "moveUp": "Move flavour {number} up",
+    "moveDown": "Move flavour {number} down",
+    "remove": "Delete flavour {number}",
+    "save": "Save flavours",
+    "saving": "Saving flavours…",
+    "saved": "Flavours saved. The product page is updated.",
+    "discard": "Discard",
+    "unsaved": "There are unsaved flavour changes.",
+    "nameRequired": "Every flavour needs a Turkish name.",
+    "nameTooLong": "Flavour names can be at most {max} characters.",
+    "typeSkipped": "Only JPG, PNG, WebP or AVIF files can be added.",
+    "limits": "Photos must be JPG, PNG, WebP or AVIF and at most 10 MB each.",
+    "denied": "Only authorised managers can change flavours.",
+    "invalid": "Invalid product or flavour details.",
+    "saveError": "The flavours could not be saved. The current flavours are kept; please try again.",
+    "stale": "This product's flavours changed in another session. Reload the page and try again."
   },
   "CardGallery": {
     "photos": "Photos of {name}",
