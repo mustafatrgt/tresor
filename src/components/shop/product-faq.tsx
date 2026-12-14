@@ -1,7 +1,8 @@
 import {getTranslations} from 'next-intl/server';
 import {FaqSection, type FaqItem} from './faq';
 import {money} from '@/lib/catalog';
-import {PICKUP_DISCOUNT, type DeliveryArea} from '@/lib/delivery';
+import {readPickupDiscount, type DeliveryArea} from '@/lib/delivery';
+import {storeSettings} from '@/lib/settings';
 import type {Allergen} from '@/lib/commerce/product-facts';
 import {JsonLd, siteUrl} from '@/lib/seo';
 
@@ -12,14 +13,14 @@ export type {FaqItem} from './faq';
  * delivery areas and the pickup discount. With `name` the same-day question names the product.
  */
 export async function orderingFaq({locale, deadline, areas, name}: {locale: string; deadline: string | null; areas: readonly DeliveryArea[]; name?: string}): Promise<FaqItem[]> {
-  const t = await getTranslations('ProductFaq');
+  const t = await getTranslations('ProductFaq'), pickupDiscount = readPickupDiscount((await storeSettings()).pickup_discount_cents);
   const list = listFormat(locale);
   const cities = [...new Set(areas.map(a => a.city))];
   const coverage = cities.map(city => t('cityDistricts', {city, districts: list([...new Set(areas.filter(a => a.city === city).map(a => a.district))])})).join('; ');
   const items: FaqItem[] = [];
   if (deadline) items.push({id: 'same-day', question: name ? t('sameDay.q', {name}) : t('sameDay.general'), answer: t('sameDay.a', {time: deadline})});
   if (areas.length) items.push({id: 'areas', question: t('areas.q'), answer: t('areas.a', {coverage})});
-  items.push({id: 'pickup', question: t('pickup.q'), answer: t('pickup.a', {discount: money(PICKUP_DISCOUNT, locale)})});
+  items.push({id: 'pickup', question: t('pickup.q'), answer: pickupDiscount ? t('pickup.a', {discount: money(pickupDiscount, locale)}) : t('pickup.aPlain')});
   items.push({id: 'note', question: t('note.q'), answer: t('note.a')});
   items.push({id: 'tracking', question: t('tracking.q'), answer: t('tracking.a')});
   return items;

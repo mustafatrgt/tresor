@@ -12,8 +12,10 @@ export default async function proxy(request: NextRequest) {
  // In maintenance every shop page shows the maintenance notice; sign-in pages, the panel and staff previews stay open.
  if (!maintenanceExempt(path) && !request.cookies.has(PREVIEW_COOKIE) && await maintenanceOn()) {
   const locale = /^\/en(\/|$)/.test(path) ? 'en' : 'tr';
-  const response = NextResponse.rewrite(new URL(`/${locale}/bakim`, request.url), {status: 503});
-  response.headers.set('Retry-After', '3600');
+  // Sent as 200: Vercel answers a 503 from the proxy with its own "deployment unavailable" page instead of ours.
+  // Search engines are kept off the notice with noindex rather than the status code.
+  const response = NextResponse.rewrite(new URL(`/${locale}/bakim`, request.url));
+  response.headers.set('X-Robots-Tag', 'noindex');
   response.headers.set('Cache-Control', 'no-store');
   return response;
  }

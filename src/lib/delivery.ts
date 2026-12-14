@@ -19,8 +19,12 @@ export type DeliveryAddress={street:string;buildingNo:string;floor:string;apartm
 export const emptyDeliveryAddress:DeliveryAddress={street:'',buildingNo:'',floor:'',apartmentNo:''};
 export function validStreet(street:string){return street.trim().length>=2&&street.trim().length<=400;}
 
-// One fixed discount per order; never let a small basket become negative.
-/** Taken off the bag total when the order is collected from the shop (kuruş). */
-export const PICKUP_DISCOUNT=10000;
-export function pickupDiscount(subtotal:number,pickup:boolean){return pickup?Math.min(PICKUP_DISCOUNT,Math.max(0,subtotal)):0;}
-export function payableTotal(subtotal:number,pickup:boolean){return subtotal-pickupDiscount(subtotal,pickup);}
+// One fixed discount per order, set in the panel (Teslimat); never let a small basket become negative.
+/** Taken off the bag total when the order is collected from the shop (kuruş), until the panel says otherwise. */
+export const DEFAULT_PICKUP_DISCOUNT=10000;
+/** The highest discount the panel accepts (1.000 TL), matching the database check. */
+export const MAX_PICKUP_DISCOUNT=100000;
+/** A stored amount as a whole-lira kuruş value within range; anything else falls back to no discount. */
+export function readPickupDiscount(value:unknown){return typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<=MAX_PICKUP_DISCOUNT&&value%100===0?value:0;}
+export function pickupDiscount(subtotal:number,pickup:boolean,amount:number){return pickup?Math.min(Math.max(0,amount),Math.max(0,subtotal)):0;}
+export function payableTotal(subtotal:number,pickup:boolean,amount:number){return subtotal-pickupDiscount(subtotal,pickup,amount);}

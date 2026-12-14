@@ -13,6 +13,7 @@ import {CartThumbnail,ItemDescription,ItemName} from './cart-view';
 import {FulfillmentChoice} from './fulfillment-choice';
 import {QuantityStepper} from './quantity-stepper';
 import {Money} from './merch';
+import {boxBuilderEnabled} from '@/lib/features';
 
 // Pages that already show the whole bag do not need the side panel.
 export const fullBagPages=new Set(['/sepet','/odeme']);
@@ -35,7 +36,7 @@ function SameDayStrip({deadline}:{deadline:string}){
 
 /** Mini bag that slides in from the right; a native modal <dialog> handles focus, Escape and the backdrop. */
 export function CartDrawer({deadline}:{deadline:string|null}){
- const {items,ready,update,remove,bag:catalogue,coupon,drawer,closeDrawer}=useCart(),{pickup}=useDelivery();
+ const {items,ready,update,remove,bag:catalogue,coupon,drawer,closeDrawer}=useCart(),{pickup,discount:pickupAmount}=useDelivery();
  const t=useTranslations('CartDrawer'),c=useTranslations('Cart'),pickupText=useTranslations('Pickup'),couponText=useTranslations('Coupon'),nav=useTranslations('Nav'),locale=useLocale(),pathname=usePathname();
  const dialog=useRef<HTMLDialogElement>(null);
  const [leaving,setLeaving]=useState<string[]>([]);
@@ -51,8 +52,8 @@ export function CartDrawer({deadline}:{deadline:string|null}){
   setLeaving(old=>[...old,key]);
   window.setTimeout(()=>{remove(key);setLeaving(old=>old.filter(k=>k!==key));},leaveMs);
  };
- const count=items.reduce((n,i)=>n+i.quantity,0),subtotal=cartTotal(items,catalogue),discount=pickupDiscount(subtotal,pickup),couponCut=couponDiscount(coupon,subtotal,discount);
- const total=payableTotal(subtotal,pickup)-couponCut;
+ const count=items.reduce((n,i)=>n+i.quantity,0),subtotal=cartTotal(items,catalogue),discount=pickupDiscount(subtotal,pickup,pickupAmount),couponCut=couponDiscount(coupon,subtotal,discount);
+ const total=payableTotal(subtotal,pickup,pickupAmount)-couponCut;
  const href=(id:string)=>{const product=catalogue.find(p=>p.id===id);return product?(product.kind==='addon'?'/sepet':productHref(product,locale)):'/kutunu-tasarla';};
  return <dialog ref={dialog} className="cart-drawer" aria-labelledby="cart-drawer-title" onClose={closeDrawer} onClick={event=>{if(event.target===event.currentTarget)closeDrawer();}}>
   <div className="cart-drawer-inner">
@@ -64,7 +65,7 @@ export function CartDrawer({deadline}:{deadline:string|null}){
     <span className="drawer-empty-mark" aria-hidden="true"><Icon name="bag"/></span>
     <h3>{c('emptyTitle')}</h3><p>{c('emptyText')}</p>
     <Link href="/koleksiyonlar" className="button" onClick={closeDrawer}>{c('continue')}<Icon name="arrow"/></Link>
-    <Link href="/kutunu-tasarla" className="text-link" onClick={closeDrawer}>{t('design')}</Link>
+    {boxBuilderEnabled && <Link href="/kutunu-tasarla" className="text-link" onClick={closeDrawer}>{t('design')}</Link>}
    </div>:<>
     <div className="drawer-delivery">
      <FulfillmentChoice/>

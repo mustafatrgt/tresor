@@ -10,11 +10,13 @@ import {adminProductImage} from '@/lib/admin/product-image';
 import {AdminPageHeader} from '@/components/admin/page-header';
 import {AdminIcon, type AdminIconName} from '@/components/admin/admin-nav';
 import {AutoSubmitSelect} from '@/components/admin/auto-submit-select';
+import {purgeProduct, restoreProduct, trashProduct} from './actions';
 export const dynamic = 'force-dynamic';
 export const metadata = {robots: {index: false, follow: false}};
 
 const statuses = ['active', 'draft', 'archived'] as const;
 const sorts = ['newest', 'updated', 'name', 'priceHigh', 'priceLow'] as const;
+const outcomes = ['trashed', 'restored', 'purged'] as const, problems = ['denied', 'inSet', 'pending', 'failed'] as const;
 /** What a product needs before it looks finished in the shop, in the order the badges are shown. */
 const checks = [['photo', 'photo'], ['category', 'folder'], ['description', 'text'], ['english', 'tag']] as const satisfies readonly (readonly [string, AdminIconName])[];
 type Check = (typeof checks)[number][0];
@@ -24,7 +26,7 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
   setRequestLocale(locale);
   const session = await staffSession();
   if (!session) return redirect({href: '/panel', locale});
-  const t = await getTranslations('Admin'), s = await getTranslations('AdminShell'), l = await getTranslations('AdminShell.productList');
+  const t = await getTranslations('Admin'), s = await getTranslations('AdminShell'), l = await getTranslations('AdminShell.productList'), x = await getTranslations('ProductTrash');
   const query = await searchParams, raw = (key: string) => typeof query[key] === 'string' ? query[key] as string : '';
 
   const [productResult, categoryResult] = await Promise.all([
@@ -35,14 +37,17 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
 
   const categories = categoryResult.data.map(category => {const names = category.name as Record<string, string>; return {id: category.id, name: names[locale] ?? names.tr ?? category.id};});
   const categoryName = new Map(categories.map(category => [category.id, category.name]));
-  const status = statuses.find(value => value === raw('status')) ?? '';
+  // "trash" is its own view: products in the trash are left out of every other count and filter.
+  const inTrash = raw('status') === 'trash';
+  const status = inTrash ? '' : statuses.find(value => value === raw('status')) ?? '';
+  const done = outcomes.find(value => value === raw('done')), problem = problems.find(value => value === raw('error'));
   const sort = sorts.find(value => value === raw('sort')) ?? 'newest';
   const category = raw('category') === 'none' || categoryName.has(raw('category')) ? raw('category') : '';
   const issuesOnly = raw('issues') === '1';
   const search = raw('q').trim().slice(0, 80);
 
   const canEdit = session.can('catalog.edit');
-  const all = productResult.data.map(product => {
+  const every = productResult.data.map(product => {
     const copy = (code: string) => product.store_product_translations.find(row => row.locale === code);
     const own = copy(locale) ?? copy('tr') ?? product.store_product_translations[0];
     const categoryIds = product.store_product_categories.map(row => row.category_id);
@@ -52,9 +57,11 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
     if (!categoryIds.length) missing.push('category');
     if (!copy('tr')?.description.trim()) missing.push('description');
     if (!copy('en')?.name.trim()) missing.push('english');
-    return {...product, name: own?.name || product.id, slugEn: copy('en')?.slug, image, categoryIds, missing};
+    return {...product, name: own?.name || product.id, slugEn: copy('en')?.slug, image, categoryIds, missing, deletedAt: product.deleted_at ?? null};
   });
-  type Row = (typeof all)[number];
+  type Row = (typeof every)[number];
+  const trashed = every.filter(product => product.deletedAt), all = inTrash ? trashed : every.filter(product => !product.deletedAt);
+  const confirming = inTrash ? trashed.find(product => product.id === raw('confirm')) : undefined;
 
   const needle = search.toLocaleLowerCase(locale);
   const matches = (product: Row, ignoreStatus = false) =>
@@ -70,11 +77,11 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
     priceLow: (a, b) => a.price_cents - b.price_cents
   };
   const shown = all.filter(product => matches(product)).sort(order[sort]);
-  const countFor = (value: string) => all.filter(product => matches(product, true) && (!value || product.status === value)).length;
-  const withIssues = all.filter(product => product.missing.length > 0).length;
+  const countFor = (value: string) => every.filter(product => !product.deletedAt).filter(product => matches(product, true) && (!value || product.status === value)).length;
+  const withIssues = every.filter(product => !product.deletedAt && product.missing.length > 0).length;
 
-  const href = (next: Partial<Record<'status' | 'sort' | 'category' | 'issues' | 'q', string>>) => {
-    const state = {status, sort: sort === 'newest' ? '' : sort, category, issues: issuesOnly ? '1' : '', q: search, ...next};
+  const href = (next: Partial<Record<'status' | 'sort' | 'category' | 'issues' | 'q' | 'confirm', string>>) => {
+    const state = {status: inTrash ? 'trash' : status, sort: sort === 'newest' ? '' : sort, category, issues: issuesOnly ? '1' : '', q: search, ...next};
     const params = new URLSearchParams(Object.entries(state).filter(([, value]) => value));
     const text = params.toString();
     return text ? `/panel/urunler?${text}` : '/panel/urunler';
@@ -88,17 +95,33 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
 
     <div className="pl-toolbar">
       <nav className="admin-segments" aria-label={s('filterLabel')}>
-        {(['', ...statuses] as const).map(value => <Link key={value || 'all'} href={href({status: value})} aria-current={status === value ? 'page' : undefined}>
+        {(['', ...statuses] as const).map(value => <Link key={value || 'all'} href={href({status: value})} aria-current={!inTrash && status === value ? 'page' : undefined}>
           {value ? t(value) : s('filterAll')}<span>{countFor(value)}</span>
         </Link>)}
+        <Link href={href({status: 'trash', issues: ''})} aria-current={inTrash ? 'page' : undefined} className="pl-trash-tab"><AdminIcon name="trash"/>{x('tab')}<span>{trashed.length}</span></Link>
       </nav>
-      <Link href={href({issues: issuesOnly ? '' : '1'})} className="pl-issues" aria-pressed={issuesOnly}>
+      {!inTrash && <Link href={href({issues: issuesOnly ? '' : '1'})} className="pl-issues" aria-pressed={issuesOnly}>
         <AdminIcon name="alert"/>{l('needsWork')}<span>{withIssues}</span>
-      </Link>
+      </Link>}
     </div>
 
+    {done && <p className="admin-flash" role="status">{x(`done.${done}`)}</p>}
+    {problem && <p className="notice" role="alert">{x(`error.${problem}`)}</p>}
+    {inTrash && <p className="pl-trash-intro admin-muted">{x('intro')}</p>}
+    {confirming && <section className="admin-card pl-confirm" role="alertdialog" aria-labelledby="pl-confirm-title" aria-describedby="pl-confirm-text">
+      <span className="pe-icon"><AdminIcon name="alert"/></span>
+      <div>
+        <h2 id="pl-confirm-title">{x('confirmTitle', {name: confirming.name})}</h2>
+        <p id="pl-confirm-text">{x('confirmText')}</p>
+        <div className="pl-confirm-actions">
+          <form action={purgeProduct}><input type="hidden" name="id" value={confirming.id}/><button className="button pl-danger"><AdminIcon name="trash"/>{x('confirmYes')}</button></form>
+          <Link href={href({confirm: ''})} className="button button-outline">{x('cancel')}</Link>
+        </div>
+      </div>
+    </section>}
+
     <Form action="" className="pl-filters" role="search">
-      {status && <input type="hidden" name="status" value={status}/>}
+      {(status || inTrash) && <input type="hidden" name="status" value={inTrash ? 'trash' : status}/>}
       {issuesOnly && <input type="hidden" name="issues" value="1"/>}
       <label className="pl-search">
         <span className="sr-only">{s('searchLabel')}</span>
@@ -134,7 +157,7 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
         <span role="columnheader" className="pl-col-price">{l('colPrice')}</span>
         <span role="columnheader">{l('colStatus')}</span>
         <span role="columnheader" className="pl-col-ready">{l('colReadiness')}</span>
-        <span role="columnheader" className="pl-col-updated">{l('colUpdated')}</span>
+        <span role="columnheader" className="pl-col-updated">{inTrash ? x('colDeleted') : l('colUpdated')}</span>
         <span role="columnheader"><span className="sr-only">{l('colActions')}</span></span>
       </div>
       {shown.map(product => {
@@ -156,21 +179,25 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
             <strong className="admin-num">{money(product.price_cents, locale)}</strong>
             {compare && <s className="admin-num"><span className="sr-only">{l('wasPrice')} </span>{money(compare, locale)}</s>}
           </span>
-          <span role="cell" className="pl-status"><span className={`admin-badge admin-badge-${product.status}`}>{t(product.status)}</span></span>
+          <span role="cell" className="pl-status">{(() => {const shown = inTrash ? statuses.find(value => value === product.status_before_delete) ?? product.status : product.status; return <span className={`admin-badge admin-badge-${shown}`}>{t(shown)}</span>;})()}</span>
           <span role="cell" className="pl-ready">
             {product.missing.length ? <span className="pl-checks">
               {checks.map(([key, icon]) => product.missing.includes(key) && <span key={key} className="pl-miss" title={l(`missing.${key}`)}><AdminIcon name={icon}/><span className="sr-only">{l(`missing.${key}`)}</span></span>)}
             </span> : <span className="pl-ok"><AdminIcon name="check"/>{l('ready')}</span>}
           </span>
-          <span role="cell" className="pl-updated"><time dateTime={product.updated_at} title={fullDate.format(new Date(product.updated_at))}>{date.format(new Date(product.updated_at))}</time></span>
+          <span role="cell" className="pl-updated">{(() => {const when = inTrash && product.deletedAt ? product.deletedAt : product.updated_at; return <time dateTime={when} title={fullDate.format(new Date(when))}>{date.format(new Date(when))}</time>;})()}</span>
           <span role="cell" className="pl-actions">
+            {canEdit && (inTrash ? <>
+              <form action={restoreProduct}><input type="hidden" name="id" value={product.id}/><button className="pl-store" title={x('restore')}><AdminIcon name="refresh"/><span className="sr-only">{x('restoreNamed', {name: product.name})}</span></button></form>
+              <Link href={href({confirm: product.id})} className="pl-store pl-store-danger" title={x('purge')}><AdminIcon name="trash"/><span className="sr-only">{x('purgeNamed', {name: product.name})}</span></Link>
+            </> : <form action={trashProduct}><input type="hidden" name="id" value={product.id}/><button className="pl-store pl-store-danger" title={x('trash')}><AdminIcon name="trash"/><span className="sr-only">{x('trashNamed', {name: product.name})}</span></button></form>)}
             {product.status === 'active' && <ShopLink href={productHref(product, locale)} target="_blank" className="pl-store" title={l('viewInStore')}><AdminIcon name="store"/><span className="sr-only">{l('viewInStoreNamed', {name: product.name})}</span></ShopLink>}
-            {canEdit && <span className="admin-row-arrow" aria-hidden="true"><AdminIcon name="chevronRight"/></span>}
+            {canEdit && !inTrash && <span className="admin-row-arrow" aria-hidden="true"><AdminIcon name="chevronRight"/></span>}
           </span>
         </div>;
       })}
     </div> : <div className="pl-none admin-card">
-      <p>{filtered || status ? s('noResults') : l('emptyCatalog')}</p>
+      <p>{inTrash && !filtered ? x('empty') : filtered || status ? s('noResults') : l('emptyCatalog')}</p>
       {filtered && <Link href={href({q: '', category: '', issues: ''})} className="button button-outline">{l('clearFilters')}</Link>}
     </div>}
   </>;

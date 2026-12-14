@@ -4,6 +4,8 @@ import {staffSession} from '@/lib/supabase/server';
 import {DeliveryAreas, type DeliveryArea} from '@/components/admin/delivery-areas';
 import {AdminPageHeader} from '@/components/admin/page-header';
 import {DeliveryHours} from '@/components/admin/delivery-hours';
+import {PickupDiscount} from '@/components/admin/pickup-discount';
+import {DEFAULT_PICKUP_DISCOUNT, readPickupDiscount} from '@/lib/delivery';
 import {readCutoff, readWindows} from '@/lib/commerce/delivery-windows';
 export const dynamic = 'force-dynamic';
 export const metadata = {robots: {index: false, follow: false}};
@@ -30,6 +32,7 @@ export default async function DeliveryAreasPage({params}: PageProps<'/[locale]/p
   return <>{header}
     <DeliveryHours windows={readWindows(settings && 'delivery_windows' in settings ? settings.delivery_windows : undefined)}
       cutoff={readCutoff(settings && 'delivery_cutoff_minutes' in settings ? settings.delivery_cutoff_minutes : undefined)} canEdit={canEdit}/>
+    <PickupDiscount cents={settings && 'pickup_discount_cents' in settings ? readPickupDiscount(settings.pickup_discount_cents) : DEFAULT_PICKUP_DISCOUNT} canEdit={canEdit}/>
     <DeliveryAreas areas={areas} canEdit={canEdit}/>
   </>;
 }

@@ -6,6 +6,7 @@ import {productHref} from '@/lib/product-path';
 import {staffSession} from '@/lib/supabase/server';
 import {products, productImageUrl} from '@/lib/catalog';
 import {AdminPageHeader} from '@/components/admin/page-header';
+import {restoreProduct, trashProduct} from '../actions';
 import {AdminIcon} from '@/components/admin/admin-nav';
 import {ProductEditor} from '@/components/admin/product-editor';
 import {ProductGallery} from '@/components/admin/product-gallery';
@@ -22,7 +23,7 @@ export default async function ProductEditPage({params, searchParams}: PageProps<
   setRequestLocale(locale);
   const session = await staffSession();
   if (!session || !session.can('catalog.edit')) return redirect({href: '/panel/urunler', locale});
-  const [t, s, e] = await Promise.all([getTranslations('Admin'), getTranslations('AdminShell'), getTranslations('ProductEditor')]);
+  const [t, s, e, x] = await Promise.all([getTranslations('Admin'), getTranslations('AdminShell'), getTranslations('ProductEditor'), getTranslations('ProductTrash')]);
   const [productResult, categoryResult, settingsResult] = await Promise.all([
     session.client.from('store_products').select('*,store_product_translations(*),store_product_categories(category_id),store_product_media(path,position)').eq('id', id).maybeSingle(),
     session.client.from('store_categories').select('id,name').order('position'),
@@ -41,15 +42,22 @@ export default async function ProductEditPage({params, searchParams}: PageProps<
   const view = product.presentation && typeof product.presentation === 'object' && !Array.isArray(product.presentation) ? product.presentation : {};
   const old = products.find(row => row.id === id), legacy = media.length ? [] : old?.gallery.length ? [...old.gallery] : typeof view.image === 'string' ? [view.image] : old?.image ? [old.image] : [];
   const categories = categoryResult.data.map(category => {const names = category.name as Record<string, string>; return {id: category.id, name: names[locale] ?? names.tr ?? category.id};});
-  const merch = 'compare_at_price_cents' in product;
+  const merch = 'compare_at_price_cents' in product, trashed = Boolean(product.deleted_at);
 
   return <>
     <AdminPageHeader
       section={<Link href="/panel/urunler" className="pe-back"><AdminIcon name="chevronLeft"/>{s('products')}</Link>}
       title={<span className="pe-title">{name}<span className={`admin-badge admin-badge-${product.status}`}>{t(product.status)}</span></span>}
       intro={e('intro', {sku: product.sku})}
-      actions={product.status === 'active' && <ShopLink href={productHref({slug: product.slug, slugEn}, locale)} target="_blank" className="button button-outline"><AdminIcon name="store"/>{e('viewInStore')}</ShopLink>}/>
+      actions={<>
+        {product.status === 'active' && <ShopLink href={productHref({slug: product.slug, slugEn}, locale)} target="_blank" className="button button-outline"><AdminIcon name="store"/>{e('viewInStore')}</ShopLink>}
+        {!trashed && <form action={trashProduct}><input type="hidden" name="id" value={product.id}/><button className="button button-outline pl-danger-outline" title={x('trashHint')}><AdminIcon name="trash"/>{x('trash')}</button></form>}
+      </>}/>
     {created && <p className="admin-flash" role="status">{t('created')}</p>}
+    {trashed && <div className="notice pe-trashed" role="status"><span>{x('inTrash')}</span>
+      <form action={restoreProduct}><input type="hidden" name="id" value={product.id}/><button className="button button-outline"><AdminIcon name="refresh"/>{x('restore')}</button></form>
+      <Link href={{pathname: '/panel/urunler', query: {status: 'trash', confirm: product.id}}} className="text-link">{x('purge')}</Link>
+    </div>}
     <ProductEditor
       product={{id: product.id, sku: product.sku, kind: product.kind, status: product.status, price: product.price_cents / 100,
         compareAt: merch && product.compare_at_price_cents ? product.compare_at_price_cents / 100 : null, pinned: merch ? product.bestseller_pinned ?? false : null,

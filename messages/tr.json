@@ -553,7 +553,8 @@
     "shippingCutoff": "Aynı gün teslimat için son sipariş",
     "shippingAreas": "Teslimat bölgeleri",
     "shippingPickup": "Mağazadan teslim",
-    "shippingPickupText": "Siparişinizi mağazadan teslim alırsanız sepet toplamından {discount} düşülür."
+    "shippingPickupText": "Siparişinizi mağazadan teslim alırsanız sepet toplamından {discount} düşülür.",
+    "shippingPickupPlain": "Siparişinizi mağazadan teslim alabilirsiniz; adres girmeniz gerekmez."
   },
   "Error": {
     "title": "Bu hazineyi bulamadık.",
@@ -1917,8 +1918,8 @@
     "method": "Teslim alma yöntemi",
     "delivery": "Adresime teslim edilsin",
     "pickup": "Mağazadan teslim alacağım",
-    "benefit": "100 TL indirim",
-    "hint": "Siparişinizi mağazadan teslim alın, sepet toplamında 100 TL indirim kazanın.",
+    "hint": "Siparişinizi mağazadan teslim alın, sepet toplamında {discount} indirim kazanın.",
+    "hintPlain": "Siparişinizi mağazadan teslim alabilirsiniz; adres girmeniz gerekmez.",
     "discount": "Mağazadan teslim indirimi",
     "total": "İndirimli toplam",
     "scope": "Bu seçim sepetinizdeki tüm ürünler için geçerlidir. Adres girmeden devam edebilirsiniz.",
@@ -1999,7 +2000,8 @@
     },
     "pickup": {
       "q": "Siparişimi mağazadan teslim alabilir miyim?",
-      "a": "Evet. Teslim alma yöntemi olarak \"Mağazadan teslim alacağım\"ı seçerseniz sepet toplamınızdan {discount} düşülür ve adres girmeniz gerekmez."
+      "a": "Evet. Teslim alma yöntemi olarak \"Mağazadan teslim alacağım\"ı seçerseniz sepet toplamınızdan {discount} düşülür ve adres girmeniz gerekmez.",
+      "aPlain": "Evet. Teslim alma yöntemi olarak \"Mağazadan teslim alacağım\"ı seçebilirsiniz; adres girmeniz gerekmez."
     },
     "flavors": {
       "q": "{name} kutusunda hangi lezzetler var?",
@@ -3294,6 +3296,51 @@
       "overlap": "Saat aralıkları birbiriyle çakışmamalı.",
       "count": "En fazla 6 saat aralığı ekleyebilirsiniz.",
       "cutoff": "Son sipariş süresi geçersiz."
+    }
+  },
+  "PickupDiscount": {
+    "title": "Mağazadan teslim indirimi",
+    "intro": "Müşteri siparişini mağazadan teslim almayı seçtiğinde sepet toplamından düşülen tutar. Her siparişte bir kez uygulanır.",
+    "amount": "İndirim tutarı",
+    "unit": "TL",
+    "hint": "Tam TL olarak girin, en fazla 1.000 TL. 0 girerseniz indirim kapanır; mağazadan teslim alma seçeneği yine görünür.",
+    "preview": "Müşterinin göreceği:",
+    "off": "İndirim yok",
+    "save": "İndirimi kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "Mağazadan teslim indirimi kaydedildi.",
+    "failed": "Kaydedilemedi. Lütfen tekrar deneyin.",
+    "pending": "Veritabanı güncellemesi henüz uygulanmamış; indirim kaydedilemedi.",
+    "denied": "Teslimat ayarlarını değiştirme yetkiniz yok.",
+    "invalid": "Tutarı 0 ile 1.000 TL arasında, tam TL olarak girin."
+  },
+  "ProductTrash": {
+    "tab": "Çöp kutusu",
+    "trash": "Çöp kutusuna taşı",
+    "trashNamed": "{name} ürününü çöp kutusuna taşı",
+    "trashHint": "Ürün mağazadan hemen kalkar; çöp kutusundan geri alabilirsiniz.",
+    "intro": "Çöp kutusundaki ürünler mağazada görünmez. Geri alabilir ya da kalıcı olarak silebilirsiniz.",
+    "inTrash": "Bu ürün çöp kutusunda; mağazada görünmüyor.",
+    "colDeleted": "Silinme",
+    "restore": "Geri al",
+    "restoreNamed": "{name} ürününü geri al",
+    "purge": "Kalıcı olarak sil",
+    "purgeNamed": "{name} ürününü kalıcı olarak sil",
+    "confirmTitle": "{name} kalıcı olarak silinsin mi?",
+    "confirmText": "Ürün; fotoğrafları, lezzetleri, setleri ve yorumlarıyla birlikte silinir. Bu işlem geri alınamaz. Geçmiş siparişlerdeki ürün adı ve fiyatı korunur.",
+    "confirmYes": "Evet, kalıcı olarak sil",
+    "cancel": "Vazgeç",
+    "empty": "Çöp kutusu boş.",
+    "done": {
+      "trashed": "Ürün çöp kutusuna taşındı ve mağazadan kalktı.",
+      "restored": "Ürün çöp kutusundan geri alındı.",
+      "purged": "Ürün kalıcı olarak silindi."
+    },
+    "error": {
+      "denied": "Ürünleri değiştirme yetkiniz yok.",
+      "inSet": "Bu ürün bir sette ek ürün olarak kullanılıyor; önce Setler sayfasından çıkarın.",
+      "pending": "Veritabanı güncellemesi henüz uygulanmamış; işlem yapılamadı.",
+      "failed": "İşlem tamamlanamadı. Lütfen tekrar deneyin."
     }
   },
   "Cookies": {

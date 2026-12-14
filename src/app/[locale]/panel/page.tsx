@@ -65,7 +65,7 @@ export default async function AdminPage({params, searchParams}: PageProps<'/[loc
   const planDay = query.plan === 'yarin' ? tomorrowKey : todayKey;
   const [analytics, productResult, recentResult, openResult, couponResult, planResult, settingsResult, reviewResult] = await Promise.all([
     seesSales ? loadAnalytics(session.client, days, tests, locale) : Promise.resolve(null),
-    session.client.from('store_products').select('id,status,kind,price_cents,sku,presentation,store_product_translations(locale,name),store_product_media(path,position)').order('created_at', {ascending: false}),
+    session.client.from('store_products').select('id,status,kind,price_cents,sku,presentation,store_product_translations(locale,name),store_product_media(path,position)').is('deleted_at', null).order('created_at', {ascending: false}),
     session.client.from('store_orders').select('id,number,status,total_cents,created_at,is_test,fulfillment_method,email,delivery_address,store_order_items(name_snapshot,quantity)').order('created_at', {ascending: false}).limit(6),
     session.client.from('store_orders').select('status,is_test,payment_method,payment_status,payment_due_at').in('status', [...openStatuses]).limit(1000),
     session.client.from('store_coupons').select('code,active,ends_at').eq('active', true).not('ends_at', 'is', null).lte('ends_at', weekAhead()),

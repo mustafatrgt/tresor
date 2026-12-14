@@ -19,7 +19,7 @@ export default async function SetsPage({params}: PageProps<'/[locale]/panel/setl
   const s = await getTranslations('AdminShell'), a = await getTranslations('Admin');
   const canEdit = session!.can('catalog.edit');
   const [productResult, setResult] = await Promise.all([
-    session!.client.from('store_products').select('id,slug,status,kind,price_cents,sku,presentation,store_product_translations(locale,name),store_product_media(path,position)').neq('status', 'archived').order('created_at', {ascending: false}),
+    session!.client.from('store_products').select('id,slug,status,kind,price_cents,sku,presentation,store_product_translations(locale,name),store_product_media(path,position)').is('deleted_at', null).neq('status', 'archived').order('created_at', {ascending: false}),
     session!.client.from('store_product_sets').select('id,product_id,name_tr,name_en,price_cents,active,featured,position,store_product_set_items(addon_id,quantity)').order('position').order('created_at')
   ]);
   const header = <AdminPageHeader title={s('sets')} intro={s('setsIntro')}/>;

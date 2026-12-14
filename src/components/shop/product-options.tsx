@@ -10,6 +10,7 @@ import {DeliverySelector} from './delivery-selector';
 import {QuantityStepper} from './quantity-stepper';
 import {useCart} from './cart-provider';
 import {Icon} from '@/components/ui';
+import {boxBuilderEnabled} from '@/lib/features';
 type Props = {product: Product; sets?: readonly ProductSet[]; addons?: readonly Product[]; initialSet?: string | null;
   /** Shown under the add-to-bag button (the same-day delivery note). */
   note?: ReactNode};
@@ -76,7 +77,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
       <button disabled={!ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
     </div>
     {note}
-    {product.kind === 'gift' && !product.details && <Link className="text-link" href={{pathname: '/kutunu-tasarla', query: {occasion: product.occasion}}}>{t('customize')}<Icon name="arrow"/></Link>}
+    {boxBuilderEnabled && product.kind === 'gift' && !product.details && <Link className="text-link" href={{pathname: '/kutunu-tasarla', query: {occasion: product.occasion}}}>{t('customize')}<Icon name="arrow"/></Link>}
     <DeliverySelector addressFields={false}/>
   </div>;
 }

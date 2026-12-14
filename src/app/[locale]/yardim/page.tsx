@@ -4,7 +4,7 @@ import {storeCatalogue} from '@/lib/commerce/catalogue';
 import {readCutoff, readWindows, sameDayDeadline} from '@/lib/commerce/delivery-windows';
 import {bankAccounts, localized, storeSettings, whatsappHref} from '@/lib/settings';
 import {money} from '@/lib/catalog';
-import {PICKUP_DISCOUNT} from '@/lib/delivery';
+import {readPickupDiscount} from '@/lib/delivery';
 import {FaqJsonLd, listFormat, orderingFaq, type FaqItem} from '@/components/shop/product-faq';
 import {FaqList} from '@/components/shop/faq';
 
@@ -18,6 +18,7 @@ export default async function HelpPage({params}: PageProps<'/[locale]/yardim'>) 
   const {locale} = await params;
   setRequestLocale(locale);
   const [t, checkout, n, settings, {areas}] = await Promise.all([getTranslations('Help'), getTranslations('Checkout'), getTranslations('Nav'), storeSettings(), storeCatalogue()]);
+  const pickupDiscount = readPickupDiscount(settings.pickup_discount_cents);
   const windows = readWindows(settings.delivery_windows), cutoff = readCutoff(settings.delivery_cutoff_minutes);
   const deadline = sameDayDeadline(windows, cutoff), list = listFormat(locale);
 
@@ -47,7 +48,7 @@ export default async function HelpPage({params}: PageProps<'/[locale]/yardim'>) 
           <div><dt>{t('shippingHours')}</dt><dd>{windows.length ? list(windows.map(w => `${w.start}–${w.end}`)) : t('shippingHoursNone')}</dd></div>
           {deadline && <div><dt>{t('shippingCutoff')}</dt><dd>{deadline}</dd></div>}
           {areas.length > 0 && <div><dt>{t('shippingAreas')}</dt><dd>{[...new Set(areas.map(a => a.city))].map(city => `${city}: ${list([...new Set(areas.filter(a => a.city === city).map(a => a.district))])}`).join(' · ')}</dd></div>}
-          <div><dt>{t('shippingPickup')}</dt><dd>{t('shippingPickupText', {discount: money(PICKUP_DISCOUNT, locale)})}</dd></div>
+          <div><dt>{t('shippingPickup')}</dt><dd>{pickupDiscount ? t('shippingPickupText', {discount: money(pickupDiscount, locale)}) : t('shippingPickupPlain')}</dd></div>
         </dl>
       </section>
       <section id="iletisim">

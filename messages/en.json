@@ -553,7 +553,8 @@
     "shippingCutoff": "Last order for same-day delivery",
     "shippingAreas": "Delivery areas",
     "shippingPickup": "Collect from the shop",
-    "shippingPickupText": "Collect your order from the shop and {discount} comes off your bag total."
+    "shippingPickupText": "Collect your order from the shop and {discount} comes off your bag total.",
+    "shippingPickupPlain": "You can collect your order from the shop, with no address needed."
   },
   "Error": {
     "title": "We couldn’t find this treasure.",
@@ -1917,8 +1918,8 @@
     "method": "How would you like to receive your order?",
     "delivery": "Deliver to my address",
     "pickup": "I will collect from the store",
-    "benefit": "Save TRY 100",
-    "hint": "Collect your order from the store and save TRY 100 on your order total.",
+    "hint": "Collect your order from the store and save {discount} on your order total.",
+    "hintPlain": "Collect your order from the store, with no address needed.",
     "discount": "Store collection discount",
     "total": "Discounted total",
     "scope": "This choice applies to all items in your bag. No delivery address is needed.",
@@ -1999,7 +2000,8 @@
     },
     "pickup": {
       "q": "Can I collect my order from the shop?",
-      "a": "Yes. Choose \"I will collect from the store\" as the delivery method and {discount} comes off your bag total, with no address needed."
+      "a": "Yes. Choose \"I will collect from the store\" as the delivery method and {discount} comes off your bag total, with no address needed.",
+      "aPlain": "Yes. Choose \"I will collect from the store\" as the delivery method, with no address needed."
     },
     "flavors": {
       "q": "Which flavours are in the {name} box?",
@@ -3294,6 +3296,51 @@
       "overlap": "Time windows must not overlap.",
       "count": "You can add up to 6 time windows.",
       "cutoff": "The same-day cut-off is not valid."
+    }
+  },
+  "PickupDiscount": {
+    "title": "Store pickup discount",
+    "intro": "Taken off the bag total when a customer chooses to collect the order from the shop. Applied once per order.",
+    "amount": "Discount amount",
+    "unit": "TRY",
+    "hint": "Whole lira only, up to 1,000 TRY. Enter 0 to turn the discount off; store pickup stays available.",
+    "preview": "What customers see:",
+    "off": "No discount",
+    "save": "Save discount",
+    "saving": "Saving…",
+    "saved": "Store pickup discount saved.",
+    "failed": "Could not save. Please try again.",
+    "pending": "The database update has not been applied yet; the discount could not be saved.",
+    "denied": "You do not have permission to change delivery settings.",
+    "invalid": "Enter a whole-lira amount between 0 and 1,000 TRY."
+  },
+  "ProductTrash": {
+    "tab": "Trash",
+    "trash": "Move to trash",
+    "trashNamed": "Move {name} to the trash",
+    "trashHint": "The product leaves the shop at once; you can put it back from the trash.",
+    "intro": "Products in the trash are not shown in the shop. Put them back or delete them for good.",
+    "inTrash": "This product is in the trash and not shown in the shop.",
+    "colDeleted": "Deleted",
+    "restore": "Restore",
+    "restoreNamed": "Restore {name}",
+    "purge": "Delete for good",
+    "purgeNamed": "Delete {name} for good",
+    "confirmTitle": "Delete {name} for good?",
+    "confirmText": "The product is deleted with its photos, flavours, sets and reviews. This cannot be undone. Past orders keep the product's name and price.",
+    "confirmYes": "Yes, delete for good",
+    "cancel": "Cancel",
+    "empty": "The trash is empty.",
+    "done": {
+      "trashed": "The product was moved to the trash and removed from the shop.",
+      "restored": "The product was restored from the trash.",
+      "purged": "The product was deleted for good."
+    },
+    "error": {
+      "denied": "You do not have permission to change products.",
+      "inSet": "This product is an add-on in a set; take it out on the Sets page first.",
+      "pending": "The database update has not been applied yet; nothing was changed.",
+      "failed": "That did not work. Please try again."
     }
   },
   "Cookies": {

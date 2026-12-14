@@ -3,6 +3,7 @@ import {cache} from 'react';
 import {createClient} from '@supabase/supabase-js';
 import type {Database} from '@/types/database';
 import {defaultCutoff, defaultWindows} from '@/lib/commerce/delivery-windows';
+import {DEFAULT_PICKUP_DISCOUNT} from '@/lib/delivery';
 
 export type StoreSettings = Omit<Database['public']['Tables']['store_settings']['Row'], 'id' | 'updated_by'>;
 
@@ -13,7 +14,7 @@ export const defaultSettings: StoreSettings = {
  contact_phone:'',contact_email:'',whatsapp:'',instagram:'',address:'',updated_at:'',
  vat_rate:20,transfer_enabled:false,transfer_accounts:[],transfer_hours:24,transfer_note_tr:'',transfer_note_en:'',
  cod_enabled:false,cod_note_tr:'',cod_note_en:'',
- delivery_windows:defaultWindows,delivery_cutoff_minutes:defaultCutoff
+ delivery_windows:defaultWindows,delivery_cutoff_minutes:defaultCutoff,pickup_discount_cents:DEFAULT_PICKUP_DISCOUNT
 };
 
 /** Store-wide settings, cached with the catalogue and refreshed when an owner saves them. */

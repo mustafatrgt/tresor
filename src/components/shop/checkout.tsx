@@ -59,8 +59,8 @@ export function Checkout({customer,payment,hours}:{customer:CheckoutCustomer;pay
    try {
     if (!live && scenario === 'declined') {setError(t('failed'));return;}
     if (live) {if (!method) {setError(t('chooseMethod'));return;} data.set('payment', method);}
-    const subtotal=cartTotal(items,catalogue),cut=couponDiscount(coupon,subtotal,pickupDiscount(subtotal,delivery.pickup));
-    data.set('items',JSON.stringify(items));data.set('coupon',cut>0&&coupon?coupon.code:'');data.set('expectedTotal',String(payableTotal(subtotal,delivery.pickup)-cut));
+    const subtotal=cartTotal(items,catalogue),cut=couponDiscount(coupon,subtotal,pickupDiscount(subtotal,delivery.pickup,delivery.discount));
+    data.set('items',JSON.stringify(items));data.set('coupon',cut>0&&coupon?coupon.code:'');data.set('expectedTotal',String(payableTotal(subtotal,delivery.pickup,delivery.discount)-cut));
     const body=JSON.stringify([...data.entries()]);
     if(!attempt.current||attempt.current.body!==body) attempt.current={body,key:crypto.randomUUID()};
     data.set('key',attempt.current.key);

@@ -14,7 +14,7 @@ export default async function CrossSellsPage({params}: PageProps<'/[locale]/pane
   if (!session) return redirect({href: '/panel', locale});
   const t = await getTranslations('Admin'), s = await getTranslations('AdminShell');
   const [productResult, ruleResult] = await Promise.all([
-    session.client.from('store_products').select('id,status,store_product_translations(locale,name)').order('created_at'),
+    session.client.from('store_products').select('id,status,store_product_translations(locale,name)').is('deleted_at', null).order('created_at'),
     session.client.from('store_cross_sells').select('id,source_product_id,target_product_id,placement,active').order('priority')
   ]);
   const header = <AdminPageHeader section={s('groupCatalog')} title={s('crossSells')} intro={t('crossSellIntro')}/>;

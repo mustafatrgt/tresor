@@ -793,6 +793,10 @@ export type Database = {
           // Optional until 20261213140000_product_facts.sql is applied.
           facts?: Json
           flavors?: Json
+          // Optional until 20261220120000_product_trash.sql is applied.
+          deleted_at?: string | null
+          deleted_by?: string | null
+          status_before_delete?: string | null
         }
         Insert: {
           bestseller_pinned?: boolean
@@ -813,6 +817,10 @@ export type Database = {
           // Optional until 20261213140000_product_facts.sql is applied.
           facts?: Json
           flavors?: Json
+          // Optional until 20261220120000_product_trash.sql is applied.
+          deleted_at?: string | null
+          deleted_by?: string | null
+          status_before_delete?: string | null
         }
         Update: {
           bestseller_pinned?: boolean
@@ -833,6 +841,10 @@ export type Database = {
           // Optional until 20261213140000_product_facts.sql is applied.
           facts?: Json
           flavors?: Json
+          // Optional until 20261220120000_product_trash.sql is applied.
+          deleted_at?: string | null
+          deleted_by?: string | null
+          status_before_delete?: string | null
         }
         Relationships: []
       }
@@ -867,9 +879,9 @@ export type Database = {
         Relationships: []
       }
       store_settings: {
-        Row: { id: boolean; maintenance: boolean; maintenance_title_tr: string; maintenance_title_en: string; maintenance_message_tr: string; maintenance_message_en: string; orders_open: boolean; orders_closed_message_tr: string; orders_closed_message_en: string; announcement_tr: string; announcement_en: string; contact_phone: string; contact_email: string; whatsapp: string; instagram: string; address: string; updated_at: string; updated_by: string | null; vat_rate: number; transfer_enabled: boolean; transfer_accounts: Json; transfer_hours: number; transfer_note_tr: string; transfer_note_en: string; cod_enabled: boolean; cod_note_tr: string; cod_note_en: string; delivery_windows: Json; delivery_cutoff_minutes: number }
-        Insert: { id?: boolean; maintenance?: boolean; maintenance_title_tr?: string; maintenance_title_en?: string; maintenance_message_tr?: string; maintenance_message_en?: string; orders_open?: boolean; orders_closed_message_tr?: string; orders_closed_message_en?: string; announcement_tr?: string; announcement_en?: string; contact_phone?: string; contact_email?: string; whatsapp?: string; instagram?: string; address?: string; updated_at?: string; updated_by?: string | null; vat_rate?: number; transfer_enabled?: boolean; transfer_accounts?: Json; transfer_hours?: number; transfer_note_tr?: string; transfer_note_en?: string; cod_enabled?: boolean; cod_note_tr?: string; cod_note_en?: string; delivery_windows?: Json; delivery_cutoff_minutes?: number }
-        Update: { id?: boolean; maintenance?: boolean; maintenance_title_tr?: string; maintenance_title_en?: string; maintenance_message_tr?: string; maintenance_message_en?: string; orders_open?: boolean; orders_closed_message_tr?: string; orders_closed_message_en?: string; announcement_tr?: string; announcement_en?: string; contact_phone?: string; contact_email?: string; whatsapp?: string; instagram?: string; address?: string; updated_at?: string; updated_by?: string | null; vat_rate?: number; transfer_enabled?: boolean; transfer_accounts?: Json; transfer_hours?: number; transfer_note_tr?: string; transfer_note_en?: string; cod_enabled?: boolean; cod_note_tr?: string; cod_note_en?: string; delivery_windows?: Json; delivery_cutoff_minutes?: number }
+        Row: { id: boolean; maintenance: boolean; maintenance_title_tr: string; maintenance_title_en: string; maintenance_message_tr: string; maintenance_message_en: string; orders_open: boolean; orders_closed_message_tr: string; orders_closed_message_en: string; announcement_tr: string; announcement_en: string; contact_phone: string; contact_email: string; whatsapp: string; instagram: string; address: string; updated_at: string; updated_by: string | null; vat_rate: number; transfer_enabled: boolean; transfer_accounts: Json; transfer_hours: number; transfer_note_tr: string; transfer_note_en: string; cod_enabled: boolean; cod_note_tr: string; cod_note_en: string; delivery_windows: Json; delivery_cutoff_minutes: number; pickup_discount_cents: number }
+        Insert: { id?: boolean; maintenance?: boolean; maintenance_title_tr?: string; maintenance_title_en?: string; maintenance_message_tr?: string; maintenance_message_en?: string; orders_open?: boolean; orders_closed_message_tr?: string; orders_closed_message_en?: string; announcement_tr?: string; announcement_en?: string; contact_phone?: string; contact_email?: string; whatsapp?: string; instagram?: string; address?: string; updated_at?: string; updated_by?: string | null; vat_rate?: number; transfer_enabled?: boolean; transfer_accounts?: Json; transfer_hours?: number; transfer_note_tr?: string; transfer_note_en?: string; cod_enabled?: boolean; cod_note_tr?: string; cod_note_en?: string; delivery_windows?: Json; delivery_cutoff_minutes?: number; pickup_discount_cents?: number }
+        Update: { id?: boolean; maintenance?: boolean; maintenance_title_tr?: string; maintenance_title_en?: string; maintenance_message_tr?: string; maintenance_message_en?: string; orders_open?: boolean; orders_closed_message_tr?: string; orders_closed_message_en?: string; announcement_tr?: string; announcement_en?: string; contact_phone?: string; contact_email?: string; whatsapp?: string; instagram?: string; address?: string; updated_at?: string; updated_by?: string | null; vat_rate?: number; transfer_enabled?: boolean; transfer_accounts?: Json; transfer_hours?: number; transfer_note_tr?: string; transfer_note_en?: string; cod_enabled?: boolean; cod_note_tr?: string; cod_note_en?: string; delivery_windows?: Json; delivery_cutoff_minutes?: number; pickup_discount_cents?: number }
         Relationships: []
       }
       store_roles: {
@@ -1002,6 +1014,10 @@ export type Database = {
       store_settings_save: { Args: { p: Json }; Returns: undefined }
       store_payment_settings_save: { Args: { p: Json }; Returns: undefined }
       store_delivery_hours_save: { Args: { p_windows: Json; p_cutoff: number }; Returns: undefined }
+      store_pickup_discount_save: { Args: { p_cents: number }; Returns: undefined }
+      store_product_trash: { Args: { p_id: string }; Returns: undefined }
+      store_product_restore: { Args: { p_id: string }; Returns: undefined }
+      store_product_purge: { Args: { p_id: string }; Returns: undefined }
       store_mark_order_paid: { Args: { p_order: string; p_note?: string }; Returns: undefined }
       store_profile_avatar_save: { Args: { p_path: string | null }; Returns: string | null }
       store_next_sku: { Args: { p_name: string }; Returns: string }

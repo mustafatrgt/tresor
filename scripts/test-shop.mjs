@@ -127,8 +127,8 @@ test('street names are required without rejecting short numbered streets',()=>{
 
 test('pickup has one fixed discount per order and never a negative payable total',()=>{
  const {pickupDiscount,payableTotal,deliverySelection}=require(join(folder,'delivery.js'));
- assert.equal(pickupDiscount(83000,true),10000);assert.equal(payableTotal(83000,true),73000);
- assert.equal(payableTotal(83000,false),83000);assert.equal(payableTotal(5000,true),0);assert.equal(pickupDiscount(0,true),0);
+ assert.equal(pickupDiscount(83000,true,10000),10000);assert.equal(payableTotal(83000,true,10000),73000);assert.equal(payableTotal(83000,true,0),83000);
+ assert.equal(payableTotal(83000,false,10000),83000);assert.equal(payableTotal(5000,true,10000),0);assert.equal(pickupDiscount(0,true,10000),0);
  assert.equal(deliverySelection(JSON.stringify({fulfillment:'pickup'}),[]).fulfillment,'pickup');
 });
 
