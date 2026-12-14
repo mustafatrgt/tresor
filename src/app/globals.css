@@ -3697,6 +3697,8 @@ form[data-pending] .pl-search svg { animation: nav-wait 1s ease-in-out infinite;
 .reviews-note { display:flex; align-items:flex-start; gap:12px; margin:0; padding:16px 18px; font-size:13px; line-height:1.6; color:var(--color-ink); background:color-mix(in srgb,var(--color-cream-dark) 60%,transparent); border-radius:6px; }
 .reviews-note > svg { flex-shrink:0; width:20px; height:20px; color:var(--color-gold-deep); }
 .reviews-note p { margin:0; }
+/* Holds the place of the visitor's note or form while the browser asks for it, so the section does not jump. */
+.reviews-note-placeholder { min-height:56px; }
 .reviews-note .text-link { padding-block:6px; min-height:36px; }
 .reviews-note-pending { background:color-mix(in srgb,var(--color-gold) 14%,transparent); }
 

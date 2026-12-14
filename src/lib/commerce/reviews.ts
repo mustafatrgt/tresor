@@ -1,6 +1,7 @@
 import 'server-only';
 import {cache} from 'react';
-import {createStoreClient} from '@/lib/supabase/server';
+import {createClient} from '@supabase/supabase-js';
+import type {Database} from '@/types/database';
 
 export type Review = {id: string; rating: number; body: string; createdAt: string; author?: string | null};
 export type ReviewSummary = {
@@ -13,10 +14,16 @@ export type ReviewSummary = {
   reviews: Review[];
 };
 
-/** A product's approved reviews and what this visitor may do; loaded once per request (the price line and the reviews section share it). */
-export const productReviews = cache(async (productId: string): Promise<{data: ReviewSummary | null; signedIn: boolean}> => {
-  const client = await createStoreClient();
-  if (!client) return {data: null, signedIn: false};
-  const [result, claims] = await Promise.all([client.rpc('store_product_reviews', {p_product: productId}), client.auth.getClaims()]);
-  return {data: result.error ? null : result.data as ReviewSummary | null, signedIn: Boolean(claims.data?.claims?.sub)};
+/**
+ * A product's approved reviews and score, the same for every visitor; loaded once per render (the price line and the
+ * reviews section share it). Read without the visitor's cookies, like the catalogue, so product pages stay static:
+ * a cookie read while a page is built statically fails the whole page. What this visitor may do is asked by the page
+ * itself afterwards (reviewAccess in review-actions.ts).
+ */
+export const productReviews = cache(async (productId: string): Promise<ReviewSummary | null> => {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return null;
+  const client = createClient<Database>(url, key, {auth: {persistSession: false, autoRefreshToken: false}, global: {fetch: (input, init) => fetch(input, {...init, next: {revalidate: 60, tags: ['store-reviews']}})}});
+  const {data, error} = await client.rpc('store_product_reviews', {p_product: productId});
+  return error ? null : data as ReviewSummary | null;
 });

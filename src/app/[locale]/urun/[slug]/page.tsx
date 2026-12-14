@@ -2,7 +2,7 @@ import {storeCatalogue} from '@/lib/commerce/catalogue';
 import {recommendedProducts} from '@/lib/commerce/recommendations';
 import {notFound} from 'next/navigation';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {products as staticProducts,productImageUrl} from '@/lib/catalog';
+import {productImageUrl} from '@/lib/catalog';
 import {absoluteAsset, absoluteUrl, BreadcrumbJsonLd, JsonLd, pageMetadata, siteUrl} from '@/lib/seo';
 import {Suspense, type CSSProperties} from 'react';
 import Image from 'next/image';
@@ -31,7 +31,11 @@ import {InfoSummary} from '@/components/shop/info-summary';
 import {storeSettings} from '@/lib/settings';
 import {readCutoff, readWindows, sameDayDeadline} from '@/lib/commerce/delivery-windows';
 
-export function generateStaticParams() {return staticProducts.map(p => ({slug: p.slug}));}
+/** Every product on sale is built ahead, under its address in each language; products added later are built on first visit. */
+export async function generateStaticParams({params: {locale}}: {params: {locale: string}}) {
+  const {products} = await storeCatalogue();
+  return products.map(product => ({slug: localizedSlug(product, locale)}));
+}
 export async function generateMetadata({params}: PageProps<'/[locale]/urun/[slug]'>) {
   const {locale, slug} = await params;
   const {products} = await storeCatalogue();
@@ -68,7 +72,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const storage = (locale === 'en' ? facts.storage?.en : facts.storage?.tr) ?? facts.storage?.tr ?? facts.storage?.en;
   const [fx, al, r, reviews] = await Promise.all([getTranslations('ProductInfo'), getTranslations('Allergens'), getTranslations('Reviews'), productReviews(product.id)]);
   // The score beside the price links down to the reviews; it shows once a review is approved.
-  const reviewCount = reviews.data?.count ?? 0, reviewAverage = reviews.data?.average ?? 0;
+  const reviewCount = reviews?.count ?? 0, reviewAverage = reviews?.average ?? 0;
   const score = new Intl.NumberFormat(locale === 'tr' ? 'tr-TR' : 'en-GB', {minimumFractionDigits: 1, maximumFractionDigits: 1});
   // One line under the allergen heading, so the answer shows before the panel is opened.
   const list = new Intl.ListFormat(locale === 'en' ? 'en-GB' : 'tr-TR', {style: 'long', type: 'conjunction'});

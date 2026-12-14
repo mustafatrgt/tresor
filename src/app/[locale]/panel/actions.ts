@@ -202,6 +202,7 @@ export async function moderateReview(form: FormData) {
  if(!/^[0-9a-f-]{36}$/i.test(id) || !['approved','rejected'].includes(status)) throw new Error(t('review.saveError'));
  const {error}=await session.client.rpc('store_moderate_review',{p_id:id,p_status:status});
  if(error) throw new Error(t('review.saveError'));
+ updateTag('store-reviews');
  revalidatePath('/[locale]/urun/[slug]','page');
  revalidatePath('/[locale]/panel/yorumlar','page');
  revalidatePath('/[locale]/panel','page');

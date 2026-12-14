@@ -1,8 +1,7 @@
 import {getTranslations} from 'next-intl/server';
-import {Link} from '@/i18n/navigation';
 import {Icon} from '@/components/ui';
 import {productReviews} from '@/lib/commerce/reviews';
-import {ReviewForm} from './review-form';
+import {ReviewAccess} from './review-access';
 import {Stars} from './stars';
 
 /**
@@ -10,18 +9,15 @@ import {Stars} from './stars';
  * Writing one is offered only to a signed-in buyer of a delivered, paid order; staff approve it before it shows.
  */
 export async function ProductReviews({productId, locale}: {productId: string; locale: string}) {
-  const t = await getTranslations('Reviews'), {data, signedIn} = await productReviews(productId);
+  const t = await getTranslations('Reviews'), data = await productReviews(productId);
   const number = new Intl.NumberFormat(locale === 'tr' ? 'tr-TR' : 'en-GB', {minimumFractionDigits: 1, maximumFractionDigits: 1});
   const date = new Intl.DateTimeFormat(locale === 'tr' ? 'tr-TR' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul'});
   const count = data?.count ?? 0, average = data?.average ?? 0;
   // Before the moderation migration the spread is worked out from the reviews on the page.
   const spread = data?.distribution ?? Object.fromEntries([1, 2, 3, 4, 5].map(n => [String(n), data?.reviews.filter(r => r.rating === n).length ?? 0]));
 
-  const action = !data ? <p className="reviews-note" role="status">{t('unavailable')}</p>
-    : data.pending ? <p className="reviews-note reviews-note-pending"><Icon name="clock"/><span>{t('pending')}</span></p>
-    : data.reviewed ? <p className="reviews-note"><Icon name="check"/><span>{t('already')}</span></p>
-    : data.eligible ? <ReviewForm productId={productId}/>
-    : <div className="reviews-note reviews-note-locked"><Icon name="shield"/><div><p>{t(signedIn ? 'notEligible' : 'signIn')}</p>{!signedIn && <Link href="/hesabim" className="text-link">{t('login')}</Link>}</div></div>;
+  // Who may write is asked by the browser, so the page stays the same for everyone (and static).
+  const action = data ? <ReviewAccess productId={productId}/> : <p className="reviews-note" role="status">{t('unavailable')}</p>;
 
   return <section id="reviews" className="section product-reviews" aria-labelledby="reviews-title">
     <div className="reviews-layout">
