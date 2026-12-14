@@ -69,20 +69,28 @@ export function HeroStage({image, skipLabel, children}: {image?: StageImage; ski
     // Betik çok geç geldiyse içerik zaten görünür hâle gelmiştir (CSS emniyeti); üzerine perde kapatılmaz.
     const first = stage.querySelector('.hero-copy > *');
     const revealed = first !== null && Number(getComputedStyle(first).opacity) > 0.5;
-    if (stage.dataset.state === 'open' || revealed) { open(); made.showOpen(); }
+    // Sahne ekranda değilse (sayfa ortadayken yenilendi, tarayıcı kaydırmayı geri getirdi) açılış kimseye
+    // görünmez; görünmeyen sahnede çizim de durur. Perde kapalı kalıp geri dönüldüğünde yazının önünde hızla
+    // açılmaya zorlanınca kumaş sıçrar ve bükülür; bu yüzden o anda perde doğrudan açık hâliyle kurulur.
+    const offscreen = () => {const box = stage.getBoundingClientRect(); return box.bottom <= 0 || box.top >= window.innerHeight;};
+    const settle = () => { open(); if (document.hidden || offscreen()) made.showOpen(); else made.finish(); };
+    if (stage.dataset.state === 'open' || revealed || offscreen()) { open(); made.showOpen(); }
     else {
       introPlayed = true;
       made.play();
       stage.dataset.state = 'play';
       // Sayfa arka planda bir sekmede açıldıysa kumaş benzetimi beklemiştir (çizim sekme görünmezken durur) ama
       // içerik zamanında belirir; perde kapalı kalıp sonradan yazının önünde açılmasın diye açık hâle getirilir.
-      timer = window.setTimeout(() => { open(); if (document.hidden) made.showOpen(); else made.finish(); }, INTRO_MS);
-      skip.current = () => { if (stage.dataset.state !== 'play') return; open(); made.finish(); };
+      // Kaydırma geri yüklemesi açılış başladıktan sonra da gelebilir; sahne o sırada ekrandan çıkmışsa perde
+      // yine doğrudan açılır.
+      timer = window.setTimeout(settle, INTRO_MS);
+      skip.current = () => { if (stage.dataset.state !== 'play') return; settle(); };
       // Kaydırmak ya da bir tuşa basmak beklemeyi keser; perde hızla açılır.
       const {signal} = listeners, hurry = () => skip.current();
       window.addEventListener('keydown', hurry, {signal});
       window.addEventListener('wheel', hurry, {signal, passive: true});
       window.addEventListener('touchmove', hurry, {signal, passive: true});
+      window.addEventListener('scroll', () => { if (offscreen()) skip.current(); }, {signal, passive: true});
     }
 
     return () => { window.clearTimeout(timer); listeners.abort(); skip.current = () => {}; made.destroy(); delete stage.dataset.ready; };

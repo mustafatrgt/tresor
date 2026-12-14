@@ -2534,8 +2534,9 @@ body:has(.admin-app, .admin-auth) :is(.site-footer, .back-to-top) { display: non
 body:has(.maintenance-page) :is(.skip-link,.sticky-header,.subnav,.promo-ticker,.site-footer,.announcement-bar,.back-to-top) { display:none; }
 /* The coming-soon page is the home page's curtain on its own: it fills the screen and opens on the notice. */
 /* Perde her zaman tam ekran: görünen alan kadar (mobilde adres çubuğu açılıp kapandıkça da), ne uzun ne kısa. */
-.maintenance-page { flex:1; display:block; height:100vh; height:100dvh; overflow:hidden; background:var(--color-bordo-deep); color:var(--color-cream); text-align:center; }
-.maintenance-page .home-hero { height:100%; max-height:none; min-height:0; }
+.maintenance-page { flex:none; display:block; height:100vh; height:100dvh; overflow:hidden; background:var(--color-bordo-deep); color:var(--color-cream); text-align:center; }
+/* Ekran yüksekliği doğrudan verilir: perde bir boyut kabı (container: size), %100 yazılırsa esnek düzende sıfıra iner. */
+.maintenance-page .home-hero { height:100vh; height:100dvh; max-height:none; min-height:0; }
 .maintenance-page .hero-copy { justify-content:center; padding-bottom:calc(var(--valance, 0px) * .5); }
 .maintenance-logo { width:min(300px,64vw,40dvh); height:auto; margin-inline:auto; filter:drop-shadow(0 2px 10px color-mix(in srgb,var(--color-bordo-deep) 70%,transparent)); }
 .maintenance-page .hero-copy h1 { margin-top:min(26px,3cqh); }
