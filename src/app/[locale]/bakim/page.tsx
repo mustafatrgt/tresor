@@ -31,7 +31,7 @@ export default async function MaintenancePage({params}: PageProps<'/[locale]/bak
   return <main id="main" className="maintenance-page">
     <HeroStage skipLabel={home('skipIntro')}>
       <div className="hero-copy container maintenance-inner">
-        <Image src="/images/logo-wordmark.webp" alt="Trésor — L’art d’offrir" width={700} height={215} className="maintenance-logo" priority/>
+        <Image src="/images/logo.svg" alt="Trésor — L’art d’offrir" width={700} height={215} className="maintenance-logo" priority/>
         <h1>{title}</h1>
         <Divider/>
         <p>{message}</p>

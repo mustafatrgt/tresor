@@ -36,7 +36,7 @@ export default async function AdminPage({params, searchParams}: PageProps<'/[loc
     const client = await createStoreClient(), user = client ? (await client.auth.getUser()).data.user : null;
     return <div className="admin-login">
       <div className="admin-login-brand">
-        <Image src="/images/logo.webp" alt="Trésor — L’art d’offrir" width={852} height={371} sizes="220px" loading="eager"/>
+        <Image src="/images/logo-full.svg" alt="Trésor — L’art d’offrir" width={700} height={325} loading="eager"/>
         <span>{s('loginTag')}</span>
       </div>
       <div className="admin-login-card">

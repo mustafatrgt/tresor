@@ -56,7 +56,7 @@ function CourierArtwork(){
   <path className="assurance-detail-highlight" d="M23 81h122v5H23Z"/>
   <path className="assurance-line" d="M18 96h132M84 77v19M70 67c-8-12 5-20 14 8 9-28 22-20 14-8L84 88Z"/>
   <rect className="assurance-logo-plate" x="23" y="102" width="122" height="48" rx="3"/>
-  <svg x="26" y="109" width="116" height="34" viewBox="75 18 700 145" preserveAspectRatio="xMidYMid meet" className="assurance-parcel-logo"><image href="/images/logo.webp" width="852" height="371"/></svg>
+  <svg x="26" y="109" width="116" height="34" viewBox="0 0 700 145" preserveAspectRatio="xMidYMid meet" className="assurance-parcel-logo"><image href="/images/logo.svg" width="700" height="215"/></svg>
   </g>
   <path className="assurance-star assurance-star-twinkle" d="m282 45 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
  </g></svg>;
