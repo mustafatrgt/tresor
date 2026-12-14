@@ -3333,6 +3333,7 @@
     "empty": "Çöp kutusu boş.",
     "done": {
       "trashed": "Ürün çöp kutusuna taşındı ve mağazadan kalktı.",
+      "trashedMany": "{count} ürün çöp kutusuna taşındı ve mağazadan kalktı.",
       "restored": "Ürün çöp kutusundan geri alındı.",
       "purged": "Ürün kalıcı olarak silindi."
     },
@@ -3340,8 +3341,15 @@
       "denied": "Ürünleri değiştirme yetkiniz yok.",
       "inSet": "Bu ürün bir sette ek ürün olarak kullanılıyor; önce Setler sayfasından çıkarın.",
       "pending": "Veritabanı güncellemesi henüz uygulanmamış; işlem yapılamadı.",
-      "failed": "İşlem tamamlanamadı. Lütfen tekrar deneyin."
-    }
+      "failed": "İşlem tamamlanamadı. Lütfen tekrar deneyin.",
+      "partial": "{count} ürün taşınamadı; lütfen tekrar deneyin."
+    },
+    "selectAll": "Görünen tüm ürünleri seç",
+    "selectRow": "{name} ürününü seç",
+    "selected": "{count} ürün seçildi",
+    "clearSelection": "Seçimi kaldır",
+    "trashSelected": "Seçilenleri çöp kutusuna taşı",
+    "moving": "Taşınıyor…"
   },
   "Cookies": {
     "title": "Çerez tercihleriniz",

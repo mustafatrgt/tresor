@@ -11,12 +11,13 @@ import {AdminPageHeader} from '@/components/admin/page-header';
 import {AdminIcon, type AdminIconName} from '@/components/admin/admin-nav';
 import {AutoSubmitSelect} from '@/components/admin/auto-submit-select';
 import {purgeProduct, restoreProduct, trashProduct} from './actions';
+import {BulkSelectAll, ProductBulkBar} from '@/components/admin/product-bulk';
 export const dynamic = 'force-dynamic';
 export const metadata = {robots: {index: false, follow: false}};
 
 const statuses = ['active', 'draft', 'archived'] as const;
 const sorts = ['newest', 'updated', 'name', 'priceHigh', 'priceLow'] as const;
-const outcomes = ['trashed', 'restored', 'purged'] as const, problems = ['denied', 'inSet', 'pending', 'failed'] as const;
+const outcomes = ['trashed', 'trashedMany', 'restored', 'purged'] as const, problems = ['denied', 'inSet', 'pending', 'failed'] as const;
 /** What a product needs before it looks finished in the shop, in the order the badges are shown. */
 const checks = [['photo', 'photo'], ['category', 'folder'], ['description', 'text'], ['english', 'tag']] as const satisfies readonly (readonly [string, AdminIconName])[];
 type Check = (typeof checks)[number][0];
@@ -47,6 +48,8 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
   const search = raw('q').trim().slice(0, 80);
 
   const canEdit = session.can('catalog.edit');
+  // Ticking several products moves them to the trash together (not in the trash view itself).
+  const bulk = canEdit && raw('status') !== 'trash';
   const every = productResult.data.map(product => {
     const copy = (code: string) => product.store_product_translations.find(row => row.locale === code);
     const own = copy(locale) ?? copy('tr') ?? product.store_product_translations[0];
@@ -105,7 +108,8 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
       </Link>}
     </div>
 
-    {done && <p className="admin-flash" role="status">{x(`done.${done}`)}</p>}
+    {done && <p className="admin-flash" role="status">{x(`done.${done}`, {count: Number(raw('count')) || 0})}</p>}
+    {Number(raw('failed')) > 0 && <p className="notice" role="alert">{x('error.partial', {count: Number(raw('failed'))})}</p>}
     {problem && <p className="notice" role="alert">{x(`error.${problem}`)}</p>}
     {inTrash && <p className="pl-trash-intro admin-muted">{x('intro')}</p>}
     {confirming && <section className="admin-card pl-confirm" role="alertdialog" aria-labelledby="pl-confirm-title" aria-describedby="pl-confirm-text">
@@ -152,7 +156,7 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
 
     {shown.length ? <div className="pl-table" role="table" aria-label={s('products')}>
       <div className="pl-head" role="row">
-        <span role="columnheader" className="pl-col-product">{l('colProduct')}</span>
+        <span role="columnheader" className="pl-col-product">{bulk && <BulkSelectAll form="pl-bulk" label={x('selectAll')}/>}{l('colProduct')}</span>
         <span role="columnheader" className="pl-col-categories">{l('colCategories')}</span>
         <span role="columnheader" className="pl-col-price">{l('colPrice')}</span>
         <span role="columnheader">{l('colStatus')}</span>
@@ -165,6 +169,7 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
         const compare = product.compare_at_price_cents && product.compare_at_price_cents > product.price_cents ? product.compare_at_price_cents : null;
         return <div key={product.id} role="row" className={`pl-row${canEdit ? ' pl-row-link' : ''}`}>
           <span role="cell" className="pl-product">
+            {bulk && <input type="checkbox" name="ids" value={product.id} form="pl-bulk" className="pl-check" aria-label={x('selectRow', {name: product.name})}/>}
             <span className="admin-thumb">{product.image ? <Image src={product.image} alt="" fill sizes="52px"/> : <span aria-hidden="true">{product.name.charAt(0)}</span>}</span>
             <span className="pl-name">
               {canEdit ? <Link href={`/panel/urunler/${product.id}`}>{product.name}</Link> : <strong>{product.name}</strong>}
@@ -200,5 +205,6 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
       <p>{inTrash && !filtered ? x('empty') : filtered || status ? s('noResults') : l('emptyCatalog')}</p>
       {filtered && <Link href={href({q: '', category: '', issues: ''})} className="button button-outline">{l('clearFilters')}</Link>}
     </div>}
+    {bulk && shown.length > 0 && <ProductBulkBar id="pl-bulk"/>}
   </>;
 }

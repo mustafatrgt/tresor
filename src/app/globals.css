@@ -3183,6 +3183,13 @@ button.pl-store { padding: 0; border: 0; font: inherit; background: none; cursor
 .pl-actions form { display: contents; }
 .pl-store-danger:hover, .pl-store-danger:focus-visible { color: var(--color-negative); background: color-mix(in srgb, var(--color-negative) 10%, transparent); }
 .pl-trash-tab svg { width: 14px; height: 14px; }
+/* Toplu seçim: satırdaki kutu ve seçim yapılınca altta yapışan çubuk. */
+.pl-check { position: relative; z-index: 1; flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--color-bordo); cursor: pointer; }
+.pl-col-product { display: flex; align-items: center; gap: 14px; }
+.pl-bulk { position: sticky; bottom: 16px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 16px; padding: 12px 14px 12px 20px; border-radius: 14px; color: var(--color-cream); background: var(--color-bordo-deep); box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-bordo-deep) 70%, transparent); }
+.pl-bulk strong { margin-right: auto; font-size: 14px; font-weight: 500; }
+.pl-bulk .text-link { padding: 0; border: 0; font: inherit; font-size: 13.5px; color: var(--color-gold-bright); background: none; cursor: pointer; }
+.pl-bulk[hidden] { display: none; }
 .pl-trash-intro { margin: 0 0 14px; font-size: 13.5px; }
 .pl-confirm { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 18px; padding: 20px 22px; border-color: color-mix(in srgb, var(--color-negative) 35%, transparent); }
 .pl-confirm .pe-icon { flex: none; color: var(--color-negative); background: color-mix(in srgb, var(--color-negative) 10%, transparent); }

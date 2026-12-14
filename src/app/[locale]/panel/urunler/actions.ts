@@ -9,7 +9,7 @@ import {readFlavors} from '@/lib/commerce/product-flavors';
  * The product trash. Each action ends on the product list with `done` (what happened) or `error` (why it did not),
  * which the list shows as a notice; they work without JavaScript. The database checks permission and state again.
  */
-type Outcome = {done: 'trashed' | 'restored' | 'purged'} | {error: 'denied' | 'inSet' | 'pending' | 'failed'};
+type Outcome = {done: 'trashed' | 'restored' | 'purged'} | {done: 'trashedMany'; count: string; failed?: string} | {error: 'denied' | 'inSet' | 'pending' | 'failed'};
 
 async function finish(outcome: Outcome, trash: boolean): Promise<never> {
   const locale = await getLocale(), query: Record<string, string> = {...outcome};
@@ -38,6 +38,22 @@ export async function trashProduct(form: FormData) {
   if (error) return finish(failure(error.code), false);
   refresh();
   return finish({done: 'trashed'}, false);
+}
+
+/** Moves the products ticked in the list to the trash, one by one; any that fail are counted and reported. */
+export async function trashProducts(form: FormData) {
+  const session = await staffSession();
+  if (!session?.can('catalog.edit')) return finish({error: 'denied'}, false);
+  const ids = [...new Set(form.getAll('ids').map(String))].filter(id => /^[\w-]{1,80}$/.test(id)).slice(0, 500);
+  if (!ids.length) return finish({error: 'failed'}, false);
+  let moved = 0, failed = 0, lastCode: string | undefined;
+  for (const id of ids) {
+    const {error} = await session.client.rpc('store_product_trash', {p_id: id});
+    if (error) {failed++; lastCode = error.code;} else moved++;
+  }
+  if (moved) refresh();
+  if (!moved) return finish(failure(lastCode), false);
+  return finish({done: 'trashedMany', count: String(moved), ...(failed ? {failed: String(failed)} : {})}, false);
 }
 
 /** Takes a product out of the trash with the status it had before. */
