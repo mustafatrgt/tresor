@@ -1435,6 +1435,7 @@ body:has(.admin-app, .admin-auth) :is(.site-footer, .back-to-top) { display: non
 .admin-badge-active { border-color: color-mix(in srgb, var(--color-gold) 55%, transparent); background: color-mix(in srgb, var(--color-gold) 16%, var(--color-cream)); color: var(--color-bordo); }
 .admin-badge-draft { color: var(--color-gold-deep); background: var(--color-cream); border-style: dashed; }
 .admin-badge-archived { color: var(--admin-muted); }
+.admin-badge-trash { color: var(--color-negative); background: color-mix(in srgb, var(--color-negative) 8%, var(--color-surface)); border-color: color-mix(in srgb, var(--color-negative) 25%, transparent); }
 
 /* Ürün listesi: her satır açılınca düzenleme formunu gösterir */
 .admin-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
@@ -3186,10 +3187,20 @@ button.pl-store { padding: 0; border: 0; font: inherit; background: none; cursor
 /* Toplu seçim: satırdaki kutu ve seçim yapılınca altta yapışan çubuk. */
 .pl-check { position: relative; z-index: 1; flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--color-bordo); cursor: pointer; }
 .pl-col-product { display: flex; align-items: center; gap: 14px; }
-.pl-bulk { position: sticky; bottom: 16px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 16px; padding: 12px 14px 12px 20px; border-radius: 14px; color: var(--color-cream); background: var(--color-bordo-deep); box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-bordo-deep) 70%, transparent); }
-.pl-bulk strong { margin-right: auto; font-size: 14px; font-weight: 500; }
-.pl-bulk .text-link { padding: 0; border: 0; font: inherit; font-size: 13.5px; color: var(--color-gold-bright); background: none; cursor: pointer; }
+.pl-bulk { position: sticky; bottom: 16px; z-index: 5; display: grid; gap: 10px; margin-top: 16px; padding: 12px 14px 12px 20px; border-radius: 14px; color: var(--color-cream); background: var(--color-bordo-deep); box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-bordo-deep) 70%, transparent); }
 .pl-bulk[hidden] { display: none; }
+.pl-bulk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.pl-bulk-row > strong { margin-right: 6px; font-size: 14px; font-weight: 500; }
+.pl-bulk-field { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: color-mix(in srgb, var(--color-cream) 78%, transparent); }
+.pl-bulk-field select, .pl-bulk-field input { min-height: 38px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--color-cream) 26%, transparent); border-radius: 10px; font: inherit; font-size: 13.5px; color: var(--color-cream); background: color-mix(in srgb, var(--color-cream) 8%, transparent); }
+.pl-bulk-field select option, .pl-bulk-field select optgroup { color: var(--color-ink); background: var(--color-surface); }
+.pl-bulk-number input { width: 92px; font-variant-numeric: tabular-nums; }
+.pl-bulk-field :focus-visible { outline: 2px solid var(--color-gold-bright); outline-offset: 1px; }
+.pl-bulk .button { min-height: 38px; }
+.pl-bulk-tools { display: inline-flex; flex-wrap: wrap; gap: 14px; margin-left: auto; }
+.pl-bulk .text-link { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; font: inherit; font-size: 13px; color: var(--color-gold-bright); background: none; cursor: pointer; }
+.pl-bulk-hint { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; font-size: 12.5px; line-height: 1.55; color: color-mix(in srgb, var(--color-cream) 80%, transparent); }
+.pl-bulk-hint[role=alert] { color: var(--color-cream); }
 .pl-trash-intro { margin: 0 0 14px; font-size: 13.5px; }
 .pl-confirm { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 18px; padding: 20px 22px; border-color: color-mix(in srgb, var(--color-negative) 35%, transparent); }
 .pl-confirm .pe-icon { flex: none; color: var(--color-negative); background: color-mix(in srgb, var(--color-negative) 10%, transparent); }

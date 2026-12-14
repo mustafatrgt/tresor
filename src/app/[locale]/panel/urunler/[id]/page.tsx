@@ -47,7 +47,7 @@ export default async function ProductEditPage({params, searchParams}: PageProps<
   return <>
     <AdminPageHeader
       section={<Link href="/panel/urunler" className="pe-back"><AdminIcon name="chevronLeft"/>{s('products')}</Link>}
-      title={<span className="pe-title">{name}<span className={`admin-badge admin-badge-${product.status}`}>{t(product.status)}</span></span>}
+      title={<span className="pe-title">{name}{product.deleted_at ? <span className="admin-badge admin-badge-trash">{x('badge')}</span> : <span className={`admin-badge admin-badge-${product.status}`}>{t(product.status)}</span>}</span>}
       intro={e('intro', {sku: product.sku})}
       actions={<>
         {product.status === 'active' && <ShopLink href={productHref({slug: product.slug, slugEn}, locale)} target="_blank" className="button button-outline"><AdminIcon name="store"/>{e('viewInStore')}</ShopLink>}

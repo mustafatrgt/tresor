@@ -11,7 +11,7 @@ for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
 writeFileSync(join(folder, 'product-input.js'), ts.transpileModule(readFileSync(new URL('../src/lib/commerce/product-input.ts', import.meta.url), 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
-for(const name of ['order-display','tracking','order-workflow','payment','product-facts','delivery-windows']) {
+for(const name of ['order-display','tracking','order-workflow','payment','product-facts','delivery-windows','bulk-pricing']) {
  const code=readFileSync(new URL(`../src/lib/commerce/${name}.ts`,import.meta.url),'utf8');
  writeFileSync(join(folder,`${name}.js`),ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -339,4 +339,18 @@ test('every legal page has unique addresses and a translated, well-formed text i
  assert.deepEqual(readSections([{id:'ok',title:'T',blocks:['a',['b']]},{id:'Bad id',title:'T',blocks:[]},{title:'x'}]),[{id:'ok',title:'T',blocks:['a',['b']]}]);
  // The owner's national ID number must never reach the site.
  for(const file of ['messages/tr.json','messages/en.json','src/lib/legal-pages.ts']) assert.ok(!/\b\d{11}\b/.test(readFileSync(new URL(`../${file}`,import.meta.url),'utf8').replace(/\d{12,}/g,'')),file);
+});
+test('bulk price changes round to whole lira, keep offers honest and never stack campaigns', () => {
+ const {adjustPrice, applyDiscount, removeDiscount} = require(join(folder, 'bulk-pricing.js'));
+ assert.deepEqual(adjustPrice({price: 125000, compareAt: null}, 'percent', 'up', 10), {price: 137500, compareAt: null});
+ assert.deepEqual(adjustPrice({price: 99900, compareAt: null}, 'percent', 'up', 7), {price: 106900, compareAt: null});
+ assert.deepEqual(adjustPrice({price: 100000, compareAt: 120000}, 'amount', 'up', 300), {price: 130000, compareAt: null});
+ assert.deepEqual(adjustPrice({price: 100000, compareAt: 120000}, 'amount', 'down', 100), {price: 90000, compareAt: 120000});
+ assert.equal(adjustPrice({price: 5000, compareAt: null}, 'amount', 'down', 50), null);
+ assert.equal(adjustPrice({price: 5000, compareAt: null}, 'percent', 'down', 95), null);
+ assert.deepEqual(applyDiscount({price: 140000, compareAt: null}, 20), {price: 112000, compareAt: 140000});
+ assert.deepEqual(applyDiscount({price: 112000, compareAt: 140000}, 10), {price: 126000, compareAt: 140000});
+ assert.equal(applyDiscount({price: 140000, compareAt: null}, 0), null);
+ assert.deepEqual(removeDiscount({price: 112000, compareAt: 140000}), {price: 140000, compareAt: null});
+ assert.deepEqual(removeDiscount({price: 112000, compareAt: 90000}), {price: 112000, compareAt: null});
 });

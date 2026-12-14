@@ -12,12 +12,13 @@ import {AdminIcon, type AdminIconName} from '@/components/admin/admin-nav';
 import {AutoSubmitSelect} from '@/components/admin/auto-submit-select';
 import {purgeProduct, restoreProduct, trashProduct} from './actions';
 import {BulkSelectAll, ProductBulkBar} from '@/components/admin/product-bulk';
+import {bulkOps} from '@/lib/admin/product-bulk';
 export const dynamic = 'force-dynamic';
 export const metadata = {robots: {index: false, follow: false}};
 
 const statuses = ['active', 'draft', 'archived'] as const;
 const sorts = ['newest', 'updated', 'name', 'priceHigh', 'priceLow'] as const;
-const outcomes = ['trashed', 'trashedMany', 'restored', 'purged'] as const, problems = ['denied', 'inSet', 'pending', 'failed'] as const;
+const outcomes = ['trashed', 'restored', 'purged', 'bulk'] as const, problems = ['denied', 'inSet', 'pending', 'failed', 'invalid'] as const;
 /** What a product needs before it looks finished in the shop, in the order the badges are shown. */
 const checks = [['photo', 'photo'], ['category', 'folder'], ['description', 'text'], ['english', 'tag']] as const satisfies readonly (readonly [string, AdminIconName])[];
 type Check = (typeof checks)[number][0];
@@ -27,7 +28,7 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
   setRequestLocale(locale);
   const session = await staffSession();
   if (!session) return redirect({href: '/panel', locale});
-  const t = await getTranslations('Admin'), s = await getTranslations('AdminShell'), l = await getTranslations('AdminShell.productList'), x = await getTranslations('ProductTrash');
+  const t = await getTranslations('Admin'), s = await getTranslations('AdminShell'), l = await getTranslations('AdminShell.productList'), x = await getTranslations('ProductTrash'), b = await getTranslations('ProductBulk');
   const query = await searchParams, raw = (key: string) => typeof query[key] === 'string' ? query[key] as string : '';
 
   const [productResult, categoryResult] = await Promise.all([
@@ -48,8 +49,8 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
   const search = raw('q').trim().slice(0, 80);
 
   const canEdit = session.can('catalog.edit');
-  // Ticking several products moves them to the trash together (not in the trash view itself).
-  const bulk = canEdit && raw('status') !== 'trash';
+  // Ticked products are changed together from the selection bar (in the trash: restored or deleted for good).
+  const bulk = canEdit;
   const every = productResult.data.map(product => {
     const copy = (code: string) => product.store_product_translations.find(row => row.locale === code);
     const own = copy(locale) ?? copy('tr') ?? product.store_product_translations[0];
@@ -108,8 +109,8 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
       </Link>}
     </div>
 
-    {done && <p className="admin-flash" role="status">{x(`done.${done}`, {count: Number(raw('count')) || 0})}</p>}
-    {Number(raw('failed')) > 0 && <p className="notice" role="alert">{x('error.partial', {count: Number(raw('failed'))})}</p>}
+    {done && <p className="admin-flash" role="status">{done === 'bulk' ? b(`done.${bulkOps.find(value => value === raw('op')) ?? 'status'}`, {count: Number(raw('count')) || 0}) : x(`done.${done}`)}</p>}
+    {Number(raw('failed')) > 0 && <p className="notice" role="alert">{b('failed', {count: Number(raw('failed'))})}</p>}
     {problem && <p className="notice" role="alert">{x(`error.${problem}`)}</p>}
     {inTrash && <p className="pl-trash-intro admin-muted">{x('intro')}</p>}
     {confirming && <section className="admin-card pl-confirm" role="alertdialog" aria-labelledby="pl-confirm-title" aria-describedby="pl-confirm-text">
@@ -184,7 +185,7 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
             <strong className="admin-num">{money(product.price_cents, locale)}</strong>
             {compare && <s className="admin-num"><span className="sr-only">{l('wasPrice')} </span>{money(compare, locale)}</s>}
           </span>
-          <span role="cell" className="pl-status">{(() => {const shown = inTrash ? statuses.find(value => value === product.status_before_delete) ?? product.status : product.status; return <span className={`admin-badge admin-badge-${shown}`}>{t(shown)}</span>;})()}</span>
+          <span role="cell" className="pl-status">{inTrash ? <span className="admin-badge admin-badge-trash">{x('badge')}</span> : <span className={`admin-badge admin-badge-${product.status}`}>{t(product.status)}</span>}</span>
           <span role="cell" className="pl-ready">
             {product.missing.length ? <span className="pl-checks">
               {checks.map(([key, icon]) => product.missing.includes(key) && <span key={key} className="pl-miss" title={l(`missing.${key}`)}><AdminIcon name={icon}/><span className="sr-only">{l(`missing.${key}`)}</span></span>)}
@@ -205,6 +206,6 @@ export default async function ProductsPage({params, searchParams}: PageProps<'/[
       <p>{inTrash && !filtered ? x('empty') : filtered || status ? s('noResults') : l('emptyCatalog')}</p>
       {filtered && <Link href={href({q: '', category: '', issues: ''})} className="button button-outline">{l('clearFilters')}</Link>}
     </div>}
-    {bulk && shown.length > 0 && <ProductBulkBar id="pl-bulk"/>}
+    {bulk && shown.length > 0 && <ProductBulkBar id="pl-bulk" trash={inTrash} categories={categories}/>}
   </>;
 }

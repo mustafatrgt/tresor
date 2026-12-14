@@ -3319,7 +3319,7 @@
     "trash": "Çöp kutusuna taşı",
     "trashNamed": "{name} ürününü çöp kutusuna taşı",
     "trashHint": "Ürün mağazadan hemen kalkar; çöp kutusundan geri alabilirsiniz.",
-    "intro": "Çöp kutusundaki ürünler mağazada görünmez. Geri alabilir ya da kalıcı olarak silebilirsiniz.",
+    "intro": "Çöp kutusundaki ürünler mağazada görünmez. Geri aldığınız ürünler taslak olarak döner; yayına almak için durumunu değiştirin. İsterseniz kalıcı olarak da silebilirsiniz.",
     "inTrash": "Bu ürün çöp kutusunda; mağazada görünmüyor.",
     "colDeleted": "Silinme",
     "restore": "Geri al",
@@ -3333,8 +3333,7 @@
     "empty": "Çöp kutusu boş.",
     "done": {
       "trashed": "Ürün çöp kutusuna taşındı ve mağazadan kalktı.",
-      "trashedMany": "{count} ürün çöp kutusuna taşındı ve mağazadan kalktı.",
-      "restored": "Ürün çöp kutusundan geri alındı.",
+      "restored": "Ürün çöp kutusundan geri alındı ve taslak olarak duruyor; yayına almak için durumunu değiştirin.",
       "purged": "Ürün kalıcı olarak silindi."
     },
     "error": {
@@ -3342,14 +3341,95 @@
       "inSet": "Bu ürün bir sette ek ürün olarak kullanılıyor; önce Setler sayfasından çıkarın.",
       "pending": "Veritabanı güncellemesi henüz uygulanmamış; işlem yapılamadı.",
       "failed": "İşlem tamamlanamadı. Lütfen tekrar deneyin.",
-      "partial": "{count} ürün taşınamadı; lütfen tekrar deneyin."
+      "invalid": "Seçilen işlem için geçerli bir değer girin."
     },
     "selectAll": "Görünen tüm ürünleri seç",
     "selectRow": "{name} ürününü seç",
+    "badge": "Çöp kutusunda"
+  },
+  "ProductBulk": {
     "selected": "{count} ürün seçildi",
-    "clearSelection": "Seçimi kaldır",
-    "trashSelected": "Seçilenleri çöp kutusuna taşı",
-    "moving": "Taşınıyor…"
+    "action": "İşlem",
+    "choose": "İşlem seçin",
+    "groups": {
+      "status": "Durum",
+      "catalog": "Katalog",
+      "price": "Fiyat",
+      "other": "Diğer"
+    },
+    "ops": {
+      "status": "Durumu değiştir",
+      "pin": "Çok satanlara sabitle",
+      "unpin": "Çok satan sabitlemesini kaldır",
+      "categoryAdd": "Kategoriye ekle",
+      "categoryRemove": "Kategoriden çıkar",
+      "kind": "Ürün türünü değiştir",
+      "vat": "KDV oranını değiştir",
+      "price": "Fiyatı artır / azalt",
+      "discount": "Kampanya indirimi uygula",
+      "undiscount": "İndirimi kaldır",
+      "trash": "Çöp kutusuna taşı",
+      "restore": "Geri al",
+      "purge": "Kalıcı olarak sil"
+    },
+    "newStatus": "Yeni durum",
+    "category": "Kategori",
+    "chooseCategory": "Kategori seçin",
+    "kind": "Tür",
+    "vat": "KDV",
+    "vatDefault": "Mağaza varsayılanı",
+    "direction": "Yön",
+    "up": "Artır",
+    "down": "Azalt",
+    "value": "Miktar",
+    "unit": "Birim",
+    "discount": "İndirim",
+    "apply": "Uygula",
+    "applying": "Uygulanıyor…",
+    "export": "Dışa aktar (CSV)",
+    "clear": "Seçimi kaldır",
+    "hints": {
+      "price": "Yeni fiyatlar tam TL'ye yuvarlanır. Fiyat üstü çizili eski fiyata ulaşırsa indirim gösterimi kalkar. 1 TL'nin altına inecek ürünler değiştirilmez.",
+      "discount": "Şimdiki fiyat üstü çizili eski fiyat olur, ürün belirtilen oranda indirimli satılır. Zaten indirimdeki ürünlerde indirim eski fiyattan hesaplanır; indirimler üst üste binmez.",
+      "undiscount": "İndirimdeki ürünler üstü çizili eski fiyatlarına döner.",
+      "trash": "Seçilen ürünler mağazadan hemen kalkar; çöp kutusundan geri alabilirsiniz."
+    },
+    "confirmPurge": "{count} ürün; fotoğrafları, lezzetleri, setleri ve yorumlarıyla birlikte kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+    "confirmYes": "Evet, kalıcı olarak sil",
+    "cancel": "Vazgeç",
+    "done": {
+      "status": "{count} ürünün durumu güncellendi.",
+      "pin": "{count} ürün çok satanlara sabitlendi.",
+      "unpin": "{count} ürünün çok satan sabitlemesi kaldırıldı.",
+      "categoryAdd": "{count} ürün kategoriye eklendi.",
+      "categoryRemove": "{count} ürün kategoriden çıkarıldı.",
+      "kind": "{count} ürünün türü güncellendi.",
+      "vat": "{count} ürünün KDV oranı güncellendi.",
+      "price": "{count} ürünün fiyatı güncellendi.",
+      "discount": "{count} ürüne kampanya indirimi uygulandı.",
+      "undiscount": "{count} ürünün indirimi kaldırıldı.",
+      "trash": "{count} ürün çöp kutusuna taşındı ve mağazadan kalktı.",
+      "restore": "{count} ürün çöp kutusundan geri alındı ve taslak olarak duruyor.",
+      "purge": "{count} ürün kalıcı olarak silindi."
+    },
+    "failed": "{count} ürün değiştirilemedi (çöp kutusunda, sette ek ürün olarak kullanılıyor ya da yeni fiyat geçersiz).",
+    "csv": {
+      "sku": "Kod",
+      "name": "Ad",
+      "nameEn": "Ad (İngilizce)",
+      "status": "Durum",
+      "kind": "Tür",
+      "price": "Fiyat (TL)",
+      "compareAt": "Eski fiyat (TL)",
+      "vat": "KDV (%)",
+      "categories": "Kategoriler",
+      "pinned": "Çok satan",
+      "trash": "Çöp kutusunda",
+      "updated": "Son güncelleme",
+      "yes": "Evet",
+      "no": "Hayır",
+      "file": "urunler"
+    }
   },
   "Cookies": {
     "title": "Çerez tercihleriniz",
