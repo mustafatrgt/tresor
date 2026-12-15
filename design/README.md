@@ -216,6 +216,8 @@ Votre Palais kutusu (40,8 × 8,6 × 24,6 cm) içine sığar. Ölçüler
 - **Üst bant:** 5 cm'lik bant içe katlanır. Mazgallar bandın kırımının iki yanına eşit kesildiği için
   katlanınca üst kenar kale dişli kalır. İçeriden bakınca bant bordo görünür.
 - **Taban:** yüzün altındaki 7,5 cm'lik kapaklar içe katlanır; ön ve arka kapak ortada üst üste biner.
+  Körüklerin alt kapakları, körük içe eğik olduğu için alta katlansa yüzlerden taşardı; körüğün içine
+  yukarı katlanır.
   Yüzlerin pencere altından geçen kırımı ve alt köşelerdeki çapraz kırımlar çantayı düz katlamak içindir,
   makette katlanmaz.
 - **İp saplar:** her yüzdeki iki delikten (5 mm) kalın bordo ip geçer, uçları içeride düğümlüdür.

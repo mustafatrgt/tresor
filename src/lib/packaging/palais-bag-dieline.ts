@@ -67,7 +67,7 @@ function strip(a: number, b: number) {
 /**
  * The band turns over onto the inside face (it pivots there, `pivot: 1`). Folded-in flaps lie on one another in
  * layers, below the board when `pivot` is negative: the glue flap inside the gusset it is glued to, and at the
- * bottom the gusset flaps first, then the front's flap, then the back's (`bottomLayer`).
+ * bottom the front's flap, then the back's over it (`bottomLayer`); the gusset's flaps turn up inside it.
  */
 function upright(a: number, b: number, key: BagKey | 'base', h: Hinge | undefined, extra: Partial<Panel<BagKey>>, bottom: {key: BagKey; pivot: number}, children: Panel<BagKey>[] = []): Panel<BagKey> {
   const s = strip(a, b);
@@ -83,7 +83,7 @@ function upright(a: number, b: number, key: BagKey | 'base', h: Hinge | undefine
 
 /** A piece of the bag: `bottomLayer` 1 for the front, 2 for the back, whose bottom flap closes over the front's. */
 export function bagPiece(bottomLayer: 1 | 2): Panel<BagKey> {
-  const side = {key: 'bottomSide' as const, pivot: 0};
+  const side = {key: 'bottomSide' as const, pivot: 1};
   return upright(U.glue, U.gusset, 'base', undefined, {}, {key: 'bottomFace', pivot: -bottomLayer}, [
     upright(U.left, U.glue, 'glue', hinge('u', U.glue, V.foot, V.fold), {pivot: -1}, side),
     upright(U.gusset, U.mid, 'gusset', hinge('u', U.gusset, V.foot, V.fold), {}, side, [
@@ -101,10 +101,11 @@ export function bagAngles(t: number): Record<BagKey, number> {
   return {
     top: span(t, .32, .44) * 2 * RIGHT,
     // The glue flap hugs the gusset's far half, which leans in toward the crease as the near half does.
-    glue: span(t, .44, .54) * (RIGHT - GUSSET_TUCK),
-    gusset: span(t, .46, .58) * (RIGHT - GUSSET_TUCK),
-    gussetMid: span(t, .46, .58) * 2 * GUSSET_TUCK,
-    bottomSide: span(t, .58, .65) * RIGHT,
+    glue: span(t, .44, .54) * (RIGHT + GUSSET_TUCK),
+    gusset: span(t, .46, .58) * (RIGHT + GUSSET_TUCK),
+    gussetMid: -span(t, .46, .58) * 2 * GUSSET_TUCK,
+    // The gussets lean in, so their bottom flaps would stick out past the faces folded under: they tuck up inside.
+    bottomSide: span(t, .58, .65) * 2 * RIGHT,
     bottomFace: span(t, .63, .72) * RIGHT
   };
 }
