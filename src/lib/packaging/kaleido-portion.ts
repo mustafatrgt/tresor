@@ -23,15 +23,20 @@ type PortionCut = {
 };
 
 export type PortionDie = {
-  sheet: PortionCut['sheet'];
+  sheet: {u: number; v: number; width: number; height: number};
   origin: {u: number; v: number};
   /** Outer size, mm: along the long walls, across them, and the walls' height. */
   mm: {length: number; width: number; height: number};
   dieline: Panel<PortionKey>;
+  /** The cups come folded: every crease at its final angle. */
+  folded: Record<PortionKey, number>;
 };
 
+/** The rectangular cups come folded: walls and ears up, the end's inner panel flat back, its tab on the floor. */
+export const PORTION_FOLDED: Record<PortionKey, number> = {wall: Math.PI / 2, ear: Math.PI / 2, end: Math.PI / 2, endInner: Math.PI, tab: -Math.PI / 2};
+
 function portionDie(c: PortionCut): PortionDie {
-  const hinge = (axis: Hinge['axis'], at: number, from: number, to: number): Hinge => ({axis, at, from, to});
+  const hinge = (axis: 'u' | 'v', at: number, from: number, to: number): Hinge => ({axis, at, from, to});
   const panel = (key: PortionKey, poly: Point[], h: Hinge, more: Partial<Panel<PortionKey>> = {}): Panel<PortionKey> =>
     ({key, poly, hinge: h, ...more});
   /** One long wall with its two ears; `rim` is its outer edge, `ear` the ears'. */
@@ -62,7 +67,8 @@ function portionDie(c: PortionCut): PortionDie {
       wall(c.front, c.wallFront, c.earFront),
       end(c.left, c.endLeft),
       end(c.right, c.endRight)
-    ]}
+    ]},
+    folded: PORTION_FOLDED
   };
 }
 
@@ -90,8 +96,47 @@ export const DOLCE_PORTION = portionDie({
   sheet: {u: 37.278, v: 26.53, width: 813.544, height: 476.221}
 });
 
-/** The cups come folded: every crease at its final angle. */
-export const PORTION_FOLDED: Record<PortionKey, number> = {wall: Math.PI / 2, ear: Math.PI / 2, end: Math.PI / 2, endInner: Math.PI, tab: -Math.PI / 2};
+/**
+ * Fiesta's cup (FIESTA-PORSIYON-DUVAR-DESENLERI-DIP-HIZALI.pdf): a slice, its base a triangle 120 mm from tip to its
+ * 70 mm wide end, with 45 mm walls. The two long walls fold up along the slanting sides; a flap at each one's wide end
+ * folds in against the end wall, and at the tip one wall's flap folds in along the other, whose tab tucks over it. The
+ * end wall folds up from the wide end; its two side tabs fold in along the long walls. Drawn here as on the PDF page
+ * (x across, y down), so `P` turns its points into the sheet's (v = 480 − y).
+ */
+const P = (x: number, y: number): Point => [x, 480 - y];
+const line = (a: Point, b: Point): Hinge => ({axis: 'line', a, b});
+const tip = P(100.283, 240.06), nearCorner = P(440.043, 340.632), farCorner = P(440.043, 139.486);
+const endNear = P(440.44, 339.272), endFar = P(440.44, 140.847);
+/** Half the slice's angle at its tip. */
+const HALF = Math.atan2(340.632 - 240.06, 440.043 - 100.283);
+const slicePanel = (key: PortionKey, poly: Point[], h: Hinge, children?: Panel<PortionKey>[]): Panel<PortionKey> =>
+  ({key, poly, hinge: h, ...(children ? {children} : {})});
+export const FIESTA_PORTION: PortionDie = {
+  sheet: {u: 28.755, v: 18.271, width: 539.245, height: 443.339},
+  origin: {u: (100.283 + 2 * 440.44) / 3, v: 480 - 240.06},
+  mm: {length: (440.44 - 100.283) * PT_MM, width: (339.272 - 140.847) * PT_MM, height: (568 - 440.44) * PT_MM},
+  dieline: {key: 'base', poly: [tip, nearCorner, endNear, endFar, farCorner], children: [
+    slicePanel('wall', [tip, nearCorner, P(404.724, 461.729), P(64.566, 362.516)], line(tip, nearCorner), [
+      slicePanel('ear', [endNear, P(473.375, 378.209), P(450.336, 457.201), P(404.724, 461.729)], line(endNear, P(404.724, 461.729))),
+      slicePanel('tab', [tip, P(64.566, 362.516), P(28.755, 333.439), P(55.107, 243.09)], line(tip, P(64.566, 362.516)))
+    ]),
+    slicePanel('wall', [tip, P(64.566, 117.603), P(404.723, 18.39), farCorner], line(tip, farCorner), [
+      slicePanel('ear', [endFar, P(404.724, 18.39), P(450.336, 22.918), P(473.375, 101.91)], line(endFar, P(404.724, 18.39))),
+      slicePanel('tab', [P(76.157, 157.343), P(88.691, 200.318), P(84.688, 207.658), P(64.791, 209.002), P(53.149, 200.889),
+        P(45.839, 176.038), P(51.233, 162.914), P(68.688, 153.27)], line(P(76.157, 157.343), P(88.691, 200.318)))
+    ]),
+    slicePanel('end', [endFar, P(568, 140.847), P(568, 339.272), endNear], {axis: 'u', at: 440.44, from: endNear[1], to: endFar[1]}, [
+      slicePanel('ear', [P(481.799, 339.272), P(475.873, 345.169), P(480.154, 364.647), P(491.202, 373.552), P(517.106, 373.612),
+        P(528.195, 364.759), P(532.566, 345.301), P(526.565, 339.272)], {axis: 'v', at: endNear[1], from: 481.799, to: 526.565}),
+      slicePanel('ear', [P(481.799, 140.847), P(475.873, 134.949), P(480.154, 115.471), P(491.202, 106.566), P(517.106, 106.506),
+        P(528.195, 115.36), P(532.566, 134.818), P(526.565, 140.847)], {axis: 'v', at: endFar[1], from: 481.799, to: 526.565})
+    ])
+  ]},
+  // Walls up; the flaps round the wide corners in along the next wall (the corner is 90° − HALF inside); at the tip,
+  // where the walls meet at 2 HALF, the flap and tab fold round onto the other wall.
+  folded: {wall: Math.PI / 2, end: Math.PI / 2, ear: Math.PI / 2 + HALF, endInner: 0, tab: Math.PI - 2 * HALF}
+};
+
 
 /**
  * Once the separator stands, the cups are set into its openings one after another, round the wheel: each comes

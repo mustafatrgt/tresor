@@ -10,8 +10,11 @@
  */
 
 export type Point = readonly [u: number, v: number];
-/** A fold: the straight crease `u = at` (axis 'u') or `v = at` (axis 'v'), from `from` to `to` along it. */
-export type Hinge = {axis: 'u' | 'v'; at: number; from: number; to: number};
+/**
+ * A fold: the straight crease `u = at` (axis 'u') or `v = at` (axis 'v'), from `from` to `to` along it; or a slanting
+ * crease from `a` to `b` (axis 'line').
+ */
+export type Hinge = {axis: 'u' | 'v'; at: number; from: number; to: number} | {axis: 'line'; a: Point; b: Point};
 /** Joints fold in this order; the keys name a step of the folding timeline. */
 export type FoldKey = 'front' | 'frontWing' | 'back' | 'backWing' | 'lid' | 'lidSide' | 'lidFront' | 'lidEar' | 'side' | 'strip' | 'inner';
 export type Panel<Key extends string = FoldKey> = {
@@ -55,7 +58,7 @@ function bezier(p0: Point, c1: Point, c2: Point, p3: Point, steps: number): Poin
   });
 }
 const rect = (u0: number, v0: number, u1: number, v1: number): Point[] => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
-const hinge = (axis: Hinge['axis'], at: number, from: number, to: number): Hinge => ({axis, at, from, to});
+const hinge = (axis: 'u' | 'v', at: number, from: number, to: number): Hinge => ({axis, at, from, to});
 /** The dieline is symmetric about the sheet's vertical centre: right-hand parts are the left ones mirrored. */
 const mirror = (poly: Point[]): Point[] => poly.map(([u, v]) => [SHEET.width - u, v] as const).reverse();
 const mirrorHinge = (h: Hinge): Hinge => h.axis === 'u' ? {...h, at: SHEET.width - h.at} : h;

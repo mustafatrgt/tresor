@@ -37,7 +37,7 @@ export const PALAIS_MM = {width: W * PT_MM, depth: D * PT_MM, height: 3 * PALAIS
 export type PalaisKey = 'front' | 'back' | 'side1' | 'side2' | 'side3' | 'door' | 'banner';
 
 const rect = (u0: number, v0: number, u1: number, v1: number): Point[] => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
-const hinge = (axis: Hinge['axis'], at: number, from: number, to: number): Hinge => ({axis, at, from, to});
+const hinge = (axis: 'u' | 'v', at: number, from: number, to: number): Hinge => ({axis, at, from, to});
 const H = PALAIS_TIER, [, B1, B2, B3, B4] = PALAIS_BAYS;
 
 /** The stepped outline, upright, its foot on `v = at`; `dir` −1 hangs it below instead (the decorated facade). */

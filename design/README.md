@@ -199,22 +199,28 @@ bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (b
 
 ## Fiesta kutu (3B maket)
 
-Panelde `/panel/ambalaj/fiesta`. Fiesta, Kaleido ile **aynı bıçakla** kesilir:
-`FIESTA-DIS-YENI-BICAK-BORDO-5MM-TASMA.pdf` kalıbı çeyrek tur döndürülmüş çizer (kapak sağda),
-ölçüler noktası noktasına aynı (35,9 × 35,2 × 6 cm). Bu yüzden maket Kaleido geometrisini kullanır,
-yalnızca baskılar farklıdır.
+Panelde `/panel/ambalaj/fiesta`. Fiesta, Kaleido ile **aynı bıçakla** kesilir (35,9 × 35,2 × 6 cm); son
+baskı dosyaları (`FIESTA-*-SON-CMYK-BASKI.pdf`) Kaleido sayfa düzeninde ve FOGRA39 profilinde, dokular
+Kaleido'nunkiler gibi üretilir. İçindekiler farklı (`insert: 'fiesta'`, `src/lib/packaging/kaleido-inserts.ts`):
 
-- Dış doku: tasarım + bordo taşma katmanı (`-z 1`, bıçak çizgisiz), Kaleido sayfa çerçevesine
-  döndürülür: `mutool draw -z 1 -r 236` → `magick -crop 8198x5712+75+76 +repage -rotate -90
-  -resize 2854x4096!` → `private/ambalaj/fiesta-dis.jpg`.
-- İç doku (`01-FIESTA-IC-TASARIM-BASKI.pdf`): tabanı ve kapağı bıçakla birebir, ama duvarları
-  ~71 mm çizilmiş (bıçakta 60 mm). Duvarlar düz bordo olduğu için doku, bordo zemin üzerine
-  taban ve kapak panellerinin ayrı ayrı bıçaktaki yerlerine oturtulmasıyla üretilir →
-  `private/ambalaj/fiesta-ic.jpg`.
-  Bu dosya FOGRA39 değil CGATS TR 001 (SWOP) profiliyle dışa aktarılmış; aynı CMYK ekranda daha koyu
-  çıkıyordu. Dış yüzle aynı görünsün diye CMYK olarak çizilip dış PDF'teki FOGRA39 profiliyle
-  sRGB'ye çevrilir: `mutool draw -c cmyk -r 117.9` → `magick -profile fogra39.icc -profile sRGB`
-  (profil: `mutool show -b FIESTA-DIS-….pdf 5`).
+- **Ayırıcı** (`FIESTA-SEPARATOR-SON-CMYK-BASKI.pdf`): dış hattı Kaleido'nunkiyle birebir; yuvalar yıldızın
+  çevresinde 8 dilim, ucu merkeze bakan, 125 mm boy × 73 mm geniş uç (`FIESTA_OPENINGS`).
+- **Porsiyon kabı** (`FIESTA-PORSIYON-DUVAR-DESENLERI-DIP-HIZALI.pdf`): pasta dilimi biçiminde; üçgen taban
+  (uçtan geniş uca 120 mm, geniş uç 70 mm), 45 mm duvarlar. Uzun duvarlar eğik kenarlardan katlanır
+  (`Hinge` artık eğik çizgi de olabilir: `axis: 'line'`); geniş uçtaki kulakları uç duvarın içine, uç
+  duvarın yan dilleri uzun duvarların içine, sivri uçtaki kulak ve kilit dili karşı duvarın içine katlanır
+  (açılar dilimin açısından: 90° + yarım açı, 180° − tam açı). Kap yuvaya ucundan geniş ucunun ortasına
+  doğru oturur (`aim: 'tip'`). Baskı dışa bakar: duvarlarda üçgen desen, tabanın altında logo (`FIESTA_PORTION`).
+- Dokular (`private/ambalaj/`):
+
+  ```bash
+  mutool draw -z 1 -r 117.9 -o /tmp/dis.png FIESTA-DIS-SON-CMYK-BASKI.pdf 1   # iç dosyası da aynı
+  magick /tmp/dis.png -resize 2854x4096! -quality 90 private/ambalaj/fiesta-dis.jpg
+  mutool draw -z 1 -r 144 -o /tmp/ayirici.png FIESTA-SEPARATOR-SON-CMYK-BASKI.pdf 1
+  magick /tmp/ayirici.png -crop 2262x2273+26+29 +repage -resize 2048x2048! -quality 90 private/ambalaj/fiesta-ayirici.jpg
+  mutool draw -z 1 -r 288 -o /tmp/porsiyon.png FIESTA-PORSIYON-DUVAR-DESENLERI-DIP-HIZALI.pdf 1
+  magick /tmp/porsiyon.png -crop 2157x1773+115+74 +repage -resize 2048x1684! -quality 90 private/ambalaj/fiesta-porsiyon.jpg
+  ```
 
 ## Dolce kutu (3B maket)
 

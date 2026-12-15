@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {BOARD_MM as T, KALEIDO_DIELINE, ORIGIN, PT_MM, SHEET, OPEN_T, flipAt, foldAngles, type FoldKey} from '@/lib/packaging/kaleido-dieline';
+import {BOARD_MM as T, KALEIDO_DIELINE, ORIGIN, PT_MM, SHEET, OPEN_T, flipAt, foldAngles, type FoldKey, type Point} from '@/lib/packaging/kaleido-dieline';
 import {SEPARATOR_BOARD_MM, SEPARATOR_MM, SEPARATOR_ORIGIN, SEPARATOR_SHEET, separatorAt, separatorDieline} from '@/lib/packaging/kaleido-separator';
-import {PORTION_BOARD_MM, PORTION_FOLDED, portionAt, type PortionDie, type PortionKey} from '@/lib/packaging/kaleido-portion';
+import {PORTION_BOARD_MM, portionAt, type PortionDie, type PortionKey} from '@/lib/packaging/kaleido-portion';
 import {KALEIDO_INSERTS, type KaleidoInsert} from '@/lib/packaging/kaleido-inserts';
 import {BOARD, build, centroid, fluteTexture, loadTexture, pathPose, turn, type Frame, type Inside, type Joint, type Kit, type Model, type V3} from './parts';
 
@@ -44,7 +44,7 @@ const PATH: [number, V3, V3][] = [
 export type KaleidoPrints = {outsideUrl: string; insideUrl?: string; separatorUrl?: string; portionUrl?: string; insert?: KaleidoInsert};
 
 export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
-  const {openings, portion} = KALEIDO_INSERTS[prints.insert ?? 'kaleido'];
+  const {openings, portion, aim} = KALEIDO_INSERTS[prints.insert ?? 'kaleido'];
   const {scene, aniso, paper} = kit;
   const outside = new THREE.MeshPhysicalMaterial({roughness: .62, bumpMap: paper, bumpScale: .35, clearcoatRoughness: .2});
   const inside = new THREE.MeshStandardMaterial({roughness: .78, bumpMap: paper, bumpScale: .5});
@@ -97,15 +97,18 @@ export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
   const cupFloor = -(SEPARATOR_MM.height - SEPARATOR_BOARD_MM + .1);
   if (prints.separatorUrl && prints.portionUrl) for (const opening of openings) {
     const [cu, cv] = centroid([...opening]);
-    const [[au, av], [bu, bv]] = opening;
+    // A slice lies from the opening's tip to the middle of its wide end; any other cup along the first side.
+    const [[au, av], [bu, bv]]: Point[] = aim === 'tip'
+      ? [opening[0], [(opening[1][0] + opening[2][0]) / 2, (opening[1][1] + opening[2][1]) / 2]]
+      : opening;
     const cup = new THREE.Group();
     cup.position.set(SEPARATOR_FRAME.x(cu), cupFloor, SEPARATOR_FRAME.z(cv));
-    // The opening's first side is a long one: turn the cup's length (x) along it.
+    // Turn the cup's length (x) along that line.
     cup.rotation.y = Math.atan2(-(bv - av), bu - au);
     separator.add(cup); cups.push(cup);
     build(portion.dieline, cup, portionFrame(portion), portionMaterials, portionJoints);
   }
-  for (const j of portionJoints) turn(j, PORTION_FOLDED[j.key]);
+  for (const j of portionJoints) turn(j, portion.folded[j.key]);
 
   let fold = 1;
   function pose(t: number) {

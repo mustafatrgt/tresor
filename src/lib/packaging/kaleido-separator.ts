@@ -25,7 +25,7 @@ export const SEPARATOR_MM = {
   height: (left - outLeft) * PT_MM
 } as const;
 
-const hinge = (axis: Hinge['axis'], at: number, from: number, to: number): Hinge => ({axis, at, from, to});
+const hinge = (axis: 'u' | 'v', at: number, from: number, to: number): Hinge => ({axis, at, from, to});
 const flap = (poly: Point[], h: Hinge): Panel<'flap'> => ({key: 'flap', poly, hinge: h});
 
 /**
@@ -47,6 +47,18 @@ export const KALEIDO_OPENINGS: readonly Point[][] = [
 const DOLCE_COLUMNS = [[167.47, 422.588], [450.934, 706.052], [734.399, 989.517]], DOLCE_ROWS = [[284.559, 568.024], [596.371, 879.835]];
 export const DOLCE_OPENINGS: readonly Point[][] = DOLCE_ROWS.flatMap(([v0, v1]) =>
   DOLCE_COLUMNS.map(([u0, u1]): Point[] => [[u0, v0], [u0, v1], [u1, v1], [u1, v0]]));
+
+/**
+ * Fiesta's eight openings, slices round the printed star, each 125 mm from its tip (toward the centre) to its 73 mm
+ * wide end; listed tip first. Drawn as on the PDF page (y down): v = 1165 − y.
+ */
+const FIESTA_SLICES = [
+  [[639.236, 582.803], [992.352, 479.811], [992.352, 685.795]], [[621.445, 625.754], [943.962, 802.618], [798.309, 948.271]],
+  [[578.494, 643.545], [681.486, 996.661], [475.502, 996.661]], [[535.542, 625.754], [358.678, 948.271], [213.025, 802.618]],
+  [[517.751, 582.803], [164.635, 685.795], [164.635, 479.811]], [[535.542, 539.852], [213.025, 362.988], [358.678, 217.335]],
+  [[578.494, 522.061], [475.502, 168.945], [681.486, 168.945]], [[621.445, 539.852], [798.309, 217.335], [943.962, 362.988]]
+] as const;
+export const FIESTA_OPENINGS: readonly Point[][] = FIESTA_SLICES.map(slice => slice.map(([x, y]): Point => [x, 1165 - y]));
 
 export const separatorDieline = (openings: readonly Point[][]): Panel<'flap'> => ({
   key: 'base', poly: [[left, front], [right, front], [right, back], [left, back]], holes: [...openings], children: [

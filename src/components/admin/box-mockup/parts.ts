@@ -59,6 +59,13 @@ export function loadTexture(kit: Kit, url: string, setup?: (tex: THREE.Texture) 
 export type Frame = {x(u: number): number; z(v: number): number; uv(u: number, v: number): [number, number]; thickness: number; pivot: number};
 function onHinge(p: Point, q: Point, hinges: Hinge[]) {
   return hinges.some(h => {
+    if (h.axis === 'line') {
+      const du = h.b[0] - h.a[0], dv = h.b[1] - h.a[1], len = Math.hypot(du, dv);
+      const off = (r: Point) => Math.abs((r[0] - h.a[0]) * dv - (r[1] - h.a[1]) * du) / len;
+      const along = (r: Point) => ((r[0] - h.a[0]) * du + (r[1] - h.a[1]) * dv) / len;
+      if (off(p) > .8 || off(q) > .8) return false;
+      return Math.min(Math.max(along(p), along(q)), len + 2) - Math.max(Math.min(along(p), along(q)), -2) > .5;
+    }
     const i = h.axis === 'u' ? 0 : 1, j = 1 - i;
     if (Math.abs(p[i] - h.at) > .8 || Math.abs(q[i] - h.at) > .8) return false;
     const lo = Math.max(Math.min(p[j], q[j]), h.from - 2), hi = Math.min(Math.max(p[j], q[j]), h.to + 2);
@@ -121,11 +128,21 @@ export function build<Key extends string>(panel: Panel<Key>, parent: THREE.Objec
   mesh.castShadow = mesh.receiveShadow = true;
   let holder: THREE.Object3D = parent;
   if (panel.hinge && panel.key !== 'base') {
-    const h = panel.hinge, mid = (h.from + h.to) / 2, [cu, cv] = centroid(panel.poly);
+    const h = panel.hinge, [cu, cv] = centroid(panel.poly);
     // Pivot on the fold's outside face, so the board wraps the corner without a gap.
     const y = panel.pivot === undefined ? frame.pivot : panel.pivot * frame.thickness;
-    const origin = h.axis === 'u' ? new THREE.Vector3(frame.x(h.at), y, frame.z(mid)) : new THREE.Vector3(frame.x(mid), y, frame.z(h.at));
-    const out = h.axis === 'u' ? new THREE.Vector3(Math.sign(cu - h.at), 0, 0) : new THREE.Vector3(0, 0, Math.sign(cv - h.at));
+    let origin: THREE.Vector3, out: THREE.Vector3;
+    if (h.axis === 'line') {
+      // A slanting crease: out is square to it, toward the panel.
+      origin = new THREE.Vector3(frame.x((h.a[0] + h.b[0]) / 2), y, frame.z((h.a[1] + h.b[1]) / 2));
+      const along = new THREE.Vector3(frame.x(h.b[0]) - frame.x(h.a[0]), 0, frame.z(h.b[1]) - frame.z(h.a[1])).normalize();
+      out = new THREE.Vector3(-along.z, 0, along.x);
+      if (out.dot(new THREE.Vector3(frame.x(cu) - origin.x, 0, frame.z(cv) - origin.z)) < 0) out.negate();
+    } else {
+      const mid = (h.from + h.to) / 2;
+      origin = h.axis === 'u' ? new THREE.Vector3(frame.x(h.at), y, frame.z(mid)) : new THREE.Vector3(frame.x(mid), y, frame.z(h.at));
+      out = h.axis === 'u' ? new THREE.Vector3(Math.sign(cu - h.at), 0, 0) : new THREE.Vector3(0, 0, Math.sign(cv - h.at));
+    }
     const pivot = new THREE.Group(); pivot.position.copy(origin); parent.add(pivot);
     const inner = new THREE.Group(); inner.position.copy(origin).negate(); pivot.add(inner);
     joints.push({pivot, holder: inner, origin, axis: new THREE.Vector3().crossVectors(out, up), out, key: panel.key as Key, slide: panel.slide ?? 0});
