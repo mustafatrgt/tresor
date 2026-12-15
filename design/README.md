@@ -239,10 +239,11 @@ Panelde `/panel/ambalaj/ortak-canta`. Kaleido, Fiesta ve Dolce'nin ortak taşım
 `TRESOR-03-ORTAK-CANTA-ROZETLER-ESIT-DAIRE.pdf` bıçağından (`bag-dieline.ts` → `SHARED_BAG`). Sayfanın sağ
 yarısındaki iki pano baskının kırpılmamış önizlemesidir, parçaya dahil değildir.
 
-**Bıçaktan büyütüldü:** bıçak 38 × 30 × 38 cm, ama kutular (35 × 35 cm, 6 cm yüksek) tatlılar bozulmasın diye
-yatık durmalı; çanta tabanı 38 × 38 cm olacak. Makette körüğün her yarısı 15 cm'den 19 cm'ye çıkarıldı (çanta
-38 × 38 × 38 cm); yüzlerdeki yatay kırım ve alt kapaklar buna uyar. Körük baskısı 15 cm için çizilmiş olduğundan
-yeni genişliğe yatay gerilir (`print`); baskı için körük deseni yeniden yerleştirilmeli.
+**Bıçaktan değiştirildi:** bıçak 38 × 30 (derinlik) × 38 cm (yükseklik), ama çanta 38 × 38 × 30 cm olacak:
+taşıdığı pizza kutuları (35 × 35 × 6 cm) tatlılar bozulmasın diye yatık durur. Makette körüğün her yarısı
+15 cm'den 19 cm'ye çıkarıldı, çanta 8 cm alçaltıldı; yüzlerdeki yatay kırım, alt kapaklar, üst bant ve ip
+delikleri buna uyar. Baskı yeni ölçüye çizilene kadar: körük baskısı yeni genişliğe yatay gerilir, yüzlerde
+baskının üst 30 cm'si görünür (kale ve logo tam; alttaki 8 cm kesilir), alt kapaklar desensiz (`print`).
 
 - **Yapı:** Votre Palais çantasıyla aynı: iki eş parça, yapıştırma payı (2 cm), yüz (38 cm), ortasından
   kırımlı körük (2 × 19 cm). Körükler aynı kırım mantığıyla 2,5° içe girer (daha derini kutulara değer);

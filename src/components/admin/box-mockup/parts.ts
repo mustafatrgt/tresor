@@ -56,7 +56,8 @@ export function loadTexture(kit: Kit, url: string, setup?: (tex: THREE.Texture) 
 /* ── Panel geometry: printed outside (group 0), inside (group 1), cut edges (group 2) ── */
 /** Where a sheet's dieline points land in the scene (mm), where they fall on its print texture, and its board. */
 /** `pivot`: the face the creases turn about, the one on the outside of the fold (0 the underside, thickness the top). */
-export type Frame = {x(u: number): number; z(v: number): number; uv(u: number, v: number): [number, number]; thickness: number; pivot: number};
+/** `uv` also gets the middle of the panel the point is on (`within`, u and v), for a print that differs by panel. */
+export type Frame = {x(u: number): number; z(v: number): number; uv(u: number, v: number, within?: Point): [number, number]; thickness: number; pivot: number};
 function onHinge(p: Point, q: Point, hinges: Hinge[]) {
   return hinges.some(h => {
     if (h.axis === 'line') {
@@ -91,7 +92,7 @@ export function panelGeometry(poly: Point[], hinges: Hinge[], frame: Frame, hole
   const groups = [0, 1, 2].map(() => ({p: [] as number[], n: [] as number[], uv: [] as number[]}));
   const {x: X, z: Z, thickness: T} = frame;
   const at = ([u, v]: Point, y: number): V3 => [X(u), y, Z(v)];
-  const uv = ([u, v]: Point) => frame.uv(u, v);
+  const middle = centroid(poly), uv = ([u, v]: Point) => frame.uv(u, v, middle);
   const faces = tris.map(([a, b, c]) => [corners[a], corners[b], corners[c]]).flatMap(t => bend ? finer(t, bend) : [t]);
   for (const [a, b, c] of faces) {
     // Outside face at y = 0 facing −y (counter-clockwise in u,v gives −y); inside face at y = T facing +y.
