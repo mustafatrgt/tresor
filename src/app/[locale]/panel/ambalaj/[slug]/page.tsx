@@ -26,7 +26,7 @@ export default async function PackagingItemPage({params}: PageProps<'/[locale]/p
   return <>
     <AdminPageHeader section={<Link href="/panel/ambalaj">{t('title')}</Link>} title={name}
       intro={t('itemIntro', {kind: t(`items.${packaging.slug}.kind`), board: t(`boards.${packaging.board}`), width: cm(width), depth: cm(depth), height: cm(height)})}/>
-    <BoxMockup model={packaging.model} outsideUrl={texture('dis')} insideUrl={printed('ic')} separatorUrl={printed('ayirici')} portionUrl={printed('porsiyon')}
+    <BoxMockup model={packaging.model} insert={packaging.insert} outsideUrl={texture('dis')} insideUrl={printed('ic')} separatorUrl={printed('ayirici')} portionUrl={printed('porsiyon')}
       coverUrl={printed('kapak')} cakeBoxUrl={printed('kutu')} name={name} fileName={packaging.slug}/>
   </>;
 }

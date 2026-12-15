@@ -3515,6 +3515,10 @@
         "name": "Fiesta box",
         "kind": "Pizza-style box"
       },
+      "dolce": {
+        "name": "Dolce box",
+        "kind": "Pizza-style box"
+      },
       "votre-palais": {
         "name": "Votre Palais box",
         "kind": "Stepped castle box"

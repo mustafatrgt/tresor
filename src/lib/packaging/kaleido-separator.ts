@@ -1,9 +1,10 @@
 import {BOARD_MM, PT_MM, span, type Hinge, type Panel, type Point} from './kaleido-dieline';
 
 /**
- * The Kaleido box's separator: a printed platform standing in the box, with eight rectangular openings the desserts
- * sit in. Taken one to one from KALEIDO-SEPARATOR-SON-CMYK-BASKI.pdf: the outline and creases from its "Bıçak ve
- * katlama çizgileri" layer, the eight openings from the rectangles drawn on its design. A square base whose four
+ * The Kaleido die's separator: a printed platform standing in the box, with openings the desserts sit in. Taken one to
+ * one from KALEIDO-SEPARATOR-SON-CMYK-BASKI.pdf: the outline and creases from its "Bıçak ve katlama çizgileri" layer,
+ * the openings from the rectangles drawn on its design. Dolce's separator (DOLCE-SEPARATOR-SON-CMYK-BASKI.pdf) is cut
+ * on the same outline, with other openings. A square base whose four
  * flaps fold down, away from the print, into 30 mm legs it stands on; their ends are cut back 5 mm so the corners
  * clear each other. Units are PDF points with y pointing up; `SEPARATOR_SHEET` is the die's bounding box, the area
  * its print texture covers.
@@ -27,8 +28,11 @@ export const SEPARATOR_MM = {
 const hinge = (axis: Hinge['axis'], at: number, from: number, to: number): Hinge => ({axis, at, from, to});
 const flap = (poly: Point[], h: Hinge): Panel<'flap'> => ({key: 'flap', poly, hinge: h});
 
-/** The eight openings, set like the spokes of a wheel round the printed rosette, 112 × 42 mm each. */
-export const SEPARATOR_OPENINGS: readonly Point[][] = [
+/**
+ * Kaleido's eight openings, set like the spokes of a wheel round the printed rosette, 112 × 42 mm each. Each starts
+ * with a long side: the cup set in it lies along that side.
+ */
+export const KALEIDO_OPENINGS: readonly Point[][] = [
   [[709.703, 463.416], [1003.016, 341.921], [1048.577, 451.914], [755.264, 573.409]],
   [[755.263, 590.985], [1048.577, 712.479], [1003.016, 822.472], [709.702, 700.978]],
   [[697.274, 713.406], [818.769, 1006.72], [708.776, 1052.28], [587.281, 758.966]],
@@ -39,14 +43,19 @@ export const SEPARATOR_OPENINGS: readonly Point[][] = [
   [[587.282, 405.427], [708.777, 112.114], [818.769, 157.674], [697.275, 450.987]]
 ];
 
-export const SEPARATOR_DIELINE: Panel<'flap'> = {
-  key: 'base', poly: [[left, front], [right, front], [right, back], [left, back]], holes: [...SEPARATOR_OPENINGS], children: [
+/** Dolce's six openings, three by two, 90 × 100 mm each; listed from a long (100 mm) side, as Kaleido's are. */
+const DOLCE_COLUMNS = [[167.47, 422.588], [450.934, 706.052], [734.399, 989.517]], DOLCE_ROWS = [[284.559, 568.024], [596.371, 879.835]];
+export const DOLCE_OPENINGS: readonly Point[][] = DOLCE_ROWS.flatMap(([v0, v1]) =>
+  DOLCE_COLUMNS.map(([u0, u1]): Point[] => [[u0, v0], [u0, v1], [u1, v1], [u1, v0]]));
+
+export const separatorDieline = (openings: readonly Point[][]): Panel<'flap'> => ({
+  key: 'base', poly: [[left, front], [right, front], [right, back], [left, back]], holes: [...openings], children: [
     flap([[left, front], [left, back], [outLeft, back - taper], [outLeft, front + taper]], hinge('u', left, front, back)),
     flap([[right, front], [outRight, front + taper], [outRight, back - taper], [right, back]], hinge('u', right, front, back)),
     flap([[left, front], [left + taper, outFront], [right - taper, outFront], [right, front]], hinge('v', front, left, right)),
     flap([[left, back], [right, back], [right - taper, outBack], [left + taper, outBack]], hinge('v', back, left, right))
   ]
-};
+});
 
 /**
  * The separator joins the box's folding timeline once the walls stand: it comes down from above into the box, its

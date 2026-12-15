@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import {BOARD_MM as T, KALEIDO_DIELINE, ORIGIN, PT_MM, SHEET, OPEN_T, flipAt, foldAngles, type FoldKey} from '@/lib/packaging/kaleido-dieline';
-import {SEPARATOR_BOARD_MM, SEPARATOR_DIELINE, SEPARATOR_MM, SEPARATOR_OPENINGS, SEPARATOR_ORIGIN, SEPARATOR_SHEET, separatorAt} from '@/lib/packaging/kaleido-separator';
-import {PORTION_BOARD_MM, PORTION_DIELINE, PORTION_ORIGIN, PORTION_FOLDED, PORTION_SHEET, portionAt, type PortionKey} from '@/lib/packaging/kaleido-portion';
+import {SEPARATOR_BOARD_MM, SEPARATOR_MM, SEPARATOR_ORIGIN, SEPARATOR_SHEET, separatorAt, separatorDieline} from '@/lib/packaging/kaleido-separator';
+import {PORTION_BOARD_MM, PORTION_FOLDED, portionAt, type PortionDie, type PortionKey} from '@/lib/packaging/kaleido-portion';
+import {KALEIDO_INSERTS, type KaleidoInsert} from '@/lib/packaging/kaleido-inserts';
 import {BOARD, build, centroid, fluteTexture, loadTexture, pathPose, turn, type Frame, type Inside, type Joint, type Kit, type Model, type V3} from './parts';
 
 /**
  * The Kaleido box (and the boxes cut on its die): a pizza-style mailer folded from its dieline, printed outside and
- * inside, with the separator and portion cups that stand in it. The base's centre sits on the floor at the origin
+ * inside, with the separator and portion cups that stand in it (`insert`: which openings and cups the box has). The base's centre sits on the floor at the origin
  * and the box's front faces −z.
  */
 
@@ -21,14 +22,14 @@ const SEPARATOR_FRAME: Frame = {
   // Its flaps fold down, away from the print: the print is on the outside of the fold.
   pivot: SEPARATOR_BOARD_MM
 };
-const PORTION_FRAME: Frame = {
-  x: u => (u - PORTION_ORIGIN.u) * PT_MM,
-  z: v => (v - PORTION_ORIGIN.v) * PT_MM,
-  uv: (u, v) => [(u - PORTION_SHEET.u) / PORTION_SHEET.width, (v - PORTION_SHEET.v) / PORTION_SHEET.height],
+const portionFrame = ({origin, sheet}: PortionDie): Frame => ({
+  x: u => (u - origin.u) * PT_MM,
+  z: v => (v - origin.v) * PT_MM,
+  uv: (u, v) => [(u - sheet.u) / sheet.width, (v - sheet.v) / sheet.height],
   thickness: PORTION_BOARD_MM,
   // Its walls fold up away from the print, as the box's do: the print is on the outside.
   pivot: 0
-};
+});
 
 /** The camera's path while the box folds itself (fold progress → pose). */
 const PATH: [number, V3, V3][] = [
@@ -40,9 +41,10 @@ const PATH: [number, V3, V3][] = [
   [1, [470, 360, -640], [0, 22, 0]]
 ];
 
-export type KaleidoPrints = {outsideUrl: string; insideUrl?: string; separatorUrl?: string; portionUrl?: string};
+export type KaleidoPrints = {outsideUrl: string; insideUrl?: string; separatorUrl?: string; portionUrl?: string; insert?: KaleidoInsert};
 
 export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
+  const {openings, portion} = KALEIDO_INSERTS[prints.insert ?? 'kaleido'];
   const {scene, aniso, paper} = kit;
   const outside = new THREE.MeshPhysicalMaterial({roughness: .62, bumpMap: paper, bumpScale: .35, clearcoatRoughness: .2});
   const inside = new THREE.MeshStandardMaterial({roughness: .78, bumpMap: paper, bumpScale: .5});
@@ -80,12 +82,12 @@ export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
 
   /*
    * The separator: a platform, print side up, standing on its flaps folded down into legs. Its back is the print's
-   * ground colour, plain; the desserts sit in its eight openings, on the box's floor.
+   * ground colour, plain; the desserts sit in its openings, on the box's floor.
    */
   const separator = new THREE.Group(); separator.visible = false; scene.add(separator);
   const separatorJoints: Joint<'flap'>[] = [];
   let separatorOn = !!prints.separatorUrl;
-  if (prints.separatorUrl) build(SEPARATOR_DIELINE, separator, SEPARATOR_FRAME, separatorMaterials, separatorJoints);
+  if (prints.separatorUrl) build(separatorDieline(openings), separator, SEPARATOR_FRAME, separatorMaterials, separatorJoints);
 
   /*
    * The portion cups, one in each of the separator's openings, on the box's floor. They are placed in the separator's
@@ -93,7 +95,7 @@ export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
    */
   const portionJoints: Joint<PortionKey>[] = [], cups: THREE.Group[] = [];
   const cupFloor = -(SEPARATOR_MM.height - SEPARATOR_BOARD_MM + .1);
-  if (prints.separatorUrl && prints.portionUrl) for (const opening of SEPARATOR_OPENINGS) {
+  if (prints.separatorUrl && prints.portionUrl) for (const opening of openings) {
     const [cu, cv] = centroid([...opening]);
     const [[au, av], [bu, bv]] = opening;
     const cup = new THREE.Group();
@@ -101,7 +103,7 @@ export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
     // The opening's first side is a long one: turn the cup's length (x) along it.
     cup.rotation.y = Math.atan2(-(bv - av), bu - au);
     separator.add(cup); cups.push(cup);
-    build(PORTION_DIELINE, cup, PORTION_FRAME, portionMaterials, portionJoints);
+    build(portion.dieline, cup, portionFrame(portion), portionMaterials, portionJoints);
   }
   for (const j of portionJoints) turn(j, PORTION_FOLDED[j.key]);
 

@@ -3515,6 +3515,10 @@
         "name": "Fiesta kutu",
         "kind": "Pizza tipi kutu"
       },
+      "dolce": {
+        "name": "Dolce kutu",
+        "kind": "Pizza tipi kutu"
+      },
       "votre-palais": {
         "name": "Votre Palais kutu",
         "kind": "Kademeli kale kutu"

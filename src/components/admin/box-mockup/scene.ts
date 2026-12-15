@@ -6,6 +6,7 @@ import {VerticalBlurShader} from 'three/addons/shaders/VerticalBlurShader.js';
 import {ease} from '@/lib/packaging/kaleido-dieline';
 import {DEG, RIGHT, clamp01, lerp3, noiseTexture, type Finish, type Inside, type Kit, type Model, type Pose, type Preset, type V3} from './parts';
 import {kaleidoModel} from './kaleido-model';
+import type {KaleidoInsert} from '@/lib/packaging/kaleido-inserts';
 import {palaisModel} from './palais-model';
 
 /**
@@ -39,6 +40,8 @@ type Options = {
   separatorUrl?: string;
   /** The portion cups set in the separator's openings; shown only with the separator. */
   portionUrl?: string;
+  /** Kaleido-die boxes: which separator openings and cups stand inside. */
+  insert?: KaleidoInsert;
   /** The cover glued over a message facade, and the cake boxes set in the tops (Votre Palais). */
   coverUrl?: string;
   cakeBoxUrl?: string;

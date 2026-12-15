@@ -216,6 +216,31 @@ yalnızca baskılar farklıdır.
   sRGB'ye çevrilir: `mutool draw -c cmyk -r 117.9` → `magick -profile fogra39.icc -profile sRGB`
   (profil: `mutool show -b FIESTA-DIS-….pdf 5`).
 
+## Dolce kutu (3B maket)
+
+Panelde `/panel/ambalaj/dolce`. Dış, iç ve ayırıcı dosyaları Kaleido ile aynı sayfa ve **aynı bıçak**
+(35,9 × 35,2 × 6 cm), bu yüzden maket Kaleido geometrisini kullanır. Farklı olan, içindekiler
+(`insert: 'dolce'`, `src/lib/packaging/kaleido-inserts.ts`):
+
+- **Ayırıcı** (`DOLCE-SEPARATOR-SON-CMYK-BASKI.pdf`): dış hattı ve ayakları Kaleido'nunkiyle birebir;
+  yuvalar 3 × 2 düzende altı adet, 90 × 100 mm (`DOLCE_OPENINGS`).
+- **Porsiyon kabı** (`DOLCE-PORSIYON-DUVARLAR-RENKLI-YELPAZE-R2.pdf`): Kaleido kabıyla aynı yapı
+  (kulaklı uzun duvarlar, iç paneli ve dili olan uç duvarlar), taban 98 × 88 mm, duvar 40 mm. Yuvaya
+  uzun kenarı yuvanın 100 mm'lik kenarı boyunca oturur. Baskı dışa bakar: her duvarda bir yelpaze,
+  tabanın altında logo (`DOLCE_PORTION`).
+- Dokular (`private/ambalaj/`):
+
+  ```bash
+  mutool draw -z 1 -r 117.9 -o /tmp/dis.png DOLCE-DIS-SON-CMYK-BASKI.pdf 1   # iç dosyası da aynı
+  magick /tmp/dis.png -resize 2854x4096! -quality 90 private/ambalaj/dolce-dis.jpg
+  mutool draw -z 1 -r 144 -o /tmp/ayirici.png DOLCE-SEPARATOR-SON-CMYK-BASKI.pdf 1
+  magick /tmp/ayirici.png -crop 2262x2273+26+29 +repage -resize 2048x2048! -quality 90 private/ambalaj/dolce-ayirici.jpg
+  mutool draw -z 2 -r 288 -o /tmp/porsiyon.png DOLCE-PORSIYON-DUVARLAR-RENKLI-YELPAZE-R2.pdf 1
+  magick /tmp/porsiyon.png -crop 3254x1905+149+129 +repage -resize 2048x1199! -quality 90 private/ambalaj/dolce-porsiyon.jpg
+  ```
+
+  Porsiyon dosyasında bıçak 2. katman (`-z 2`); 1. katman (ölçü notları) zaten kapalı.
+
 ## Kaleido kutu (3B maket)
 
 `kaleido-kutu-3d.html` — Kaleido baskı dosyalarının pizza tipi (FEFCO 0427 benzeri)
