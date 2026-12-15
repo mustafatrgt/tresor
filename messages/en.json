@@ -3456,9 +3456,12 @@
   },
   "Packaging": {
     "section": "Catalogue",
-    "title": "Packaging · Kaleido box",
-    "intro": "A 3D mockup folded from the print files: {width} × {depth} × {height} cm, E-flute board. Visible to owners and admins only; the design is not released yet.",
-    "viewerLabel": "3D mockup of the Kaleido box",
+    "title": "Packaging",
+    "intro": "Each product's box, folded into a 3D mockup from its print files. Only owners and admins see this; the designs are not released yet.",
+    "itemIntro": "{kind} · {width} × {depth} × {height} cm, E-flute board. A 3D mockup folded from the print files.",
+    "size": "{width} × {depth} × {height} cm",
+    "open": "Open 3D mockup",
+    "viewerLabel": "3D mockup of the {name}",
     "loading": "Preparing the mockup…",
     "failed": "The 3D view could not open in this browser.",
     "hint": "Drag: rotate · Wheel: zoom · Right-click: pan",
@@ -3471,7 +3474,6 @@
     },
     "play": "Fold",
     "download": "Download image",
-    "fileName": "kaleido-box",
     "fold": "Folding",
     "inside": "Inside",
     "finish": "Lamination",
@@ -3495,6 +3497,12 @@
       "lidFlaps": "Lid flaps",
       "closing": "Closing the lid",
       "closed": "Closed"
+    },
+    "items": {
+      "kaleido": {
+        "name": "Kaleido box",
+        "kind": "Pizza-style box"
+      }
     }
   }
 }

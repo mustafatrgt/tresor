@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
     ]}];
   },
   // The packaging mockup's print textures are read from disk by a staff-only route, not served from public/.
-  outputFileTracingIncludes: {'/*/panel/ambalaj/doku/*': ['./private/ambalaj/**/*']},
+  outputFileTracingIncludes: {'/*/panel/ambalaj/*/doku/*': ['./private/ambalaj/**/*']},
   images: {
     // Ürün görselleri modern formatlarda servis edilsin
     formats: ['image/avif', 'image/webp'],

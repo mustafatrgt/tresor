@@ -5,10 +5,10 @@ import {foldStage} from '@/lib/packaging/kaleido-dieline';
 import type {BoxScene, Finish, Inside, Preset} from './scene';
 
 /**
- * The packaging mockup in the panel: the Kaleido box folded from its dieline in 3D. three.js is loaded only when
+ * The packaging mockup in the panel: a box folded from its dieline in 3D. three.js is loaded only when
  * this component mounts, so the rest of the panel does not carry it. The print textures come from a staff-only route.
  */
-export function BoxMockup({outsideUrl, insideUrl, fileName}: {outsideUrl: string; insideUrl: string; fileName: string}) {
+export function BoxMockup({outsideUrl, insideUrl, name, fileName}: {outsideUrl: string; insideUrl: string; name: string; fileName: string}) {
   const t = useTranslations('Packaging');
   const canvas = useRef<HTMLCanvasElement>(null), box = useRef<BoxScene | null>(null);
   const [fold, setFold] = useState(1), [ready, setReady] = useState(false), [failed, setFailed] = useState(false);
@@ -36,7 +36,7 @@ export function BoxMockup({outsideUrl, insideUrl, fileName}: {outsideUrl: string
     setTimeout(() => URL.revokeObjectURL(link.href), 2000);
   };
 
-  return <section className="box-mockup" aria-label={t('viewerLabel')}>
+  return <section className="box-mockup" aria-label={t('viewerLabel', {name})}>
     <div className="box-mockup-stage">
       <canvas ref={canvas} className="box-mockup-canvas"/>
       {!ready && <p className="box-mockup-loading" role="status">{t(failed ? 'failed' : 'loading')}</p>}

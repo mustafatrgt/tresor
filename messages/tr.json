@@ -3456,9 +3456,12 @@
   },
   "Packaging": {
     "section": "Katalog",
-    "title": "Ambalaj · Kaleido kutu",
-    "intro": "Baskı dosyalarından katlanmış 3B maket: {width} × {depth} × {height} cm, E dalga mukavva. Yalnızca sahip ve yöneticiler görür; tasarım henüz yayında değil.",
-    "viewerLabel": "Kaleido kutusunun 3B maketi",
+    "title": "Ambalaj",
+    "intro": "Her ürünün kutusu baskı dosyalarından katlanmış 3B maket olarak burada. Yalnızca sahip ve yöneticiler görür; tasarımlar henüz yayında değil.",
+    "itemIntro": "{kind} · {width} × {depth} × {height} cm, E dalga mukavva. Baskı dosyalarından katlanmış 3B maket.",
+    "size": "{width} × {depth} × {height} cm",
+    "open": "3B maketi aç",
+    "viewerLabel": "{name} 3B maketi",
     "loading": "Maket hazırlanıyor…",
     "failed": "3B görünüm bu tarayıcıda açılamadı.",
     "hint": "Sürükle: döndür · Tekerlek: yakınlaş · Sağ tık: kaydır",
@@ -3471,7 +3474,6 @@
     },
     "play": "Katla",
     "download": "Görsel indir",
-    "fileName": "kaleido-kutu",
     "fold": "Katlama",
     "inside": "İç yüz",
     "finish": "Selefon",
@@ -3495,6 +3497,12 @@
       "lidFlaps": "Kapak kulakları",
       "closing": "Kapak kapanıyor",
       "closed": "Kapalı"
+    },
+    "items": {
+      "kaleido": {
+        "name": "Kaleido kutu",
+        "kind": "Pizza tipi kutu"
+      }
     }
   }
 }
