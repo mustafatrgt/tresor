@@ -145,18 +145,22 @@ function noiseTexture(aniso: number, size = 1024) {
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = aniso;
   return tex;
 }
-/** A cut edge of E-flute board: outer (printed) liner, the wave of the flute, inner liner. */
+/**
+ * A cut edge of E-flute board: outer (printed) liner, the wave of the flute, inner liner. Kept faint: the edge is
+ * 1.5 mm, a few pixels on screen, and a high-contrast wave there read as a torn, zigzag outline rather than board.
+ */
 function fluteTexture(inner: string, aniso: number) {
   const w = 128, h = 48, canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
   const g = canvas.getContext('2d')!, top = 7, bottom = h - 7;
   const wave = (x: number) => top + (bottom - top) * (.5 - .5 * Math.cos(x / w * Math.PI * 2));
-  g.fillStyle = BOARD.coreShade; g.fillRect(0, 0, w, h);
-  g.fillStyle = BOARD.core; g.globalAlpha = .55; g.beginPath(); g.moveTo(0, bottom);
+  g.fillStyle = BOARD.flute; g.fillRect(0, 0, w, h);
+  // The hollows on one side of the wave, barely darker.
+  g.fillStyle = BOARD.coreShade; g.globalAlpha = .12; g.beginPath(); g.moveTo(0, top);
   for (let x = 0; x <= w; x++) g.lineTo(x, wave(x));
-  g.lineTo(w, bottom); g.closePath(); g.fill(); g.globalAlpha = 1;
-  g.strokeStyle = BOARD.flute; g.lineWidth = 3.2; g.beginPath();
+  g.lineTo(w, top); g.closePath(); g.fill();
+  g.strokeStyle = BOARD.core; g.globalAlpha = .45; g.lineWidth = 2; g.beginPath();
   for (let x = 0; x <= w; x++) if (x) g.lineTo(x, wave(x)); else g.moveTo(x, wave(x));
-  g.stroke();
+  g.stroke(); g.globalAlpha = 1;
   g.fillStyle = inner; g.fillRect(0, 0, w, top);
   g.fillStyle = BOARD.topLiner; g.fillRect(0, bottom, w, h - bottom);
   const tex = new THREE.CanvasTexture(canvas);

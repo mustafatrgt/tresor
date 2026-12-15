@@ -384,15 +384,16 @@ const INSIDE = {print: '#7a1f37', white: '#f3eee6', kraft: '#b98b5a'}; // print:
 function fluteTexture(insideColor) {
   const w = 128, h = 48, c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d');
-  g.fillStyle = '#5a4330'; g.fillRect(0, 0, w, h);              // oluk boşluğu (gölgede)
+  // soluk tutulur: kenar 1,5 mm, ekranda birkaç piksel — kontrastlı dalga orada yırtık zikzak gibi görünüyordu
   const top = 7, bot = h - 7;
-  g.fillStyle = '#c29a6b';                                       // oluk dalgası
-  g.beginPath(); g.moveTo(0, bot);
-  for (let x = 0; x <= w; x++) g.lineTo(x, top + (bot - top) * (0.5 - 0.5 * Math.cos(x / w * Math.PI * 2)));
-  g.lineTo(w, bot); g.closePath(); g.globalAlpha = .55; g.fill(); g.globalAlpha = 1;
-  g.strokeStyle = '#d7b88d'; g.lineWidth = 3.2; g.beginPath();
-  for (let x = 0; x <= w; x++) { const y = top + (bot - top) * (0.5 - 0.5 * Math.cos(x / w * Math.PI * 2)); x ? g.lineTo(x, y) : g.moveTo(x, y); }
-  g.stroke();
+  const wave = x => top + (bot - top) * (0.5 - 0.5 * Math.cos(x / w * Math.PI * 2));
+  g.fillStyle = '#d7b88d'; g.fillRect(0, 0, w, h);              // oluk dolgusu
+  g.fillStyle = '#5a4330'; g.globalAlpha = .12; g.beginPath(); g.moveTo(0, top);  // oluk boşlukları, hafif
+  for (let x = 0; x <= w; x++) g.lineTo(x, wave(x));
+  g.lineTo(w, top); g.closePath(); g.fill();
+  g.strokeStyle = '#c29a6b'; g.globalAlpha = .45; g.lineWidth = 2; g.beginPath();  // oluk dalgası
+  for (let x = 0; x <= w; x++) { x ? g.lineTo(x, wave(x)) : g.moveTo(x, wave(x)); }
+  g.stroke(); g.globalAlpha = 1;
   g.fillStyle = insideColor; g.fillRect(0, 0, w, top);           // iç astar (üst = iç yüz)
   g.fillStyle = '#f6f2ec'; g.fillRect(0, bot, w, h - bot);       // dış astar (baskılı, beyaz)
   const t = new THREE.CanvasTexture(c);
