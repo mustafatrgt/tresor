@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import {PT_MM, flipAt} from '@/lib/packaging/kaleido-dieline';
 import {
   CAKE_BOX, CAKE_BOX_MM, CAKE_BOX_SHEET, COVER_BOARD_MM, COVER_DIELINE, COVER_SHEET, PALAIS_BAYS, PALAIS_BOARD_MM as T,
-  PALAIS_COLUMNS, PALAIS_DIELINE, PALAIS_MM, PALAIS_ORIGIN, PALAIS_SHEET, PALAIS_TIER, cakeBoxAt, coverAt, palaisAngles,
-  revealAt, type PalaisKey
+  PALAIS_COLUMNS, PALAIS_DIELINE, PALAIS_MM, PALAIS_ORIGIN, PALAIS_SHEET, PALAIS_TIER, SUPPORTED_BAYS, cakeBoxAt, coverAt,
+  palaisAngles, revealAt, supportAt, type PalaisKey
 } from '@/lib/packaging/palais-dieline';
 import {applyFoil, build, foilTexture, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
 
@@ -11,7 +11,7 @@ import {applyFoil, build, foilTexture, loadTexture, pathPose, turn, type Frame, 
  * The Votre Palais castle: one net of rigid board folded into a stepped castle, the floor's centre on the floor at
  * the origin, the decorated facade facing −z and the message facade +z. A thin printed cover is glued over the
  * message facade; its window leaves and banner open (`setReveal`) to show the photos and message under them.
- * Five cake boxes, printed outside, are lowered into the open tops.
+ * Five cake boxes, printed outside, are lowered into the open tops, the raised ones onto support stands.
  */
 
 const X = (u: number) => (u - PALAIS_ORIGIN.u) * PT_MM;
@@ -35,7 +35,7 @@ const PATH: [number, V3, V3][] = [
   [.14, [300, 1900, -950], [0, 0, 0]],
   [.44, [820, 760, -900], [0, 100, 0]],
   [.6, [880, 640, 760], [0, 100, 0]],
-  [.7, [620, 620, 950], [0, 110, 0]],
+  [.7, [520, 1050, 820], [0, 110, 0]],
   [.8, [240, 1300, -640], [0, 110, 0]],
   [1, [520, 330, -820], [0, 110, 0]]
 ];
@@ -132,6 +132,27 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
     return box;
   });
 
+  /* Support stands under the raised bays' cake boxes: a board column with a top, open below, from the floor up. */
+  const standMaterial = new THREE.MeshStandardMaterial({color: GROUND, roughness: .85, bumpMap: paper, bumpScale: .4});
+  const stands = SUPPORTED_BAYS.map(bay => {
+    const width = (PALAIS_BAYS[bay + 1] - PALAIS_BAYS[bay]) * PT_MM - 1.5, depth = innerDepth, height = boxes[bay].userData.rest - T;
+    const stand = new THREE.Group();
+    const slab = (w: number, h: number, d: number, x: number, y: number, z: number) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), standMaterial);
+      mesh.position.set(x, y, z); mesh.castShadow = mesh.receiveShadow = true;
+      stand.add(mesh);
+    };
+    slab(width, T, depth, 0, height - T / 2, 0);
+    slab(width, height - T, T, 0, (height - T) / 2, (depth - T) / 2);
+    slab(width, height - T, T, 0, (height - T) / 2, -(depth - T) / 2);
+    slab(T, height - T, depth - 2 * T, (width - T) / 2, (height - T) / 2, 0);
+    slab(T, height - T, depth - 2 * T, -(width - T) / 2, (height - T) / 2, 0);
+    stand.position.set(X((PALAIS_BAYS[bay] + PALAIS_BAYS[bay + 1]) / 2), T, 0);
+    stand.userData = {rest: T, bay};
+    cakes.add(stand);
+    return stand;
+  });
+
   function pose(t: number) {
     const angles = palaisAngles(t);
     for (const j of joints) turn(j, angles[j.key as keyof typeof angles]);
@@ -139,6 +160,11 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
     cover.visible = placed.shown;
     // Brought in from behind the castle, slowing as it meets the facade.
     cover.position.y = glued - 180 * (1 - placed.settle) ** 2;
+    stands.forEach(stand => {
+      const {shown, drop} = supportAt(t, stand.userData.bay);
+      stand.visible = shown;
+      stand.position.y = stand.userData.rest + 900 * drop ** 3;
+    });
     boxes.forEach((box, i) => {
       const {shown, drop} = cakeBoxAt(t, i);
       box.visible = shown;
@@ -176,7 +202,7 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
       banner.pivot.visible = r.bannerGone < .995;
     },
     dispose() {
-      [outside, inside, edge, coverOut, coverBack, bannerOut, bannerBack, cakePrint, cakePlain].forEach(m => m.dispose());
+      [outside, inside, edge, standMaterial, coverOut, coverBack, bannerOut, bannerBack, cakePrint, cakePlain].forEach(m => m.dispose());
       [outside.map, coverOut.map, cakePrint.map, ...foils].forEach(t => t?.dispose());
     }
   };

@@ -174,7 +174,11 @@ bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (b
   "Mesaj katmanı → Açık" ya da "Açık" görünümü: kapılar açılır, şerit yırtılıp düşer.
 - **Pasta kutuları** (`VOTRE-PALAIS-KALE-IC-PASTA-KUTUSU-…pdf`): 7,6 × 8,3 cm taban, 8 cm duvar,
   baskısı dışta, içi düz bordo. Beşi bölmelerin açık tepelerine, üst kenarın 1 mm altına oturur. Yüksek
-  bölmelerdeki taşıyıcı raf PDF'lerde yok; maket bunu varsayar.
+  bölmelerdeki (2 ve 3 katlı) pasta kutuları **destek tabanlarına** oturur: kale içi boş olduğu için
+  bunlar olmadan kutular tabana düşer. Taban, bölme genişliğinde, üstü kapalı altı açık, bordo baskı
+  kaplı bir mukavva sütundur; yerden pasta kutusunun altına kadar yükselir. Tek katlı uç bölmelerde
+  kutu doğrudan zemine oturur. Destek tabanları PDF'lerde yok; ölçüleri maketten
+  (`SUPPORTED_BAYS`, `palais-model.ts`). Katlama sırası: kapak, destek tabanları, pasta kutuları.
 - Dokular `design/araclar/palais-doku.py` ile üretilir. Önce iki PDF `-O 0` ile CMYK çizilir, sonra FOGRA39
   üzerinden sRGB'ye çevrilir: dış 180 dpi, iç `-z 1` ile (bıçak gizli) 216 dpi. Bıçak
   çizgisinin cephe kenarındaki kırmızı izi zemin rengiyle örtülür. Çıktılar `private/ambalaj/`

@@ -139,10 +139,22 @@ export function palaisAngles(t: number): Record<Exclude<PalaisKey, 'door' | 'ban
   };
 }
 /** The cover comes in from behind and settles on the message facade: 0 far off, 1 glued. */
-export const coverAt = (t: number) => ({shown: t > .6, settle: span(t, .6, .69)});
+export const coverAt = (t: number) => ({shown: t > .58, settle: span(t, .58, .66)});
+/**
+ * The castle is hollow: a cake in a bay higher than one tier would drop to the floor. Each such bay gets a support
+ * stand, a board column (laminated with the print's bordo) from the floor up to just under the cake box, set in
+ * before the cakes; the one-tier bays' cake boxes stand on the floor itself.
+ */
+export const SUPPORTED_BAYS = [1, 2, 3] as const;
+const SUPPORT_ORDER = [2, 1, 3];
+export const SUPPORTS_IN = {start: .66, gap: .02, fall: .055} as const;
+export function supportAt(t: number, bay: number) {
+  const start = SUPPORTS_IN.start + SUPPORT_ORDER.indexOf(bay) * SUPPORTS_IN.gap;
+  return {shown: t > start, drop: 1 - span(t, start, start + SUPPORTS_IN.fall)};
+}
 /** The cake boxes are lowered into the tops one by one: the tower first, then outwards. */
 const CAKE_ORDER = [2, 1, 3, 0, 4];
-export const CAKE_BOXES_IN = {start: .71, gap: .05, fall: .085} as const;
+export const CAKE_BOXES_IN = {start: .76, gap: .04, fall: .07} as const;
 export function cakeBoxAt(t: number, bay: number) {
   const start = CAKE_BOXES_IN.start + CAKE_ORDER.indexOf(bay) * CAKE_BOXES_IN.gap;
   return {shown: t > start, drop: 1 - span(t, start, start + CAKE_BOXES_IN.fall)};
@@ -157,15 +169,16 @@ export function revealAt(k: number) {
   };
 }
 
-export type PalaisStage = 'flatPrint' | 'flipping' | 'flatInside' | 'front' | 'walls' | 'backFacade' | 'cover' | 'cakeBoxes' | 'closed';
+export type PalaisStage = 'flatPrint' | 'flipping' | 'flatInside' | 'front' | 'walls' | 'backFacade' | 'cover' | 'supports' | 'cakeBoxes' | 'closed';
 export function palaisStage(t: number): PalaisStage {
   if (t < .005) return 'flatPrint';
   if (t < .12) return 'flipping';
   if (t < .14) return 'flatInside';
   if (t < .28) return 'front';
   if (t < .44) return 'walls';
-  if (t < .6) return 'backFacade';
-  if (t < .71) return 'cover';
+  if (t < .58) return 'backFacade';
+  if (t < .66) return 'cover';
+  if (t < .76) return 'supports';
   if (t < .995) return 'cakeBoxes';
   return 'closed';
 }
