@@ -182,61 +182,96 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   rim.position.set(700, 420, 900);
   scene.add(key, key.target, rim);
 
-  // The floor has the page's colour and no lighting, so it never shows a horizon; shadows are drawn on top of it.
+  // The floor has the page's colour and no lighting, so it never shows a horizon. The key light shades the box and
+  // lets its walls shadow each other, but casts nothing on the floor: a directional light throws one long hard-edged
+  // slab there, which no product photograph under softboxes has, and its thin sliver from board seen edge-on shimmered.
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000).rotateX(-RIGHT), new THREE.MeshBasicMaterial({color: background, toneMapped: false}));
   ground.position.y = -.05;
-  const catcherMat = new THREE.ShadowMaterial({opacity: .2, depthWrite: false});
-  const catcher = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000).rotateX(-RIGHT), catcherMat);
-  catcher.position.y = .02; catcher.receiveShadow = true;
-  scene.add(ground, catcher);
+  scene.add(ground);
 
-  /* Contact shadow: the box seen from below as depth, blurred (three.js webgl_shadow_contact). */
-  const CS = {size: 1500, height: 140, blur: 3.2, res: 1024};
-  const contact = new THREE.Group(); contact.position.set(0, .04, 200); scene.add(contact);
-  const rtA = new THREE.WebGLRenderTarget(CS.res, CS.res), rtB = new THREE.WebGLRenderTarget(CS.res, CS.res);
-  rtA.texture.generateMipmaps = rtB.texture.generateMipmaps = false;
-  const csGeo = new THREE.PlaneGeometry(CS.size, CS.size).rotateX(RIGHT);
-  const csMat = new THREE.MeshBasicMaterial({map: rtA.texture, opacity: .72, transparent: true, depthWrite: false});
-  const csPlane = new THREE.Mesh(csGeo, csMat);
-  csPlane.renderOrder = 1; csPlane.scale.y = -1;
-  const blurPlane = new THREE.Mesh(csGeo); blurPlane.visible = false;
-  const csCam = new THREE.OrthographicCamera(-CS.size / 2, CS.size / 2, CS.size / 2, -CS.size / 2, 0, CS.height);
-  csCam.rotation.x = RIGHT;
-  contact.add(csPlane, blurPlane, csCam);
-  // Only the surface nearest the floor counts, with no blending: overlapping board layers would otherwise be mixed in
-  // whatever order they happen to be drawn, and that order changes while the box folds — the shadow jumped frame to frame.
-  const depthMat = new THREE.MeshDepthMaterial({blending: THREE.NoBlending});
-  const darkness = {value: 1.25};
-  depthMat.onBeforeCompile = shader => {
-    shader.uniforms.darkness = darkness;
-    shader.fragmentShader = 'uniform float darkness;\n' + shader.fragmentShader.replace(
-      'gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );',
-      'gl_FragColor = vec4( vec3( 0.0 ), ( 1.0 - fragCoordZ ) * darkness );');
-  };
+  /*
+   * Floor shadows as under a softbox: the box seen from below as depth, darker the closer it is to the floor, then
+   * blurred (three.js webgl_shadow_contact). Two layers: a tight dark one where board meets the floor, and a wide soft
+   * one that reaches higher, so a raised panel or the sheet turning over still darkens the floor gently beneath it.
+   */
   const hBlur = new THREE.ShaderMaterial({...HorizontalBlurShader, depthTest: false});
   const vBlur = new THREE.ShaderMaterial({...VerticalBlurShader, depthTest: false});
   hBlur.uniforms = THREE.UniformsUtils.clone(HorizontalBlurShader.uniforms);
   vBlur.uniforms = THREE.UniformsUtils.clone(VerticalBlurShader.uniforms);
-  const blur = (amount: number) => {
-    blurPlane.visible = true;
-    blurPlane.material = hBlur; hBlur.uniforms.tDiffuse.value = rtA.texture; hBlur.uniforms.h.value = amount / 256;
-    renderer.setRenderTarget(rtB); renderer.render(blurPlane, csCam);
-    blurPlane.material = vBlur; vBlur.uniforms.tDiffuse.value = rtB.texture; vBlur.uniforms.v.value = amount / 256;
-    renderer.setRenderTarget(rtA); renderer.render(blurPlane, csCam);
-    blurPlane.visible = false;
+  // Each frame's shadow is eased into the last ones. A panel passing edge-on to the floor (the sheet standing upright
+  // mid-turn) all but vanishes from below for a single frame; eased, that frame no longer pops, and a moving shadow
+  // only trails its board by a few frames, as soft light hardly shows.
+  const settle = new THREE.ShaderMaterial({
+    uniforms: {tNew: {value: null}, tOld: {value: null}, k: {value: .3}},
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'uniform sampler2D tNew, tOld; uniform float k; varying vec2 vUv; void main() { gl_FragColor = mix(texture2D(tOld, vUv), texture2D(tNew, vUv), k); }',
+    depthTest: false, blending: THREE.NoBlending
+  });
+  const CS_SIZE = 1700;
+  const csGeo = new THREE.PlaneGeometry(CS_SIZE, CS_SIZE).rotateX(RIGHT);
+  const contact = new THREE.Group(); contact.position.set(0, .04, 180); scene.add(contact);
+  const makeLayer = ({height, res, blurs, darkness, opacity}: {height: number; res: number; blurs: number[]; darkness: number; opacity: number}) => {
+    const target = () => { const rt = new THREE.WebGLRenderTarget(res, res, {type: THREE.HalfFloatType}); rt.texture.generateMipmaps = false; return rt; };
+    const rtA = target(), rtB = target(), history = [target(), target()];
+    let current = 0, primed = false;
+    const shown = new THREE.MeshBasicMaterial({map: history[0].texture, opacity, transparent: true, depthWrite: false});
+    const plane = new THREE.Mesh(csGeo, shown);
+    plane.renderOrder = 1; plane.scale.y = -1;
+    const blurPlane = new THREE.Mesh(csGeo); blurPlane.visible = false;
+    const cam = new THREE.OrthographicCamera(-CS_SIZE / 2, CS_SIZE / 2, CS_SIZE / 2, -CS_SIZE / 2, 0, height);
+    // From just below the floor: the board's underside lies on it, and a camera level with it would clip it away.
+    cam.rotation.x = RIGHT; cam.position.y = -1;
+    contact.add(plane, blurPlane, cam);
+    // Only the surface nearest the floor counts, with no blending: overlapping board layers would otherwise be mixed
+    // in whatever order they happen to be drawn, and that order changes while the box folds.
+    const depth = new THREE.MeshDepthMaterial({blending: THREE.NoBlending});
+    depth.onBeforeCompile = shader => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        'gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );',
+        `gl_FragColor = vec4( vec3( 0.0 ), pow( 1.0 - fragCoordZ, 1.6 ) * ${darkness.toFixed(2)} );`);
+    };
+    const blur = (amount: number) => {
+      blurPlane.visible = true;
+      blurPlane.material = hBlur; hBlur.uniforms.tDiffuse.value = rtA.texture; hBlur.uniforms.h.value = amount / CS_SIZE;
+      renderer.setRenderTarget(rtB); renderer.render(blurPlane, cam);
+      blurPlane.material = vBlur; vBlur.uniforms.tDiffuse.value = rtB.texture; vBlur.uniforms.v.value = amount / CS_SIZE;
+      renderer.setRenderTarget(rtA); renderer.render(blurPlane, cam);
+      blurPlane.visible = false;
+    };
+    return {
+      plane,
+      render() {
+        scene.overrideMaterial = depth;
+        renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(scene, cam);
+        scene.overrideMaterial = null;
+        blurs.forEach(blur);
+        const next = 1 - current;
+        blurPlane.visible = true; blurPlane.material = settle;
+        settle.uniforms.tNew.value = rtA.texture; settle.uniforms.tOld.value = history[current].texture;
+        settle.uniforms.k.value = primed ? .3 : 1; primed = true;
+        renderer.setRenderTarget(history[next]); renderer.render(blurPlane, cam);
+        blurPlane.visible = false;
+        shown.map = history[next].texture; current = next;
+      },
+      dispose() { [rtA, rtB, ...history].forEach(rt => rt.dispose()); depth.dispose(); shown.dispose(); }
+    };
   };
+  const layers = [
+    // blurs: the step between the blur's taps, in mm on the floor (it reaches four steps each way)
+    makeLayer({height: 60, res: 1024, blurs: [6, 3], darkness: 1.3, opacity: .55}),
+    makeLayer({height: 420, res: 256, blurs: [34, 20, 10], darkness: 1, opacity: .4})
+  ];
   const renderContact = () => {
     scene.background = null;
-    ground.visible = catcher.visible = csPlane.visible = false;
-    scene.overrideMaterial = depthMat;
+    ground.visible = false;
+    layers.forEach(l => { l.plane.visible = false; });
     const alpha = renderer.getClearAlpha();
     renderer.setClearAlpha(0);
-    renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(scene, csCam);
-    scene.overrideMaterial = null;
-    blur(CS.blur); blur(CS.blur * .4);
+    layers.forEach(l => l.render());
     renderer.setRenderTarget(null); renderer.setClearAlpha(alpha);
     scene.background = background;
-    ground.visible = catcher.visible = csPlane.visible = true;
+    ground.visible = true;
+    layers.forEach(l => { l.plane.visible = true; });
   };
 
   /* Materials */
@@ -297,13 +332,7 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
     }
     const f = flipAt(t);
     root.rotation.z = Math.PI * (1 - f);
-    const lift = Math.sin(Math.PI * f) * (halfWidth + 12);
-    root.position.y = T * (1 - f) + lift;
-    // A sheet turning over in the air stands almost edge-on to the key light: its sliver of shadow is thinner than the
-    // shadow map can hold steadily and shimmered. Under soft studio light a raised object's shadow fades anyway.
-    const grounded = 1 - clamp01(lift / 60);
-    catcherMat.opacity = .2 * grounded;
-    csMat.opacity = .72 * grounded;
+    root.position.y = T * (1 - f) + Math.sin(Math.PI * f) * (halfWidth + 12);
     options.onFold(t);
   }
 
@@ -380,9 +409,10 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
       controls.removeEventListener('start', grab);
       controls.dispose();
       scene.traverse(object => { if (object instanceof THREE.Mesh) object.geometry.dispose(); });
-      [outside, inside, edge, depthMat, hBlur, vBlur, csPlane.material, ground.material, catcher.material].forEach(m => m.dispose());
+      [outside, inside, edge, hBlur, vBlur, settle, ground.material].forEach(m => m.dispose());
       [outside.map, insideTex, edge.map, paper, envMap].forEach(t => t?.dispose());
-      rtA.dispose(); rtB.dispose(); pmrem.dispose(); renderer.dispose();
+      layers.forEach(l => l.dispose());
+      pmrem.dispose(); renderer.dispose();
     }
   };
 }
