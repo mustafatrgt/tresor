@@ -13,9 +13,10 @@ export async function GET(_request: Request, {params}: {params: Promise<{locale:
   const {slug, side} = await params, session = await staffSession();
   if (!session || !isAdminRole(session.role)) return new Response(null, {status: 403, headers: {'Cache-Control': 'no-store'}});
   const packaging = packagingBySlug(slug);
-  if (!packaging || !isPackagingSide(side)) return new Response(null, {status: 404});
-  const file = await readFile(path.join(process.cwd(), 'private', 'ambalaj', packaging.prints[side]));
-  return new Response(new Uint8Array(file), {headers: {
+  const file = packaging && isPackagingSide(side) ? packaging.prints[side] : undefined;
+  if (!file) return new Response(null, {status: 404});
+  const bytes = await readFile(path.join(process.cwd(), 'private', 'ambalaj', file));
+  return new Response(new Uint8Array(bytes), {headers: {
     'Content-Type': 'image/jpeg',
     // Kept by this browser only (never a shared cache), for a working session.
     'Cache-Control': 'private, max-age=3600',

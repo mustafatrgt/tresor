@@ -303,7 +303,7 @@ scene.add(contact);
 const hBlur = new THREE.ShaderMaterial(HorizontalBlurShader); hBlur.depthTest = false;
 const vBlur = new THREE.ShaderMaterial(VerticalBlurShader); vBlur.depthTest = false;
 function makeLayer({height, res, blurs, darkness, opacity}) {
-  const target = () => { const rt = new THREE.WebGLRenderTarget(res, res, {type: THREE.HalfFloatType}); rt.texture.generateMipmaps = false; return rt; };
+  const target = () => { const rt = new THREE.WebGLRenderTarget(res, res); rt.texture.generateMipmaps = false; return rt; };
   const rtA = target(), rtB = target(), history = [target(), target()];
   let current = 0, primed = false;
   const shown = new THREE.MeshBasicMaterial({map: history[0].texture, opacity, transparent: true, depthWrite: false});
@@ -344,7 +344,7 @@ function makeLayer({height, res, blurs, darkness, opacity}) {
 }
 const shadowLayers = [
   makeLayer({height: 60, res: 1024, blurs: [6, 3], darkness: 1.3, opacity: 0.55}),
-  makeLayer({height: 420, res: 256, blurs: [34, 20, 10], darkness: 1, opacity: 0.4}),
+  makeLayer({height: 420, res: 512, blurs: [34, 20, 10], darkness: 1, opacity: 0.4}),
 ];
 function renderContactShadow() {
   const bg = scene.background;

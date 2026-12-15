@@ -14,14 +14,14 @@ export type Point = readonly [u: number, v: number];
 export type Hinge = {axis: 'u' | 'v'; at: number; from: number; to: number};
 /** Joints fold in this order; the keys name a step of the folding timeline. */
 export type FoldKey = 'front' | 'frontWing' | 'back' | 'backWing' | 'lid' | 'lidSide' | 'lidFront' | 'lidEar' | 'side' | 'strip' | 'inner';
-export type Panel = {
-  key: FoldKey | 'base';
+export type Panel<Key extends string = FoldKey> = {
+  key: Key | 'base';
   poly: Point[];
   /** Crease to the parent panel; absent only on the base. */
   hinge?: Hinge;
   /** Millimetres the panel moves outward once folded, where the real board slips between two layers. */
   slide?: number;
-  children?: Panel[];
+  children?: Panel<Key>[];
 };
 
 export const SHEET = {width: 1742.7666, height: 2501.0345} as const;
@@ -124,7 +124,7 @@ export const KALEIDO_DIELINE: Panel = {
 /* ── Folding timeline: t = 0 is the flat sheet print side up, t = 1 the closed box ── */
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 export const ease = (x: number) => x * x * (3 - 2 * x);
-const span = (t: number, a: number, b: number) => ease(clamp01((t - a) / (b - a)));
+export const span = (t: number, a: number, b: number) => ease(clamp01((t - a) / (b - a)));
 const RIGHT = Math.PI / 2, DEG = Math.PI / 180;
 
 /** The sheet turns over (print side down) during the first part of the timeline. */

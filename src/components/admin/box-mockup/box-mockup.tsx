@@ -8,12 +8,13 @@ import type {BoxScene, Finish, Inside, Preset} from './scene';
  * The packaging mockup in the panel: a box folded from its dieline in 3D. three.js is loaded only when
  * this component mounts, so the rest of the panel does not carry it. The print textures come from a staff-only route.
  */
-export function BoxMockup({outsideUrl, insideUrl, name, fileName}: {outsideUrl: string; insideUrl: string; name: string; fileName: string}) {
+export function BoxMockup({outsideUrl, insideUrl, separatorUrl, name, fileName}: {outsideUrl: string; insideUrl: string; separatorUrl?: string; name: string; fileName: string}) {
   const t = useTranslations('Packaging');
   const canvas = useRef<HTMLCanvasElement>(null), box = useRef<BoxScene | null>(null);
   const [fold, setFold] = useState(1), [ready, setReady] = useState(false), [failed, setFailed] = useState(false);
   const [preset, setPreset] = useState<Preset | null>('closed');
   const [inside, setInside] = useState<Inside>('print'), [finish, setFinish] = useState<Finish>('matte'), [spin, setSpin] = useState(false);
+  const [separator, setSeparator] = useState(true);
 
   useEffect(() => {
     let disposed = false;
@@ -22,10 +23,10 @@ export function BoxMockup({outsideUrl, insideUrl, name, fileName}: {outsideUrl: 
     const background = getComputedStyle(element).getPropertyValue('--color-canvas').trim() || 'white';
     import('./scene').then(({createBoxScene}) => {
       if (disposed) return;
-      box.current = createBoxScene(element, {outsideUrl, insideUrl, background, onFold: setFold, onReady: () => setReady(true)});
+      box.current = createBoxScene(element, {outsideUrl, insideUrl, separatorUrl, background, onFold: setFold, onReady: () => setReady(true)});
     }).catch(() => setFailed(true));
     return () => { disposed = true; box.current?.dispose(); box.current = null; };
-  }, [outsideUrl, insideUrl]);
+  }, [outsideUrl, insideUrl, separatorUrl]);
 
   const choose = (name: Preset) => { setPreset(name); box.current?.preset(name); };
   const download = async () => {
@@ -62,13 +63,14 @@ export function BoxMockup({outsideUrl, insideUrl, name, fileName}: {outsideUrl: 
       <div className="box-mockup-row">
         <Segment label={t('inside')} value={inside} options={['print', 'white', 'kraft']} onPick={v => { setInside(v); box.current?.setInside(v); }}/>
         <Segment label={t('finish')} value={finish} options={['matte', 'gloss']} onPick={v => { setFinish(v); box.current?.setFinish(v); }}/>
+        {separatorUrl && <Segment label={t('separator')} value={separator ? 'shown' : 'hidden'} options={['shown', 'hidden']} onPick={v => { setSeparator(v === 'shown'); box.current?.setSeparator(v === 'shown'); }}/>}
         <Segment label={t('spin')} value={spin ? 'on' : 'off'} options={['off', 'on']} onPick={v => { setSpin(v === 'on'); box.current?.setSpin(v === 'on'); }}/>
       </div>
     </div>
   </section>;
 }
 
-type Option = 'print' | 'white' | 'kraft' | 'matte' | 'gloss' | 'off' | 'on';
+type Option = 'print' | 'white' | 'kraft' | 'matte' | 'gloss' | 'off' | 'on' | 'shown' | 'hidden';
 function Segment<V extends Option>({label, value, options, onPick}: {label: string; value: V; options: V[]; onPick: (value: V) => void}) {
   const t = useTranslations('Packaging');
   return <div className="box-mockup-field">

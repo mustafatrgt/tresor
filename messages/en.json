@@ -3478,6 +3478,7 @@
     "inside": "Inside",
     "finish": "Lamination",
     "spin": "Rotate",
+    "separator": "Separator",
     "options": {
       "print": "Printed",
       "white": "White",
@@ -3485,7 +3486,9 @@
       "matte": "Matte",
       "gloss": "Gloss",
       "off": "Off",
-      "on": "On"
+      "on": "On",
+      "shown": "Show",
+      "hidden": "Hide"
     },
     "stages": {
       "flatPrint": "Dieline · print side",

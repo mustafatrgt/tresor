@@ -7,6 +7,7 @@ import {
   BOARD_MM as T, KALEIDO_DIELINE, ORIGIN, PT_MM, SHEET, OPEN_T, ease, flipAt, foldAngles,
   type FoldKey, type Hinge, type Panel, type Point
 } from '@/lib/packaging/kaleido-dieline';
+import {SEPARATOR_BOARD_MM, SEPARATOR_DIELINE, SEPARATOR_ORIGIN, SEPARATOR_SHEET, separatorAt} from '@/lib/packaging/kaleido-separator';
 
 /**
  * The Kaleido box as a live three.js scene: board panels with real thickness, printed outside and inside, folded
@@ -24,12 +25,15 @@ export type BoxScene = {
   setInside(mode: Inside): void;
   setFinish(mode: Finish): void;
   setSpin(on: boolean): void;
+  setSeparator(on: boolean): void;
   snapshot(): Promise<Blob | null>;
   dispose(): void;
 };
 type Options = {
   outsideUrl: string;
   insideUrl: string;
+  /** Print of the separator laid inside the box, if the box has one. */
+  separatorUrl?: string;
   background: string;
   /** Called with the fold progress whenever it changes (slider, preset or play). */
   onFold(t: number): void;
@@ -68,6 +72,15 @@ function pathPose(t: number) {
 }
 
 /* ── Panel geometry: printed outside (group 0), inside (group 1), cut edges (group 2) ── */
+/** Where a sheet's dieline points land in the scene (mm), where they fall on its print texture, and its board. */
+type Frame = {x(u: number): number; z(v: number): number; uv(u: number, v: number): [number, number]; thickness: number};
+const BOX_FRAME: Frame = {x: X, z: Z, uv: (u, v) => [u / SHEET.width, v / SHEET.height], thickness: T};
+const SEPARATOR_FRAME: Frame = {
+  x: u => (u - SEPARATOR_ORIGIN.u) * PT_MM,
+  z: v => (v - SEPARATOR_ORIGIN.v) * PT_MM,
+  uv: (u, v) => [(u - SEPARATOR_SHEET.u) / SEPARATOR_SHEET.width, (v - SEPARATOR_SHEET.v) / SEPARATOR_SHEET.height],
+  thickness: SEPARATOR_BOARD_MM
+};
 function onHinge(p: Point, q: Point, hinges: Hinge[]) {
   return hinges.some(h => {
     const i = h.axis === 'u' ? 0 : 1, j = 1 - i;
@@ -76,14 +89,15 @@ function onHinge(p: Point, q: Point, hinges: Hinge[]) {
     return hi - lo > .5;
   });
 }
-function panelGeometry(poly: Point[], hinges: Hinge[]) {
+function panelGeometry(poly: Point[], hinges: Hinge[], frame: Frame) {
   let pts = [...poly];
   const vec = (list: Point[]) => list.map(([u, v]) => new THREE.Vector2(u, v));
   if (THREE.ShapeUtils.isClockWise(vec(pts))) pts = pts.reverse();
   const tris = THREE.ShapeUtils.triangulateShape(vec(pts), []);
   const groups = [0, 1, 2].map(() => ({p: [] as number[], n: [] as number[], uv: [] as number[]}));
+  const {x: X, z: Z, thickness: T} = frame;
   const at = ([u, v]: Point, y: number): V3 => [X(u), y, Z(v)];
-  const uv = ([u, v]: Point) => [u / SHEET.width, v / SHEET.height];
+  const uv = ([u, v]: Point) => frame.uv(u, v);
   for (const [a, b, c] of tris) {
     // Outside face at y = 0 facing −y (counter-clockwise in u,v gives −y); inside face at y = T facing +y.
     for (const k of [a, b, c]) { groups[0].p.push(...at(pts[k], 0)); groups[0].n.push(0, -1, 0); groups[0].uv.push(...uv(pts[k])); }
@@ -211,7 +225,7 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   const csGeo = new THREE.PlaneGeometry(CS_SIZE, CS_SIZE).rotateX(RIGHT);
   const contact = new THREE.Group(); contact.position.set(0, .04, 180); scene.add(contact);
   const makeLayer = ({height, res, blurs, darkness, opacity}: {height: number; res: number; blurs: number[]; darkness: number; opacity: number}) => {
-    const target = () => { const rt = new THREE.WebGLRenderTarget(res, res, {type: THREE.HalfFloatType}); rt.texture.generateMipmaps = false; return rt; };
+    const target = () => { const rt = new THREE.WebGLRenderTarget(res, res); rt.texture.generateMipmaps = false; return rt; };
     const rtA = target(), rtB = target(), history = [target(), target()];
     let current = 0, primed = false;
     const shown = new THREE.MeshBasicMaterial({map: history[0].texture, opacity, transparent: true, depthWrite: false});
@@ -259,7 +273,7 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   const layers = [
     // blurs: the step between the blur's taps, in mm on the floor (it reaches four steps each way)
     makeLayer({height: 60, res: 1024, blurs: [6, 3], darkness: 1.3, opacity: .55}),
-    makeLayer({height: 420, res: 256, blurs: [34, 20, 10], darkness: 1, opacity: .4})
+    makeLayer({height: 420, res: 512, blurs: [34, 20, 10], darkness: 1, opacity: .4})
   ];
   const renderContact = () => {
     scene.background = null;
@@ -296,40 +310,66 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
     done();
   }, undefined, done);
 
+  // The separator's print is drawn as seen from its print side, which faces up: mirrored like the box's inside print.
+  const separatorPrint = new THREE.MeshStandardMaterial({roughness: .78, bumpMap: paper, bumpScale: .5});
+  const separatorEdge = new THREE.MeshStandardMaterial({map: fluteTexture(BOARD.print, aniso), roughness: .95});
+  const separatorMaterials = [new THREE.MeshStandardMaterial({color: BOARD.white, roughness: .9, bumpMap: paper, bumpScale: .5}), separatorPrint, separatorEdge];
+  if (options.separatorUrl) loader.load(options.separatorUrl, tex => {
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso;
+    tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = -1; tex.offset.x = 1;
+    separatorPrint.map = tex; separatorPrint.needsUpdate = true;
+  });
+
   /* Panels → nested pivots, one per crease */
-  const root = new THREE.Group(); scene.add(root);
-  const joints: {pivot: THREE.Group; origin: THREE.Vector3; axis: THREE.Vector3; out: THREE.Vector3; key: FoldKey; slide: number}[] = [];
+  type Joint<Key extends string> = {pivot: THREE.Group; origin: THREE.Vector3; axis: THREE.Vector3; out: THREE.Vector3; key: Key; slide: number};
   const up = new THREE.Vector3(0, 1, 0);
-  const build = (panel: Panel, parent: THREE.Object3D) => {
+  function build<Key extends string>(panel: Panel<Key>, parent: THREE.Object3D, frame: Frame, mats: THREE.Material[], joints: Joint<Key>[]) {
     const hinges = [panel.hinge, ...(panel.children ?? []).map(c => c.hinge)].filter((h): h is Hinge => !!h);
-    const mesh = new THREE.Mesh(panelGeometry(panel.poly, hinges), materials);
+    const mesh = new THREE.Mesh(panelGeometry(panel.poly, hinges, frame), mats);
     mesh.castShadow = mesh.receiveShadow = true;
     let holder: THREE.Object3D = parent;
     if (panel.hinge && panel.key !== 'base') {
       const h = panel.hinge, mid = (h.from + h.to) / 2, [cu, cv] = centroid(panel.poly);
       // Pivot on the outside face, so the print wraps the corner without a gap.
-      const origin = h.axis === 'u' ? new THREE.Vector3(X(h.at), 0, Z(mid)) : new THREE.Vector3(X(mid), 0, Z(h.at));
+      const origin = h.axis === 'u' ? new THREE.Vector3(frame.x(h.at), 0, frame.z(mid)) : new THREE.Vector3(frame.x(mid), 0, frame.z(h.at));
       const out = h.axis === 'u' ? new THREE.Vector3(Math.sign(cu - h.at), 0, 0) : new THREE.Vector3(0, 0, Math.sign(cv - h.at));
       const pivot = new THREE.Group(); pivot.position.copy(origin); parent.add(pivot);
       const inner = new THREE.Group(); inner.position.copy(origin).negate(); pivot.add(inner);
-      joints.push({pivot, origin, axis: new THREE.Vector3().crossVectors(out, up), out, key: panel.key, slide: panel.slide ?? 0});
+      joints.push({pivot, origin, axis: new THREE.Vector3().crossVectors(out, up), out, key: panel.key as Key, slide: panel.slide ?? 0});
       holder = inner;
     }
     holder.add(mesh);
-    panel.children?.forEach(child => build(child, holder));
+    panel.children?.forEach(child => build(child, holder, frame, mats, joints));
+  }
+  const turn = <Key extends string>(j: Joint<Key>, angle: number) => {
+    j.pivot.quaternion.setFromAxisAngle(j.axis, angle);
+    j.pivot.position.copy(j.origin);
+    if (j.slide) j.pivot.position.addScaledVector(j.out, j.slide * clamp01(angle / RIGHT));
   };
   let fold = 1;
-  build(KALEIDO_DIELINE, root);
+  const root = new THREE.Group(); scene.add(root);
+  const joints: Joint<FoldKey>[] = [];
+  build(KALEIDO_DIELINE, root, BOX_FRAME, materials, joints);
   const halfWidth = SHEET.width / 2 * PT_MM;
+
+  /*
+   * The separator: print side up on the box's floor, its flaps folded up into a rim (they fold towards the board's
+   * inner side, as the box's do). Its underside is plain board.
+   */
+  const separator = new THREE.Group(); separator.visible = false; scene.add(separator);
+  const separatorJoints: Joint<'flap'>[] = [];
+  let separatorOn = !!options.separatorUrl;
+  if (options.separatorUrl) build(SEPARATOR_DIELINE, separator, SEPARATOR_FRAME, separatorMaterials, separatorJoints);
+
   function applyFold(t: number) {
     fold = t;
     const angles = foldAngles(t);
-    for (const j of joints) {
-      const a = angles[j.key];
-      j.pivot.quaternion.setFromAxisAngle(j.axis, a);
-      j.pivot.position.copy(j.origin);
-      if (j.slide) j.pivot.position.addScaledVector(j.out, j.slide * clamp01(a / RIGHT));
-    }
+    for (const j of joints) turn(j, angles[j.key]);
+    const placed = separatorAt(t);
+    separator.visible = separatorOn && placed.shown;
+    for (const j of separatorJoints) turn(j, placed.flap);
+    // Resting on the box's floor (its inside face), a hair above it; falling in from well above the view.
+    separator.position.y = T + .2 + placed.drop * 1100;
     const f = flipAt(t);
     root.rotation.z = Math.PI * (1 - f);
     root.position.y = T * (1 - f) + Math.sin(Math.PI * f) * (halfWidth + 12);
@@ -398,6 +438,7 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
       Object.assign(outside, {roughness: gloss ? .34 : .62, clearcoat: gloss ? .7 : 0, clearcoatRoughness: gloss ? .12 : .2});
     },
     setSpin(on) { controls.autoRotate = on; },
+    setSeparator(on) { separatorOn = on && !!options.separatorUrl; applyFold(fold); },
     snapshot() {
       const ratio = renderer.getPixelRatio();
       renderer.setPixelRatio(Math.max(2, ratio * 1.5)); resize(); render();
@@ -409,8 +450,8 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
       controls.removeEventListener('start', grab);
       controls.dispose();
       scene.traverse(object => { if (object instanceof THREE.Mesh) object.geometry.dispose(); });
-      [outside, inside, edge, hBlur, vBlur, settle, ground.material].forEach(m => m.dispose());
-      [outside.map, insideTex, edge.map, paper, envMap].forEach(t => t?.dispose());
+      [outside, inside, edge, hBlur, vBlur, settle, ground.material, ...separatorMaterials].forEach(m => m.dispose());
+      [outside.map, insideTex, edge.map, paper, envMap, separatorPrint.map, separatorEdge.map].forEach(t => t?.dispose());
       layers.forEach(l => l.dispose());
       pmrem.dispose(); renderer.dispose();
     }

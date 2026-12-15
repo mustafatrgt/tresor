@@ -3478,6 +3478,7 @@
     "inside": "İç yüz",
     "finish": "Selefon",
     "spin": "Döndür",
+    "separator": "Ayırıcı",
     "options": {
       "print": "Baskılı",
       "white": "Beyaz",
@@ -3485,7 +3486,9 @@
       "matte": "Mat",
       "gloss": "Parlak",
       "off": "Kapalı",
-      "on": "Açık"
+      "on": "Açık",
+      "shown": "Göster",
+      "hidden": "Gizle"
     },
     "stages": {
       "flatPrint": "Açılım · baskı yüzü",
