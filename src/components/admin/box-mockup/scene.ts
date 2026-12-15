@@ -8,7 +8,7 @@ import {
   type FoldKey, type Hinge, type Panel, type Point
 } from '@/lib/packaging/kaleido-dieline';
 import {SEPARATOR_BOARD_MM, SEPARATOR_DIELINE, SEPARATOR_MM, SEPARATOR_OPENINGS, SEPARATOR_ORIGIN, SEPARATOR_SHEET, separatorAt} from '@/lib/packaging/kaleido-separator';
-import {PORTION_BOARD_MM, PORTION_DIELINE, PORTION_ORIGIN, PORTION_SHEET, portionAngles, type PortionKey} from '@/lib/packaging/kaleido-portion';
+import {PORTION_BOARD_MM, PORTION_DIELINE, PORTION_ORIGIN, PORTION_FOLDED, PORTION_SHEET, portionAt, type PortionKey} from '@/lib/packaging/kaleido-portion';
 
 /**
  * The Kaleido box as a live three.js scene: board panels with real thickness, printed outside and inside, folded
@@ -396,20 +396,22 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   if (options.separatorUrl) build(SEPARATOR_DIELINE, separator, SEPARATOR_FRAME, separatorMaterials, separatorJoints);
 
   /*
-   * The portion cups, one in each of the separator's openings, on the box's floor. They ride with the separator, so
-   * they sit lower than it by its legs. Each turns to lie along its opening.
+   * The portion cups, one in each of the separator's openings, on the box's floor. They are placed in the separator's
+   * frame, so they sit lower than it by its legs. Each turns to lie along its opening, and comes in folded.
    */
-  const portionJoints: Joint<PortionKey>[] = [];
+  const portionJoints: Joint<PortionKey>[] = [], cups: THREE.Group[] = [];
+  const cupFloor = -(SEPARATOR_MM.height - SEPARATOR_BOARD_MM + .1);
   if (options.separatorUrl && options.portionUrl) for (const opening of SEPARATOR_OPENINGS) {
     const [cu, cv] = centroid([...opening]);
     const [[au, av], [bu, bv]] = opening;
     const cup = new THREE.Group();
-    cup.position.set(SEPARATOR_FRAME.x(cu), -(SEPARATOR_MM.height - SEPARATOR_BOARD_MM + .1), SEPARATOR_FRAME.z(cv));
+    cup.position.set(SEPARATOR_FRAME.x(cu), cupFloor, SEPARATOR_FRAME.z(cv));
     // The opening's first side is a long one: turn the cup's length (x) along it.
     cup.rotation.y = Math.atan2(-(bv - av), bu - au);
-    separator.add(cup);
+    separator.add(cup); cups.push(cup);
     build(PORTION_DIELINE, cup, PORTION_FRAME, portionMaterials, portionJoints);
   }
+  for (const j of portionJoints) turn(j, PORTION_FOLDED[j.key]);
 
   function applyFold(t: number) {
     fold = t;
@@ -418,8 +420,12 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
     const placed = separatorAt(t);
     separator.visible = separatorOn && placed.shown;
     for (const j of separatorJoints) turn(j, placed.flap);
-    const cups = portionAngles(t);
-    for (const j of portionJoints) turn(j, cups[j.key]);
+    cups.forEach((cup, i) => {
+      const {shown, drop} = portionAt(t, i);
+      cup.visible = shown;
+      // Falling in, gathering speed: from 160 mm above the floor.
+      cup.position.y = cupFloor + 160 * (1 - (1 - drop) ** 2);
+    });
     // Standing on its legs on the box's floor (its inside face), a hair above it; falling in from well above the view.
     // A leg reaches from the crease, on the top face, a flap's length down.
     separator.position.y = T + SEPARATOR_MM.height - SEPARATOR_BOARD_MM + .2 + placed.drop * 1100;

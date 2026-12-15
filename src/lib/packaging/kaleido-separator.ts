@@ -50,15 +50,15 @@ export const SEPARATOR_DIELINE: Panel<'flap'> = {
 
 /**
  * The separator joins the box's folding timeline once the walls stand: it comes down from above into the box, its
- * flaps folding down as it falls, and stands in place on them by the time the box stands open. Its flaps fold the
+ * flaps folding down as it falls, and stands in place on them before the portion cups follow it in. Its flaps fold the
  * other way from the box's panels, away from the print: the angle is negative.
  */
-export const SEPARATOR_IN = {start: .74, end: .84} as const;
+export const SEPARATOR_IN = {start: .70, end: .76} as const;
 export function separatorAt(t: number) {
   return {
     shown: t >= SEPARATOR_IN.start,
-    flap: -span(t, .74, .80) * Math.PI / 2,
+    flap: -span(t, .70, .74) * Math.PI / 2,
     /** 1 while still high above the box, 0 once it stands on the box's floor. */
-    drop: 1 - span(t, .76, SEPARATOR_IN.end)
+    drop: 1 - span(t, .71, SEPARATOR_IN.end)
   };
 }

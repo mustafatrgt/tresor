@@ -55,14 +55,20 @@ export const PORTION_DIELINE: Panel<PortionKey> = {
   ]
 };
 
-/** The cups fold while the separator comes down, walls first, then ears, end walls, the panels over them, the tabs. */
-export function portionAngles(t: number): Record<PortionKey, number> {
-  const right = Math.PI / 2;
+/** The cups come folded: every crease at its final angle. */
+export const PORTION_FOLDED: Record<PortionKey, number> = {wall: Math.PI / 2, ear: Math.PI / 2, end: Math.PI / 2, endInner: Math.PI, tab: -Math.PI / 2};
+
+/**
+ * Once the separator stands, the cups are set into its openings one after another, round the wheel: each falls in
+ * from a little above, a moment after the one before (with the full fold playing in 11 s, about 80 ms apart), and
+ * the last is in by the time the box stands open.
+ */
+export const PORTIONS_IN = {start: .762, gap: .0075, fall: .025} as const;
+export function portionAt(t: number, index: number) {
+  const start = PORTIONS_IN.start + index * PORTIONS_IN.gap;
   return {
-    wall: span(t, .74, .77) * right,
-    ear: span(t, .765, .785) * right,
-    end: span(t, .775, .80) * right,
-    endInner: span(t, .79, .815) * Math.PI,
-    tab: -span(t, .805, .825) * right
+    shown: t >= start,
+    /** 1 while still above its opening, 0 once it stands on the box's floor. */
+    drop: 1 - span(t, start, start + PORTIONS_IN.fall)
   };
 }
