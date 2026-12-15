@@ -5,7 +5,8 @@ import {PT_MM, span, type Hinge, type Panel, type Point} from './kaleido-dieline
  * green: creases). Units are PDF points with y pointing up; free of any rendering library.
  *
  * The bag is glued from two identical printed pieces, front and back. Each piece is, left to right: a glue flap, the
- * face, and a gusset with a crease down its middle; the next piece's glue flap is glued inside the end of the gusset.
+ * face, and a gusset with a crease down its middle. The glue flap, printed like the face, folds round over the end of
+ * the other piece's gusset and is glued on it: every corner of the bag is a fold, and no cut edge shows there.
  * Along the top runs a band that turns over inside; the battlements are cut through the band's crease, so the bag's
  * top edge stands crenellated like the castle printed on it, and each face has two holes for its rope handle,
  * through the face and the band turned over it. Below the face, flaps fold in to make the bottom.
@@ -66,7 +67,8 @@ function strip(a: number, b: number) {
 
 /**
  * The band turns over onto the inside face (it pivots there, `pivot: 1`). Folded-in flaps lie on one another in
- * layers, below the board when `pivot` is negative: the glue flap inside the gusset it is glued to, and at the
+ * layers, below the board when `pivot` is negative, above it when positive: the glue flap over the gusset it is
+ * glued to, and at the
  * bottom the front's flap, then the back's over it (`bottomLayer`); the gusset's flaps turn up inside it.
  */
 function upright(a: number, b: number, key: BagKey | 'base', h: Hinge | undefined, extra: Partial<Panel<BagKey>>, bottom: {key: BagKey; pivot: number}, children: Panel<BagKey>[] = []): Panel<BagKey> {
@@ -85,7 +87,7 @@ function upright(a: number, b: number, key: BagKey | 'base', h: Hinge | undefine
 export function bagPiece(bottomLayer: 1 | 2): Panel<BagKey> {
   const side = {key: 'bottomSide' as const, pivot: 1};
   return upright(U.glue, U.gusset, 'base', undefined, {}, {key: 'bottomFace', pivot: -bottomLayer}, [
-    upright(U.left, U.glue, 'glue', hinge('u', U.glue, V.foot, V.fold), {pivot: -1}, side),
+    upright(U.left, U.glue, 'glue', hinge('u', U.glue, V.foot, V.fold), {pivot: 1}, side),
     upright(U.gusset, U.mid, 'gusset', hinge('u', U.gusset, V.foot, V.fold), {}, side, [
       upright(U.mid, U.right, 'gussetMid', hinge('u', U.mid, V.foot, V.fold), {}, side)
     ])

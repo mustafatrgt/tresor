@@ -4,7 +4,7 @@ import {
   BAG_HOLES_MM, BAG_MM, BAG_OPEN_DEPTH_MM as G, BAG_ORIGIN, BAG_PAPER_MM as T, BAG_SHEET, bagAngles, bagPiece, bagPieceAt, castleAt, handleAt, type BagKey
 } from '@/lib/packaging/palais-bag-dieline';
 import {palaisModel, type PalaisPrints} from './palais-model';
-import {BOARD, applyFoil, build, foilTexture, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
+import {applyFoil, build, foilTexture, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
 
 /**
  * The Votre Palais carrier bag: two printed pieces, front and back, that stand up from flat, turn their top band
@@ -21,8 +21,9 @@ const FRAME: Frame = {
   uv: (u, v) => [(u - BAG_SHEET.u) / BAG_SHEET.width, (v - BAG_SHEET.v) / BAG_SHEET.height],
   thickness: T, pivot: 0
 };
-// Rope and paper (physical colours, not UI ones): the rope a deeper bordo than the print's ground, the paper's back white.
-const ROPE = '#5b1427';
+// Physical colours, not UI ones: the print's plain bordo ground, sampled from the colour-managed render, is printed
+// on the paper's back too (no pattern) and shows on its cut edges; the rope a deeper bordo than it.
+const GROUND = '#691129', ROPE = '#4c0e20';
 const {height: H} = BAG_MM;
 
 /** Where each piece lies flat (print up, side by side as the camera sees them) and where it stands in the bag. */
@@ -83,8 +84,8 @@ function handleGeometry(side: -1 | 1) {
 export function palaisBagModel(kit: Kit, prints: {outsideUrl: string; castle?: PalaisPrints}): Model {
   const {scene, aniso, paper} = kit;
   const outside = new THREE.MeshPhysicalMaterial({roughness: .62, bumpMap: paper, bumpScale: .3, clearcoatRoughness: .2});
-  const inside = new THREE.MeshStandardMaterial({color: BOARD.white, roughness: .9, bumpMap: paper, bumpScale: .3});
-  const edge = new THREE.MeshStandardMaterial({color: BOARD.white, roughness: .9});
+  const inside = new THREE.MeshStandardMaterial({color: GROUND, roughness: .8, bumpMap: paper, bumpScale: .3});
+  const edge = new THREE.MeshStandardMaterial({color: GROUND, roughness: .8});
   const foils: THREE.Texture[] = [];
   const ready = loadTexture(kit, prints.outsideUrl).then(tex => {
     if (!tex) return;
