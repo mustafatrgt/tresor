@@ -31,6 +31,8 @@ export type Panel<Key extends string = FoldKey> = {
   pivot?: number;
   /** Millimetres the panel moves outward once folded, where the real board slips between two layers. */
   slide?: number;
+  /** A panel that bends rather than folding flat (paper easing between two folds): meshed finely, this many points at most between its mesh points. */
+  bend?: number;
   children?: Panel<Key>[];
 };
 

@@ -36,12 +36,19 @@ export const BAG_MM = {width: (U.gusset - U.glue) * PT_MM, depth: (U.right - U.g
 /** The rope holes in the face, mm from its centre across and from its foot up. */
 export const BAG_HOLES_MM = {across: HOLE.u.map(u => (u - BAG_ORIGIN.u) * PT_MM), up: (HOLE.face - V.foot) * PT_MM} as const;
 /**
- * An open bag's gussets are not flat: each tucks in a little at its middle crease, as the bag's sides do once it has
- * been folded flat and opened. Each half leans in by this angle, which draws the front and back a little together.
+ * An open bag's gussets are not flat: each tucks in at its middle crease, as the sides do once the bag has been
+ * folded flat (the knife's diagonals and the crease across the faces are for that) and opened. At the bottom the
+ * gusset lies flat along the rectangular base its flaps make; upward the paper eases into the tuck, each half leaning
+ * in by up to this angle at the top. The faces lean together to match: the bag is a little shallower at the top.
  */
 export const GUSSET_TUCK = 14 * Math.PI / 180;
-/** Front to back of the open bag, mm, its gussets tucked in. */
-export const BAG_OPEN_DEPTH_MM = BAG_MM.depth * Math.cos(GUSSET_TUCK);
+/** How far each half leans in at height `up` (mm above the foot) when the top leans in by `top`. */
+export function gussetLean(top: number, up: number) {
+  // Its depth across the bag shrinks evenly with height, so the faces stay flat.
+  return Math.acos(1 - (1 - Math.cos(top)) * Math.min(1, Math.max(0, up / BAG_MM.height)));
+}
+/** How far each face leans in at the top, mm, when the gusset's top leans in by `top`. */
+export const faceLean = (top: number) => BAG_MM.depth * (1 - Math.cos(top)) / 2;
 /** Paper. */
 export const BAG_PAPER_MM = .3;
 
@@ -68,15 +75,15 @@ function strip(a: number, b: number) {
 /**
  * The band turns over onto the inside face (it pivots there, `pivot: 1`). Folded-in flaps lie on one another in
  * layers, below the board when `pivot` is negative, above it when positive: the glue flap over the gusset it is
- * glued to, and at the
- * bottom the front's flap, then the back's over it (`bottomLayer`); the gusset's flaps turn up inside it.
+ * glued to, and at the bottom the gussets' flaps first, then the front's flap, then the back's (`bottomLayer`).
+ * The gusset and the glue flap over its end bend (`bend`, see `GUSSET_TUCK`).
  */
 function upright(a: number, b: number, key: BagKey | 'base', h: Hinge | undefined, extra: Partial<Panel<BagKey>>, bottom: {key: BagKey; pivot: number}, children: Panel<BagKey>[] = []): Panel<BagKey> {
   const s = strip(a, b);
   return {
     key, poly: s.wall, hinge: h, holes: s.holes(HOLE.face), ...extra,
     children: [
-      {key: 'top', poly: s.band, holes: s.holes(HOLE.band), hinge: hinge('v', V.fold, a, b), pivot: 1},
+      {key: 'top', poly: s.band, holes: s.holes(HOLE.band), hinge: hinge('v', V.fold, a, b), pivot: 1, bend: extra.bend},
       {key: bottom.key, poly: s.foot, hinge: hinge('v', V.foot, a, b), pivot: bottom.pivot},
       ...children
     ]
@@ -85,11 +92,11 @@ function upright(a: number, b: number, key: BagKey | 'base', h: Hinge | undefine
 
 /** A piece of the bag: `bottomLayer` 1 for the front, 2 for the back, whose bottom flap closes over the front's. */
 export function bagPiece(bottomLayer: 1 | 2): Panel<BagKey> {
-  const side = {key: 'bottomSide' as const, pivot: 1};
+  const side = {key: 'bottomSide' as const, pivot: 0}, bend = 40;
   return upright(U.glue, U.gusset, 'base', undefined, {}, {key: 'bottomFace', pivot: -bottomLayer}, [
-    upright(U.left, U.glue, 'glue', hinge('u', U.glue, V.foot, V.fold), {pivot: 1}, side),
-    upright(U.gusset, U.mid, 'gusset', hinge('u', U.gusset, V.foot, V.fold), {}, side, [
-      upright(U.mid, U.right, 'gussetMid', hinge('u', U.mid, V.foot, V.fold), {}, side)
+    upright(U.left, U.glue, 'glue', hinge('u', U.glue, V.foot, V.fold), {pivot: 1, bend}, side),
+    upright(U.gusset, U.mid, 'gusset', hinge('u', U.gusset, V.foot, V.fold), {bend}, side, [
+      upright(U.mid, U.right, 'gussetMid', hinge('u', U.mid, V.foot, V.fold), {bend}, side)
     ])
   ]);
 }
@@ -102,15 +109,16 @@ export const bagPieceAt = (t: number, piece: 0 | 1) => piece === 0 ? span(t, .06
 export function bagAngles(t: number): Record<BagKey, number> {
   return {
     top: span(t, .32, .44) * 2 * RIGHT,
-    // The glue flap hugs the gusset's far half, which leans in toward the crease as the near half does.
-    glue: span(t, .44, .54) * (RIGHT + GUSSET_TUCK),
-    gusset: span(t, .46, .58) * (RIGHT + GUSSET_TUCK),
-    gussetMid: -span(t, .46, .58) * 2 * GUSSET_TUCK,
-    // The gussets lean in, so their bottom flaps would stick out past the faces folded under: they tuck up inside.
-    bottomSide: span(t, .58, .65) * 2 * RIGHT,
+    // Square at the foot; the tuck above it bends in on top of these (`bagTuck`).
+    glue: span(t, .44, .54) * RIGHT,
+    gusset: span(t, .46, .58) * RIGHT,
+    gussetMid: 0,
+    bottomSide: span(t, .58, .65) * RIGHT,
     bottomFace: span(t, .63, .72) * RIGHT
   };
 }
+/** How far the gussets' tops lean in: the tuck eases in as they fold round. */
+export const bagTuck = (t: number) => span(t, .46, .58) * GUSSET_TUCK;
 /** The rope handles, threaded through the holes and knotted inside: lowered in, the front's first. */
 export const handleAt = (t: number, piece: 0 | 1) => {
   const start = .7 + piece * .06;

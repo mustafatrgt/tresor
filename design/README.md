@@ -212,14 +212,15 @@ Votre Palais kutusu (40,8 × 8,6 × 24,6 cm) içine sığar. Ölçüler
 - **Yapı:** iki eş parça (ön ve arka) birbirine yapıştırılır. Her parça soldan sağa yapıştırma payı, yüz
   ve ortasından kırımlı yan körükten oluşur. Bordo basılı yapıştırma payı, ötekinin körüğünün ucunun
   üstüne dıştan katlanıp yapışır: çantanın dört köşesi de kırımdır, köşede kesik (beyaz) kenar görünmez.
-  Açık çantada körük orta kırımından içe kıvrılır (her yarısı 14°, `GUSSET_TUCK`); ön ile arka
-  arası bu yüzden 11 cm değil 10,7 cm.
+  Açık çantada körük orta kırımından içe kıvrılır. Tabanda düzdür ve dikdörtgen tabanın kenarına oturur;
+  yukarı çıktıkça kâğıt esneyerek içe girer, tepede her yarısı 14° (`GUSSET_TUCK`, orta kırım 14 mm
+  içeride). Ön ve arka yüz buna uyup tepede 1,7'şer mm birbirine yaklaşır. Kesimdeki yatay kırım ve
+  çaprazlar çantayı düz katlamak içindir; ayakta duran çantada katlanmazlar.
 - **Üst bant:** 5 cm'lik bant içe katlanır. Mazgallar bandın kırımının iki yanına eşit kesildiği için
   katlanınca üst kenar kale dişli kalır. İçeriden bakınca bant bordo görünür.
 - **İç yüz:** kâğıdın arkası da dıştaki bordo zeminle basılı, desensiz; kesik kenarlar da bordo görünür.
 - **Taban:** yüzün altındaki 7,5 cm'lik kapaklar içe katlanır; ön ve arka kapak ortada üst üste biner.
-  Körüklerin alt kapakları, körük içe eğik olduğu için alta katlansa yüzlerden taşardı; körüğün içine
-  yukarı katlanır.
+  Körüklerin alt kapakları önce, onların üstüne ön, en son arka kapak katlanır.
   Yüzlerin pencere altından geçen kırımı ve alt köşelerdeki çapraz kırımlar çantayı düz katlamak içindir,
   makette katlanmaz.
 - **İp saplar:** her yüzdeki iki delikten (5 mm) kalın bordo ip geçer, uçları içeride düğümlüdür.

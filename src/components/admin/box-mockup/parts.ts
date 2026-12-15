@@ -72,7 +72,15 @@ function onHinge(p: Point, q: Point, hinges: Hinge[]) {
     return hi - lo > .5;
   });
 }
-export function panelGeometry(poly: Point[], hinges: Hinge[], frame: Frame, holeList: Point[][] = []) {
+/** Splits a triangle (u, v) along its longest side until no side is longer than `max`, keeping its winding. */
+function finer(t: Point[], max: number): Point[][] {
+  const len = (i: number, j: number) => Math.hypot(t[i][0] - t[j][0], t[i][1] - t[j][1]);
+  const [i, j] = ([[0, 1], [1, 2], [2, 0]] as const).reduce((a, b) => len(b[0], b[1]) > len(a[0], a[1]) ? b : a);
+  if (len(i, j) <= max) return [t];
+  const k = 3 - i - j, m: Point = [(t[i][0] + t[j][0]) / 2, (t[i][1] + t[j][1]) / 2];
+  return [...finer([t[i], m, t[k]], max), ...finer([m, t[j], t[k]], max)];
+}
+export function panelGeometry(poly: Point[], hinges: Hinge[], frame: Frame, holeList: Point[][] = [], bend?: number) {
   let pts = [...poly];
   const vec = (list: Point[]) => list.map(([u, v]) => new THREE.Vector2(u, v));
   if (THREE.ShapeUtils.isClockWise(vec(pts))) pts = pts.reverse();
@@ -84,10 +92,11 @@ export function panelGeometry(poly: Point[], hinges: Hinge[], frame: Frame, hole
   const {x: X, z: Z, thickness: T} = frame;
   const at = ([u, v]: Point, y: number): V3 => [X(u), y, Z(v)];
   const uv = ([u, v]: Point) => frame.uv(u, v);
-  for (const [a, b, c] of tris) {
+  const faces = tris.map(([a, b, c]) => [corners[a], corners[b], corners[c]]).flatMap(t => bend ? finer(t, bend) : [t]);
+  for (const [a, b, c] of faces) {
     // Outside face at y = 0 facing −y (counter-clockwise in u,v gives −y); inside face at y = T facing +y.
-    for (const k of [a, b, c]) { groups[0].p.push(...at(corners[k], 0)); groups[0].n.push(0, -1, 0); groups[0].uv.push(...uv(corners[k])); }
-    for (const k of [a, c, b]) { groups[1].p.push(...at(corners[k], T)); groups[1].n.push(0, 1, 0); groups[1].uv.push(...uv(corners[k])); }
+    for (const k of [a, b, c]) { groups[0].p.push(...at(k, 0)); groups[0].n.push(0, -1, 0); groups[0].uv.push(...uv(k)); }
+    for (const k of [a, c, b]) { groups[1].p.push(...at(k, T)); groups[1].n.push(0, 1, 0); groups[1].uv.push(...uv(k)); }
   }
   let run = 0;
   for (const loop of [pts, ...holes]) loop.forEach((p, i) => {
@@ -124,7 +133,7 @@ export type Joint<Key extends string> = {pivot: THREE.Group; holder: THREE.Group
 const up = new THREE.Vector3(0, 1, 0);
 export function build<Key extends string>(panel: Panel<Key>, parent: THREE.Object3D, frame: Frame, mats: THREE.Material[], joints: Joint<Key>[]) {
   const hinges = [panel.hinge, ...(panel.children ?? []).map(c => c.hinge)].filter((h): h is Hinge => !!h);
-  const mesh = new THREE.Mesh(panelGeometry(panel.poly, hinges, frame, panel.holes), mats);
+  const mesh = new THREE.Mesh(panelGeometry(panel.poly, hinges, frame, panel.holes, panel.bend), mats);
   mesh.castShadow = mesh.receiveShadow = true;
   let holder: THREE.Object3D = parent;
   if (panel.hinge && panel.key !== 'base') {

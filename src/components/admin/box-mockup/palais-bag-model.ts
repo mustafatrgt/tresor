@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import {PT_MM, ease} from '@/lib/packaging/kaleido-dieline';
 import {
-  BAG_HOLES_MM, BAG_MM, BAG_OPEN_DEPTH_MM as G, BAG_ORIGIN, BAG_PAPER_MM as T, BAG_SHEET, bagAngles, bagPiece, bagPieceAt, castleAt, handleAt, type BagKey
+  BAG_HOLES_MM, BAG_MM, BAG_ORIGIN, BAG_PAPER_MM as T, BAG_SHEET, GUSSET_TUCK, bagAngles, bagPiece, bagPieceAt, bagTuck, castleAt, faceLean,
+  gussetLean, handleAt, type BagKey
 } from '@/lib/packaging/palais-bag-dieline';
 import {palaisModel, type PalaisPrints} from './palais-model';
 import {applyFoil, build, foilTexture, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
@@ -24,7 +25,7 @@ const FRAME: Frame = {
 // Physical colours, not UI ones: the print's plain bordo ground, sampled from the colour-managed render, is printed
 // on the paper's back too (no pattern) and shows on its cut edges; the rope a deeper bordo than it.
 const GROUND = '#691129', ROPE = '#4c0e20';
-const {height: H} = BAG_MM;
+const {depth: G, height: H} = BAG_MM;
 
 /** Where each piece lies flat (print up, side by side as the camera sees them) and where it stands in the bag. */
 type Place = {flat: THREE.Matrix4; stand: THREE.Matrix4};
@@ -65,7 +66,8 @@ function cordTexture(aniso: number) {
  * loop over the bag's top and down through the other hole to a knot inside.
  */
 function handleGeometry(side: -1 | 1) {
-  const R = 3.2, [a, b] = BAG_HOLES_MM.across, y = BAG_HOLES_MM.up, face = side * G / 2;
+  // The face there, leaning in a little with the gussets' tuck.
+  const R = 3.2, [a, b] = BAG_HOLES_MM.across, y = BAG_HOLES_MM.up, face = side * (G / 2 - faceLean(GUSSET_TUCK) * y / H);
   const out = (d: number) => face + side * d;
   // The face's u runs to −x seen from the front: its holes land at −across there, at +across on the back.
   const xa = -side * a, xb = -side * b;
@@ -102,6 +104,51 @@ export function palaisBagModel(kit: Kit, prints: {outsideUrl: string; castle?: P
     return {piece, place};
   });
 
+  /*
+   * The gussets' tuck: square at the foot, leaning in more with height (`gussetLean`). Each joint that bends turns,
+   * at every point of its panels, by its fold angle plus the lean at that height: the near half and the glue flap
+   * over the far half's end lean in, the far half turns back out by twice as much. Its panels are finely meshed
+   * (`bend`); their points are moved from where the plain fold puts them, in the panel's own (sheet) frame.
+   */
+  const LEAN: Partial<Record<BagKey, number>> = {gusset: 1, glue: 1, gussetMid: -2};
+  const jointOf = new Map(joints.map(j => [j.holder as THREE.Object3D, j]));
+  const fold = (j: Joint<BagKey>, angle: number) => new THREE.Matrix4().makeTranslation(j.origin)
+    .multiply(new THREE.Matrix4().makeRotationAxis(j.axis, angle)).multiply(new THREE.Matrix4().makeTranslation(-j.origin.x, -j.origin.y, -j.origin.z));
+  const bent = pieces.flatMap(({piece}) => {
+    const out: {mesh: THREE.Mesh; chain: Joint<BagKey>[]; position: Float32Array; normal: Float32Array}[] = [];
+    piece.traverse(o => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const chain: Joint<BagKey>[] = [];
+      for (let a = o.parent; a && a !== piece; a = a.parent) { const j = jointOf.get(a); if (j) chain.unshift(j); }
+      if (!chain.some(j => LEAN[j.key])) return;
+      const g = o.geometry as THREE.BufferGeometry;
+      out.push({mesh: o, chain, position: Float32Array.from(g.attributes.position.array), normal: Float32Array.from(g.attributes.normal.array)});
+    });
+    return out;
+  });
+  let leaned = -1;
+  const v = new THREE.Vector3(), plain = new THREE.Matrix4(), moved = new THREE.Matrix4(), turnN = new THREE.Matrix3();
+  function lean(top: number, angles: Record<BagKey, number>) {
+    if (Math.abs(top - leaned) < 1e-6) return;
+    leaned = top;
+    for (const {mesh, chain, position, normal} of bent) {
+      plain.identity(); for (const j of chain) plain.multiply(fold(j, angles[j.key]));
+      plain.invert();
+      const g = mesh.geometry as THREE.BufferGeometry, pos = g.attributes.position, nor = g.attributes.normal;
+      for (let i = 0; i < pos.count; i++) {
+        const z = position[3 * i + 2];
+        // Height above the foot: the band turned over inside lies as far below the top as it reaches above it.
+        const lean = gussetLean(top, z <= H ? z : 2 * H - z);
+        moved.identity(); for (const j of chain) moved.multiply(fold(j, angles[j.key] + (LEAN[j.key] ?? 0) * lean));
+        moved.premultiply(plain);
+        v.fromArray(position, 3 * i).applyMatrix4(moved); pos.setXYZ(i, v.x, v.y, v.z);
+        v.fromArray(normal, 3 * i).applyMatrix3(turnN.setFromMatrix4(moved)); nor.setXYZ(i, v.x, v.y, v.z);
+      }
+      pos.needsUpdate = nor.needsUpdate = true;
+      g.computeBoundingSphere(); g.computeBoundingBox();
+    }
+  }
+
   /* The rope handles, a group each, lowered through the holes. */
   const cord = cordTexture(aniso);
   const rope = new THREE.MeshStandardMaterial({color: ROPE, roughness: .88, map: cord, bumpMap: cord, bumpScale: 1.2});
@@ -124,12 +171,18 @@ export function palaisBagModel(kit: Kit, prints: {outsideUrl: string; castle?: P
   castle?.pose(1); castle?.setReveal?.(0);
 
   const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), p0 = new THREE.Vector3(), p1 = new THREE.Vector3(), s = new THREE.Vector3();
+  const stood = new THREE.Matrix4(), tilt = new THREE.Matrix4();
   function pose(t: number) {
-    const angles = bagAngles(t);
+    const angles = bagAngles(t), top = bagTuck(t);
     for (const j of joints) turn(j, angles[j.key as BagKey]);
+    lean(top, angles);
+    // The faces lean together with the tuck, each about its foot: the front's top back, the back's forward.
+    const faceTilt = Math.atan2(faceLean(top), H);
     pieces.forEach(({piece, place}, i) => {
-      const k = bagPieceAt(t, i as 0 | 1);
-      place.flat.decompose(p0, q0, s); place.stand.decompose(p1, q1, s);
+      const k = bagPieceAt(t, i as 0 | 1), foot = (i === 0 ? -1 : 1) * G / 2;
+      tilt.makeTranslation(0, 0, foot).multiply(new THREE.Matrix4().makeRotationX((i === 0 ? 1 : -1) * faceTilt)).multiply(new THREE.Matrix4().makeTranslation(0, 0, -foot));
+      stood.multiplyMatrices(tilt, place.stand);
+      place.flat.decompose(p0, q0, s); stood.decompose(p1, q1, s);
       // Lifted on its way, so it swings clear of the floor as it turns upright.
       piece.position.lerpVectors(p0, p1, ease(k)).y += Math.sin(Math.PI * k) * 160;
       piece.quaternion.slerpQuaternions(q0, q1, k);
