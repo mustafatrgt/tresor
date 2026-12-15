@@ -207,13 +207,13 @@ bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (b
 Panelde `/panel/ambalaj/votre-palais-canta`. Baskılı kâğıt taşıma çantası, dış ölçü 43 × 11 × 36 cm;
 Votre Palais kutusu (40,8 × 8,6 × 24,6 cm) içine sığar. Ölçüler
 `TRESOR-02-VOTRE-PALAIS-CANTA-LOGO-ORANI-DUZELTILMIS.pdf` bıçağından (kırmızı kesim, yeşil kırım;
-`src/lib/packaging/palais-bag-dieline.ts`).
+`src/lib/packaging/bag-dieline.ts` → `PALAIS_BAG`; model `bag-model.ts`).
 
 - **Yapı:** iki eş parça (ön ve arka) birbirine yapıştırılır. Her parça soldan sağa yapıştırma payı, yüz
   ve ortasından kırımlı yan körükten oluşur. Bordo basılı yapıştırma payı, ötekinin körüğünün ucunun
   üstüne dıştan katlanıp yapışır: çantanın dört köşesi de kırımdır, köşede kesik (beyaz) kenar görünmez.
   Açık çantada körük, kesimdeki kırımlarla şekillenir: orta kırımından boydan boya içe girer (her yarısı 10°,
-  `GUSSET_TUCK`; daha derini içindeki 408 mm'lik kale kutusuna değer). Altta, köşelerden orta kırıma çıkan
+  `tuck`; daha derini içindeki 408 mm'lik kale kutusuna değer). Altta, köşelerden orta kırıma çıkan
   çaprazların altındaki üçgen dikdörtgen tabana açılır. Yüzlerdeki yatay kırımın (tabandan 5,5 cm) altındaki
   şerit tabanın kenarına uzanır; üstünde yüzler birbirine 0,8'er mm yakın durur.
 - **Üst bant:** 5 cm'lik bant içe katlanır. Mazgallar bandın kırımının iki yanına eşit kesildiği için
@@ -223,7 +223,8 @@ Votre Palais kutusu (40,8 × 8,6 × 24,6 cm) içine sığar. Ölçüler
   Körüklerin alt kapakları önce, onların üstüne ön, en son arka kapak katlanır.
 - **Baskı:** yalnızca TRÉSOR logosu (yazı ve altındaki L'ART D'OFFRIR) altın yaldızdır. Diğer altın çizgiler
   altın mürekkep baskı, üstünde kabarık parlak UV lak (spot lak): metalik değil, ama pürüzsüz ve kâğıttan hafif
-  kabarık. Logonun baskıdaki yeri `palais-bag-model.ts` içinde `LOGO`.
+  kabarık. Logonun baskıdaki yeri `bag-model.ts` içinde `BAG_LOGOS`. Mat seçimde lak yalnızca çizgilerde
+  kalır, parlak seçimde tüm çanta laklanır.
 - **İp saplar:** her yüzdeki iki delikten (5 mm) kalın bordo ip geçer, uçları içeride düğümlüdür.
 - **İçindeki kutu:** son adımda Votre Palais kutusu (katlanmış, kapağı kapalı, pasta kutuları ve PET
   kaplamalarıyla) iki sapın arasından inip çantanın tabanına oturur. Kutu kendi baskılarıyla çizilir
@@ -231,6 +232,24 @@ Votre Palais kutusu (40,8 × 8,6 × 24,6 cm) içine sığar. Ölçüler
 - Doku `design/araclar/canta-doku.py` ile üretilir: bıçak çizgileri sayfa içeriğinden silinir (katmanı yok),
   `-O 0` ile CMYK çizilir, FOGRA39 üzerinden sRGB'ye çevrilir, bir parçanın bıçak sınırından kırpılır:
   `private/ambalaj/palais-canta-dis.jpg`.
+
+## Ortak çanta (3B maket)
+
+Panelde `/panel/ambalaj/ortak-canta`. Kaleido, Fiesta ve Dolce'nin ortak taşıma çantası, dış ölçü
+38 × 30 × 38 cm. Ölçüler `TRESOR-03-ORTAK-CANTA-ROZETLER-ESIT-DAIRE.pdf` bıçağından
+(`bag-dieline.ts` → `SHARED_BAG`). Sayfanın sağ yarısındaki iki pano baskının kırpılmamış önizlemesidir,
+parçaya dahil değildir.
+
+- **Yapı:** Votre Palais çantasıyla aynı: iki eş parça, yapıştırma payı (2 cm), yüz (38 cm), ortasından
+  kırımlı körük (2 × 15 cm). Körükler aynı kırım mantığıyla 10° içe girer; yüzlerdeki yatay kırım tabandan
+  15 cm yukarıda.
+- **Üst bant:** 4 cm, düz kesim (mazgal yok), içe katlanır. İp delikleri yüzün ortasından 7,5'er cm.
+- **Taban:** 16 cm'lik kapaklar. Yüz kapağındaki iki kısa kesik maketde gösterilmez (alttan görünmez).
+- **Baskı:** bordo zemin; yüzde kale ve kemer desenleri, körükte hediye, balon ve pasta dilimi simgeleri.
+  Altın çizgiler `ALTIN LAK` ayrımında: altın mürekkep, üstünde kabarık parlak lak. TRÉSOR logosu `KABARTMA`
+  ayrımında: altın yaldız, kabartmalı (kâğıttan yukarı kalkık).
+- **İçindeki kutu:** yok; çanta boş gösterilir.
+- Doku: `python3 -P design/araclar/canta-doku.py <pdf> <fogra39.icc> <çalışma> private/ambalaj/ortak-canta-dis.jpg ortak`.
 
 ## Fiesta kutu (3B maket)
 

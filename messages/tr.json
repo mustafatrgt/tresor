@@ -3533,6 +3533,10 @@
       "votre-palais-canta": {
         "name": "Votre Palais çanta",
         "kind": "Taşıma çantası"
+      },
+      "ortak-canta": {
+        "name": "Ortak çanta",
+        "kind": "Kaleido, Fiesta ve Dolce taşıma çantası"
       }
     },
     "boards": {

@@ -8,17 +8,18 @@ import {DEG, RIGHT, clamp01, lerp3, noiseTexture, type Finish, type Inside, type
 import {kaleidoModel} from './kaleido-model';
 import type {KaleidoInsert} from '@/lib/packaging/kaleido-inserts';
 import {palaisModel} from './palais-model';
-import {palaisBagModel} from './palais-bag-model';
+import {BAG_LOGOS, bagModel} from './bag-model';
+import {PALAIS_BAG, SHARED_BAG, bagOf} from '@/lib/packaging/bag-dieline';
 
 /**
  * The stage for a box mockup: a three.js scene lit by a studio environment with soft and contact shadows, a camera
  * that keeps the box framed, and the animation that folds it. The box itself is a model (`kaleido-model`,
- * `palais-model`, `palais-bag-model`): board or paper panels with real thickness, printed outside and inside, folded along their dieline's creases.
+ * `palais-model`, `bag-model`): board or paper panels with real thickness, printed outside and inside, folded along their dieline's creases.
  * Units are millimetres; the box stands on the floor at the origin, its front facing −z.
  */
 
 export type {Finish, Inside, Preset};
-export type BoxModel = 'kaleido' | 'palais' | 'palaisBag';
+export type BoxModel = 'kaleido' | 'palais' | 'palaisBag' | 'sharedBag';
 export type BoxScene = {
   setFold(t: number): void;
   preset(name: Preset): void;
@@ -90,8 +91,13 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
 
   const paper = noiseTexture(aniso);
   const kit: Kit = {scene, aniso, paper, loader: new THREE.TextureLoader()};
-  const model: Model = options.model === 'palais' ? palaisModel(kit, options) : options.model === 'palaisBag'
-    ? palaisBagModel(kit, {outsideUrl: options.outsideUrl, castle: options.castleUrl ? {outsideUrl: options.castleUrl, coverUrl: options.castleCoverUrl, cakeBoxUrl: options.castleCakeBoxUrl} : undefined}) : kaleidoModel(kit, options);
+  const model: Model = options.model === 'palais' ? palaisModel(kit, options)
+    : options.model === 'palaisBag' ? bagModel(kit, bagOf(PALAIS_BAG), {
+      outsideUrl: options.outsideUrl, logo: BAG_LOGOS.palais,
+      castle: options.castleUrl ? {outsideUrl: options.castleUrl, coverUrl: options.castleCoverUrl, cakeBoxUrl: options.castleCakeBoxUrl} : undefined
+    })
+    : options.model === 'sharedBag' ? bagModel(kit, bagOf(SHARED_BAG), {outsideUrl: options.outsideUrl, logo: BAG_LOGOS.shared})
+    : kaleidoModel(kit, options);
   const root = model.root;
   model.ready.then(() => options.onReady());
   let fold = 1, reveal = 0;

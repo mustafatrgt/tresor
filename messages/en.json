@@ -3533,6 +3533,10 @@
       "votre-palais-canta": {
         "name": "Votre Palais bag",
         "kind": "Carrier bag"
+      },
+      "ortak-canta": {
+        "name": "Shared bag",
+        "kind": "Carrier bag for Kaleido, Fiesta and Dolce"
       }
     },
     "boards": {

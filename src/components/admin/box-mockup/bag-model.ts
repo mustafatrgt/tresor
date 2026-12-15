@@ -1,57 +1,34 @@
 import * as THREE from 'three';
 import {PT_MM, ease} from '@/lib/packaging/kaleido-dieline';
-import {
-  BAG_HOLES_MM, BAG_MM, BAG_ORIGIN, BAG_PAPER_MM as T, BAG_SHEET, GUSSET_TUCK, bagAngles, bagPiece, bagPieceAt, bagTuck, castleAt, handleAt,
-  tuckOffset, tuckedDepth, type BagKey
-} from '@/lib/packaging/palais-bag-dieline';
+import {BAG_PAPER_MM as T, bagAngles, bagPieceAt, bagTuck, carriedAt, handleAt, type Bag, type BagKey} from '@/lib/packaging/bag-dieline';
 import {palaisModel, type PalaisPrints} from './palais-model';
 import {applyFoil, build, foilTexture, type FoilArea, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
 
 /**
- * The Votre Palais carrier bag: two printed pieces, front and back, that stand up from flat, turn their top band
- * over inside, fold their gussets round into the sides and their flaps in under the bottom. A thick bordo rope
- * handle runs through each face's two holes, knotted inside. Last, the Votre Palais castle box it carries, folded
- * and closed, is lowered in (`castle`, its prints). The bag stands on the floor at the origin, its front facing −z,
- * the castle's decorated facade behind it.
+ * A Trésor carrier bag (`bag`, from its knife): two printed pieces, front and back, that stand up from flat, turn
+ * their top band over inside, fold their gussets round into the sides and their flaps in under the bottom. A thick
+ * bordo rope handle runs through each face's two holes, knotted inside. Last, the box it carries, if any, folded and
+ * closed, is lowered in (`castle`: the Votre Palais castle box, its prints). The bag stands on the floor at the
+ * origin, its front facing −z.
  */
 
-/** A piece's own frame: its face's foot centre at the origin, print side (outside) down at y = 0, up the face +z. */
-const FRAME: Frame = {
-  x: u => (u - BAG_ORIGIN.u) * PT_MM,
-  z: v => (v - BAG_ORIGIN.v) * PT_MM,
-  uv: (u, v) => [(u - BAG_SHEET.u) / BAG_SHEET.width, (v - BAG_SHEET.v) / BAG_SHEET.height],
-  thickness: T, pivot: 0
-};
-// Physical colours, not UI ones: the print's plain bordo ground, sampled from the colour-managed render, is printed
+// Physical colours, not UI ones: the prints' plain bordo ground, sampled from the colour-managed render, is printed
 // on the paper's back too (no pattern) and shows on its cut edges; the rope a deeper bordo than it.
 const GROUND = '#691129', ROPE = '#4c0e20';
-const {height: H} = BAG_MM;
-/**
- * Only the TRÉSOR logo (the word and L'ART D'OFFRIR under it) is gold foil; the print's other gold lines are gold
- * ink under a raised clear gloss. Where the logo lies in the print (palais-canta-dis.jpg, 3969 × 3437 px: x 1350 to
- * 1980, y 1585 to 1795).
- */
-const LOGO: FoilArea = {left: 1350 / 3969, right: 1980 / 3969, top: 1585 / 3437, bottom: 1795 / 3437};
 
-/** Where each piece lies flat (print up, side by side as the camera sees them) and where it stands in the bag. */
+/**
+ * Where its logo lies in each bag's print, as fractions of the texture. Only the TRÉSOR logo (the word and L'ART
+ * D'OFFRIR under it) is gold foil; the prints' other gold lines are gold ink under a raised clear gloss.
+ * palais-canta-dis.jpg (3969 × 3437 px): x 1350 to 1980, y 1585 to 1795, the foil pressed in.
+ * ortak-canta-dis.jpg (4957 × 4110 px): x 1040 to 1935, y 1475 to 1775, the foil embossed (the knife's KABARTMA plate).
+ */
+export const BAG_LOGOS = {
+  palais: {left: 1350 / 3969, right: 1980 / 3969, top: 1585 / 3437, bottom: 1795 / 3437},
+  shared: {left: 1040 / 4957, right: 1935 / 4957, top: 1475 / 4110, bottom: 1775 / 4110, raised: true}
+} satisfies Record<string, FoilArea>;
+
 type Place = {flat: THREE.Matrix4; stand: THREE.Matrix4};
 const basis = (x: V3, y: V3, z: V3, at: V3) => new THREE.Matrix4().makeBasis(new THREE.Vector3(...x), new THREE.Vector3(...y), new THREE.Vector3(...z)).setPosition(...at);
-// Seen from the front (−z) the face's u runs to −x; its inside (+y in the frame) faces into the bag.
-const centre: [number, number] = [((BAG_SHEET.u + BAG_SHEET.width / 2) - BAG_ORIGIN.u) * PT_MM, ((BAG_SHEET.v + BAG_SHEET.height / 2) - BAG_ORIGIN.v) * PT_MM];
-const PLACES: Place[] = [
-  {flat: basis([-1, 0, 0], [0, -1, 0], [0, 0, 1], [300 + centre[0], T + .05, -centre[1]]), stand: basis([-1, 0, 0], [0, 0, 1], [0, 1, 0], [0, .05, 0])},
-  {flat: basis([-1, 0, 0], [0, -1, 0], [0, 0, 1], [-300 + centre[0], T + .05, -centre[1]]), stand: basis([1, 0, 0], [0, 0, -1], [0, 1, 0], [0, .05, 0])}
-];
-
-/** The camera's path while the bag makes itself: over the flat pieces, round to the front as it stands. */
-const PATH: [number, V3, V3][] = [
-  [0, [0, 1900, -650], [0, 0, 0]],
-  [.3, [520, 760, -1000], [0, 160, 0]],
-  [.46, [-700, 620, -760], [0, 160, 0]],
-  [.62, [-560, 520, -700], [0, 120, 0]],
-  [.74, [420, 700, -900], [0, 200, 0]],
-  [1, [460, 420, -980], [0, 220, 0]]
-];
 
 /** A twisted cord: faint diagonal strands, repeated along the rope, for its colour and its relief. */
 function cordTexture(aniso: number) {
@@ -71,9 +48,9 @@ function cordTexture(aniso: number) {
  * One rope handle on the face at `side` −1 (front) or +1 (back): from a knot inside, out through one hole, up in a
  * loop over the bag's top and down through the other hole to a knot inside.
  */
-function handleGeometry(side: -1 | 1) {
+function handleGeometry(bag: Bag, side: -1 | 1) {
   // The face there, set back with the gussets' tuck.
-  const R = 3.2, [a, b] = BAG_HOLES_MM.across, y = BAG_HOLES_MM.up, face = side * tuckedDepth(GUSSET_TUCK);
+  const H = bag.mm.height, R = 3.2, [a, b] = bag.holesMm.across, y = bag.holesMm.up, face = side * bag.tuckedDepth(bag.tuck);
   const out = (d: number) => face + side * d;
   // The face's u runs to −x seen from the front: its holes land at −across there, at +across on the back.
   const xa = -side * a, xb = -side * b;
@@ -89,23 +66,57 @@ function handleGeometry(side: -1 | 1) {
   return {tube, knots: [knot(xa), knot(xb)], length: curve.getLength()};
 }
 
-export function palaisBagModel(kit: Kit, prints: {outsideUrl: string; castle?: PalaisPrints}): Model {
+export function bagModel(kit: Kit, bag: Bag, prints: {outsideUrl: string; logo?: FoilArea; castle?: PalaisPrints}): Model {
   const {scene, aniso, paper} = kit;
+  const {sheet, origin} = bag, {width: W, height: H} = bag.mm;
+  /** A piece's own frame: its face's foot centre at the origin, print side (outside) down at y = 0, up the face +z. */
+  const FRAME: Frame = {
+    x: u => (u - origin.u) * PT_MM,
+    z: v => (v - origin.v) * PT_MM,
+    uv: (u, v) => [(u - sheet.u) / sheet.width, (v - sheet.v) / sheet.height],
+    thickness: T, pivot: 0
+  };
+  /** Where each piece lies flat (print up, side by side as the camera sees them) and where it stands in the bag. */
+  // Seen from the front (−z) the face's u runs to −x; its inside (+y in the frame) faces into the bag.
+  const centre: [number, number] = [((sheet.u + sheet.width / 2) - origin.u) * PT_MM, ((sheet.v + sheet.height / 2) - origin.v) * PT_MM];
+  const apart = sheet.width * PT_MM / 2 + 20;
+  const PLACES: Place[] = [
+    {flat: basis([-1, 0, 0], [0, -1, 0], [0, 0, 1], [apart + centre[0], T + .05, -centre[1]]), stand: basis([-1, 0, 0], [0, 0, 1], [0, 1, 0], [0, .05, 0])},
+    {flat: basis([-1, 0, 0], [0, -1, 0], [0, 0, 1], [-apart + centre[0], T + .05, -centre[1]]), stand: basis([1, 0, 0], [0, 0, -1], [0, 1, 0], [0, .05, 0])}
+  ];
+  /** The camera's distance, scaled to the bag: the Votre Palais bag (430 mm across, its sheet 560) is the measure. */
+  const k = Math.max(W / 430, H / 360), kFlat = sheet.width * PT_MM / 560;
+  const at = (p: V3, f = k): V3 => [p[0] * f, p[1] * f, p[2] * f];
+  /** The camera's path while the bag makes itself: over the flat pieces, round to the front as it stands. */
+  const PATH: [number, V3, V3][] = [
+    [0, at([0, 1900, -650], kFlat), [0, 0, 0]],
+    [.3, at([520, 760, -1000]), at([0, 160, 0])],
+    [.46, at([-700, 620, -760]), at([0, 160, 0])],
+    [.62, at([-560, 520, -700]), at([0, 120, 0])],
+    [.74, at([420, 700, -900]), at([0, 200, 0])],
+    [1, at([460, 420, -980]), at([0, 220, 0])]
+  ];
   const outside = new THREE.MeshPhysicalMaterial({roughness: .62, bumpMap: paper, bumpScale: .3, clearcoatRoughness: .2});
   const inside = new THREE.MeshStandardMaterial({color: GROUND, roughness: .8, bumpMap: paper, bumpScale: .3});
   const edge = new THREE.MeshStandardMaterial({color: GROUND, roughness: .8});
   const foils: THREE.Texture[] = [];
+  let spot: THREE.Texture | null = null, glossy = false;
+  function finish() {
+    // Gloss lamination coats the whole bag; matte leaves only the raised gloss on the lines (its map), if any.
+    Object.assign(outside, {roughness: glossy ? .34 : .62, clearcoat: glossy ? .7 : spot ? 1 : 0, clearcoatRoughness: glossy ? .12 : .04});
+    outside.clearcoatMap = glossy ? null : spot; outside.needsUpdate = true;
+  }
   const ready = loadTexture(kit, prints.outsideUrl).then(tex => {
     if (!tex) return;
-    const foil = foilTexture(tex.image as HTMLImageElement, aniso, 2048, LOGO); foils.push(foil.surface, foil.glow, foil.relief, ...(foil.gloss ? [foil.gloss] : []));
-    outside.map = tex; applyFoil(outside, foil);
+    const foil = foilTexture(tex.image as HTMLImageElement, aniso, 2048, prints.logo); foils.push(foil.surface, foil.glow, foil.relief, ...(foil.gloss ? [foil.gloss] : []));
+    outside.map = tex; applyFoil(outside, foil); spot = foil.gloss ?? null; finish();
   });
 
   const root = new THREE.Group(); scene.add(root);
   const joints: Joint<BagKey>[] = [];
   const pieces = PLACES.map((place, i) => {
     const piece = new THREE.Group(); piece.matrixAutoUpdate = false;
-    build(bagPiece(i === 0 ? 1 : 2), piece, FRAME, [outside, inside, edge], joints);
+    build(bag.piece(i === 0 ? 1 : 2), piece, FRAME, [outside, inside, edge], joints);
     root.add(piece);
     return {piece, place};
   });
@@ -137,9 +148,9 @@ export function palaisBagModel(kit: Kit, prints: {outsideUrl: string; castle?: P
       back.copy(plain).invert();
       const g = mesh.geometry as THREE.BufferGeometry, pos = g.attributes.position;
       for (let i = 0; i < pos.count; i++) {
-        const u = position[3 * i] / PT_MM + BAG_ORIGIN.u, z = position[3 * i + 2];
+        const u = position[3 * i] / PT_MM + origin.u, z = position[3 * i + 2];
         // Height above the foot: the band turned over inside lies as far below the top as it reaches above it.
-        const [dx, dy] = tuckOffset(u, z <= H ? z : 2 * H - z, top);
+        const [dx, dy] = bag.tuckOffset(u, z <= H ? z : 2 * H - z, top);
         v.fromArray(position, 3 * i).applyMatrix4(plain);
         v.x += dx; v.y += dy;
         v.applyMatrix4(back); pos.setXYZ(i, v.x, v.y, v.z);
@@ -153,7 +164,7 @@ export function palaisBagModel(kit: Kit, prints: {outsideUrl: string; castle?: P
   const cord = cordTexture(aniso);
   const rope = new THREE.MeshStandardMaterial({color: ROPE, roughness: .88, map: cord, bumpMap: cord, bumpScale: 1.2});
   const handles = ([-1, 1] as const).map(side => {
-    const {tube, knots, length} = handleGeometry(side);
+    const {tube, knots, length} = handleGeometry(bag, side);
     const group = new THREE.Group();
     const ropeMesh = new THREE.Mesh(tube, rope);
     // About one twist every 7 mm along the rope.
@@ -173,13 +184,13 @@ export function palaisBagModel(kit: Kit, prints: {outsideUrl: string; castle?: P
   const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), p0 = new THREE.Vector3(), p1 = new THREE.Vector3(), s = new THREE.Vector3();
   const stood = new THREE.Matrix4();
   function pose(t: number) {
-    const angles = bagAngles(t), top = bagTuck(t);
+    const angles = bagAngles(t), top = bagTuck(t) * bag.tuck;
     for (const j of joints) turn(j, angles[j.key as BagKey]);
     tuck(top, angles);
     // Each face above its crease stands set back by the tuck; the strip below leans out to the bottom's edge.
     pieces.forEach(({piece, place}, i) => {
       const k = bagPieceAt(t, i as 0 | 1);
-      stood.copy(place.stand).setPosition(0, .05, (i === 0 ? -1 : 1) * tuckedDepth(top));
+      stood.copy(place.stand).setPosition(0, .05, (i === 0 ? -1 : 1) * bag.tuckedDepth(top));
       place.flat.decompose(p0, q0, s); stood.decompose(p1, q1, s);
       // Lifted on its way, so it swings clear of the floor as it turns upright.
       piece.position.lerpVectors(p0, p1, ease(k)).y += Math.sin(Math.PI * k) * 160;
@@ -191,7 +202,7 @@ export function palaisBagModel(kit: Kit, prints: {outsideUrl: string; castle?: P
       group.visible = shown;
       group.position.y = 220 * drop ** 2;
     });
-    const placed = castleAt(t);
+    const placed = carriedAt(t);
     hold.visible = !!castle && placed.shown;
     // On the bag's bottom: its flaps, three layers of paper.
     hold.position.y = 3 * T + .2 + 520 * placed.drop ** 2;
@@ -201,17 +212,16 @@ export function palaisBagModel(kit: Kit, prints: {outsideUrl: string; castle?: P
     root,
     ready: Promise.all([ready, castle?.ready]),
     poses: {
-      flat: {t: 0, pos: [0, 1900, -650], target: [0, 0, 0]},
-      open: {t: 1, pos: [-220, 1150, -420], target: [0, 170, 0]},
-      closed: {t: 1, pos: [460, 420, -980], target: [0, 220, 0]},
-      top: {t: 1, pos: [0, 1300, -260], target: [0, 200, 0]}
+      flat: {t: 0, pos: at([0, 1900, -650], kFlat), target: [0, 0, 0]},
+      open: {t: 1, pos: at([-220, 1150, -420]), target: at([0, 170, 0])},
+      closed: {t: 1, pos: at([460, 420, -980]), target: at([0, 220, 0])},
+      top: {t: 1, pos: at([0, 1300, -260]), target: at([0, 200, 0])}
     },
     pathPose: t => pathPose(PATH, t),
     shadowCentre: [0, .04, 0],
     pose,
     setFinish(mode) {
-      const gloss = mode === 'gloss';
-      Object.assign(outside, {roughness: gloss ? .34 : .62, clearcoat: gloss ? .7 : 0, clearcoatRoughness: gloss ? .12 : .2});
+      glossy = mode === 'gloss'; finish();
       castle?.setFinish(mode);
     },
     dispose() {

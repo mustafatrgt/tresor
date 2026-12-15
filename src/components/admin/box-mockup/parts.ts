@@ -214,7 +214,10 @@ export function fluteTexture(inner: string, aniso: number, outer: string = BOARD
  * inside it is foil. Gold elsewhere is printed ink under a raised clear gloss (spot UV): not metal, but smooth, and
  * standing a little proud of the paper; `gloss` is its mask, for the material's clear coat.
  */
-export type FoilArea = {left: number; right: number; top: number; bottom: number};
+/** `raised`: the foil is embossed, standing up from the paper, rather than pressed into it. */
+export type FoilArea = {left: number; right: number; top: number; bottom: number; raised?: boolean};
+/** How far embossed foil stands above the paper, in relief-map levels. */
+const EMBOSS_HEIGHT = 70;
 /** How far the raised gloss stands above the paper, in relief-map levels. */
 const GLOSS_HEIGHT = 46;
 /** The gloss's roughness: smoother than the foil. */
@@ -270,7 +273,7 @@ export function foilTexture(image: CanvasImageSource & {width: number; height: n
     // The foil and the gloss are smooth: no grain on them.
     const foil = q[i + 1] / 255, gloss = q[i] / 255, flat = Math.max(foil, gloss);
     if (k) { k[i] = k[i + 1] = k[i + 2] = m[i]; k[i + 3] = 255; }
-    q[i] = q[i + 1] = q[i + 2] = 160 + Math.random() * 16 * (1 - flat) - foil * FOIL_DEPTH + gloss * GLOSS_HEIGHT; q[i + 3] = 255;
+    q[i] = q[i + 1] = q[i + 2] = 160 + Math.random() * 16 * (1 - flat) + foil * (foilOnly?.raised ? EMBOSS_HEIGHT : -FOIL_DEPTH) + gloss * GLOSS_HEIGHT; q[i + 3] = 255;
   }
   rg.putImageData(relief, 0, 0);
   const surface = new THREE.CanvasTexture(canvas), shine = new THREE.CanvasTexture(glowCanvas), dip = new THREE.CanvasTexture(reliefCanvas);
