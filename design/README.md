@@ -174,10 +174,14 @@ bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (b
 - **Pasta kutuları** (`VOTRE-PALAIS-KALE-IC-PASTA-KUTUSU-…pdf`): 7,6 × 8,3 cm taban, 8 cm duvar,
   baskısı içte. Beşi bölmelerin açık tepelerine, üst kenarın 1 mm altına oturur. Yüksek
   bölmelerdeki taşıyıcı raf PDF'lerde yok; maket bunu varsayar.
-- Dokular `design/araclar/palais-doku.py` ile üretilir. Önce iki PDF CMYK çizilir, sonra FOGRA39
+- Dokular `design/araclar/palais-doku.py` ile üretilir. Önce iki PDF `-O 0` ile CMYK çizilir, sonra FOGRA39
   üzerinden sRGB'ye çevrilir: dış 180 dpi, iç `-z 1` ile (bıçak gizli) 216 dpi. Bıçak
   çizgisinin cephe kenarındaki kırmızı izi zemin rengiyle örtülür. Çıktılar `private/ambalaj/`
   altında: `palais-dis.jpg` (bütün açılım), `palais-kapak.jpg`, `palais-kutu.jpg`.
+  `-O 0` şart: logo, kalpler ve süslerin bir kısmı "ALTIN VARAK" spot rengiyle ve **üst baskı**
+  (overprint) ayarıyla basılı. Varsayılan çizim üst baskıyı taklit edip altını bordonun üstüne
+  mürekkep gibi karıştırıyor; logo koyu kahve görünüyor. Gerçekte yaldız örtücü olduğu için
+  `-O 0` ile altın tonunda çizilir.
 
 ## Fiesta kutu (3B maket)
 

@@ -2,7 +2,8 @@
 
 Usage: python3 palais-doku.py <dir with dis-rgb.png and ic-rgb.png> <output dir>
   dis-rgb.png: TRESOR-04-VOTRE-PALAIS-KADEMELI-CMYK-BASKI.pdf at 180 dpi, ic-rgb.png: the cake box PDF
-  (design layer only, -z 1) at 216 dpi; both drawn as CMYK and turned into sRGB through FOGRA39.
+  (design layer only, -z 1) at 216 dpi; both drawn as CMYK with `-O 0` (the gold foil spot colour is set to
+  overprint: simulated, it darkens into the bordo instead of showing gold) and turned into sRGB through FOGRA39.
 """
 import sys
 from PIL import Image, ImageDraw
@@ -35,13 +36,15 @@ ground = deco.crop((round(30*DS), round(560*DS), round(60*DS), round(600*DS))).r
 print('ground', ground, 'message ground', msg_ground)
 
 def masked(img, inset_pt, scale, ground):
-    """The facade with a band along its outline (where the red cut line was drawn) painted in the ground colour."""
+    """The facade with a band along its outline (where the red cut line was drawn) painted in the ground colour;
+    transparent outside the outline, so it pastes onto the net without covering the side walls around it."""
     w, h = img.size
-    mask = Image.new('L', (w, h), 0)
-    pts = [(u*scale, (3*H - v)*scale) for u, v in stepped(inset_pt)]
-    ImageDraw.Draw(mask).polygon(pts, fill=255)
+    outline = lambda inset: [(u*scale, (3*H - v)*scale) for u, v in stepped(inset)]
+    inner = Image.new('L', (w, h), 0); ImageDraw.Draw(inner).polygon(outline(inset_pt), fill=255)
+    outer = Image.new('L', (w, h), 0); ImageDraw.Draw(outer).polygon(outline(0), fill=255)
     base = Image.new('RGB', (w, h), ground)
-    base.paste(img, (0, 0), mask)
+    base.paste(img, (0, 0), inner)
+    base.putalpha(outer)
     return base
 
 INSET = 3.6
@@ -51,13 +54,13 @@ NW, NH = W + 2*F, D + 6*H
 net = Image.new('RGB', (round(NW*NS), round(NH*NS)), ground)
 def paste(img, u0, vtop):
     img = img.resize((round(W*NS), round(3*H*NS)), Image.LANCZOS)
-    net.paste(img, (round((u0 + F)*NS), round((D + 3*H - vtop)*NS)))
+    net.paste(img, (round((u0 + F)*NS), round((D + 3*H - vtop)*NS)), img)
 paste(masked(msg, 9.5, DS, msg_ground), 0, D + 3*H)                      # back: upright above the floor
 paste(masked(deco, INSET, DS, ground).rotate(180), 0, 0)               # front: turned round, below the floor
 net.save(f'{out}/palais-dis.jpg', quality=90, subsampling=0)
 print('net', net.size)
 
-cv = masked(cover, INSET, DS, msg_ground)
+cv = masked(cover, INSET, DS, msg_ground).convert('RGB')
 cv.save(f'{out}/palais-kapak.jpg', quality=90, subsampling=0)
 print('cover', cv.size)
 
