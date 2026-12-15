@@ -3505,6 +3505,10 @@
       "kaleido": {
         "name": "Kaleido box",
         "kind": "Pizza-style box"
+      },
+      "fiesta": {
+        "name": "Fiesta box",
+        "kind": "Pizza-style box"
       }
     }
   }

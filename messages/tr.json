@@ -3505,6 +3505,10 @@
       "kaleido": {
         "name": "Kaleido kutu",
         "kind": "Pizza tipi kutu"
+      },
+      "fiesta": {
+        "name": "Fiesta kutu",
+        "kind": "Pizza tipi kutu"
       }
     }
   }

@@ -159,6 +159,21 @@ kenarları, yarım kalan altın çizgileri ve kayık kareleri düzeltilmiş hali
   Aynı yöntem başka düz renkli illüstrasyonlara da uygulanır: `araclar/svg_etiket.py`
   başındaki `FILLS` / `LINE` renklerini o görselin ölçülmüş renkleriyle değiştirin.
 
+## Fiesta kutu (3B maket)
+
+Panelde `/panel/ambalaj/fiesta`. Fiesta, Kaleido ile **aynı bıçakla** kesilir:
+`FIESTA-DIS-YENI-BICAK-BORDO-5MM-TASMA.pdf` kalıbı çeyrek tur döndürülmüş çizer (kapak sağda),
+ölçüler noktası noktasına aynı (35,9 × 35,2 × 6 cm). Bu yüzden maket Kaleido geometrisini kullanır,
+yalnızca baskılar farklıdır.
+
+- Dış doku: tasarım + bordo taşma katmanı (`-z 1`, bıçak çizgisiz), Kaleido sayfa çerçevesine
+  döndürülür: `mutool draw -z 1 -r 236` → `magick -crop 8198x5712+75+76 +repage -rotate -90
+  -resize 2854x4096!` → `private/ambalaj/fiesta-dis.jpg`.
+- İç doku (`01-FIESTA-IC-TASARIM-BASKI.pdf`): tabanı ve kapağı bıçakla birebir, ama duvarları
+  ~71 mm çizilmiş (bıçakta 60 mm). Duvarlar düz bordo olduğu için doku, bordo zemin üzerine
+  taban ve kapak panellerinin ayrı ayrı bıçaktaki yerlerine oturtulmasıyla üretilir →
+  `private/ambalaj/fiesta-ic.jpg`.
+
 ## Kaleido kutu (3B maket)
 
 `kaleido-kutu-3d.html` — Kaleido baskı dosyalarının pizza tipi (FEFCO 0427 benzeri)

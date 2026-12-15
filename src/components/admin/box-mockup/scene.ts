@@ -32,7 +32,8 @@ export type BoxScene = {
 };
 type Options = {
   outsideUrl: string;
-  insideUrl: string;
+  /** Print of the inside, if the box is printed inside; without it the inside starts as white board. */
+  insideUrl?: string;
   /** Print of the separator laid inside the box, if the box has one. */
   separatorUrl?: string;
   /** The portion cups set in the separator's openings; shown only with the separator. */
@@ -316,16 +317,17 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   const paper = noiseTexture(aniso);
   const outside = new THREE.MeshPhysicalMaterial({roughness: .62, bumpMap: paper, bumpScale: .35, clearcoatRoughness: .2});
   const inside = new THREE.MeshStandardMaterial({roughness: .78, bumpMap: paper, bumpScale: .5});
-  const edge = new THREE.MeshStandardMaterial({map: fluteTexture(BOARD.print, aniso), roughness: .95});
+  const edge = new THREE.MeshStandardMaterial({map: fluteTexture(options.insideUrl ? BOARD.print : BOARD.white, aniso), roughness: .95});
   const materials = [outside, inside, edge];
-  let insideMode: Inside = 'print', insideTex: THREE.Texture | null = null, loaded = 0;
+  let insideMode: Inside = options.insideUrl ? 'print' : 'white', insideTex: THREE.Texture | null = null, loaded = 0;
   const loader = new THREE.TextureLoader();
   const done = () => { if (++loaded === 2) options.onReady(); };
   loader.load(options.outsideUrl, tex => {
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso;
     outside.map = tex; outside.needsUpdate = true; done();
   }, undefined, done);
-  loader.load(options.insideUrl, tex => {
+  if (!options.insideUrl) { inside.color.set(BOARD.white); inside.roughness = .92; done(); }
+  else loader.load(options.insideUrl, tex => {
     // The inside print is drawn as seen from inside the box: mirrored left to right against the outside.
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso;
     tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = -1; tex.offset.x = 1;
