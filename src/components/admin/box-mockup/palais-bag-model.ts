@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {PT_MM, ease} from '@/lib/packaging/kaleido-dieline';
 import {
-  BAG_HOLES_MM, BAG_MM, BAG_ORIGIN, BAG_PAPER_MM as T, BAG_SHEET, bagAngles, bagPiece, bagPieceAt, handleAt, type BagKey
+  BAG_HOLES_MM, BAG_MM, BAG_OPEN_DEPTH_MM as G, BAG_ORIGIN, BAG_PAPER_MM as T, BAG_SHEET, bagAngles, bagPiece, bagPieceAt, handleAt, type BagKey
 } from '@/lib/packaging/palais-bag-dieline';
 import {BOARD, applyFoil, build, foilTexture, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
 
@@ -21,7 +21,7 @@ const FRAME: Frame = {
 };
 // Rope and paper (physical colours, not UI ones): the rope a deeper bordo than the print's ground, the paper's back white.
 const ROPE = '#5b1427';
-const {depth: G, height: H} = BAG_MM;
+const {height: H} = BAG_MM;
 
 /** Where each piece lies flat (print up, side by side as the camera sees them) and where it stands in the bag. */
 type Place = {flat: THREE.Matrix4; stand: THREE.Matrix4};

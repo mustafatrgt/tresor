@@ -34,6 +34,13 @@ export const BAG_ORIGIN = {u: (U.glue + U.gusset) / 2, v: V.foot} as const;
 export const BAG_MM = {width: (U.gusset - U.glue) * PT_MM, depth: (U.right - U.gusset) * PT_MM, height: (V.fold - V.foot) * PT_MM} as const;
 /** The rope holes in the face, mm from its centre across and from its foot up. */
 export const BAG_HOLES_MM = {across: HOLE.u.map(u => (u - BAG_ORIGIN.u) * PT_MM), up: (HOLE.face - V.foot) * PT_MM} as const;
+/**
+ * An open bag's gussets are not flat: each tucks in a little at its middle crease, as the bag's sides do once it has
+ * been folded flat and opened. Each half leans in by this angle, which draws the front and back a little together.
+ */
+export const GUSSET_TUCK = 14 * Math.PI / 180;
+/** Front to back of the open bag, mm, its gussets tucked in. */
+export const BAG_OPEN_DEPTH_MM = BAG_MM.depth * Math.cos(GUSSET_TUCK);
 /** Paper. */
 export const BAG_PAPER_MM = .3;
 
@@ -93,9 +100,10 @@ export const bagPieceAt = (t: number, piece: 0 | 1) => piece === 0 ? span(t, .06
 export function bagAngles(t: number): Record<BagKey, number> {
   return {
     top: span(t, .32, .44) * 2 * RIGHT,
-    glue: span(t, .44, .54) * RIGHT,
-    gusset: span(t, .46, .58) * RIGHT,
-    gussetMid: 0,
+    // The glue flap hugs the gusset's far half, which leans in toward the crease as the near half does.
+    glue: span(t, .44, .54) * (RIGHT - GUSSET_TUCK),
+    gusset: span(t, .46, .58) * (RIGHT - GUSSET_TUCK),
+    gussetMid: span(t, .46, .58) * 2 * GUSSET_TUCK,
     bottomSide: span(t, .58, .65) * RIGHT,
     bottomFace: span(t, .63, .72) * RIGHT
   };

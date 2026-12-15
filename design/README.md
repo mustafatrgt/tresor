@@ -211,6 +211,8 @@ Votre Palais kutusu (40,8 × 8,6 × 24,6 cm) içine sığar. Ölçüler
 
 - **Yapı:** iki eş parça (ön ve arka) birbirine yapıştırılır. Her parça soldan sağa yapıştırma payı, yüz
   ve ortasından kırımlı yan körükten oluşur; bir parçanın payı ötekinin körüğünün ucuna içten yapışır.
+  Açık çantada körük orta kırımından içe kıvrılır (her yarısı 14°, `GUSSET_TUCK`); ön ile arka
+  arası bu yüzden 11 cm değil 10,7 cm.
 - **Üst bant:** 5 cm'lik bant içe katlanır. Mazgallar bandın kırımının iki yanına eşit kesildiği için
   katlanınca üst kenar kale dişli kalır. İçeriden bakınca bant bordo görünür.
 - **Taban:** yüzün altındaki 7,5 cm'lik kapaklar içe katlanır; ön ve arka kapak ortada üst üste biner.
