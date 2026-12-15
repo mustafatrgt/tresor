@@ -167,7 +167,10 @@ bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (b
 
 - **Açılım:** ortada taban; önüne süslü cephe (bıçakta baş aşağı çizilir, kalkınca düz okunur),
   arkasına mesaj cephesi bağlı. Yan duvarlar süslü cephenin kenarlarından, her kat ayrı katlanır.
-  PDF'te yalnızca cepheler basılı; taban ve yan duvarlar düz bordo. Baskı mukavvayı kenarlarından da
+  Taban düz bordo. Yan duvarların deseni ayrı dosyada
+  (`VOTRE-PALAIS-YAN-DUVAR-KADEMELI-SUTUN-TABANLARI-R2.pdf`): sütunlar arasında kemerli pencere ve iki kalp;
+  dosyanın iki katlama çizgisi arasındaki paneli (85 × 81 mm, bir katın yan duvarı) her katın iki yan
+  duvarına, cephe gibi ters çevrilerek basılır. Baskı mukavvayı kenarlarından da
   sardığı için mukavva hiçbir yerde görünmez: kesim kenarları, iç yüzler, kapak ve kapı kanatlarının arkası bordo.
 - **Mesaj kapağı:** mesaj cephesinin üstüne yapıştırılan ince baskılı katman. Dört kemerli pencere
   (her biri iki kanatlı kapı) fotoğrafları, borazanlı tırtıklı şerit mesajı örter. Panelde
@@ -183,7 +186,7 @@ bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (b
   PET kutunun içindedir. PET kutu pasta kutusundan 0,6 mm geniş ve 32 mm yüksektir (tatlı kutunun
   ağzından taşar); bölmenin üstünden yükselir. Pasta kutusuyla birlikte yerine iner. Tatlının kendisi
   makette yok.
-- Dokular `design/araclar/palais-doku.py` ile üretilir. Önce iki PDF `-O 0` ile CMYK çizilir, sonra FOGRA39
+- Dokular `design/araclar/palais-doku.py` ile üretilir. Önce üç PDF (yan duvar 180 dpi, `-z 1`) `-O 0` ile CMYK çizilir, sonra FOGRA39
   üzerinden sRGB'ye çevrilir: dış 180 dpi, iç `-z 1` ile (bıçak gizli) 216 dpi. Bıçak
   çizgisinin cephe kenarındaki kırmızı izi zemin rengiyle örtülür. Çıktılar `private/ambalaj/`
   altında: `palais-dis.jpg` (bütün açılım), `palais-kapak.jpg`, `palais-kutu.jpg`.

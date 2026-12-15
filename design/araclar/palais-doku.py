@@ -1,8 +1,9 @@
 """Votre Palais textures for the panel mockup (see design/README.md, "Votre Palais").
 
-Usage: python3 palais-doku.py <dir with dis-rgb.png and ic-rgb.png> <output dir>
+Usage: python3 palais-doku.py <dir with dis-rgb.png, ic-rgb.png and yan-rgb.png> <output dir>
   dis-rgb.png: TRESOR-04-VOTRE-PALAIS-KADEMELI-CMYK-BASKI.pdf at 180 dpi, ic-rgb.png: the cake box PDF
-  (design layer only, -z 1) at 216 dpi; both drawn as CMYK with `-O 0` (the gold foil spot colour is set to
+  (design layer only, -z 1) at 216 dpi, yan-rgb.png: VOTRE-PALAIS-YAN-DUVAR-KADEMELI-SUTUN-TABANLARI-R2.pdf (design
+  layer only, -z 1) at 180 dpi; all drawn as CMYK with `-O 0` (the gold foil spot colour is set to
   overprint: simulated, it darkens into the bordo instead of showing gold) and turned into sRGB through FOGRA39.
 """
 import sys
@@ -11,6 +12,7 @@ Image.MAX_IMAGE_PIXELS = None
 src = sys.argv[1]; out = sys.argv[2]
 dis = Image.open(f'{src}/dis-rgb.png').convert('RGB'); DS = 180/72   # px per pt
 ic = Image.open(f'{src}/ic-rgb.png').convert('RGB'); IS = 216/72
+yan = Image.open(f'{src}/yan-rgb.png').convert('RGB')
 
 B = [0, 235.28, 463.47, 693.08, 921.26, 1156.54]; W = B[5]; H = 232.44; D = 243.2; F = 240.9
 def stepped(inset=0.0):
@@ -57,6 +59,13 @@ def paste(img, u0, vtop):
     net.paste(img, (round((u0 + F)*NS), round((D + 3*H - vtop)*NS)), img)
 paste(masked(msg, 9.5, DS, msg_ground), 0, D + 3*H)                      # back: upright above the floor
 paste(masked(deco, INSET, DS, ground).rotate(180), 0, 0)               # front: turned round, below the floor
+# The side walls, one panel per tier on each side of the front facade: each gets the side wall design (its panel
+# between the two creases, 240.9 x 229.6 pt, the size of a tier's side wall), turned round with the facade.
+side = yan.crop((round(27.5*DS), round(84.2*DS), round(268.44*DS), round(313.81*DS))).resize((round(F*NS), round(H*NS)), Image.LANCZOS).rotate(180)
+for i, (left, right) in enumerate([(0, W), (B[1], B[4]), (B[2], B[3])]):
+    top = round((D + 3*H + i*H)*NS)
+    net.paste(side, (round(left*NS), top))                   # left: u from left - F to left
+    net.paste(side, (round((right + F)*NS), top))            # right: u from right to right + F
 net.save(f'{out}/palais-dis.jpg', quality=90, subsampling=0)
 print('net', net.size)
 
