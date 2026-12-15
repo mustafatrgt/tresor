@@ -7,7 +7,7 @@ import {
   BOARD_MM as T, KALEIDO_DIELINE, ORIGIN, PT_MM, SHEET, OPEN_T, ease, flipAt, foldAngles,
   type FoldKey, type Hinge, type Panel, type Point
 } from '@/lib/packaging/kaleido-dieline';
-import {SEPARATOR_BOARD_MM, SEPARATOR_DIELINE, SEPARATOR_ORIGIN, SEPARATOR_SHEET, separatorAt} from '@/lib/packaging/kaleido-separator';
+import {SEPARATOR_BOARD_MM, SEPARATOR_DIELINE, SEPARATOR_MM, SEPARATOR_ORIGIN, SEPARATOR_SHEET, separatorAt} from '@/lib/packaging/kaleido-separator';
 
 /**
  * The Kaleido box as a live three.js scene: board panels with real thickness, printed outside and inside, folded
@@ -73,13 +73,16 @@ function pathPose(t: number) {
 
 /* ── Panel geometry: printed outside (group 0), inside (group 1), cut edges (group 2) ── */
 /** Where a sheet's dieline points land in the scene (mm), where they fall on its print texture, and its board. */
-type Frame = {x(u: number): number; z(v: number): number; uv(u: number, v: number): [number, number]; thickness: number};
-const BOX_FRAME: Frame = {x: X, z: Z, uv: (u, v) => [u / SHEET.width, v / SHEET.height], thickness: T};
+/** `pivot`: the face the creases turn about, the one on the outside of the fold (0 the underside, thickness the top). */
+type Frame = {x(u: number): number; z(v: number): number; uv(u: number, v: number): [number, number]; thickness: number; pivot: number};
+const BOX_FRAME: Frame = {x: X, z: Z, uv: (u, v) => [u / SHEET.width, v / SHEET.height], thickness: T, pivot: 0};
 const SEPARATOR_FRAME: Frame = {
   x: u => (u - SEPARATOR_ORIGIN.u) * PT_MM,
   z: v => (v - SEPARATOR_ORIGIN.v) * PT_MM,
   uv: (u, v) => [(u - SEPARATOR_SHEET.u) / SEPARATOR_SHEET.width, (v - SEPARATOR_SHEET.v) / SEPARATOR_SHEET.height],
-  thickness: SEPARATOR_BOARD_MM
+  thickness: SEPARATOR_BOARD_MM,
+  // Its flaps fold down, away from the print: the print is on the outside of the fold.
+  pivot: SEPARATOR_BOARD_MM
 };
 function onHinge(p: Point, q: Point, hinges: Hinge[]) {
   return hinges.some(h => {
@@ -89,23 +92,26 @@ function onHinge(p: Point, q: Point, hinges: Hinge[]) {
     return hi - lo > .5;
   });
 }
-function panelGeometry(poly: Point[], hinges: Hinge[], frame: Frame) {
+function panelGeometry(poly: Point[], hinges: Hinge[], frame: Frame, holeList: Point[][] = []) {
   let pts = [...poly];
   const vec = (list: Point[]) => list.map(([u, v]) => new THREE.Vector2(u, v));
   if (THREE.ShapeUtils.isClockWise(vec(pts))) pts = pts.reverse();
-  const tris = THREE.ShapeUtils.triangulateShape(vec(pts), []);
+  // Holes run the other way round, so their cut edges face into the hole.
+  const holes = holeList.map(h => THREE.ShapeUtils.isClockWise(vec(h)) ? [...h] : [...h].reverse());
+  const tris = THREE.ShapeUtils.triangulateShape(vec(pts), holes.map(vec));
+  const corners = [...pts, ...holes.flat()];
   const groups = [0, 1, 2].map(() => ({p: [] as number[], n: [] as number[], uv: [] as number[]}));
   const {x: X, z: Z, thickness: T} = frame;
   const at = ([u, v]: Point, y: number): V3 => [X(u), y, Z(v)];
   const uv = ([u, v]: Point) => frame.uv(u, v);
   for (const [a, b, c] of tris) {
     // Outside face at y = 0 facing −y (counter-clockwise in u,v gives −y); inside face at y = T facing +y.
-    for (const k of [a, b, c]) { groups[0].p.push(...at(pts[k], 0)); groups[0].n.push(0, -1, 0); groups[0].uv.push(...uv(pts[k])); }
-    for (const k of [a, c, b]) { groups[1].p.push(...at(pts[k], T)); groups[1].n.push(0, 1, 0); groups[1].uv.push(...uv(pts[k])); }
+    for (const k of [a, b, c]) { groups[0].p.push(...at(corners[k], 0)); groups[0].n.push(0, -1, 0); groups[0].uv.push(...uv(corners[k])); }
+    for (const k of [a, c, b]) { groups[1].p.push(...at(corners[k], T)); groups[1].n.push(0, 1, 0); groups[1].uv.push(...uv(corners[k])); }
   }
   let run = 0;
-  pts.forEach((p, i) => {
-    const q = pts[(i + 1) % pts.length], len = Math.hypot(X(q[0]) - X(p[0]), Z(q[1]) - Z(p[1]));
+  for (const loop of [pts, ...holes]) loop.forEach((p, i) => {
+    const q = loop[(i + 1) % loop.length], len = Math.hypot(X(q[0]) - X(p[0]), Z(q[1]) - Z(p[1]));
     if (len < 1e-3) return;
     // Creases get no edge face: they are inside the fold and would flicker against the neighbouring panel.
     if (!onHinge(p, q, hinges)) {
@@ -332,13 +338,13 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   const up = new THREE.Vector3(0, 1, 0);
   function build<Key extends string>(panel: Panel<Key>, parent: THREE.Object3D, frame: Frame, mats: THREE.Material[], joints: Joint<Key>[]) {
     const hinges = [panel.hinge, ...(panel.children ?? []).map(c => c.hinge)].filter((h): h is Hinge => !!h);
-    const mesh = new THREE.Mesh(panelGeometry(panel.poly, hinges, frame), mats);
+    const mesh = new THREE.Mesh(panelGeometry(panel.poly, hinges, frame, panel.holes), mats);
     mesh.castShadow = mesh.receiveShadow = true;
     let holder: THREE.Object3D = parent;
     if (panel.hinge && panel.key !== 'base') {
       const h = panel.hinge, mid = (h.from + h.to) / 2, [cu, cv] = centroid(panel.poly);
-      // Pivot on the outside face, so the print wraps the corner without a gap.
-      const origin = h.axis === 'u' ? new THREE.Vector3(frame.x(h.at), 0, frame.z(mid)) : new THREE.Vector3(frame.x(mid), 0, frame.z(h.at));
+      // Pivot on the fold's outside face, so the board wraps the corner without a gap.
+      const origin = h.axis === 'u' ? new THREE.Vector3(frame.x(h.at), frame.pivot, frame.z(mid)) : new THREE.Vector3(frame.x(mid), frame.pivot, frame.z(h.at));
       const out = h.axis === 'u' ? new THREE.Vector3(Math.sign(cu - h.at), 0, 0) : new THREE.Vector3(0, 0, Math.sign(cv - h.at));
       const pivot = new THREE.Group(); pivot.position.copy(origin); parent.add(pivot);
       const inner = new THREE.Group(); inner.position.copy(origin).negate(); pivot.add(inner);
@@ -360,8 +366,8 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   const halfWidth = SHEET.width / 2 * PT_MM;
 
   /*
-   * The separator: print side up on the box's floor, its flaps folded up into a rim (they fold towards the board's
-   * inner side, as the box's do). Its underside is plain board.
+   * The separator: a platform, print side up, standing on its flaps folded down into legs. Its underside is plain
+   * board; the desserts sit in its eight openings, on the box's floor.
    */
   const separator = new THREE.Group(); separator.visible = false; scene.add(separator);
   const separatorJoints: Joint<'flap'>[] = [];
@@ -375,8 +381,9 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
     const placed = separatorAt(t);
     separator.visible = separatorOn && placed.shown;
     for (const j of separatorJoints) turn(j, placed.flap);
-    // Resting on the box's floor (its inside face), a hair above it; falling in from well above the view.
-    separator.position.y = T + .2 + placed.drop * 1100;
+    // Standing on its legs on the box's floor (its inside face), a hair above it; falling in from well above the view.
+    // A leg reaches from the crease, on the top face, a flap's length down.
+    separator.position.y = T + SEPARATOR_MM.height - SEPARATOR_BOARD_MM + .2 + placed.drop * 1100;
     const f = flipAt(t);
     root.rotation.z = Math.PI * (1 - f);
     root.position.y = T * (1 - f) + Math.sin(Math.PI * f) * (halfWidth + 12);

@@ -176,8 +176,9 @@ kutuya katlanmış, gerçek zamanlı 3B maketi (three.js, CDN'den yüklenir; yer
   magick /tmp/dis.png -resize 2854x4096! -quality 90 design/assets/kaleido-dis-doku.jpg
   ```
 
-- **Ayırıcı** (`KALEIDO-SEPARATOR-SON-CMYK-BASKI.pdf`): kutunun tabanına oturan, kenarları
-  3 cm yukarı katlanan baskılı tepsi (taban 33,9 × 34,1 cm); tatlıların yerleri basılı.
+- **Ayırıcı** (`KALEIDO-SEPARATOR-SON-CMYK-BASKI.pdf`): kenarları 3 cm **aşağı** katlanıp ayak
+  olan, kutunun içinde duran baskılı platform (üst 33,9 × 34,1 cm). Tasarımdaki 8 dikdörtgen
+  (112 × 42 mm) kesilip boşaltılır; tatlılar bu yuvalara oturur.
   Yalnızca paneldeki maket gösterir (`/panel/ambalaj/kaleido`, Ayırıcı: Göster / Gizle).
   Doku bıçağın sınır kutusuna kırpılır ve `private/ambalaj/` altında durur:
 

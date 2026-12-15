@@ -1,11 +1,12 @@
 import {BOARD_MM, PT_MM, span, type Hinge, type Panel, type Point} from './kaleido-dieline';
 
 /**
- * The Kaleido box's separator: a printed tray laid on the box's floor, with the desserts set into its printed
- * places. Taken one to one from the "Bıçak ve katlama çizgileri" layer of KALEIDO-SEPARATOR-SON-CMYK-BASKI.pdf:
- * a square base whose four flaps fold up, print side inwards, into a 30 mm rim; their ends are cut back 5 mm so the
- * corners clear each other. Units are PDF points with y pointing up; `SEPARATOR_SHEET` is the die's bounding box,
- * the area its print texture covers.
+ * The Kaleido box's separator: a printed platform standing in the box, with eight rectangular openings the desserts
+ * sit in. Taken one to one from KALEIDO-SEPARATOR-SON-CMYK-BASKI.pdf: the outline and creases from its "Bıçak ve
+ * katlama çizgileri" layer, the eight openings from the rectangles drawn on its design. A square base whose four
+ * flaps fold down, away from the print, into 30 mm legs it stands on; their ends are cut back 5 mm so the corners
+ * clear each other. Units are PDF points with y pointing up; `SEPARATOR_SHEET` is the die's bounding box, the area
+ * its print texture covers.
  */
 export const SEPARATOR_SHEET = {u: 12.981, v: 13.852, width: 1131.025, height: 1136.692} as const;
 /** Same E-flute board as the box. */
@@ -16,7 +17,7 @@ const outLeft = 12.981, outRight = 1144.006, outFront = 13.852, outBack = 1150.5
 /** Centre of the base: where it sits over the box's centre. */
 export const SEPARATOR_ORIGIN = {u: (left + right) / 2, v: (front + back) / 2} as const;
 
-/** Inside dimensions of the tray, mm: the base, and how high its rim stands. */
+/** The platform, mm: its top, and how high it stands on its folded-down flaps. */
 export const SEPARATOR_MM = {
   width: (right - left) * PT_MM,
   depth: (back - front) * PT_MM,
@@ -26,8 +27,20 @@ export const SEPARATOR_MM = {
 const hinge = (axis: Hinge['axis'], at: number, from: number, to: number): Hinge => ({axis, at, from, to});
 const flap = (poly: Point[], h: Hinge): Panel<'flap'> => ({key: 'flap', poly, hinge: h});
 
+/** The eight openings, set like the spokes of a wheel round the printed rosette, 112 × 42 mm each. */
+const OPENINGS: Point[][] = [
+  [[709.703, 463.416], [1003.016, 341.921], [1048.577, 451.914], [755.264, 573.409]],
+  [[755.263, 590.985], [1048.577, 712.479], [1003.016, 822.472], [709.702, 700.978]],
+  [[697.274, 713.406], [818.769, 1006.72], [708.776, 1052.28], [587.281, 758.966]],
+  [[569.705, 758.967], [448.21, 1052.281], [338.218, 1006.721], [459.712, 713.407]],
+  [[447.284, 700.978], [153.971, 822.472], [108.41, 712.48], [401.724, 590.985]],
+  [[401.724, 573.409], [108.41, 451.914], [153.971, 341.922], [447.284, 463.416]],
+  [[459.713, 450.987], [338.218, 157.673], [448.211, 112.113], [569.706, 405.427]],
+  [[587.282, 405.427], [708.777, 112.114], [818.769, 157.674], [697.275, 450.987]]
+];
+
 export const SEPARATOR_DIELINE: Panel<'flap'> = {
-  key: 'base', poly: [[left, front], [right, front], [right, back], [left, back]], children: [
+  key: 'base', poly: [[left, front], [right, front], [right, back], [left, back]], holes: OPENINGS, children: [
     flap([[left, front], [left, back], [outLeft, back - taper], [outLeft, front + taper]], hinge('u', left, front, back)),
     flap([[right, front], [outRight, front + taper], [outRight, back - taper], [right, back]], hinge('u', right, front, back)),
     flap([[left, front], [left + taper, outFront], [right - taper, outFront], [right, front]], hinge('v', front, left, right)),
@@ -37,14 +50,15 @@ export const SEPARATOR_DIELINE: Panel<'flap'> = {
 
 /**
  * The separator joins the box's folding timeline once the walls stand: it comes down from above into the box, its
- * flaps rising as it falls, and lies in place by the time the box stands open.
+ * flaps folding down as it falls, and stands in place on them by the time the box stands open. Its flaps fold the
+ * other way from the box's panels, away from the print: the angle is negative.
  */
 export const SEPARATOR_IN = {start: .74, end: .84} as const;
 export function separatorAt(t: number) {
   return {
     shown: t >= SEPARATOR_IN.start,
-    flap: span(t, .74, .80) * Math.PI / 2,
-    /** 1 while still high above the box, 0 once it lies on the box's floor. */
+    flap: -span(t, .74, .80) * Math.PI / 2,
+    /** 1 while still high above the box, 0 once it stands on the box's floor. */
     drop: 1 - span(t, .76, SEPARATOR_IN.end)
   };
 }

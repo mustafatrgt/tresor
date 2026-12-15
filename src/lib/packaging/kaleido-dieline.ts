@@ -17,6 +17,8 @@ export type FoldKey = 'front' | 'frontWing' | 'back' | 'backWing' | 'lid' | 'lid
 export type Panel<Key extends string = FoldKey> = {
   key: Key | 'base';
   poly: Point[];
+  /** Openings cut through the panel. */
+  holes?: Point[][];
   /** Crease to the parent panel; absent only on the base. */
   hinge?: Hinge;
   /** Millimetres the panel moves outward once folded, where the real board slips between two layers. */
