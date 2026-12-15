@@ -221,6 +221,9 @@ Votre Palais kutusu (40,8 × 8,6 × 24,6 cm) içine sığar. Ölçüler
 - **İç yüz:** kâğıdın arkası da dıştaki bordo zeminle basılı, desensiz; kesik kenarlar da bordo görünür.
 - **Taban:** yüzün altındaki 7,5 cm'lik kapaklar içe katlanır; ön ve arka kapak ortada üst üste biner.
   Körüklerin alt kapakları önce, onların üstüne ön, en son arka kapak katlanır.
+- **Baskı:** yalnızca TRÉSOR logosu (yazı ve altındaki L'ART D'OFFRIR) altın yaldızdır. Diğer altın çizgiler
+  altın mürekkep baskı, üstünde kabarık parlak UV lak (spot lak): metalik değil, ama pürüzsüz ve kâğıttan hafif
+  kabarık. Logonun baskıdaki yeri `palais-bag-model.ts` içinde `LOGO`.
 - **İp saplar:** her yüzdeki iki delikten (5 mm) kalın bordo ip geçer, uçları içeride düğümlüdür.
 - **İçindeki kutu:** son adımda Votre Palais kutusu (katlanmış, kapağı kapalı, pasta kutuları ve PET
   kaplamalarıyla) iki sapın arasından inip çantanın tabanına oturur. Kutu kendi baskılarıyla çizilir

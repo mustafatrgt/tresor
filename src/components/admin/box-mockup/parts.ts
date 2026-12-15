@@ -209,18 +209,32 @@ export function fluteTexture(inner: string, aniso: number, outer: string = BOARD
  * went olive brown; a little of its own colour keeps it gold from every side, the reflections adding the shine.
  * And a relief (bump) map: the paper's grain, with the foil pressed very slightly into it, as hot-foil stamping does;
  * its edges softened so the dip catches a faint shade rather than a hard line; the foil itself has no grain.
+ *
+ * With `foilOnly` (a rectangle of the image, fractions across from the left and down from the top) only the gold
+ * inside it is foil. Gold elsewhere is printed ink under a raised clear gloss (spot UV): not metal, but smooth, and
+ * standing a little proud of the paper; `gloss` is its mask, for the material's clear coat.
  */
+export type FoilArea = {left: number; right: number; top: number; bottom: number};
+/** How far the raised gloss stands above the paper, in relief-map levels. */
+const GLOSS_HEIGHT = 46;
+/** The gloss's roughness: smoother than the foil. */
+const GLOSS_ROUGHNESS = .12;
 export const FOIL_ROUGHNESS = .3;
 /** How far the foil dips below the paper, in relief-map levels (of 255); the paper's grain spans 16. */
 const FOIL_DEPTH = 90;
-export function foilTexture(image: CanvasImageSource & {width: number; height: number}, aniso: number, size = 2048) {
+export function foilTexture(image: CanvasImageSource & {width: number; height: number}, aniso: number, size = 2048, foilOnly?: FoilArea) {
   const w = Math.min(size, image.width), h = Math.round(w * image.height / image.width);
   const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
   const g = canvas.getContext('2d', {willReadFrequently: true})!;
   g.drawImage(image, 0, 0, w, h);
   const img = g.getImageData(0, 0, w, h), d = img.data, glow = g.createImageData(w, h), e = glow.data, mask = g.createImageData(w, h), m = mask.data;
   const ramp = (x: number, a: number, b: number) => clamp01((x - a) / (b - a));
-  const smooth = Math.round(255 * FOIL_ROUGHNESS);
+  const smooth = Math.round(255 * FOIL_ROUGHNESS), glossy = Math.round(255 * GLOSS_ROUGHNESS);
+  const isFoil = (i: number) => {
+    if (!foilOnly) return true;
+    const x = (i / 4) % w / w, y = Math.floor(i / 4 / w) / h;
+    return x >= foilOnly.left && x <= foilOnly.right && y >= foilOnly.top && y <= foilOnly.bottom;
+  };
   for (let i = 0; i < d.length; i += 4) {
     const r = d[i] / 255, gr = d[i + 1] / 255, b = d[i + 2] / 255;
     const max = Math.max(r, gr, b), min = Math.min(r, gr, b), chroma = max - min;
@@ -229,34 +243,54 @@ export function foilTexture(image: CanvasImageSource & {width: number; height: n
       const hue = 60 * (gr - b) / chroma; // 0–60°: red to yellow
       foil = ramp(hue, 12, 26) * ramp(chroma / max, .28, .42) * ramp(max, .45, .62);
     }
-    m[i] = m[i + 1] = m[i + 2] = foil * 255; m[i + 3] = 255;
+    if (!isFoil(i)) {
+      // Ink under gloss: red channel of the mask, smooth, not metal, no glow of its own.
+      m[i] = foil * 255; m[i + 1] = m[i + 2] = 0; m[i + 3] = 255;
+      e[i] = e[i + 1] = e[i + 2] = 0; e[i + 3] = 255;
+      d[i] = 0; d[i + 1] = Math.round(255 - foil * (255 - glossy)); d[i + 2] = 0; d[i + 3] = 255;
+      continue;
+    }
+    m[i] = 0; m[i + 1] = m[i + 2] = foil * 255; m[i + 3] = 255;
     e[i] = d[i] * foil; e[i + 1] = d[i + 1] * foil; e[i + 2] = d[i + 2] * foil; e[i + 3] = 255;
     d[i] = 0; d[i + 1] = Math.round(255 - foil * (255 - smooth)); d[i + 2] = Math.round(foil * 255); d[i + 3] = 255;
   }
   g.putImageData(img, 0, 0);
   const glowCanvas = document.createElement('canvas'); glowCanvas.width = w; glowCanvas.height = h;
   glowCanvas.getContext('2d')!.putImageData(glow, 0, 0);
-  // The relief: the foil mask softened by a blur, pressed into a light ground with the paper's grain.
+  // The relief: the foil mask (green) and the gloss mask (red) softened by a blur, the foil pressed into a light
+  // ground with the paper's grain, the gloss raised above it.
   const maskCanvas = document.createElement('canvas'); maskCanvas.width = w; maskCanvas.height = h;
   maskCanvas.getContext('2d')!.putImageData(mask, 0, 0);
   const reliefCanvas = document.createElement('canvas'); reliefCanvas.width = w; reliefCanvas.height = h;
   const rg = reliefCanvas.getContext('2d', {willReadFrequently: true})!;
   rg.filter = `blur(${(w / 2048 * 1.4).toFixed(2)}px)`; rg.drawImage(maskCanvas, 0, 0); rg.filter = 'none';
   const relief = rg.getImageData(0, 0, w, h), q = relief.data;
+  const glossMask = foilOnly ? g.createImageData(w, h) : null, k = glossMask?.data;
   for (let i = 0; i < q.length; i += 4) {
-    // The foil itself is smooth: no grain on it.
-    const foil = q[i] / 255;
-    q[i] = q[i + 1] = q[i + 2] = 200 + Math.random() * 16 * (1 - foil) - foil * FOIL_DEPTH; q[i + 3] = 255;
+    // The foil and the gloss are smooth: no grain on them.
+    const foil = q[i + 1] / 255, gloss = q[i] / 255, flat = Math.max(foil, gloss);
+    if (k) { k[i] = k[i + 1] = k[i + 2] = m[i]; k[i + 3] = 255; }
+    q[i] = q[i + 1] = q[i + 2] = 160 + Math.random() * 16 * (1 - flat) - foil * FOIL_DEPTH + gloss * GLOSS_HEIGHT; q[i + 3] = 255;
   }
   rg.putImageData(relief, 0, 0);
   const surface = new THREE.CanvasTexture(canvas), shine = new THREE.CanvasTexture(glowCanvas), dip = new THREE.CanvasTexture(reliefCanvas);
   surface.anisotropy = shine.anisotropy = dip.anisotropy = aniso;
   shine.colorSpace = THREE.SRGBColorSpace;
-  return {surface, glow: shine, relief: dip};
+  let gloss: THREE.CanvasTexture | undefined;
+  if (glossMask) {
+    const glossCanvas = document.createElement('canvas'); glossCanvas.width = w; glossCanvas.height = h;
+    glossCanvas.getContext('2d')!.putImageData(glossMask, 0, 0);
+    gloss = new THREE.CanvasTexture(glossCanvas); gloss.anisotropy = aniso;
+  }
+  return {surface, glow: shine, relief: dip, gloss};
 }
 /** Lets a material show the foil in its print: metal where the map says so, board everywhere else. */
-export function applyFoil(material: THREE.MeshStandardMaterial, foil: {surface: THREE.Texture; glow: THREE.Texture; relief: THREE.Texture}) {
+export function applyFoil(material: THREE.MeshStandardMaterial, foil: {surface: THREE.Texture; glow: THREE.Texture; relief: THREE.Texture; gloss?: THREE.Texture}) {
   material.metalnessMap = material.roughnessMap = foil.surface; material.metalness = 1;
+  // The raised gloss: a clear coat only where it is printed, mirror smooth.
+  if (foil.gloss && material instanceof THREE.MeshPhysicalMaterial) {
+    material.clearcoat = 1; material.clearcoatMap = foil.gloss; material.clearcoatRoughness = .04;
+  }
   // The relief carries the paper's grain too: it takes the place of the shared paper bump.
   material.bumpMap = foil.relief; material.bumpScale = .9;
   material.emissiveMap = foil.glow; material.emissive.set(0xffffff); material.emissiveIntensity = .32;

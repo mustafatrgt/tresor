@@ -5,7 +5,7 @@ import {
   tuckOffset, tuckedDepth, type BagKey
 } from '@/lib/packaging/palais-bag-dieline';
 import {palaisModel, type PalaisPrints} from './palais-model';
-import {applyFoil, build, foilTexture, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
+import {applyFoil, build, foilTexture, type FoilArea, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
 
 /**
  * The Votre Palais carrier bag: two printed pieces, front and back, that stand up from flat, turn their top band
@@ -26,6 +26,12 @@ const FRAME: Frame = {
 // on the paper's back too (no pattern) and shows on its cut edges; the rope a deeper bordo than it.
 const GROUND = '#691129', ROPE = '#4c0e20';
 const {height: H} = BAG_MM;
+/**
+ * Only the TRÉSOR logo (the word and L'ART D'OFFRIR under it) is gold foil; the print's other gold lines are gold
+ * ink under a raised clear gloss. Where the logo lies in the print (palais-canta-dis.jpg, 3969 × 3437 px: x 1350 to
+ * 1980, y 1585 to 1795).
+ */
+const LOGO: FoilArea = {left: 1350 / 3969, right: 1980 / 3969, top: 1585 / 3437, bottom: 1795 / 3437};
 
 /** Where each piece lies flat (print up, side by side as the camera sees them) and where it stands in the bag. */
 type Place = {flat: THREE.Matrix4; stand: THREE.Matrix4};
@@ -91,7 +97,7 @@ export function palaisBagModel(kit: Kit, prints: {outsideUrl: string; castle?: P
   const foils: THREE.Texture[] = [];
   const ready = loadTexture(kit, prints.outsideUrl).then(tex => {
     if (!tex) return;
-    const foil = foilTexture(tex.image as HTMLImageElement, aniso); foils.push(foil.surface, foil.glow, foil.relief);
+    const foil = foilTexture(tex.image as HTMLImageElement, aniso, 2048, LOGO); foils.push(foil.surface, foil.glow, foil.relief, ...(foil.gloss ? [foil.gloss] : []));
     outside.map = tex; applyFoil(outside, foil);
   });
 
