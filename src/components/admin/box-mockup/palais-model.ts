@@ -11,7 +11,8 @@ import {applyFoil, build, foilTexture, loadTexture, pathPose, turn, type Frame, 
  * The Votre Palais castle: one net of rigid board folded into a stepped castle, the floor's centre on the floor at
  * the origin, the decorated facade facing −z and the message facade +z. A thin printed cover is glued over the
  * message facade; its window leaves and banner open (`setReveal`) to show the photos and message under them.
- * Five cake boxes, printed outside, are lowered into the open tops, the raised ones onto support stands.
+ * Five cake boxes, printed outside, are lowered into the open tops, the raised ones onto support stands. Each
+ * cake box stands in a clear PET cube with a tuck lid, taller than it so the cake fits, sealing the cake from the air.
  */
 
 const X = (u: number) => (u - PALAIS_ORIGIN.u) * PT_MM;
@@ -121,6 +122,20 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
   /* The cake boxes, one per bay, their tops a little under the bay's top; lowered in from above the view. */
   const cakes = new THREE.Group(); scene.add(cakes);
   const cakeGeo = cakeBoxGeometry(), innerDepth = PALAIS_MM.depth - 2 * T - .6;
+  // The clear PET cube round each cake box: a hair larger, and tall enough for the cake above the box's rim.
+  const PET = {gap: .6, headroom: 32, tuck: 14};
+  const pet = {w: CAKE_BOX_MM.width + 2 * PET.gap, d: CAKE_BOX_MM.depth + 2 * PET.gap, h: CAKE_BOX_MM.height + PET.headroom};
+  const petGeo = new THREE.BoxGeometry(pet.w, pet.h, pet.d).translate(0, pet.h / 2 - .3, 0);
+  const petMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, transparent: true, opacity: .14, roughness: .04, metalness: 0, clearcoat: 1, clearcoatRoughness: .03,
+    envMapIntensity: 2.2, side: THREE.DoubleSide, depthWrite: false
+  });
+  // Its folds and the lid's tuck flap, inside the front wall, catch the light as faint white lines.
+  const petEdges = new THREE.EdgesGeometry(petGeo);
+  const tuck = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-pet.w / 2, pet.h - .3 - PET.tuck, -pet.d / 2 + .4), new THREE.Vector3(pet.w / 2, pet.h - .3 - PET.tuck, -pet.d / 2 + .4)
+  ]);
+  const petLine = new THREE.LineBasicMaterial({color: 0xffffff, transparent: true, opacity: .55, depthWrite: false});
   const boxes = PALAIS_COLUMNS.map((tiers, i) => {
     const box = new THREE.Mesh(cakeGeo, [cakePrint, cakePlain]);
     box.castShadow = box.receiveShadow = true;
@@ -128,6 +143,9 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
     const top = tiers * PALAIS_TIER * PT_MM;
     box.position.set(X((PALAIS_BAYS[i] + PALAIS_BAYS[i + 1]) / 2), Math.max(T + .1, top - CAKE_BOX_MM.height - 1), 0);
     box.userData.rest = box.position.y;
+    const sleeve = new THREE.Mesh(petGeo, petMaterial);
+    sleeve.renderOrder = 2;
+    box.add(sleeve, new THREE.LineSegments(petEdges, petLine), new THREE.LineSegments(tuck, petLine));
     cakes.add(box);
     return box;
   });
@@ -202,7 +220,8 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
       banner.pivot.visible = r.bannerGone < .995;
     },
     dispose() {
-      [outside, inside, edge, standMaterial, coverOut, coverBack, bannerOut, bannerBack, cakePrint, cakePlain].forEach(m => m.dispose());
+      [petGeo, petEdges, tuck].forEach(g => g.dispose());
+      [outside, inside, edge, standMaterial, petMaterial, petLine, coverOut, coverBack, bannerOut, bannerBack, cakePrint, cakePlain].forEach(m => m.dispose());
       [outside.map, coverOut.map, cakePrint.map, ...foils].forEach(t => t?.dispose());
     }
   };

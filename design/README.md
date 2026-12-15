@@ -179,6 +179,10 @@ bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (b
   kaplı bir mukavva sütundur; yerden pasta kutusunun altına kadar yükselir. Tek katlı uç bölmelerde
   kutu doğrudan zemine oturur. Destek tabanları PDF'lerde yok; ölçüleri maketten
   (`SUPPORTED_BAYS`, `palais-model.ts`). Katlama sırası: kapak, destek tabanları, pasta kutuları.
+- **Şeffaf PET kaplama:** her pasta kutusu, tatlıyı havadan koruyan şeffaf, kilitli kapaklı kare bir
+  PET kutunun içindedir. PET kutu pasta kutusundan 0,6 mm geniş ve 32 mm yüksektir (tatlı kutunun
+  ağzından taşar); bölmenin üstünden yükselir. Pasta kutusuyla birlikte yerine iner. Tatlının kendisi
+  maketde yok.
 - Dokular `design/araclar/palais-doku.py` ile üretilir. Önce iki PDF `-O 0` ile CMYK çizilir, sonra FOGRA39
   üzerinden sRGB'ye çevrilir: dış 180 dpi, iç `-z 1` ile (bıçak gizli) 216 dpi. Bıçak
   çizgisinin cephe kenarındaki kırmızı izi zemin rengiyle örtülür. Çıktılar `private/ambalaj/`
