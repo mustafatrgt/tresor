@@ -413,8 +413,8 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   }
   for (const j of portionJoints) turn(j, PORTION_FOLDED[j.key]);
 
-  function applyFold(t: number) {
-    fold = t;
+  /** Sets every part to fold progress `t`; `applyFold` also reports it. */
+  function pose(t: number) {
     const angles = foldAngles(t);
     for (const j of joints) turn(j, angles[j.key]);
     const placed = separatorAt(t);
@@ -423,8 +423,8 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
     cups.forEach((cup, i) => {
       const {shown, drop} = portionAt(t, i);
       cup.visible = shown;
-      // Falling in, gathering speed: from 160 mm above the floor.
-      cup.position.y = cupFloor + 160 * (1 - (1 - drop) ** 2);
+      // Lowered in from well above the view, slowing as it settles.
+      cup.position.y = cupFloor + 900 * drop ** 3;
     });
     // Standing on its legs on the box's floor (its inside face), a hair above it; falling in from well above the view.
     // A leg reaches from the crease, on the top face, a flap's length down.
@@ -432,6 +432,10 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
     const f = flipAt(t);
     root.rotation.z = Math.PI * (1 - f);
     root.position.y = T * (1 - f) + Math.sin(Math.PI * f) * (halfWidth + 12);
+  }
+  function applyFold(t: number) {
+    fold = t;
+    pose(t);
     options.onFold(t);
   }
 
@@ -440,6 +444,37 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   let tween: Tween | null = null;
   const camNow = () => ({pos: camera.position.toArray() as V3, target: controls.target.toArray() as V3});
   const setCam = (pos: V3, target: V3) => { camera.position.set(...pos); controls.target.set(...target); };
+
+  /*
+   * Framing: a pose gives the direction to look from; the camera is set back along it just far enough for the whole
+   * box, as folded right now (lid included, separator and cups not), to fill the view, aimed at its middle. So the
+   * box stays centred and whole however far it is opened and whatever the viewer's shape.
+   */
+  const bounds = new THREE.Box3(), corner = new THREE.Vector3(), centre = new THREE.Vector3();
+  const dir = new THREE.Vector3(), side = new THREE.Vector3(), upward = new THREE.Vector3();
+  function framed(p: {pos: V3; target: V3}) {
+    root.updateMatrixWorld(true);
+    bounds.setFromObject(root); bounds.getCenter(centre);
+    dir.set(...p.pos).sub(new THREE.Vector3(...p.target)).normalize();
+    side.crossVectors(up, dir).normalize();
+    if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
+    upward.crossVectors(dir, side);
+    const tanV = Math.tan(camera.fov * DEG / 2) * .98, tanH = tanV * camera.aspect;
+    let distance = 0;
+    for (let i = 0; i < 8; i++) {
+      corner.set(i & 1 ? bounds.max.x : bounds.min.x, i & 2 ? bounds.max.y : bounds.min.y, i & 4 ? bounds.max.z : bounds.min.z).sub(centre);
+      const near = corner.dot(dir);
+      distance = Math.max(distance, near + Math.abs(corner.dot(side)) / tanH, near + Math.abs(corner.dot(upward)) / tanV);
+    }
+    return {pos: centre.clone().addScaledVector(dir, distance).toArray() as V3, target: centre.toArray() as V3};
+  }
+  /** The framed pose for fold progress `t`, measured with the box posed there for a moment. */
+  function framedAt(p: {pos: V3; target: V3}, t: number) {
+    pose(t);
+    const out = framed(p);
+    pose(fold);
+    return out;
+  }
   // Grabbing the view stops the camera move, not the fold.
   const grab = () => { if (tween) tween.camera = false; };
   controls.addEventListener('start', grab);
@@ -455,16 +490,16 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   resize();
 
   const render = () => { renderContact(); renderer.render(scene, camera); };
-  setCam(POSES.closed.pos, POSES.closed.target);
   applyFold(1);
+  { const p = framed(POSES.closed); setCam(p.pos, p.target); }
   renderer.setAnimationLoop(now => {
     if (tween) {
       const k = clamp01((now - tween.start) / Math.max(1, tween.duration));
       const t = tween.from + (tween.to - tween.from) * (tween.follow ? k : ease(k));
       applyFold(t);
       if (tween.camera && tween.follow) {
-        const pose = pathPose(t), kk = ease(clamp01((now - tween.start) / 900));
-        setCam(lerp3(tween.camFrom.pos, pose.pos, kk), lerp3(tween.camFrom.target, pose.target, kk));
+        const goal = framed(pathPose(t)), kk = ease(clamp01((now - tween.start) / 900));
+        setCam(lerp3(tween.camFrom.pos, goal.pos, kk), lerp3(tween.camFrom.target, goal.target, kk));
       } else if (tween.camera && tween.camTo) {
         setCam(lerp3(tween.camFrom.pos, tween.camTo.pos, ease(k)), lerp3(tween.camFrom.target, tween.camTo.target, ease(k)));
       }
@@ -478,11 +513,11 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
     setFold(t) { tween = null; applyFold(t); },
     preset(name) {
       const p = POSES[name];
-      tween = {from: fold, to: p.t, start: performance.now(), duration: 600 + Math.abs(p.t - fold) * 3200, follow: false, camera: true, camFrom: camNow(), camTo: {pos: p.pos, target: p.target}};
+      tween = {from: fold, to: p.t, start: performance.now(), duration: 600 + Math.abs(p.t - fold) * 3200, follow: false, camera: true, camFrom: camNow(), camTo: framedAt(p, p.t)};
     },
     play() {
       const from = fold > .995 ? 0 : fold;
-      tween = {from, to: 1, start: performance.now(), duration: (1 - from) * 11000, follow: true, camera: true, camFrom: camNow()};
+      tween = {from, to: 1, start: performance.now(), duration: (1 - from) * 13000, follow: true, camera: true, camFrom: camNow()};
     },
     setInside(mode) {
       insideMode = mode;

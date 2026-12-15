@@ -59,11 +59,11 @@ export const PORTION_DIELINE: Panel<PortionKey> = {
 export const PORTION_FOLDED: Record<PortionKey, number> = {wall: Math.PI / 2, ear: Math.PI / 2, end: Math.PI / 2, endInner: Math.PI, tab: -Math.PI / 2};
 
 /**
- * Once the separator stands, the cups are set into its openings one after another, round the wheel: each falls in
- * from a little above, a moment after the one before (with the full fold playing in 11 s, about 80 ms apart), and
- * the last is in by the time the box stands open.
+ * Once the separator stands, the cups are set into its openings one after another, round the wheel: each comes
+ * down from above the view and settles gently, a moment after the one before (with the full fold playing in 13 s,
+ * about 100 ms apart, half a second each), and the last is in by the time the box stands open.
  */
-export const PORTIONS_IN = {start: .762, gap: .0075, fall: .025} as const;
+export const PORTIONS_IN = {start: .744, gap: .0078, fall: .04} as const;
 export function portionAt(t: number, index: number) {
   const start = PORTIONS_IN.start + index * PORTIONS_IN.gap;
   return {
