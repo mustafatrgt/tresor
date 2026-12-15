@@ -510,7 +510,11 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   });
 
   return {
-    setFold(t) { tween = null; applyFold(t); },
+    setFold(t) {
+      tween = null; applyFold(t);
+      // Scrubbing keeps the box framed as well, from wherever the view looks now.
+      const p = framed(camNow()); setCam(p.pos, p.target);
+    },
     preset(name) {
       const p = POSES[name];
       tween = {from: fold, to: p.t, start: performance.now(), duration: 600 + Math.abs(p.t - fold) * 3200, follow: false, camera: true, camFrom: camNow(), camTo: framedAt(p, p.t)};
