@@ -11,8 +11,8 @@ import type {BoxModel, BoxScene, Finish, Inside, Preset} from './scene';
  * The packaging mockup in the panel: a box folded from its dieline in 3D. three.js is loaded only when
  * this component mounts, so the rest of the panel does not carry it. The print textures come from a staff-only route.
  */
-export function BoxMockup({model, insert, outsideUrl, insideUrl, separatorUrl, portionUrl, coverUrl, cakeBoxUrl, name, fileName}: {
-  model: BoxModel; insert?: KaleidoInsert; outsideUrl: string; insideUrl?: string; separatorUrl?: string; portionUrl?: string; coverUrl?: string; cakeBoxUrl?: string; name: string; fileName: string;
+export function BoxMockup({model, insert, outsideUrl, insideUrl, separatorUrl, portionUrl, coverUrl, cakeBoxUrl, castleUrl, castleCoverUrl, castleCakeBoxUrl, name, fileName}: {
+  model: BoxModel; insert?: KaleidoInsert; outsideUrl: string; insideUrl?: string; separatorUrl?: string; portionUrl?: string; coverUrl?: string; cakeBoxUrl?: string; castleUrl?: string; castleCoverUrl?: string; castleCakeBoxUrl?: string; name: string; fileName: string;
 }) {
   const t = useTranslations('Packaging');
   const canvas = useRef<HTMLCanvasElement>(null), box = useRef<BoxScene | null>(null);
@@ -29,10 +29,10 @@ export function BoxMockup({model, insert, outsideUrl, insideUrl, separatorUrl, p
     const background = getComputedStyle(element).getPropertyValue('--color-canvas').trim() || 'white';
     import('./scene').then(({createBoxScene}) => {
       if (disposed) return;
-      box.current = createBoxScene(element, {model, insert, outsideUrl, insideUrl, separatorUrl, portionUrl, coverUrl, cakeBoxUrl, background, onFold: setFold, onReady: () => setReady(true)});
+      box.current = createBoxScene(element, {model, insert, outsideUrl, insideUrl, separatorUrl, portionUrl, coverUrl, cakeBoxUrl, castleUrl, castleCoverUrl, castleCakeBoxUrl, background, onFold: setFold, onReady: () => setReady(true)});
     }).catch(() => setFailed(true));
     return () => { disposed = true; box.current?.dispose(); box.current = null; };
-  }, [model, insert, outsideUrl, insideUrl, separatorUrl, portionUrl, coverUrl, cakeBoxUrl]);
+  }, [model, insert, outsideUrl, insideUrl, separatorUrl, portionUrl, coverUrl, cakeBoxUrl, castleUrl, castleCoverUrl, castleCakeBoxUrl]);
 
   // The castle's views also open or close its message cover: open shows it uncovered, closed and flat sealed.
   const choose = (name: Preset) => {

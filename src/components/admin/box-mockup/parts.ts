@@ -22,8 +22,8 @@ export function pathPose(path: [number, V3, V3][], t: number): Pose {
   return {pos: lerp3(pa, pb, k), target: lerp3(ga, gb, k)};
 }
 
-/** What the stage hands a model to build itself in. */
-export type Kit = {scene: THREE.Scene; aniso: number; paper: THREE.Texture; loader: THREE.TextureLoader};
+/** What the stage hands a model to build itself in: `scene` the group it adds itself to (the stage's scene, or a group of another model it stands in). */
+export type Kit = {scene: THREE.Object3D; aniso: number; paper: THREE.Texture; loader: THREE.TextureLoader};
 /** A box as the stage drives it. */
 export type Model = {
   /** The box itself: what the camera frames (not parts lowered in from above the view). */

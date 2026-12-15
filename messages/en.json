@@ -3510,7 +3510,8 @@
       "bagGussets": "Side gussets",
       "bagBottom": "Bottom flaps",
       "bagHandles": "Rope handles go in",
-      "bagReady": "Bag ready"
+      "bagReady": "Bag ready",
+      "bagCastle": "The Votre Palais box goes in"
     },
     "items": {
       "kaleido": {

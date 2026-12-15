@@ -219,6 +219,9 @@ Votre Palais kutusu (40,8 × 8,6 × 24,6 cm) içine sığar. Ölçüler
   Yüzlerin pencere altından geçen kırımı ve alt köşelerdeki çapraz kırımlar çantayı düz katlamak içindir,
   makette katlanmaz.
 - **İp saplar:** her yüzdeki iki delikten (5 mm) kalın bordo ip geçer, uçları içeride düğümlüdür.
+- **İçindeki kutu:** son adımda Votre Palais kutusu (katlanmış, kapağı kapalı, pasta kutuları ve PET
+  kaplamalarıyla) iki sapın arasından inip çantanın tabanına oturur. Kutu kendi baskılarıyla çizilir
+  (`catalog.ts` → `carries`).
 - Doku `design/araclar/canta-doku.py` ile üretilir: bıçak çizgileri sayfa içeriğinden silinir (katmanı yok),
   `-O 0` ile CMYK çizilir, FOGRA39 üzerinden sRGB'ye çevrilir, bir parçanın bıçak sınırından kırpılır:
   `private/ambalaj/palais-canta-dis.jpg`.

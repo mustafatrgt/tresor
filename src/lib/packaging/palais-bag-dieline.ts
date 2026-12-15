@@ -92,7 +92,7 @@ export function bagPiece(bottomLayer: 1 | 2): Panel<BagKey> {
   ]);
 }
 
-/* ── Timeline: t = 0 both pieces flat, print side up; t = 1 the bag standing with its rope handles in ── */
+/* ── Timeline: t = 0 both pieces flat, print side up; t = 1 the bag standing, rope handles in, the castle box inside ── */
 
 const RIGHT = Math.PI / 2;
 /** Each piece stands up into its place, the front first. */
@@ -110,17 +110,20 @@ export function bagAngles(t: number): Record<BagKey, number> {
 }
 /** The rope handles, threaded through the holes and knotted inside: lowered in, the front's first. */
 export const handleAt = (t: number, piece: 0 | 1) => {
-  const start = .74 + piece * .07;
-  return {shown: t > start, drop: 1 - span(t, start, start + .1)};
+  const start = .7 + piece * .06;
+  return {shown: t > start, drop: 1 - span(t, start, start + .09)};
 };
+/** Last, the Votre Palais castle box, folded and closed with its cake boxes, is lowered in between the handles. */
+export const castleAt = (t: number) => ({shown: t > .85, drop: 1 - span(t, .85, .97)});
 
-export type BagStage = 'flatPrint' | 'bagPieces' | 'bagTop' | 'bagGussets' | 'bagBottom' | 'bagHandles' | 'bagReady';
+export type BagStage = 'flatPrint' | 'bagPieces' | 'bagTop' | 'bagGussets' | 'bagBottom' | 'bagHandles' | 'bagCastle' | 'bagReady';
 export function bagStage(t: number): BagStage {
   if (t < .005) return 'flatPrint';
   if (t < .32) return 'bagPieces';
   if (t < .44) return 'bagTop';
   if (t < .58) return 'bagGussets';
   if (t < .72) return 'bagBottom';
-  if (t < .995) return 'bagHandles';
+  if (t < .85) return 'bagHandles';
+  if (t < .995) return 'bagCastle';
   return 'bagReady';
 }

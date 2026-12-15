@@ -46,6 +46,10 @@ type Options = {
   /** The cover glued over a message facade, and the cake boxes set in the tops (Votre Palais). */
   coverUrl?: string;
   cakeBoxUrl?: string;
+  /** The Votre Palais box carried in its bag: the box's own prints (outside, cover, cake boxes). */
+  castleUrl?: string;
+  castleCoverUrl?: string;
+  castleCakeBoxUrl?: string;
   background: string;
   /** Called with the fold progress whenever it changes (slider, preset or play). */
   onFold(t: number): void;
@@ -86,7 +90,8 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
 
   const paper = noiseTexture(aniso);
   const kit: Kit = {scene, aniso, paper, loader: new THREE.TextureLoader()};
-  const model: Model = options.model === 'palais' ? palaisModel(kit, options) : options.model === 'palaisBag' ? palaisBagModel(kit, options) : kaleidoModel(kit, options);
+  const model: Model = options.model === 'palais' ? palaisModel(kit, options) : options.model === 'palaisBag'
+    ? palaisBagModel(kit, {outsideUrl: options.outsideUrl, castle: options.castleUrl ? {outsideUrl: options.castleUrl, coverUrl: options.castleCoverUrl, cakeBoxUrl: options.castleCakeBoxUrl} : undefined}) : kaleidoModel(kit, options);
   const root = model.root;
   model.ready.then(() => options.onReady());
   let fold = 1, reveal = 0;

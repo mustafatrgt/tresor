@@ -1,15 +1,17 @@
 import * as THREE from 'three';
 import {PT_MM, ease} from '@/lib/packaging/kaleido-dieline';
 import {
-  BAG_HOLES_MM, BAG_MM, BAG_OPEN_DEPTH_MM as G, BAG_ORIGIN, BAG_PAPER_MM as T, BAG_SHEET, bagAngles, bagPiece, bagPieceAt, handleAt, type BagKey
+  BAG_HOLES_MM, BAG_MM, BAG_OPEN_DEPTH_MM as G, BAG_ORIGIN, BAG_PAPER_MM as T, BAG_SHEET, bagAngles, bagPiece, bagPieceAt, castleAt, handleAt, type BagKey
 } from '@/lib/packaging/palais-bag-dieline';
+import {palaisModel, type PalaisPrints} from './palais-model';
 import {BOARD, applyFoil, build, foilTexture, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
 
 /**
  * The Votre Palais carrier bag: two printed pieces, front and back, that stand up from flat, turn their top band
  * over inside, fold their gussets round into the sides and their flaps in under the bottom. A thick bordo rope
- * handle runs through each face's two holes, knotted inside. The bag stands on the floor at the origin, its front
- * facing −z.
+ * handle runs through each face's two holes, knotted inside. Last, the Votre Palais castle box it carries, folded
+ * and closed, is lowered in (`castle`, its prints). The bag stands on the floor at the origin, its front facing −z,
+ * the castle's decorated facade behind it.
  */
 
 /** A piece's own frame: its face's foot centre at the origin, print side (outside) down at y = 0, up the face +z. */
@@ -78,7 +80,7 @@ function handleGeometry(side: -1 | 1) {
   return {tube, knots: [knot(xa), knot(xb)], length: curve.getLength()};
 }
 
-export function palaisBagModel(kit: Kit, prints: {outsideUrl: string}): Model {
+export function palaisBagModel(kit: Kit, prints: {outsideUrl: string; castle?: PalaisPrints}): Model {
   const {scene, aniso, paper} = kit;
   const outside = new THREE.MeshPhysicalMaterial({roughness: .62, bumpMap: paper, bumpScale: .3, clearcoatRoughness: .2});
   const inside = new THREE.MeshStandardMaterial({color: BOARD.white, roughness: .9, bumpMap: paper, bumpScale: .3});
@@ -114,6 +116,12 @@ export function palaisBagModel(kit: Kit, prints: {outsideUrl: string}): Model {
     return group;
   });
 
+  /* The castle box: its own model, posed folded with its cake boxes in and its cover sealed, kept apart from `root`
+     so the camera frames the bag, not the box held above it on its way in. */
+  const hold = new THREE.Group(); hold.visible = false; scene.add(hold);
+  const castle = prints.castle ? palaisModel({...kit, scene: hold}, prints.castle) : null;
+  castle?.pose(1); castle?.setReveal?.(0);
+
   const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), p0 = new THREE.Vector3(), p1 = new THREE.Vector3(), s = new THREE.Vector3();
   function pose(t: number) {
     const angles = bagAngles(t);
@@ -131,14 +139,18 @@ export function palaisBagModel(kit: Kit, prints: {outsideUrl: string}): Model {
       group.visible = shown;
       group.position.y = 220 * drop ** 2;
     });
+    const placed = castleAt(t);
+    hold.visible = !!castle && placed.shown;
+    // On the bag's bottom: its flaps, three layers of paper.
+    hold.position.y = 3 * T + .2 + 520 * placed.drop ** 2;
   }
 
   return {
     root,
-    ready,
+    ready: Promise.all([ready, castle?.ready]),
     poses: {
       flat: {t: 0, pos: [0, 1900, -650], target: [0, 0, 0]},
-      open: {t: 1, pos: [-260, 1050, -620], target: [0, 200, 0]},
+      open: {t: 1, pos: [-220, 1150, -420], target: [0, 170, 0]},
       closed: {t: 1, pos: [460, 420, -980], target: [0, 220, 0]},
       top: {t: 1, pos: [0, 1300, -260], target: [0, 200, 0]}
     },
@@ -148,8 +160,10 @@ export function palaisBagModel(kit: Kit, prints: {outsideUrl: string}): Model {
     setFinish(mode) {
       const gloss = mode === 'gloss';
       Object.assign(outside, {roughness: gloss ? .34 : .62, clearcoat: gloss ? .7 : 0, clearcoatRoughness: gloss ? .12 : .2});
+      castle?.setFinish(mode);
     },
     dispose() {
+      castle?.dispose();
       [outside, inside, edge, rope].forEach(m => m.dispose());
       [outside.map, cord, ...foils].forEach(t => t?.dispose());
     }
