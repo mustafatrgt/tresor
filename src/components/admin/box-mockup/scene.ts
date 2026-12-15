@@ -201,6 +201,9 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   // slab there, which no product photograph under softboxes has, and its thin sliver from board seen edge-on shimmered.
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000).rotateX(-RIGHT), new THREE.MeshBasicMaterial({color: background, toneMapped: false}));
   ground.position.y = -.05;
+  // Drawn first and writing no depth: the shadow planes lie a hair above it, too close for the depth buffer to tell
+  // apart at a distance, so testing against it tore the shadow into light streaks. Now only the box can hide them.
+  ground.material.depthWrite = false; ground.renderOrder = -1;
   scene.add(ground);
 
   /*

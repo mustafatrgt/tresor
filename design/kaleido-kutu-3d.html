@@ -280,6 +280,8 @@ const ground = new THREE.Mesh(
   new THREE.MeshBasicMaterial({color: BG, toneMapped: false}),
 );
 ground.position.y = -0.05;
+// önce çizilir ve derinlik yazmaz: gölge düzlemleri neredeyse aynı yükseklikte, derinlik testi gölgeyi şeritler hâlinde yırtıyordu
+ground.material.depthWrite = false; ground.renderOrder = -1;
 scene.add(ground);
 // Anahtar ışık kutunun kendisini gölgeler ama zemine gölge düşürmez: yönlü ışık zeminde tek, uzun, keskin kenarlı
 // bir leke bırakır — softbox altında çekilmiş ürün fotoğrafında öyle gölge olmaz.
