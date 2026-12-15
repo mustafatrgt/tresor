@@ -11,7 +11,7 @@ import {BOARD, build, greyboardTexture, loadTexture, pathPose, turn, type Frame,
  * The Votre Palais castle: one net of rigid board folded into a stepped castle, the floor's centre on the floor at
  * the origin, the decorated facade facing −z and the message facade +z. A thin printed cover is glued over the
  * message facade; its window leaves and banner open (`setReveal`) to show the photos and message under them.
- * Five cake boxes, printed inside, are lowered into the open tops.
+ * Five cake boxes, printed outside, are lowered into the open tops.
  */
 
 const X = (u: number) => (u - PALAIS_ORIGIN.u) * PT_MM;
@@ -40,7 +40,7 @@ const PATH: [number, V3, V3][] = [
   [1, [520, 330, -820], [0, 110, 0]]
 ];
 
-/** A cake box: open, printed inside (base and walls), plain outside; its base's centre at the group's origin. */
+/** A cake box: open, printed outside (base and walls), plain inside; its base's centre at the group's origin. */
 function cakeBoxGeometry() {
   const a = CAKE_BOX_MM.width / 2, b = CAKE_BOX_MM.depth / 2, h = CAKE_BOX_MM.height, w = .8, floor = .6;
   const groups = [0, 1].map(() => ({p: [] as number[], uv: [] as number[]}));
@@ -51,22 +51,22 @@ function cakeBoxGeometry() {
   };
   const {u0, u1, v0, v1} = CAKE_BOX.base, reach = CAKE_BOX.wall;
   const ia = a - w, ib = b - w;
-  // The print, folded up towards it: seen from above, its u runs to −x and its v to +z.
-  quad(0, [[ia, floor, -ib], [-ia, floor, -ib], [-ia, floor, ib], [ia, floor, ib]], [uvOf(u0, v0), uvOf(u1, v0), uvOf(u1, v1), uvOf(u0, v1)]);
-  quad(0, [[ia, floor, ib], [-ia, floor, ib], [-ia, h, ib], [ia, h, ib]], [uvOf(u0, v1), uvOf(u1, v1), uvOf(u1, v1 + reach), uvOf(u0, v1 + reach)]);
-  quad(0, [[-ia, floor, -ib], [ia, floor, -ib], [ia, h, -ib], [-ia, h, -ib]], [uvOf(u1, v0), uvOf(u0, v0), uvOf(u0, v0 - reach), uvOf(u1, v0 - reach)]);
-  quad(0, [[ia, floor, -ib], [ia, floor, ib], [ia, h, ib], [ia, h, -ib]], [uvOf(u0, v0), uvOf(u0, v1), uvOf(u0 - reach, v1), uvOf(u0 - reach, v0)]);
-  quad(0, [[-ia, floor, ib], [-ia, floor, -ib], [-ia, h, -ib], [-ia, h, ib]], [uvOf(u1, v1), uvOf(u1, v0), uvOf(u1 + reach, v0), uvOf(u1 + reach, v1)]);
-  // Plain outside: four walls, the rim where the walls fold over, the underside.
-  quad(1, [[-a, 0, b], [a, 0, b], [a, h, b], [-a, h, b]]);
-  quad(1, [[a, 0, -b], [-a, 0, -b], [-a, h, -b], [a, h, -b]]);
-  quad(1, [[a, 0, b], [a, 0, -b], [a, h, -b], [a, h, b]]);
-  quad(1, [[-a, 0, -b], [-a, 0, b], [-a, h, b], [-a, h, -b]]);
+  // The print outside, the walls folded up away from it: seen from below, its u runs to +x and its v to +z.
+  quad(0, [[-a, 0, -b], [a, 0, -b], [a, 0, b], [-a, 0, b]], [uvOf(u0, v0), uvOf(u1, v0), uvOf(u1, v1), uvOf(u0, v1)]);
+  quad(0, [[-a, 0, b], [a, 0, b], [a, h, b], [-a, h, b]], [uvOf(u0, v1), uvOf(u1, v1), uvOf(u1, v1 + reach), uvOf(u0, v1 + reach)]);
+  quad(0, [[a, 0, -b], [-a, 0, -b], [-a, h, -b], [a, h, -b]], [uvOf(u1, v0), uvOf(u0, v0), uvOf(u0, v0 - reach), uvOf(u1, v0 - reach)]);
+  quad(0, [[-a, 0, -b], [-a, 0, b], [-a, h, b], [-a, h, -b]], [uvOf(u0, v0), uvOf(u0, v1), uvOf(u0 - reach, v1), uvOf(u0 - reach, v0)]);
+  quad(0, [[a, 0, b], [a, 0, -b], [a, h, -b], [a, h, b]], [uvOf(u1, v1), uvOf(u1, v0), uvOf(u1 + reach, v0), uvOf(u1 + reach, v1)]);
+  // Plain inside: the floor, four walls, the rim where the walls fold over.
+  quad(1, [[ia, floor, -ib], [-ia, floor, -ib], [-ia, floor, ib], [ia, floor, ib]]);
+  quad(1, [[ia, floor, ib], [-ia, floor, ib], [-ia, h, ib], [ia, h, ib]]);
+  quad(1, [[-ia, floor, -ib], [ia, floor, -ib], [ia, h, -ib], [-ia, h, -ib]]);
+  quad(1, [[ia, floor, -ib], [ia, floor, ib], [ia, h, ib], [ia, h, -ib]]);
+  quad(1, [[-ia, floor, ib], [-ia, floor, -ib], [-ia, h, -ib], [-ia, h, ib]]);
   quad(1, [[a, h, -b], [-a, h, -b], [-ia, h, -ib], [ia, h, -ib]]);
   quad(1, [[-a, h, b], [a, h, b], [ia, h, ib], [-ia, h, ib]]);
   quad(1, [[a, h, b], [a, h, -b], [ia, h, -ib], [ia, h, ib]]);
   quad(1, [[-a, h, -b], [-a, h, b], [-ia, h, ib], [-ia, h, -ib]]);
-  quad(1, [[a, 0, b], [-a, 0, b], [-a, 0, -b], [a, 0, -b]]);
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(groups.flatMap(g => g.p), 3));
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(groups.flatMap(g => g.uv), 2));

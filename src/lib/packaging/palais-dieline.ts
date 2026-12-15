@@ -111,8 +111,8 @@ export const COVER_DIELINE: Panel<PalaisKey> = {
 /* ── The cake boxes in the castle's open tops ── */
 
 /**
- * The inner box's print (the base and its four walls, printed inside) as cut out for the texture, in points on its
- * 1260 × 1278 pt sheet, y up; the walls fold up towards the print and stand 80 mm.
+ * The inner box's print (the base and its four walls, printed outside) as cut out for the texture, in points on its
+ * 1260 × 1278 pt sheet, y up; the walls fold up away from the print and stand 80 mm.
  */
 export const CAKE_BOX_SHEET = {u: 294, v: 294, width: 672, height: 689.5} as const;
 export const CAKE_BOX = {
