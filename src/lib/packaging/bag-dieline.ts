@@ -50,18 +50,18 @@ export const PALAIS_BAG: BagKnife = {
 /**
  * The bag shared by Kaleido, Fiesta and Dolce: TRESOR-03-ORTAK-CANTA-ROZETLER-ESIT-DAIRE.pdf (its page's right
  * half, the print's two panels again unclipped, is not part of the piece), a plain top. Its knife is 380 × 300 × 380
- * mm; the boxes it carries (359.5 × 350 × 60 mm) must lie flat, stacked, so here its gussets are widened from 150 mm
- * a half to 180 (the bag 359.5 mm deep), and the crease across the faces and the bottom flaps follow them. The
- * gussets' print, drawn for 150, is stretched across them until the print is redrawn.
+ * mm; the boxes it carries (35 × 35 cm, 6 high) must lie flat, stacked, so the bag is to be 380 × 380 at its foot:
+ * here its gussets are widened from 150 mm a half to 190, and the crease across the faces and the bottom flaps
+ * follow them. The gussets' print, drawn for 150, is stretched across them until the print is redrawn.
  */
 const SHARED_PRINT = {u: {gusset: 1167.362, right: 2016.339}, v: {edge: 25.373}} as const;
-const SHARED_HALF = 180 / PT_MM, SHARED_FOOT = 478.917;
+const SHARED_HALF = 190 / PT_MM, SHARED_FOOT = 478.917;
 export const SHARED_BAG: BagKnife = {
   u: {left: 33.504, glue: 90.197, gusset: 1167.362, mid: 1167.362 + SHARED_HALF, right: 1167.362 + 2 * SHARED_HALF - 1.417},
   // The bottom flaps reach 10 mm past the middle, as on the knife.
   v: {edge: SHARED_FOOT - SHARED_HALF - 10 / PT_MM, foot: SHARED_FOOT, flat: SHARED_FOOT + SHARED_HALF, fold: 1556.082, top: 1669.468},
   hole: {u: [416.181, 841.378], face: 1499.389, band: 1612.775, r: 7.342},
-  // No deeper: the boxes it carries (359.5 mm across) must still fit between the gussets' middle creases.
+  // No deeper: the boxes it carries (the Kaleido die's 359.5 mm across) must still fit between the gussets' creases.
   tuck: 2.5 * Math.PI / 180,
   print: {
     at(u, v) {
