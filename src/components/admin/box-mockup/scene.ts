@@ -7,7 +7,8 @@ import {
   BOARD_MM as T, KALEIDO_DIELINE, ORIGIN, PT_MM, SHEET, OPEN_T, ease, flipAt, foldAngles,
   type FoldKey, type Hinge, type Panel, type Point
 } from '@/lib/packaging/kaleido-dieline';
-import {SEPARATOR_BOARD_MM, SEPARATOR_DIELINE, SEPARATOR_MM, SEPARATOR_ORIGIN, SEPARATOR_SHEET, separatorAt} from '@/lib/packaging/kaleido-separator';
+import {SEPARATOR_BOARD_MM, SEPARATOR_DIELINE, SEPARATOR_MM, SEPARATOR_OPENINGS, SEPARATOR_ORIGIN, SEPARATOR_SHEET, separatorAt} from '@/lib/packaging/kaleido-separator';
+import {PORTION_BOARD_MM, PORTION_DIELINE, PORTION_ORIGIN, PORTION_SHEET, portionAngles, type PortionKey} from '@/lib/packaging/kaleido-portion';
 
 /**
  * The Kaleido box as a live three.js scene: board panels with real thickness, printed outside and inside, folded
@@ -34,6 +35,8 @@ type Options = {
   insideUrl: string;
   /** Print of the separator laid inside the box, if the box has one. */
   separatorUrl?: string;
+  /** The portion cups set in the separator's openings; shown only with the separator. */
+  portionUrl?: string;
   background: string;
   /** Called with the fold progress whenever it changes (slider, preset or play). */
   onFold(t: number): void;
@@ -41,7 +44,7 @@ type Options = {
 };
 
 // Physical board colours (not UI colours): white-top and kraft liners, the corrugated core seen on cut edges.
-const BOARD = {white: '#f3eee6', kraft: '#b98b5a', print: '#7a1f37', core: '#c29a6b', coreShade: '#5a4330', flute: '#d7b88d', topLiner: '#f6f2ec'};
+const BOARD = {white: '#f3eee6', kraft: '#b98b5a', print: '#7a1f37', core: '#c29a6b', coreShade: '#5a4330', flute: '#d7b88d', topLiner: '#f6f2ec', cream: '#fbefd9'};
 const RIGHT = Math.PI / 2, DEG = Math.PI / 180, FLUTE_PITCH = 3.4;
 const X = (u: number) => (u - ORIGIN.u) * PT_MM;
 const Z = (v: number) => (v - ORIGIN.v) * PT_MM;
@@ -83,6 +86,14 @@ const SEPARATOR_FRAME: Frame = {
   thickness: SEPARATOR_BOARD_MM,
   // Its flaps fold down, away from the print: the print is on the outside of the fold.
   pivot: SEPARATOR_BOARD_MM
+};
+const PORTION_FRAME: Frame = {
+  x: u => (u - PORTION_ORIGIN.u) * PT_MM,
+  z: v => (v - PORTION_ORIGIN.v) * PT_MM,
+  uv: (u, v) => [(u - PORTION_SHEET.u) / PORTION_SHEET.width, (v - PORTION_SHEET.v) / PORTION_SHEET.height],
+  thickness: PORTION_BOARD_MM,
+  // Its walls fold up away from the print, as the box's do: the print is on the outside.
+  pivot: 0
 };
 function onHinge(p: Point, q: Point, hinges: Hinge[]) {
   return hinges.some(h => {
@@ -333,6 +344,14 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
     tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = -1; tex.offset.x = 1;
     separatorPrint.map = tex; separatorPrint.needsUpdate = true;
   });
+  // The cups' print faces out, as the box's outside does, and is drawn as seen from there; their back is its cream.
+  const portionPrint = new THREE.MeshStandardMaterial({roughness: .8, bumpMap: paper, bumpScale: .3});
+  const portionBack = new THREE.MeshStandardMaterial({color: BOARD.cream, roughness: .85, bumpMap: paper, bumpScale: .3});
+  const portionMaterials = [portionPrint, portionBack, portionBack];
+  if (options.separatorUrl && options.portionUrl) loader.load(options.portionUrl, tex => {
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso;
+    portionPrint.map = tex; portionPrint.needsUpdate = true;
+  });
 
   /* Panels → nested pivots, one per crease */
   type Joint<Key extends string> = {pivot: THREE.Group; origin: THREE.Vector3; axis: THREE.Vector3; out: THREE.Vector3; key: Key; slide: number};
@@ -345,7 +364,8 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
     if (panel.hinge && panel.key !== 'base') {
       const h = panel.hinge, mid = (h.from + h.to) / 2, [cu, cv] = centroid(panel.poly);
       // Pivot on the fold's outside face, so the board wraps the corner without a gap.
-      const origin = h.axis === 'u' ? new THREE.Vector3(frame.x(h.at), frame.pivot, frame.z(mid)) : new THREE.Vector3(frame.x(mid), frame.pivot, frame.z(h.at));
+      const y = panel.pivot === undefined ? frame.pivot : panel.pivot * frame.thickness;
+      const origin = h.axis === 'u' ? new THREE.Vector3(frame.x(h.at), y, frame.z(mid)) : new THREE.Vector3(frame.x(mid), y, frame.z(h.at));
       const out = h.axis === 'u' ? new THREE.Vector3(Math.sign(cu - h.at), 0, 0) : new THREE.Vector3(0, 0, Math.sign(cv - h.at));
       const pivot = new THREE.Group(); pivot.position.copy(origin); parent.add(pivot);
       const inner = new THREE.Group(); inner.position.copy(origin).negate(); pivot.add(inner);
@@ -375,6 +395,22 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   let separatorOn = !!options.separatorUrl;
   if (options.separatorUrl) build(SEPARATOR_DIELINE, separator, SEPARATOR_FRAME, separatorMaterials, separatorJoints);
 
+  /*
+   * The portion cups, one in each of the separator's openings, on the box's floor. They ride with the separator, so
+   * they sit lower than it by its legs. Each turns to lie along its opening.
+   */
+  const portionJoints: Joint<PortionKey>[] = [];
+  if (options.separatorUrl && options.portionUrl) for (const opening of SEPARATOR_OPENINGS) {
+    const [cu, cv] = centroid([...opening]);
+    const [[au, av], [bu, bv]] = opening;
+    const cup = new THREE.Group();
+    cup.position.set(SEPARATOR_FRAME.x(cu), -(SEPARATOR_MM.height - SEPARATOR_BOARD_MM + .1), SEPARATOR_FRAME.z(cv));
+    // The opening's first side is a long one: turn the cup's length (x) along it.
+    cup.rotation.y = Math.atan2(-(bv - av), bu - au);
+    separator.add(cup);
+    build(PORTION_DIELINE, cup, PORTION_FRAME, portionMaterials, portionJoints);
+  }
+
   function applyFold(t: number) {
     fold = t;
     const angles = foldAngles(t);
@@ -382,6 +418,8 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
     const placed = separatorAt(t);
     separator.visible = separatorOn && placed.shown;
     for (const j of separatorJoints) turn(j, placed.flap);
+    const cups = portionAngles(t);
+    for (const j of portionJoints) turn(j, cups[j.key]);
     // Standing on its legs on the box's floor (its inside face), a hair above it; falling in from well above the view.
     // A leg reaches from the crease, on the top face, a flap's length down.
     separator.position.y = T + SEPARATOR_MM.height - SEPARATOR_BOARD_MM + .2 + placed.drop * 1100;
@@ -465,8 +503,8 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
       controls.removeEventListener('start', grab);
       controls.dispose();
       scene.traverse(object => { if (object instanceof THREE.Mesh) object.geometry.dispose(); });
-      [outside, inside, edge, hBlur, vBlur, settle, ground.material, ...separatorMaterials].forEach(m => m.dispose());
-      [outside.map, insideTex, edge.map, paper, envMap, separatorPrint.map, separatorEdge.map].forEach(t => t?.dispose());
+      [outside, inside, edge, hBlur, vBlur, settle, ground.material, ...separatorMaterials, portionPrint, portionBack].forEach(m => m.dispose());
+      [outside.map, insideTex, edge.map, paper, envMap, separatorPrint.map, separatorEdge.map, portionPrint.map].forEach(t => t?.dispose());
       layers.forEach(l => l.dispose());
       pmrem.dispose(); renderer.dispose();
     }

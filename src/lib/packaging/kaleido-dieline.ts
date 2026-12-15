@@ -21,6 +21,11 @@ export type Panel<Key extends string = FoldKey> = {
   holes?: Point[][];
   /** Crease to the parent panel; absent only on the base. */
   hinge?: Hinge;
+  /**
+   * The face its crease turns about, in boards from the sheet's outside face; the frame's own by default. A panel
+   * folded flat back on its neighbour turns about a point off both faces, to leave room for what it closes over.
+   */
+  pivot?: number;
   /** Millimetres the panel moves outward once folded, where the real board slips between two layers. */
   slide?: number;
   children?: Panel<Key>[];

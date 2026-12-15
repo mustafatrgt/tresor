@@ -179,6 +179,11 @@ kutuya katlanmış, gerçek zamanlı 3B maketi (three.js, CDN'den yüklenir; yer
 - **Ayırıcı** (`KALEIDO-SEPARATOR-SON-CMYK-BASKI.pdf`): kenarları 3 cm **aşağı** katlanıp ayak
   olan, kutunun içinde duran baskılı platform (üst 33,9 × 34,1 cm). Tasarımdaki 8 dikdörtgen
   (112 × 42 mm) kesilip boşaltılır; tatlılar bu yuvalara oturur.
+- **Porsiyon kabı** (`KALEIDO-PORSIYON-DUVARLAR-SOS-DESENI-LOGOLU.pdf`): ayırıcının 8 yuvasına
+  oturan ince karton tepsi (taban 10,9 × 4 cm, duvar 4 cm). Kırmızı kesim, yeşil katlama. Baskı
+  dışa bakar: sos damlaları kenardan dış duvarlara akar, logo tabanın altında kalır. Doku:
+  `mutool draw -r 288 -z 1` → `magick -crop 3390x1361+129+116 +repage -resize 2048x822!`
+  → `private/ambalaj/kaleido-porsiyon.jpg`.
   Yalnızca paneldeki maket gösterir (`/panel/ambalaj/kaleido`, Ayırıcı: Göster / Gizle).
   Doku bıçağın sınır kutusuna kırpılır ve `private/ambalaj/` altında durur:
 

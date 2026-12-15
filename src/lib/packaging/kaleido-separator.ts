@@ -28,7 +28,7 @@ const hinge = (axis: Hinge['axis'], at: number, from: number, to: number): Hinge
 const flap = (poly: Point[], h: Hinge): Panel<'flap'> => ({key: 'flap', poly, hinge: h});
 
 /** The eight openings, set like the spokes of a wheel round the printed rosette, 112 × 42 mm each. */
-const OPENINGS: Point[][] = [
+export const SEPARATOR_OPENINGS: readonly Point[][] = [
   [[709.703, 463.416], [1003.016, 341.921], [1048.577, 451.914], [755.264, 573.409]],
   [[755.263, 590.985], [1048.577, 712.479], [1003.016, 822.472], [709.702, 700.978]],
   [[697.274, 713.406], [818.769, 1006.72], [708.776, 1052.28], [587.281, 758.966]],
@@ -40,7 +40,7 @@ const OPENINGS: Point[][] = [
 ];
 
 export const SEPARATOR_DIELINE: Panel<'flap'> = {
-  key: 'base', poly: [[left, front], [right, front], [right, back], [left, back]], holes: OPENINGS, children: [
+  key: 'base', poly: [[left, front], [right, front], [right, back], [left, back]], holes: [...SEPARATOR_OPENINGS], children: [
     flap([[left, front], [left, back], [outLeft, back - taper], [outLeft, front + taper]], hinge('u', left, front, back)),
     flap([[right, front], [outRight, front + taper], [outRight, back - taper], [right, back]], hinge('u', right, front, back)),
     flap([[left, front], [left + taper, outFront], [right - taper, outFront], [right, front]], hinge('v', front, left, right)),

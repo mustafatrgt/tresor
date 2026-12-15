@@ -8,7 +8,7 @@ import type {BoxScene, Finish, Inside, Preset} from './scene';
  * The packaging mockup in the panel: a box folded from its dieline in 3D. three.js is loaded only when
  * this component mounts, so the rest of the panel does not carry it. The print textures come from a staff-only route.
  */
-export function BoxMockup({outsideUrl, insideUrl, separatorUrl, name, fileName}: {outsideUrl: string; insideUrl: string; separatorUrl?: string; name: string; fileName: string}) {
+export function BoxMockup({outsideUrl, insideUrl, separatorUrl, portionUrl, name, fileName}: {outsideUrl: string; insideUrl: string; separatorUrl?: string; portionUrl?: string; name: string; fileName: string}) {
   const t = useTranslations('Packaging');
   const canvas = useRef<HTMLCanvasElement>(null), box = useRef<BoxScene | null>(null);
   const [fold, setFold] = useState(1), [ready, setReady] = useState(false), [failed, setFailed] = useState(false);
@@ -23,10 +23,10 @@ export function BoxMockup({outsideUrl, insideUrl, separatorUrl, name, fileName}:
     const background = getComputedStyle(element).getPropertyValue('--color-canvas').trim() || 'white';
     import('./scene').then(({createBoxScene}) => {
       if (disposed) return;
-      box.current = createBoxScene(element, {outsideUrl, insideUrl, separatorUrl, background, onFold: setFold, onReady: () => setReady(true)});
+      box.current = createBoxScene(element, {outsideUrl, insideUrl, separatorUrl, portionUrl, background, onFold: setFold, onReady: () => setReady(true)});
     }).catch(() => setFailed(true));
     return () => { disposed = true; box.current?.dispose(); box.current = null; };
-  }, [outsideUrl, insideUrl, separatorUrl]);
+  }, [outsideUrl, insideUrl, separatorUrl, portionUrl]);
 
   const choose = (name: Preset) => { setPreset(name); box.current?.preset(name); };
   const download = async () => {
