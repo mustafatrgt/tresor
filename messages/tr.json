@@ -1180,6 +1180,7 @@
     "orders": "Siparişler",
     "products": "Ürünler",
     "newProduct": "Yeni ürün",
+    "packaging": "Ambalaj",
     "crossSells": "Çapraz satış",
     "reviews": "Yorumlar",
     "reviewsIntro": "Müşteri yorumları siz onaylayınca ürün sayfasında yayınlanır.",
@@ -3452,5 +3453,48 @@
     "manage": "Çerez tercihleri",
     "acceptAll": "Tümünü kabul et",
     "rejectAll": "Tümünü reddet"
+  },
+  "Packaging": {
+    "section": "Katalog",
+    "title": "Ambalaj · Kaleido kutu",
+    "intro": "Baskı dosyalarından katlanmış 3B maket: {width} × {depth} × {height} cm, E dalga mukavva. Yalnızca sahip ve yöneticiler görür; tasarım henüz yayında değil.",
+    "viewerLabel": "Kaleido kutusunun 3B maketi",
+    "loading": "Maket hazırlanıyor…",
+    "failed": "3B görünüm bu tarayıcıda açılamadı.",
+    "hint": "Sürükle: döndür · Tekerlek: yakınlaş · Sağ tık: kaydır",
+    "viewsLabel": "Görünüm",
+    "views": {
+      "flat": "Açılım",
+      "open": "Açık",
+      "closed": "Kapalı",
+      "top": "Üstten"
+    },
+    "play": "Katla",
+    "download": "Görsel indir",
+    "fileName": "kaleido-kutu",
+    "fold": "Katlama",
+    "inside": "İç yüz",
+    "finish": "Selefon",
+    "spin": "Döndür",
+    "options": {
+      "print": "Baskılı",
+      "white": "Beyaz",
+      "kraft": "Kraft",
+      "matte": "Mat",
+      "gloss": "Parlak",
+      "off": "Kapalı",
+      "on": "Açık"
+    },
+    "stages": {
+      "flatPrint": "Açılım · baskı yüzü",
+      "flipping": "Çevriliyor",
+      "flatInside": "Açılım · iç yüz",
+      "front": "Ön duvar",
+      "back": "Arka duvar ve kapak",
+      "sides": "Yan duvarlar (çift kat)",
+      "lidFlaps": "Kapak kulakları",
+      "closing": "Kapak kapanıyor",
+      "closed": "Kapalı"
+    }
   }
 }

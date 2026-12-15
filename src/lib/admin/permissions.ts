@@ -16,6 +16,8 @@ export const permissionGroups: {key: 'sales' | 'catalog' | 'insight' | 'operatio
 export const systemRoles = ['owner', 'admin', 'operator'] as const;
 export type SystemRole = typeof systemRoles[number];
 export const isSystemRole = (key: string): key is SystemRole => (systemRoles as readonly string[]).includes(key);
+/** Owners and the admin role: the only ones who see unreleased material such as packaging mockups. */
+export const isAdminRole = (role: string) => role === 'owner' || role === 'admin';
 
 /** Message-key form of a permission ("orders.view" → "orders_view"); message paths cannot contain dots. */
 export const permissionSlug = (key: Permission) => key.replace('.', '_') as PermissionSlug;

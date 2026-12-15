@@ -16,6 +16,7 @@ const paths = {
   crossSells: 'M10 14a4 4 0 0 1 0-6l2-2a4 4 0 0 1 6 6l-1 1M14 10a4 4 0 0 1 0 6l-2 2a4 4 0 0 1-6-6l1-1',
   reviews: 'M4 19.5l1.4-3.9A7.5 7.5 0 1 1 8.6 18.4zM12 7.8l1.15 2.3 2.5.37-1.82 1.77.43 2.5L12 13.55l-2.26 1.19.43-2.5-1.82-1.77 2.5-.37z',
   newProduct: 'M12 5v14M5 12h14',
+  packaging: 'M3.5 8.5 12 4l8.5 4.5v7L12 20l-8.5-4.5zM3.5 8.5 12 13l8.5-4.5M12 13v7M7.75 6.25l8.5 4.5',
   delivery: 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01',
   team: 'M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6zM9.3 12.2l2 2 3.6-4.2',
   settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
@@ -49,7 +50,7 @@ export function AdminIcon({name}: {name: AdminIconName}) {
  * Yönetim panelinin yan menüsü; yalnızca kişinin yetkisi olan bölümleri gösterir.
  * Seçili sayfanın zemini tek bir parça olarak sayfadan sayfaya kayar (geniş ekranda dikey, dar ekranda yatay).
  */
-export function AdminNav({permissions, owner}: {permissions: Permission[]; owner: boolean}) {
+export function AdminNav({permissions, owner, admin}: {permissions: Permission[]; owner: boolean; admin: boolean}) {
   const t = useTranslations('AdminShell'), pathname = usePathname();
   const nav = useRef<HTMLElement>(null), [mark, setMark] = useState<{x: number; y: number; w: number; h: number} | null>(null);
   const current = (href: string) => href === '/panel' ? pathname === href : pathname === href || pathname.startsWith(href + '/');
@@ -67,7 +68,7 @@ export function AdminNav({permissions, owner}: {permissions: Permission[]; owner
   }, [pathname]);
   return <nav ref={nav} className="admin-nav" aria-label={t('navLabel')} data-ready={mark ? '' : undefined}>
     <span className="admin-nav-mark" aria-hidden="true" style={mark ? {transform: `translate(${mark.x}px, ${mark.y}px)`, width: mark.w, height: mark.h} : {opacity: 0}}/>
-    {allowedNav(permissions, owner).map(group => <div key={group.key}>
+    {allowedNav(permissions, owner, admin).map(group => <div key={group.key}>
       <h2>{t(group.key)}</h2>
       <ul>{group.items.map(item => <li key={item.key}><Link href={item.href} aria-current={current(item.href) ? 'page' : undefined} data-tip={t(item.key)}><AdminIcon name={item.key}/><span>{t(item.key)}</span></Link></li>)}</ul>
     </div>)}

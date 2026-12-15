@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       {key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()"}
     ]}];
   },
+  // The packaging mockup's print textures are read from disk by a staff-only route, not served from public/.
+  outputFileTracingIncludes: {'/*/panel/ambalaj/doku/*': ['./private/ambalaj/**/*']},
   images: {
     // Ürün görselleri modern formatlarda servis edilsin
     formats: ['image/avif', 'image/webp'],

@@ -6,7 +6,7 @@ import {Link} from '@/i18n/panel-navigation';
 import {staffMfa, staffSession} from '@/lib/supabase/server';
 import {StaffMfa} from '@/components/admin/staff-mfa';
 import {cookies} from 'next/headers';
-import {isSystemRole} from '@/lib/admin/permissions';
+import {isAdminRole, isSystemRole} from '@/lib/admin/permissions';
 import {allowedNav} from '@/lib/admin/nav';
 import {AdminNav, AdminIcon, RailToggle} from '@/components/admin/admin-nav';
 import {CommandPalette, CommandTrigger, type Command} from '@/components/admin/command-palette';
@@ -35,13 +35,13 @@ export default async function PanelLayout({children, params}: LayoutProps<'/[loc
     </div></main>;
     return <main id="main" className="admin-auth">{children}</main>;
   }
-  const email = session.user.email ?? '', canEdit = session.can('catalog.edit');
+  const email = session.user.email ?? '', canEdit = session.can('catalog.edit'), admin = isAdminRole(session.role);
   const {data: profile} = await session.client.from('store_profiles').select('full_name,avatar_path').eq('user_id', session.user.id).maybeSingle();
   const displayName = profile?.full_name?.trim() || email, photo = avatarUrl(profile?.avatar_path);
   const roleName = isSystemRole(session.role) ? t(`roles.${session.role}`) : session.roleName ?? session.role;
   const rail = (await cookies()).get('tresor-rail')?.value === '1';
   const commands: Command[] = [
-    ...allowedNav(session.permissions, session.owner).flatMap(group => group.items.map(item => ({id: item.key, group: 'pages' as const, label: t(item.key), icon: item.key, href: item.href, words: t(group.key)}))),
+    ...allowedNav(session.permissions, session.owner, admin).flatMap(group => group.items.map(item => ({id: item.key, group: 'pages' as const, label: t(item.key), icon: item.key, href: item.href, words: t(group.key)}))),
     ...(session.can('coupons.manage') ? [{id: 'new-coupon', group: 'actions' as const, label: t('newCoupon'), icon: 'coupons' as const, href: '/panel/kuponlar'}] : []),
     ...(session.owner ? [{id: 'invite', group: 'actions' as const, label: t('invitePerson'), icon: 'team' as const, href: '/panel/ekip'}] : []),
     {id: 'store', group: 'actions', label: t('viewStore'), icon: 'store', href: '/panel/magazaya-git', external: true},
@@ -58,7 +58,7 @@ export default async function PanelLayout({children, params}: LayoutProps<'/[loc
         </Link>
         <RailToggle narrow={rail}/>
       </div>
-      <AdminNav permissions={session.permissions} owner={session.owner}/>
+      <AdminNav permissions={session.permissions} owner={session.owner} admin={admin}/>
       <div className="admin-sidebar-foot">
         <CommandTrigger compact/>
         <Link href="/panel/magazaya-git" className="admin-store-link" target="_blank" prefetch={false} data-tip={t('viewStore')}><AdminIcon name="store"/><span>{t('viewStore')}</span></Link>

@@ -1180,6 +1180,7 @@
     "orders": "Orders",
     "products": "Products",
     "newProduct": "New product",
+    "packaging": "Packaging",
     "crossSells": "Cross-sells",
     "reviews": "Reviews",
     "reviewsIntro": "Customer reviews appear on the product page once you approve them.",
@@ -3452,5 +3453,48 @@
     "manage": "Cookie preferences",
     "acceptAll": "Accept all",
     "rejectAll": "Reject all"
+  },
+  "Packaging": {
+    "section": "Catalogue",
+    "title": "Packaging · Kaleido box",
+    "intro": "A 3D mockup folded from the print files: {width} × {depth} × {height} cm, E-flute board. Visible to owners and admins only; the design is not released yet.",
+    "viewerLabel": "3D mockup of the Kaleido box",
+    "loading": "Preparing the mockup…",
+    "failed": "The 3D view could not open in this browser.",
+    "hint": "Drag: rotate · Wheel: zoom · Right-click: pan",
+    "viewsLabel": "View",
+    "views": {
+      "flat": "Dieline",
+      "open": "Open",
+      "closed": "Closed",
+      "top": "From above"
+    },
+    "play": "Fold",
+    "download": "Download image",
+    "fileName": "kaleido-box",
+    "fold": "Folding",
+    "inside": "Inside",
+    "finish": "Lamination",
+    "spin": "Rotate",
+    "options": {
+      "print": "Printed",
+      "white": "White",
+      "kraft": "Kraft",
+      "matte": "Matte",
+      "gloss": "Gloss",
+      "off": "Off",
+      "on": "On"
+    },
+    "stages": {
+      "flatPrint": "Dieline · print side",
+      "flipping": "Turning over",
+      "flatInside": "Dieline · inside",
+      "front": "Front wall",
+      "back": "Back wall and lid",
+      "sides": "Side walls (double)",
+      "lidFlaps": "Lid flaps",
+      "closing": "Closing the lid",
+      "closed": "Closed"
+    }
   }
 }

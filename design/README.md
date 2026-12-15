@@ -159,6 +159,27 @@ kenarları, yarım kalan altın çizgileri ve kayık kareleri düzeltilmiş hali
   Aynı yöntem başka düz renkli illüstrasyonlara da uygulanır: `araclar/svg_etiket.py`
   başındaki `FILLS` / `LINE` renklerini o görselin ölçülmüş renkleriyle değiştirin.
 
+## Kaleido kutu (3B maket)
+
+`kaleido-kutu-3d.html` — Kaleido baskı dosyalarının pizza tipi (FEFCO 0427 benzeri)
+kutuya katlanmış, gerçek zamanlı 3B maketi (three.js, CDN'den yüklenir; yerel sunucuyla açın).
+
+- Panel sınırları ve katlama çizgileri PDF'lerin **bıçak katmanından** birebir alındı:
+  dış ölçü 35,9 × 35,2 × 6,0 cm, 1,5 mm E dalga mukavva. Çift kat yan duvarlar, kilit
+  dilleri/yuvaları, ön kapak kulakları gerçek kutudaki gibi katlanır.
+- Dokular: `assets/kaleido-dis-doku.jpg` (dış baskı) ve `assets/kaleido-ic-doku.jpg`
+  (iç baskı) — PDF'lerin yalnızca tasarım katmanı, bıçak gizli. İç baskı içeriden
+  bakılarak çizildiği için yatayda aynalanarak giydirilir. Baskı dosyası değişirse:
+
+  ```bash
+  mutool draw -z 1 -r 117.9 -o /tmp/dis.png KALEIDO-DIS-SON-CMYK-BASKI.pdf 1
+  magick /tmp/dis.png -resize 2854x4096! -quality 90 design/assets/kaleido-dis-doku.jpg
+  ```
+
+- Düğmeler: açılım / açık / kapalı / üstten pozlar, **Katla** (düz bıçaktan kapalı kutuya
+  animasyon), katlama sürgüsü, iç yüz (baskılı / beyaz / kraft), selefon (mat / parlak) ve
+  **Görsel indir** (2× PNG — sosyal medya görselleri için).
+
 ## Klasörler
 
 - `assets/` — kanvasların kullandığı görseller (logo, mağaza render'ı, kutu

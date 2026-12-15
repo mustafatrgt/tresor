@@ -4664,3 +4664,30 @@ body:has(.admin-app, .admin-auth) .cookie-notice { display:none; }
   .not-found-arch { width:150px; }
   .not-found-code { font-size:52px; }
 }
+
+/* ── Panel: ambalaj maketi (3B Kaleido kutu) ── */
+.box-mockup { display: grid; gap: 0; overflow: hidden; border: 1px solid var(--admin-line); border-radius: 14px; background: var(--color-paper); box-shadow: var(--admin-shadow); }
+.box-mockup-stage { position: relative; height: clamp(420px, 68vh, 820px); background: var(--color-canvas); }
+.box-mockup-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.box-mockup-canvas:active { cursor: grabbing; }
+.box-mockup-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-family: var(--font-display); font-size: 22px; letter-spacing: .08em; color: var(--color-bordo); background: var(--color-canvas); }
+.box-mockup-hint { position: absolute; top: 14px; right: 16px; margin: 0; font-size: 12px; color: var(--admin-muted); pointer-events: none; }
+.box-mockup-bar { display: grid; gap: 14px; padding: 16px clamp(16px, 2vw, 22px) 18px; border-top: 1px solid var(--admin-line); }
+.box-mockup-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.box-mockup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.box-mockup-actions .button { min-height: 40px; padding: 8px 18px; }
+.box-mockup-segment { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--admin-line); border-radius: 10px; background: var(--color-cream); }
+.box-mockup-segment button { padding: 7px 12px; border: 0; border-radius: 7px; font: inherit; font-size: 13px; color: var(--admin-muted); background: transparent; cursor: pointer; transition: background .15s, color .15s; }
+.box-mockup-segment button:hover { color: var(--color-ink); }
+.box-mockup-segment button[aria-pressed="true"] { background: var(--color-bordo); color: var(--color-cream); }
+.box-mockup-segment button:focus-visible { outline: 2px solid var(--color-gold-deep); outline-offset: 1px; }
+.box-mockup-field { display: flex; align-items: center; gap: 10px; }
+.box-mockup-field > span, .box-mockup-fold > span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--admin-muted); }
+.box-mockup-fold { display: flex; align-items: center; gap: 14px; }
+.box-mockup-fold input { flex: 1; min-width: 0; accent-color: var(--color-bordo); }
+.box-mockup-fold output { min-width: 170px; font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+@media (max-width: 720px) {
+  .box-mockup-stage { height: 60vh; }
+  .box-mockup-hint { display: none; }
+  .box-mockup-fold output { min-width: 0; }
+}
