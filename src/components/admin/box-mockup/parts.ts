@@ -9,9 +9,8 @@ export type Preset = 'flat' | 'open' | 'closed' | 'top';
 export type Inside = 'print' | 'white' | 'kraft';
 export type Finish = 'matte' | 'gloss';
 
-// Physical board colours (not UI colours): white-top and kraft liners, the corrugated core seen on cut edges, the
-// grey core of rigid board.
-export const BOARD = {white: '#f3eee6', kraft: '#b98b5a', print: '#7a1f37', core: '#c29a6b', coreShade: '#5a4330', flute: '#d7b88d', topLiner: '#f6f2ec', cream: '#fbefd9', grey: '#9d9487', greyShade: '#776f63'};
+// Physical board colours (not UI colours): white-top and kraft liners, the corrugated core seen on cut edges.
+export const BOARD = {white: '#f3eee6', kraft: '#b98b5a', print: '#7a1f37', core: '#c29a6b', coreShade: '#5a4330', flute: '#d7b88d', topLiner: '#f6f2ec', cream: '#fbefd9'};
 export const RIGHT = Math.PI / 2, DEG = Math.PI / 180, FLUTE_PITCH = 3.4;
 export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 export const lerp3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
@@ -175,20 +174,6 @@ export function fluteTexture(inner: string, aniso: number, outer: string = BOARD
   tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.anisotropy = aniso;
   return tex;
 }
-/** A cut edge of rigid (grey) board: its pressed grey core between two printed papers, faintly layered. */
-export function greyboardTexture(paper: string, aniso: number) {
-  const w = 64, h = 48, canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
-  const g = canvas.getContext('2d')!, liner = 4;
-  g.fillStyle = BOARD.grey; g.fillRect(0, 0, w, h);
-  g.strokeStyle = BOARD.greyShade; g.globalAlpha = .18; g.lineWidth = 1;
-  for (let y = liner + 5; y < h - liner; y += 6) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + 1); g.stroke(); }
-  g.globalAlpha = 1; g.fillStyle = paper;
-  g.fillRect(0, 0, w, liner); g.fillRect(0, h - liner, w, liner);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.anisotropy = aniso;
-  return tex;
-}
-
 /**
  * Gold foil, found in a print by its colour: the warm, saturated, bright gold of the ALTIN VARAK lines, as against
  * the bordo ground and the cream panels. Returns one map for both `metalnessMap` (blue: foil is metal) and

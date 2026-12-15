@@ -161,13 +161,14 @@ kenarları, yarım kalan altın çizgileri ve kayık kareleri düzeltilmiş hali
 
 ## Votre Palais kutu (3B maket)
 
-Panelde `/panel/ambalaj/votre-palais`. Kalın (gri) mukavvadan, beş bölmeli kademeli kale:
+Panelde `/panel/ambalaj/votre-palais`. Kalın mukavvaya kaplanmış (yapıştırma) baskı, beş bölmeli kademeli kale:
 bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (bir kat 8,2 cm). Ölçüler
 `TRESOR-04-VOTRE-PALAIS-KADEMELI-CMYK-BASKI.pdf` bıçak çizgilerinden (`src/lib/packaging/palais-dieline.ts`).
 
 - **Açılım:** ortada taban; önüne süslü cephe (bıçakta baş aşağı çizilir, kalkınca düz okunur),
   arkasına mesaj cephesi bağlı. Yan duvarlar süslü cephenin kenarlarından, her kat ayrı katlanır.
-  PDF'te yalnızca cepheler basılı; taban ve yan duvarlar düz bordo.
+  PDF'te yalnızca cepheler basılı; taban ve yan duvarlar düz bordo. Baskı mukavvayı kenarlarından da
+  sardığı için mukavva hiçbir yerde görünmez: kesim kenarları, iç yüzler, kapak ve kapı kanatlarının arkası bordo.
 - **Mesaj kapağı:** mesaj cephesinin üstüne yapıştırılan ince baskılı katman. Dört kemerli pencere
   (her biri iki kanatlı kapı) fotoğrafları, borazanlı tırtıklı şerit mesajı örter. Panelde
   "Mesaj katmanı → Açık" ya da "Açık" görünümü: kapılar açılır, şerit yırtılıp düşer.

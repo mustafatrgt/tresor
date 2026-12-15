@@ -5,7 +5,7 @@ import {
   PALAIS_COLUMNS, PALAIS_DIELINE, PALAIS_MM, PALAIS_ORIGIN, PALAIS_SHEET, PALAIS_TIER, cakeBoxAt, coverAt, palaisAngles,
   revealAt, type PalaisKey
 } from '@/lib/packaging/palais-dieline';
-import {BOARD, applyFoil, build, foilTexture, greyboardTexture, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
+import {applyFoil, build, foilTexture, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
 
 /**
  * The Votre Palais castle: one net of rigid board folded into a stepped castle, the floor's centre on the floor at
@@ -82,9 +82,10 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
   const {scene, aniso, paper} = kit;
   const outside = new THREE.MeshPhysicalMaterial({roughness: .62, bumpMap: paper, bumpScale: .35, clearcoatRoughness: .2});
   const inside = new THREE.MeshStandardMaterial({color: GROUND, roughness: .85, bumpMap: paper, bumpScale: .4});
-  const edge = new THREE.MeshStandardMaterial({map: greyboardTexture(GROUND, aniso), roughness: .95});
+  // The print is laminated over the board and wrapped round it: no board shows, edges and backs are its bordo.
+  const edge = new THREE.MeshStandardMaterial({color: GROUND, roughness: .85});
   const coverOut = new THREE.MeshPhysicalMaterial({roughness: .62, bumpMap: paper, bumpScale: .3, clearcoatRoughness: .2});
-  const coverBack = new THREE.MeshStandardMaterial({color: BOARD.cream, roughness: .85, bumpMap: paper, bumpScale: .3});
+  const coverBack = new THREE.MeshStandardMaterial({color: GROUND, roughness: .85, bumpMap: paper, bumpScale: .3});
   // The banner fades once torn off: its own materials, transparent.
   const bannerOut = coverOut.clone(), bannerBack = coverBack.clone();
   bannerOut.transparent = bannerBack.transparent = true;
@@ -176,7 +177,7 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
     },
     dispose() {
       [outside, inside, edge, coverOut, coverBack, bannerOut, bannerBack, cakePrint, cakePlain].forEach(m => m.dispose());
-      [outside.map, edge.map, coverOut.map, cakePrint.map, ...foils].forEach(t => t?.dispose());
+      [outside.map, coverOut.map, cakePrint.map, ...foils].forEach(t => t?.dispose());
     }
   };
 }
