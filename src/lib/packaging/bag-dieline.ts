@@ -54,7 +54,7 @@ export const PALAIS_BAG: BagKnife = {
  * stacked. So here its gussets are widened from 150 mm a half to 190 and it is 80 mm lower; the crease across the
  * faces, the bottom flaps, the band and the rope holes follow. Until the print is redrawn, the gussets' print, drawn
  * for 150, is stretched across them, and the faces show the print's upper 300 mm (the castle and the logo whole),
- * the 80 mm along their foot cut away.
+ * the 80 mm along their foot cut away. The glue flap, plain on the print, is drawn with the gusset end it covers.
  */
 const SHARED_PRINT = {u: {gusset: 1167.362, right: 2016.339}, v: {edge: 25.373, foot: 478.917, fold: 1556.082, top: 1669.468}} as const;
 const SHARED_HALF = 190 / PT_MM, SHARED_FOOT = SHARED_PRINT.v.foot, SHARED_FOLD = SHARED_FOOT + 300 / PT_MM;
@@ -76,7 +76,10 @@ export const SHARED_BAG: BagKnife = {
       const k = (SHARED_PRINT.u.right - SHARED_PRINT.u.gusset) / (2 * SHARED_HALF - 1.417);
       // On the walls and the band, the print as high again as the faces were lowered; the bottom flaps plain.
       const pv = (within ? within[1] > SHARED_FOOT : v > SHARED_FOOT) ? v + SHARED_LIFT : Math.max(SHARED_PRINT.v.edge, v);
-      return [u <= SHARED_PRINT.u.gusset ? u : SHARED_PRINT.u.gusset + (u - SHARED_PRINT.u.gusset) * k, pv];
+      // The glue flap, folded over the other piece's gusset end, carries that end's print (its own is plain), so
+      // the gusset's drawing runs on unbroken to the corner.
+      const knife = SHARED_BAG.u, at = u < knife.glue ? knife.right - (knife.glue - u) : u;
+      return [at <= SHARED_PRINT.u.gusset ? at : SHARED_PRINT.u.gusset + (at - SHARED_PRINT.u.gusset) * k, pv];
     },
     sheet: {u: 33.504, v: SHARED_PRINT.v.edge, width: 2016.339 - 33.504, height: SHARED_PRINT.v.top - SHARED_PRINT.v.edge}
   }

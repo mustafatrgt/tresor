@@ -244,6 +244,8 @@ taşıdığı pizza kutuları (35 × 35 × 6 cm) tatlılar bozulmasın diye yat�
 15 cm'den 19 cm'ye çıkarıldı, çanta 8 cm alçaltıldı; yüzlerdeki yatay kırım, alt kapaklar, üst bant ve ip
 delikleri buna uyar. Baskı yeni ölçüye çizilene kadar: körük baskısı yeni genişliğe yatay gerilir, yüzlerde
 baskının üst 30 cm'si görünür (kale ve logo tam; alttaki 8 cm kesilir), alt kapaklar desensiz (`print`).
+Baskıda desensiz olan yapıştırma payı, dıştan örttüğü körük ucunun deseniyle çizilir; böylece körük deseni
+köşeye kadar kesintisiz uzanır. Yeni baskıda yapıştırma payına da körük ucunun deseni konmalı.
 
 - **Yapı:** Votre Palais çantasıyla aynı: iki eş parça, yapıştırma payı (2 cm), yüz (38 cm), ortasından
   kırımlı körük (2 × 19 cm). Körükler aynı kırım mantığıyla 2,5° içe girer (daha derini kutulara değer);
