@@ -61,8 +61,21 @@ paste(masked(msg, 9.5, DS, msg_ground), 0, D + 3*H)                      # back:
 paste(masked(deco, INSET, DS, ground).rotate(180), 0, 0)               # front: turned round, below the floor
 # The side walls, one panel per tier on each side of the front facade: each gets the side wall design (its panel
 # between the two creases, 240.9 x 229.6 pt, the size of a tier's side wall), turned round with the facade.
-side = yan.crop((round(27.5*DS), round(84.2*DS), round(268.44*DS), round(313.81*DS))).resize((round(F*NS), round(H*NS)), Image.LANCZOS).rotate(180)
+# Its columns run the panel's whole height (1.6 to 228.4 pt from its top), the facade's do not: on the bottom tier
+# they stand 12 to 225.2 pt from the tier's top, above it from 12 pt down to the tier below (230.4 and 232 pt on the
+# second and third). So that the side and front columns meet at each corner at the same height, the design is
+# stretched upright, tier by tier, to put its columns where the facade's are; the band left above is its ground.
+SIDE_COLUMN = (1.6, 228.4)
+FRONT_COLUMNS = [(12.0, 225.2), (12.0, 230.4), (12.0, 232.0)]
+panel = yan.crop((round(27.5*DS), round(84.2*DS), round(268.44*DS), round(313.81*DS)))
+side_ground = panel.crop((round(120*DS), round(205*DS), round(140*DS), round(215*DS))).resize((1, 1), Image.BOX).getpixel((0, 0))
 for i, (left, right) in enumerate([(0, W), (B[1], B[4]), (B[2], B[3])]):
+    (a0, a1), (b0, b1) = SIDE_COLUMN, FRONT_COLUMNS[i]
+    k = (b1 - b0) / (a1 - a0)                              # stretch, and where the panel's top lands
+    tall = panel.resize((round(F*NS), round(panel.height / DS * k * NS)), Image.LANCZOS)
+    side = Image.new('RGB', (round(F*NS), round(H*NS)), side_ground)
+    side.paste(tall, (0, round((b0 - a0*k)*NS)))
+    side = side.rotate(180)
     top = round((D + 3*H + i*H)*NS)
     net.paste(side, (round(left*NS), top))                   # left: u from left - F to left
     net.paste(side, (round((right + F)*NS), top))            # right: u from right to right + F

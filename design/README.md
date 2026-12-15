@@ -170,7 +170,9 @@ bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (b
   Taban düz bordo. Yan duvarların deseni ayrı dosyada
   (`VOTRE-PALAIS-YAN-DUVAR-KADEMELI-SUTUN-TABANLARI-R2.pdf`): sütunlar arasında kemerli pencere ve iki kalp;
   dosyanın iki katlama çizgisi arasındaki paneli (85 × 81 mm, bir katın yan duvarı) her katın iki yan
-  duvarına, cephe gibi ters çevrilerek basılır. Baskı mukavvayı kenarlarından da
+  duvarına, cephe gibi ters çevrilerek basılır. Dosyada sütunlar panelin tüm boyunu kaplıyor (başlık
+  en üstte), cephede ise katın 12 pt altından başlıyor; köşede hizalı dursunlar diye desen her katta dikeyde
+  cephedeki sütunun boyuna oturtulur. Kalıcı çözüm: yan duvar çizimindeki sütunu cephe ölçüsünde çizmek. Baskı mukavvayı kenarlarından da
   sardığı için mukavva hiçbir yerde görünmez: kesim kenarları, iç yüzler, kapak ve kapı kanatlarının arkası bordo.
 - **Mesaj kapağı:** mesaj cephesinin üstüne yapıştırılan ince baskılı katman. Dört kemerli pencere
   (her biri iki kanatlı kapı) fotoğrafları, borazanlı tırtıklı şerit mesajı örter. Panelde
