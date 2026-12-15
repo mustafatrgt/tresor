@@ -96,7 +96,7 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
   const foils: THREE.Texture[] = [];
   const printWithFoil = (tex: THREE.Texture | null, materials: THREE.MeshStandardMaterial[]) => {
     if (!tex) return;
-    const foil = foilTexture(tex.image as HTMLImageElement, aniso); foils.push(foil.surface, foil.glow);
+    const foil = foilTexture(tex.image as HTMLImageElement, aniso); foils.push(foil.surface, foil.glow, foil.relief);
     for (const m of materials) { m.map = tex; applyFoil(m, foil); }
   };
   const outsideReady = loadTexture(kit, prints.outsideUrl).then(tex => printWithFoil(tex, [outside]));

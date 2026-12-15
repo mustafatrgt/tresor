@@ -181,14 +181,18 @@ export function fluteTexture(inner: string, aniso: number, outer: string = BOARD
  * roughness the board's. Edges where the gold blends into the ground get partial foil, as the print's own do.
  * Also a glow map, the print's gold alone: metal only shows what it reflects, and in the studio's dim corners foil
  * went olive brown; a little of its own colour keeps it gold from every side, the reflections adding the shine.
+ * And a relief (bump) map: the paper's grain, with the foil pressed very slightly into it, as hot-foil stamping does;
+ * its edges softened so the dip catches a faint shade rather than a hard line; the foil itself has no grain.
  */
 export const FOIL_ROUGHNESS = .3;
+/** How far the foil dips below the paper, in relief-map levels (of 255); the paper's grain spans 16. */
+const FOIL_DEPTH = 90;
 export function foilTexture(image: CanvasImageSource & {width: number; height: number}, aniso: number, size = 2048) {
   const w = Math.min(size, image.width), h = Math.round(w * image.height / image.width);
   const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
   const g = canvas.getContext('2d', {willReadFrequently: true})!;
   g.drawImage(image, 0, 0, w, h);
-  const img = g.getImageData(0, 0, w, h), d = img.data, glow = g.createImageData(w, h), e = glow.data;
+  const img = g.getImageData(0, 0, w, h), d = img.data, glow = g.createImageData(w, h), e = glow.data, mask = g.createImageData(w, h), m = mask.data;
   const ramp = (x: number, a: number, b: number) => clamp01((x - a) / (b - a));
   const smooth = Math.round(255 * FOIL_ROUGHNESS);
   for (let i = 0; i < d.length; i += 4) {
@@ -199,20 +203,36 @@ export function foilTexture(image: CanvasImageSource & {width: number; height: n
       const hue = 60 * (gr - b) / chroma; // 0–60°: red to yellow
       foil = ramp(hue, 12, 26) * ramp(chroma / max, .28, .42) * ramp(max, .45, .62);
     }
+    m[i] = m[i + 1] = m[i + 2] = foil * 255; m[i + 3] = 255;
     e[i] = d[i] * foil; e[i + 1] = d[i + 1] * foil; e[i + 2] = d[i + 2] * foil; e[i + 3] = 255;
     d[i] = 0; d[i + 1] = Math.round(255 - foil * (255 - smooth)); d[i + 2] = Math.round(foil * 255); d[i + 3] = 255;
   }
   g.putImageData(img, 0, 0);
   const glowCanvas = document.createElement('canvas'); glowCanvas.width = w; glowCanvas.height = h;
   glowCanvas.getContext('2d')!.putImageData(glow, 0, 0);
-  const surface = new THREE.CanvasTexture(canvas), shine = new THREE.CanvasTexture(glowCanvas);
-  surface.anisotropy = shine.anisotropy = aniso;
+  // The relief: the foil mask softened by a blur, pressed into a light ground with the paper's grain.
+  const maskCanvas = document.createElement('canvas'); maskCanvas.width = w; maskCanvas.height = h;
+  maskCanvas.getContext('2d')!.putImageData(mask, 0, 0);
+  const reliefCanvas = document.createElement('canvas'); reliefCanvas.width = w; reliefCanvas.height = h;
+  const rg = reliefCanvas.getContext('2d', {willReadFrequently: true})!;
+  rg.filter = `blur(${(w / 2048 * 1.4).toFixed(2)}px)`; rg.drawImage(maskCanvas, 0, 0); rg.filter = 'none';
+  const relief = rg.getImageData(0, 0, w, h), q = relief.data;
+  for (let i = 0; i < q.length; i += 4) {
+    // The foil itself is smooth: no grain on it.
+    const foil = q[i] / 255;
+    q[i] = q[i + 1] = q[i + 2] = 200 + Math.random() * 16 * (1 - foil) - foil * FOIL_DEPTH; q[i + 3] = 255;
+  }
+  rg.putImageData(relief, 0, 0);
+  const surface = new THREE.CanvasTexture(canvas), shine = new THREE.CanvasTexture(glowCanvas), dip = new THREE.CanvasTexture(reliefCanvas);
+  surface.anisotropy = shine.anisotropy = dip.anisotropy = aniso;
   shine.colorSpace = THREE.SRGBColorSpace;
-  return {surface, glow: shine};
+  return {surface, glow: shine, relief: dip};
 }
 /** Lets a material show the foil in its print: metal where the map says so, board everywhere else. */
-export function applyFoil(material: THREE.MeshStandardMaterial, foil: {surface: THREE.Texture; glow: THREE.Texture}) {
+export function applyFoil(material: THREE.MeshStandardMaterial, foil: {surface: THREE.Texture; glow: THREE.Texture; relief: THREE.Texture}) {
   material.metalnessMap = material.roughnessMap = foil.surface; material.metalness = 1;
+  // The relief carries the paper's grain too: it takes the place of the shared paper bump.
+  material.bumpMap = foil.relief; material.bumpScale = .9;
   material.emissiveMap = foil.glow; material.emissive.set(0xffffff); material.emissiveIntensity = .32;
   // Foil reflects far more of the studio than the board's dim environment light gives it: brighten what the metal
   // mirrors (only there; metalness is 0 on the board), so it flashes as the view turns.

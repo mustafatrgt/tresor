@@ -186,7 +186,8 @@ bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (b
 - **Altın yaldız:** baskılardaki bütün altın çizgiler (cephe, kapak, pasta kutuları) maket açılırken
   dokunun renginden ayıklanır: sıcak, doygun, parlak altın tonu. Bu alanlar metal ve pürüzsüz gösterilir;
   stüdyonun ışıklarını yansıtır ve bakış açısıyla parlar. Hafif bir öz parlaklıkları da var, köşelerde
-  kahveye dönmesinler diye (`parts.ts` → `foilTexture`, `applyFoil`).
+  kahveye dönmesinler diye (`parts.ts` → `foilTexture`, `applyFoil`). Sıcak yaldız baskıdaki gibi kâğıda
+  çok hafif gömülüdür (kenarları yumuşak bir çukur); yaldızın kendisi pürüzsüzdür, kâğıt dokusu taşımaz.
 
 ## Fiesta kutu (3B maket)
 
