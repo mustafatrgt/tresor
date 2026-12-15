@@ -155,7 +155,7 @@ function noiseTexture(aniso: number, size = 1024) {
  * A cut edge of E-flute board: outer (printed) liner, the wave of the flute, inner liner. Kept faint: the edge is
  * 1.5 mm, a few pixels on screen, and a high-contrast wave there read as a torn, zigzag outline rather than board.
  */
-function fluteTexture(inner: string, aniso: number) {
+function fluteTexture(inner: string, aniso: number, outer: string = BOARD.topLiner) {
   const w = 128, h = 48, canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
   const g = canvas.getContext('2d')!, top = 7, bottom = h - 7;
   const wave = (x: number) => top + (bottom - top) * (.5 - .5 * Math.cos(x / w * Math.PI * 2));
@@ -168,7 +168,7 @@ function fluteTexture(inner: string, aniso: number) {
   for (let x = 0; x <= w; x++) if (x) g.lineTo(x, wave(x)); else g.moveTo(x, wave(x));
   g.stroke(); g.globalAlpha = 1;
   g.fillStyle = inner; g.fillRect(0, 0, w, top);
-  g.fillStyle = BOARD.topLiner; g.fillRect(0, bottom, w, h - bottom);
+  g.fillStyle = outer; g.fillRect(0, bottom, w, h - bottom);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.anisotropy = aniso;
   return tex;
@@ -325,8 +325,9 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
 
   // The separator's print is drawn as seen from its print side, which faces up: mirrored like the box's inside print.
   const separatorPrint = new THREE.MeshStandardMaterial({roughness: .78, bumpMap: paper, bumpScale: .5});
-  const separatorEdge = new THREE.MeshStandardMaterial({map: fluteTexture(BOARD.print, aniso), roughness: .95});
-  const separatorMaterials = [new THREE.MeshStandardMaterial({color: BOARD.white, roughness: .9, bumpMap: paper, bumpScale: .5}), separatorPrint, separatorEdge];
+  // Printed both sides: the back carries on the print's ground colour, plain.
+  const separatorEdge = new THREE.MeshStandardMaterial({map: fluteTexture(BOARD.print, aniso, BOARD.print), roughness: .95});
+  const separatorMaterials = [new THREE.MeshStandardMaterial({color: BOARD.print, roughness: .78, bumpMap: paper, bumpScale: .5}), separatorPrint, separatorEdge];
   if (options.separatorUrl) loader.load(options.separatorUrl, tex => {
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso;
     tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = -1; tex.offset.x = 1;
@@ -366,8 +367,8 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   const halfWidth = SHEET.width / 2 * PT_MM;
 
   /*
-   * The separator: a platform, print side up, standing on its flaps folded down into legs. Its underside is plain
-   * board; the desserts sit in its eight openings, on the box's floor.
+   * The separator: a platform, print side up, standing on its flaps folded down into legs. Its back is the print's
+   * ground colour, plain; the desserts sit in its eight openings, on the box's floor.
    */
   const separator = new THREE.Group(); separator.visible = false; scene.add(separator);
   const separatorJoints: Joint<'flap'>[] = [];
