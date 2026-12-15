@@ -3,6 +3,7 @@ import {useEffect, useRef, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {foldStage} from '@/lib/packaging/kaleido-dieline';
 import {palaisStage} from '@/lib/packaging/palais-dieline';
+import {bagStage} from '@/lib/packaging/palais-bag-dieline';
 import type {KaleidoInsert} from '@/lib/packaging/kaleido-inserts';
 import type {BoxModel, BoxScene, Finish, Inside, Preset} from './scene';
 
@@ -19,7 +20,7 @@ export function BoxMockup({model, insert, outsideUrl, insideUrl, separatorUrl, p
   const [preset, setPreset] = useState<Preset | null>('closed');
   const [inside, setInside] = useState<Inside>(insideUrl ? 'print' : 'white'), [finish, setFinish] = useState<Finish>('matte'), [spin, setSpin] = useState(false);
   const [separator, setSeparator] = useState(true), [reveal, setReveal] = useState(false);
-  const stage = model === 'palais' ? palaisStage(fold) : foldStage(fold);
+  const stage = model === 'palais' ? palaisStage(fold) : model === 'palaisBag' ? bagStage(fold) : foldStage(fold);
 
   useEffect(() => {
     let disposed = false;

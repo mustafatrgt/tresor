@@ -3504,7 +3504,13 @@
       "backFacade": "Back facade (message side)",
       "cover": "Gluing the message cover",
       "supports": "Support stands",
-      "cakeBoxes": "Setting the cake boxes in"
+      "cakeBoxes": "Setting the cake boxes in",
+      "bagPieces": "Front and back stand up",
+      "bagTop": "Top band turns in",
+      "bagGussets": "Side gussets",
+      "bagBottom": "Bottom flaps",
+      "bagHandles": "Rope handles go in",
+      "bagReady": "Bag ready"
     },
     "items": {
       "kaleido": {
@@ -3522,11 +3528,16 @@
       "votre-palais": {
         "name": "Votre Palais box",
         "kind": "Stepped castle box"
+      },
+      "votre-palais-canta": {
+        "name": "Votre Palais bag",
+        "kind": "Carrier bag"
       }
     },
     "boards": {
       "eFlute": "E-flute board",
-      "rigid": "rigid board"
+      "rigid": "rigid board",
+      "paper": "paper"
     },
     "reveal": "Message cover"
   }

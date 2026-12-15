@@ -3504,7 +3504,13 @@
       "backFacade": "Arka cephe (mesaj yüzü)",
       "cover": "Mesaj kapağı yapıştırılıyor",
       "supports": "Destek tabanları",
-      "cakeBoxes": "Pasta kutuları yerleşiyor"
+      "cakeBoxes": "Pasta kutuları yerleşiyor",
+      "bagPieces": "Ön ve arka yüz kalkıyor",
+      "bagTop": "Üst bant içe katlanıyor",
+      "bagGussets": "Yan körükler",
+      "bagBottom": "Taban kapakları",
+      "bagHandles": "İp saplar takılıyor",
+      "bagReady": "Çanta hazır"
     },
     "items": {
       "kaleido": {
@@ -3522,11 +3528,16 @@
       "votre-palais": {
         "name": "Votre Palais kutu",
         "kind": "Kademeli kale kutu"
+      },
+      "votre-palais-canta": {
+        "name": "Votre Palais çanta",
+        "kind": "Taşıma çantası"
       }
     },
     "boards": {
       "eFlute": "E dalga mukavva",
-      "rigid": "kalın mukavva"
+      "rigid": "kalın mukavva",
+      "paper": "kâğıt"
     },
     "reveal": "Mesaj katmanı"
   }

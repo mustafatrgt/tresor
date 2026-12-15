@@ -202,6 +202,25 @@ bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (b
   kahveye dönmesinler diye (`parts.ts` → `foilTexture`, `applyFoil`). Sıcak yaldız baskıdaki gibi kâğıda
   çok hafif gömülüdür (kenarları yumuşak bir çukur); yaldızın kendisi pürüzsüzdür, kâğıt dokusu taşımaz.
 
+## Votre Palais çanta (3B maket)
+
+Panelde `/panel/ambalaj/votre-palais-canta`. Baskılı kâğıt taşıma çantası, dış ölçü 43 × 11 × 36 cm;
+Votre Palais kutusu (40,8 × 8,6 × 24,6 cm) içine sığar. Ölçüler
+`TRESOR-02-VOTRE-PALAIS-CANTA-LOGO-ORANI-DUZELTILMIS.pdf` bıçağından (kırmızı kesim, yeşil kırım;
+`src/lib/packaging/palais-bag-dieline.ts`).
+
+- **Yapı:** iki eş parça (ön ve arka) birbirine yapıştırılır. Her parça soldan sağa yapıştırma payı, yüz
+  ve ortasından kırımlı yan körükten oluşur; bir parçanın payı ötekinin körüğünün ucuna içten yapışır.
+- **Üst bant:** 5 cm'lik bant içe katlanır. Mazgallar bandın kırımının iki yanına eşit kesildiği için
+  katlanınca üst kenar kale dişli kalır. İçeriden bakınca bant bordo görünür.
+- **Taban:** yüzün altındaki 7,5 cm'lik kapaklar içe katlanır; ön ve arka kapak ortada üst üste biner.
+  Yüzlerin pencere altından geçen kırımı ve alt köşelerdeki çapraz kırımlar çantayı düz katlamak içindir,
+  makette katlanmaz.
+- **İp saplar:** her yüzdeki iki delikten (5 mm) kalın bordo ip geçer, uçları içeride düğümlüdür.
+- Doku `design/araclar/canta-doku.py` ile üretilir: bıçak çizgileri sayfa içeriğinden silinir (katmanı yok),
+  `-O 0` ile CMYK çizilir, FOGRA39 üzerinden sRGB'ye çevrilir, bir parçanın bıçak sınırından kırpılır:
+  `private/ambalaj/palais-canta-dis.jpg`.
+
 ## Fiesta kutu (3B maket)
 
 Panelde `/panel/ambalaj/fiesta`. Fiesta, Kaleido ile **aynı bıçakla** kesilir (35,9 × 35,2 × 6 cm); son
