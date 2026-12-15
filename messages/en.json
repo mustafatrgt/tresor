@@ -3511,7 +3511,8 @@
       "bagBottom": "Bottom flaps",
       "bagHandles": "Rope handles go in",
       "bagReady": "Bag ready",
-      "bagCastle": "The Votre Palais box goes in"
+      "bagCastle": "The Votre Palais box goes in",
+      "bagBoxes": "The Kaleido, Fiesta and Dolce boxes go in"
     },
     "items": {
       "kaleido": {

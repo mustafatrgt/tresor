@@ -29,7 +29,7 @@ export type Packaging = {
   /** Kaleido-die boxes: the separator's openings and the cups in them (Kaleido's when not given). */
   insert?: KaleidoInsert;
   /** A bag: the packaging it carries, shown inside it. */
-  carries?: PackagingSlug;
+  carries?: PackagingSlug[];
   /** Outer size, mm. */
   size: {width: number; depth: number; height: number};
   /** Print files in `private/ambalaj/`, by side; a box has only the sides it is printed on and the parts it comes with. */
@@ -41,8 +41,8 @@ export const PACKAGING: readonly Packaging[] = [
   {slug: 'fiesta', model: 'kaleido', board: 'eFlute', insert: 'fiesta', size: KALEIDO_MM, prints: {dis: 'fiesta-dis.jpg', ic: 'fiesta-ic.jpg', ayirici: 'fiesta-ayirici.jpg', porsiyon: 'fiesta-porsiyon.jpg'}},
   {slug: 'dolce', model: 'kaleido', board: 'eFlute', insert: 'dolce', size: KALEIDO_MM, prints: {dis: 'dolce-dis.jpg', ic: 'dolce-ic.jpg', ayirici: 'dolce-ayirici.jpg', porsiyon: 'dolce-porsiyon.jpg'}},
   {slug: 'votre-palais', model: 'palais', board: 'rigid', size: PALAIS_MM, prints: {dis: 'palais-dis.jpg', kapak: 'palais-kapak.jpg', kutu: 'palais-kutu.jpg'}},
-  {slug: 'votre-palais-canta', model: 'palaisBag', board: 'paper', carries: 'votre-palais', size: BAG_MM, prints: {dis: 'palais-canta-dis.jpg'}},
-  {slug: 'ortak-canta', model: 'sharedBag', board: 'paper', size: SHARED_BAG_MM, prints: {dis: 'ortak-canta-dis.jpg'}}
+  {slug: 'votre-palais-canta', model: 'palaisBag', board: 'paper', carries: ['votre-palais'], size: BAG_MM, prints: {dis: 'palais-canta-dis.jpg'}},
+  {slug: 'ortak-canta', model: 'sharedBag', board: 'paper', carries: ['kaleido', 'fiesta', 'dolce'], size: SHARED_BAG_MM, prints: {dis: 'ortak-canta-dis.jpg'}}
 ];
 
 export const packagingBySlug = (slug: string) => PACKAGING.find(p => p.slug === slug);

@@ -28,6 +28,11 @@ export type BagKnife = {
    * it. Above the diagonals the gusset stands tucked; the faces above their crease stand upright, a little closer.
    */
   tuck: number;
+  /**
+   * Where the print was drawn for a knife changed since (points of the knife to points of the print), and the print's
+   * knife outline; by default the knife's own.
+   */
+  print?: {at(u: number, v: number): [number, number]; sheet: {u: number; v: number; width: number; height: number}};
 };
 
 /** The Votre Palais bag: TRESOR-02-VOTRE-PALAIS-CANTA-LOGO-ORANI-DUZELTILMIS.pdf. Its top is cut crenellated. */
@@ -44,13 +49,27 @@ export const PALAIS_BAG: BagKnife = {
 };
 /**
  * The bag shared by Kaleido, Fiesta and Dolce: TRESOR-03-ORTAK-CANTA-ROZETLER-ESIT-DAIRE.pdf (its page's right
- * half, the print's two panels again unclipped, is not part of the piece). 380 × 300 × 380 mm, a plain top.
+ * half, the print's two panels again unclipped, is not part of the piece), a plain top. Its knife is 380 × 300 × 380
+ * mm; the boxes it carries (359.5 × 350 × 60 mm) must lie flat, stacked, so here its gussets are widened from 150 mm
+ * a half to 180 (the bag 359.5 mm deep), and the crease across the faces and the bottom flaps follow them. The
+ * gussets' print, drawn for 150, is stretched across them until the print is redrawn.
  */
+const SHARED_PRINT = {u: {gusset: 1167.362, right: 2016.339}, v: {edge: 25.373}} as const;
+const SHARED_HALF = 180 / PT_MM, SHARED_FOOT = 478.917;
 export const SHARED_BAG: BagKnife = {
-  u: {left: 33.504, glue: 90.197, gusset: 1167.362, mid: 1592.559, right: 2016.339},
-  v: {edge: 25.373, foot: 478.917, flat: 904.113, fold: 1556.082, top: 1669.468},
+  u: {left: 33.504, glue: 90.197, gusset: 1167.362, mid: 1167.362 + SHARED_HALF, right: 1167.362 + 2 * SHARED_HALF - 1.417},
+  // The bottom flaps reach 10 mm past the middle, as on the knife.
+  v: {edge: SHARED_FOOT - SHARED_HALF - 10 / PT_MM, foot: SHARED_FOOT, flat: SHARED_FOOT + SHARED_HALF, fold: 1556.082, top: 1669.468},
   hole: {u: [416.181, 841.378], face: 1499.389, band: 1612.775, r: 7.342},
-  tuck: 10 * Math.PI / 180
+  // No deeper: the boxes it carries (359.5 mm across) must still fit between the gussets' middle creases.
+  tuck: 2.5 * Math.PI / 180,
+  print: {
+    at(u, v) {
+      const k = (SHARED_PRINT.u.right - SHARED_PRINT.u.gusset) / (2 * SHARED_HALF - 1.417);
+      return [u <= SHARED_PRINT.u.gusset ? u : SHARED_PRINT.u.gusset + (u - SHARED_PRINT.u.gusset) * k, Math.max(v, SHARED_PRINT.v.edge)];
+    },
+    sheet: {u: 33.504, v: SHARED_PRINT.v.edge, width: 2016.339 - 33.504, height: 1669.468 - SHARED_PRINT.v.edge}
+  }
 };
 
 /** Paper. */
@@ -147,7 +166,13 @@ export function bagOf(knife: BagKnife) {
     ]);
   }
 
-  return {knife, sheet, origin, mm, holesMm, tuck: knife.tuck, tuckedDepth, tuckOffset, piece};
+  /** Where a point of the knife lies in the print texture, as uv. */
+  const print = knife.print ?? {at: (u: number, v: number): [number, number] => [u, v], sheet};
+  const uv = (u: number, v: number): [number, number] => {
+    const [pu, pv] = print.at(u, v);
+    return [(pu - print.sheet.u) / print.sheet.width, (pv - print.sheet.v) / print.sheet.height];
+  };
+  return {knife, sheet, origin, mm, holesMm, tuck: knife.tuck, tuckedDepth, tuckOffset, piece, uv};
 }
 export type Bag = ReturnType<typeof bagOf>;
 
@@ -182,14 +207,15 @@ export const handleAt = (t: number, piece: 0 | 1) => {
 /** Last, the box the bag carries (if it carries one), folded and closed, is lowered in between the handles. */
 export const carriedAt = (t: number) => ({shown: t > .85, drop: 1 - span(t, .85, .97)});
 
-export type BagStage = 'flatPrint' | 'bagPieces' | 'bagTop' | 'bagGussets' | 'bagBottom' | 'bagHandles' | 'bagCastle' | 'bagReady';
-export function bagStage(t: number, carries: boolean): BagStage {
+export type BagStage = 'flatPrint' | 'bagPieces' | 'bagTop' | 'bagGussets' | 'bagBottom' | 'bagHandles' | 'bagCastle' | 'bagBoxes' | 'bagReady';
+/** `carries`: what the bag carries, the Votre Palais castle box or the Kaleido-die boxes, if anything. */
+export function bagStage(t: number, carries?: 'castle' | 'boxes'): BagStage {
   if (t < .005) return 'flatPrint';
   if (t < .32) return 'bagPieces';
   if (t < .44) return 'bagTop';
   if (t < .58) return 'bagGussets';
   if (t < .72) return 'bagBottom';
   if (t < .85) return 'bagHandles';
-  if (t < .995 && carries) return 'bagCastle';
+  if (t < .995 && carries) return carries === 'castle' ? 'bagCastle' : 'bagBoxes';
   return 'bagReady';
 }

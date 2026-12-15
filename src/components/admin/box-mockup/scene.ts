@@ -5,7 +5,7 @@ import {HorizontalBlurShader} from 'three/addons/shaders/HorizontalBlurShader.js
 import {VerticalBlurShader} from 'three/addons/shaders/VerticalBlurShader.js';
 import {ease} from '@/lib/packaging/kaleido-dieline';
 import {DEG, RIGHT, clamp01, lerp3, noiseTexture, type Finish, type Inside, type Kit, type Model, type Pose, type Preset, type V3} from './parts';
-import {kaleidoModel} from './kaleido-model';
+import {kaleidoModel, type KaleidoPrints} from './kaleido-model';
 import type {KaleidoInsert} from '@/lib/packaging/kaleido-inserts';
 import {palaisModel} from './palais-model';
 import {BAG_LOGOS, bagModel} from './bag-model';
@@ -51,6 +51,8 @@ type Options = {
   castleUrl?: string;
   castleCoverUrl?: string;
   castleCakeBoxUrl?: string;
+  /** The Kaleido-die boxes carried in the shared bag: each box's own prints. */
+  boxes?: KaleidoPrints[];
   background: string;
   /** Called with the fold progress whenever it changes (slider, preset or play). */
   onFold(t: number): void;
@@ -96,7 +98,7 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
       outsideUrl: options.outsideUrl, logo: BAG_LOGOS.palais,
       castle: options.castleUrl ? {outsideUrl: options.castleUrl, coverUrl: options.castleCoverUrl, cakeBoxUrl: options.castleCakeBoxUrl} : undefined
     })
-    : options.model === 'sharedBag' ? bagModel(kit, bagOf(SHARED_BAG), {outsideUrl: options.outsideUrl, logo: BAG_LOGOS.shared})
+    : options.model === 'sharedBag' ? bagModel(kit, bagOf(SHARED_BAG), {outsideUrl: options.outsideUrl, logo: BAG_LOGOS.shared, boxes: options.boxes})
     : kaleidoModel(kit, options);
   const root = model.root;
   model.ready.then(() => options.onReady());

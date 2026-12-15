@@ -235,20 +235,26 @@ Votre Palais kutusu (40,8 × 8,6 × 24,6 cm) içine sığar. Ölçüler
 
 ## Ortak çanta (3B maket)
 
-Panelde `/panel/ambalaj/ortak-canta`. Kaleido, Fiesta ve Dolce'nin ortak taşıma çantası, dış ölçü
-38 × 30 × 38 cm. Ölçüler `TRESOR-03-ORTAK-CANTA-ROZETLER-ESIT-DAIRE.pdf` bıçağından
-(`bag-dieline.ts` → `SHARED_BAG`). Sayfanın sağ yarısındaki iki pano baskının kırpılmamış önizlemesidir,
-parçaya dahil değildir.
+Panelde `/panel/ambalaj/ortak-canta`. Kaleido, Fiesta ve Dolce'nin ortak taşıma çantası. Ölçüler
+`TRESOR-03-ORTAK-CANTA-ROZETLER-ESIT-DAIRE.pdf` bıçağından (`bag-dieline.ts` → `SHARED_BAG`). Sayfanın sağ
+yarısındaki iki pano baskının kırpılmamış önizlemesidir, parçaya dahil değildir.
+
+**Bıçaktan büyütüldü:** bıçak 38 × 30 × 38 cm, ama üç kutu (her biri 36 × 35 × 6 cm) tatlılar bozulmasın diye
+yatık durmalı; 35 cm'lik kutu 30 cm'lik derinliğe sığmaz. Makette körüğün her yarısı 15 cm'den 18 cm'ye
+çıkarıldı (çanta 38 × 36 × 38 cm); yüzlerdeki yatay kırım ve alt kapaklar buna uyar. Körük baskısı 15 cm için
+çizilmiş olduğundan yeni genişliğe yatay gerilir (`print`); baskı için körük deseni yeniden yerleştirilmeli.
 
 - **Yapı:** Votre Palais çantasıyla aynı: iki eş parça, yapıştırma payı (2 cm), yüz (38 cm), ortasından
-  kırımlı körük (2 × 15 cm). Körükler aynı kırım mantığıyla 10° içe girer; yüzlerdeki yatay kırım tabandan
-  15 cm yukarıda.
+  kırımlı körük (2 × 18 cm). Körükler aynı kırım mantığıyla 2,5° içe girer (daha derini kutulara değer);
+  yüzlerdeki yatay kırım tabandan 18 cm yukarıda.
 - **Üst bant:** 4 cm, düz kesim (mazgal yok), içe katlanır. İp delikleri yüzün ortasından 7,5'er cm.
-- **Taban:** 16 cm'lik kapaklar. Yüz kapağındaki iki kısa kesik maketde gösterilmez (alttan görünmez).
+- **Taban:** 19 cm'lik kapaklar (bıçakta 16). Yüz kapağındaki iki kısa kesik maketde gösterilmez (alttan görünmez).
 - **Baskı:** bordo zemin; yüzde kale ve kemer desenleri, körükte hediye, balon ve pasta dilimi simgeleri.
   Altın çizgiler `ALTIN LAK` ayrımında: altın mürekkep, üstünde kabarık parlak lak. TRÉSOR logosu `KABARTMA`
   ayrımında: altın yaldız, kabartmalı (kâğıttan yukarı kalkık).
-- **İçindeki kutu:** yok; çanta boş gösterilir.
+- **İçindeki kutular:** son adımda Kaleido, Fiesta ve Dolce kutuları kapalı, yatık ve üst üste (alttan
+  üste bu sırayla) çantanın tabanına iner; yanlarda 2, önde ve arkada 4 mm pay kalır (`catalog.ts` →
+  `carries`).
 - Doku: `python3 -P design/araclar/canta-doku.py <pdf> <fogra39.icc> <çalışma> private/ambalaj/ortak-canta-dis.jpg ortak`.
 
 ## Fiesta kutu (3B maket)

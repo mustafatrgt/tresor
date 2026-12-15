@@ -22,14 +22,19 @@ export default async function PackagingItemPage({params}: PageProps<'/[locale]/p
   const {width, depth, height} = packaging.size;
   const texture = (side: PackagingSide, of = packaging) => getPathname({href: `/panel/ambalaj/${of.slug}/doku/${side}`, locale});
   const printed = (side: PackagingSide, of = packaging) => of.prints[side] ? texture(side, of) : undefined;
-  // A bag shows the box it carries, folded inside it, from that box's own prints.
-  const carried = packaging.carries ? packagingBySlug(packaging.carries) : undefined;
+  // A bag shows the boxes it carries, folded inside it, from their own prints: the castle, or Kaleido-die boxes.
+  const carries = (packaging.carries ?? []).map(packagingBySlug).filter(p => p !== undefined);
+  const carried = carries.find(p => p.model === 'palais');
+  const boxes = carries.filter(p => p.model === 'kaleido').map(p => ({
+    outsideUrl: texture('dis', p), insideUrl: printed('ic', p), separatorUrl: printed('ayirici', p), portionUrl: printed('porsiyon', p), insert: p.insert
+  }));
   const name = t(`items.${packaging.slug}.name`);
   return <>
     <AdminPageHeader section={<Link href="/panel/ambalaj">{t('title')}</Link>} title={name}
       intro={t('itemIntro', {kind: t(`items.${packaging.slug}.kind`), board: t(`boards.${packaging.board}`), width: cm(width), depth: cm(depth), height: cm(height)})}/>
     <BoxMockup model={packaging.model} insert={packaging.insert} outsideUrl={texture('dis')} insideUrl={printed('ic')} separatorUrl={printed('ayirici')} portionUrl={printed('porsiyon')}
       coverUrl={printed('kapak')} cakeBoxUrl={printed('kutu')}
-      castleUrl={carried && texture('dis', carried)} castleCoverUrl={carried && printed('kapak', carried)} castleCakeBoxUrl={carried && printed('kutu', carried)} name={name} fileName={packaging.slug}/>
+      castleUrl={carried && texture('dis', carried)} castleCoverUrl={carried && printed('kapak', carried)} castleCakeBoxUrl={carried && printed('kutu', carried)}
+      boxes={boxes.length ? boxes : undefined} name={name} fileName={packaging.slug}/>
   </>;
 }

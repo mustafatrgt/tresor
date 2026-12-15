@@ -6,13 +6,16 @@ import {palaisStage} from '@/lib/packaging/palais-dieline';
 import {bagStage} from '@/lib/packaging/bag-dieline';
 import type {KaleidoInsert} from '@/lib/packaging/kaleido-inserts';
 import type {BoxModel, BoxScene, Finish, Inside, Preset} from './scene';
+import type {KaleidoPrints} from './kaleido-model';
 
 /**
  * The packaging mockup in the panel: a box folded from its dieline in 3D. three.js is loaded only when
  * this component mounts, so the rest of the panel does not carry it. The print textures come from a staff-only route.
  */
-export function BoxMockup({model, insert, outsideUrl, insideUrl, separatorUrl, portionUrl, coverUrl, cakeBoxUrl, castleUrl, castleCoverUrl, castleCakeBoxUrl, name, fileName}: {
-  model: BoxModel; insert?: KaleidoInsert; outsideUrl: string; insideUrl?: string; separatorUrl?: string; portionUrl?: string; coverUrl?: string; cakeBoxUrl?: string; castleUrl?: string; castleCoverUrl?: string; castleCakeBoxUrl?: string; name: string; fileName: string;
+export function BoxMockup({model, insert, outsideUrl, insideUrl, separatorUrl, portionUrl, coverUrl, cakeBoxUrl, castleUrl, castleCoverUrl, castleCakeBoxUrl, boxes, name, fileName}: {
+  model: BoxModel; insert?: KaleidoInsert; outsideUrl: string; insideUrl?: string; separatorUrl?: string; portionUrl?: string; coverUrl?: string; cakeBoxUrl?: string; castleUrl?: string; castleCoverUrl?: string; castleCakeBoxUrl?: string;
+  /** A bag's Kaleido-die boxes, carried inside it: their own prints. */
+  boxes?: KaleidoPrints[]; name: string; fileName: string;
 }) {
   const t = useTranslations('Packaging');
   const canvas = useRef<HTMLCanvasElement>(null), box = useRef<BoxScene | null>(null);
@@ -20,8 +23,10 @@ export function BoxMockup({model, insert, outsideUrl, insideUrl, separatorUrl, p
   const [preset, setPreset] = useState<Preset | null>('closed');
   const [inside, setInside] = useState<Inside>(insideUrl ? 'print' : 'white'), [finish, setFinish] = useState<Finish>('matte'), [spin, setSpin] = useState(false);
   const [separator, setSeparator] = useState(true), [reveal, setReveal] = useState(false);
-  const stage = model === 'palais' ? palaisStage(fold) : model === 'palaisBag' || model === 'sharedBag' ? bagStage(fold, !!castleUrl) : foldStage(fold);
+  const stage = model === 'palais' ? palaisStage(fold) : model === 'palaisBag' || model === 'sharedBag' ? bagStage(fold, castleUrl ? 'castle' : boxes?.length ? 'boxes' : undefined) : foldStage(fold);
 
+  // Compared by value: the list is rebuilt on every render of the page.
+  const boxesKey = JSON.stringify(boxes ?? []);
   useEffect(() => {
     let disposed = false;
     const element = canvas.current;
@@ -29,10 +34,10 @@ export function BoxMockup({model, insert, outsideUrl, insideUrl, separatorUrl, p
     const background = getComputedStyle(element).getPropertyValue('--color-canvas').trim() || 'white';
     import('./scene').then(({createBoxScene}) => {
       if (disposed) return;
-      box.current = createBoxScene(element, {model, insert, outsideUrl, insideUrl, separatorUrl, portionUrl, coverUrl, cakeBoxUrl, castleUrl, castleCoverUrl, castleCakeBoxUrl, background, onFold: setFold, onReady: () => setReady(true)});
+      box.current = createBoxScene(element, {model, insert, outsideUrl, insideUrl, separatorUrl, portionUrl, coverUrl, cakeBoxUrl, castleUrl, castleCoverUrl, castleCakeBoxUrl, boxes: JSON.parse(boxesKey) as KaleidoPrints[], background, onFold: setFold, onReady: () => setReady(true)});
     }).catch(() => setFailed(true));
     return () => { disposed = true; box.current?.dispose(); box.current = null; };
-  }, [model, insert, outsideUrl, insideUrl, separatorUrl, portionUrl, coverUrl, cakeBoxUrl, castleUrl, castleCoverUrl, castleCakeBoxUrl]);
+  }, [model, insert, outsideUrl, insideUrl, separatorUrl, portionUrl, coverUrl, cakeBoxUrl, castleUrl, castleCoverUrl, castleCakeBoxUrl, boxesKey]);
 
   // The castle's views also open or close its message cover: open shows it uncovered, closed and flat sealed.
   const choose = (name: Preset) => {

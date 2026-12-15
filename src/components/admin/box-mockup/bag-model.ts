@@ -1,14 +1,16 @@
 import * as THREE from 'three';
 import {PT_MM, ease} from '@/lib/packaging/kaleido-dieline';
 import {BAG_PAPER_MM as T, bagAngles, bagPieceAt, bagTuck, carriedAt, handleAt, type Bag, type BagKey} from '@/lib/packaging/bag-dieline';
+import {kaleidoModel, type KaleidoPrints} from './kaleido-model';
 import {palaisModel, type PalaisPrints} from './palais-model';
 import {applyFoil, build, foilTexture, type FoilArea, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
 
 /**
  * A Trésor carrier bag (`bag`, from its knife): two printed pieces, front and back, that stand up from flat, turn
  * their top band over inside, fold their gussets round into the sides and their flaps in under the bottom. A thick
- * bordo rope handle runs through each face's two holes, knotted inside. Last, the box it carries, if any, folded and
- * closed, is lowered in (`castle`: the Votre Palais castle box, its prints). The bag stands on the floor at the
+ * bordo rope handle runs through each face's two holes, knotted inside. Last, what it carries, if anything, folded
+ * and closed, is lowered in: `castle`, the Votre Palais castle box (its prints), or `boxes`, Kaleido-die boxes
+ * (Kaleido, Fiesta, Dolce), lying flat, stacked. The bag stands on the floor at the
  * origin, its front facing −z.
  */
 
@@ -66,14 +68,14 @@ function handleGeometry(bag: Bag, side: -1 | 1) {
   return {tube, knots: [knot(xa), knot(xb)], length: curve.getLength()};
 }
 
-export function bagModel(kit: Kit, bag: Bag, prints: {outsideUrl: string; logo?: FoilArea; castle?: PalaisPrints}): Model {
+export function bagModel(kit: Kit, bag: Bag, prints: {outsideUrl: string; logo?: FoilArea; castle?: PalaisPrints; boxes?: KaleidoPrints[]}): Model {
   const {scene, aniso, paper} = kit;
   const {sheet, origin} = bag, {width: W, height: H} = bag.mm;
   /** A piece's own frame: its face's foot centre at the origin, print side (outside) down at y = 0, up the face +z. */
   const FRAME: Frame = {
     x: u => (u - origin.u) * PT_MM,
     z: v => (v - origin.v) * PT_MM,
-    uv: (u, v) => [(u - sheet.u) / sheet.width, (v - sheet.v) / sheet.height],
+    uv: bag.uv,
     thickness: T, pivot: 0
   };
   /** Where each piece lies flat (print up, side by side as the camera sees them) and where it stands in the bag. */
@@ -180,6 +182,24 @@ export function bagModel(kit: Kit, bag: Bag, prints: {outsideUrl: string; logo?:
   const hold = new THREE.Group(); hold.visible = false; scene.add(hold);
   const castle = prints.castle ? palaisModel({...kit, scene: hold}, prints.castle) : null;
   castle?.pose(1); castle?.setReveal?.(0);
+  /*
+   * Kaleido-die boxes, closed, lying flat as they must (cakes inside), stacked one on another from the first up,
+   * each centred over the bag's bottom.
+   */
+  const boxes = (prints.boxes ?? []).map(print => {
+    const holder = new THREE.Group();
+    const model = kaleidoModel({...kit, scene: holder}, print);
+    model.pose(1);
+    hold.add(holder);
+    return {model, holder};
+  });
+  const box3 = new THREE.Box3(), mid = new THREE.Vector3();
+  // Measured by the box itself (`root`), not the parts its model keeps apart to lower in.
+  boxes.reduce((floor, {holder, model}) => {
+    holder.updateMatrixWorld(true); box3.setFromObject(model.root); box3.getCenter(mid);
+    holder.position.set(-mid.x, floor - box3.min.y, -mid.z);
+    return floor + box3.max.y - box3.min.y;
+  }, 0);
 
   const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), p0 = new THREE.Vector3(), p1 = new THREE.Vector3(), s = new THREE.Vector3();
   const stood = new THREE.Matrix4();
@@ -203,14 +223,14 @@ export function bagModel(kit: Kit, bag: Bag, prints: {outsideUrl: string; logo?:
       group.position.y = 220 * drop ** 2;
     });
     const placed = carriedAt(t);
-    hold.visible = !!castle && placed.shown;
+    hold.visible = (!!castle || boxes.length > 0) && placed.shown;
     // On the bag's bottom: its flaps, three layers of paper.
     hold.position.y = 3 * T + .2 + 520 * placed.drop ** 2;
   }
 
   return {
     root,
-    ready: Promise.all([ready, castle?.ready]),
+    ready: Promise.all([ready, castle?.ready, ...boxes.map(b => b.model.ready)]),
     poses: {
       flat: {t: 0, pos: at([0, 1900, -650], kFlat), target: [0, 0, 0]},
       open: {t: 1, pos: at([-220, 1150, -420]), target: at([0, 170, 0])},
@@ -223,9 +243,11 @@ export function bagModel(kit: Kit, bag: Bag, prints: {outsideUrl: string; logo?:
     setFinish(mode) {
       glossy = mode === 'gloss'; finish();
       castle?.setFinish(mode);
+      boxes.forEach(b => b.model.setFinish(mode));
     },
     dispose() {
       castle?.dispose();
+      boxes.forEach(b => b.model.dispose());
       [outside, inside, edge, rope].forEach(m => m.dispose());
       [outside.map, cord, ...foils].forEach(t => t?.dispose());
     }
