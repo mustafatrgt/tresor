@@ -5,7 +5,7 @@ import {
   PALAIS_COLUMNS, PALAIS_DIELINE, PALAIS_MM, PALAIS_ORIGIN, PALAIS_SHEET, PALAIS_TIER, cakeBoxAt, coverAt, palaisAngles,
   revealAt, type PalaisKey
 } from '@/lib/packaging/palais-dieline';
-import {BOARD, build, greyboardTexture, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
+import {BOARD, applyFoil, build, foilTexture, greyboardTexture, loadTexture, pathPose, turn, type Frame, type Joint, type Kit, type Model, type V3} from './parts';
 
 /**
  * The Votre Palais castle: one net of rigid board folded into a stepped castle, the floor's centre on the floor at
@@ -91,11 +91,16 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
   const cakePrint = new THREE.MeshStandardMaterial({roughness: .8, bumpMap: paper, bumpScale: .3});
   const cakePlain = new THREE.MeshStandardMaterial({color: CAKE_GROUND, roughness: .85, bumpMap: paper, bumpScale: .3});
 
-  const outsideReady = loadTexture(kit, prints.outsideUrl).then(tex => { outside.map = tex; outside.needsUpdate = true; });
-  const coverReady = prints.coverUrl ? loadTexture(kit, prints.coverUrl).then(tex => {
-    for (const m of [coverOut, bannerOut]) { m.map = tex; m.needsUpdate = true; }
-  }) : Promise.resolve();
-  if (prints.cakeBoxUrl) loadTexture(kit, prints.cakeBoxUrl).then(tex => { cakePrint.map = tex; cakePrint.needsUpdate = true; });
+  // Every gold line is foil: metal, smoother than the board, catching the light as the view turns.
+  const foils: THREE.Texture[] = [];
+  const printWithFoil = (tex: THREE.Texture | null, materials: THREE.MeshStandardMaterial[]) => {
+    if (!tex) return;
+    const foil = foilTexture(tex.image as HTMLImageElement, aniso); foils.push(foil.surface, foil.glow);
+    for (const m of materials) { m.map = tex; applyFoil(m, foil); }
+  };
+  const outsideReady = loadTexture(kit, prints.outsideUrl).then(tex => printWithFoil(tex, [outside]));
+  const coverReady = prints.coverUrl ? loadTexture(kit, prints.coverUrl).then(tex => printWithFoil(tex, [coverOut, bannerOut])) : Promise.resolve();
+  if (prints.cakeBoxUrl) loadTexture(kit, prints.cakeBoxUrl).then(tex => printWithFoil(tex, [cakePrint]));
 
   const root = new THREE.Group(); scene.add(root);
   const joints: Joint<PalaisKey>[] = [];
@@ -171,7 +176,7 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
     },
     dispose() {
       [outside, inside, edge, coverOut, coverBack, bannerOut, bannerBack, cakePrint, cakePlain].forEach(m => m.dispose());
-      [outside.map, edge.map, coverOut.map, cakePrint.map].forEach(t => t?.dispose());
+      [outside.map, edge.map, coverOut.map, cakePrint.map, ...foils].forEach(t => t?.dispose());
     }
   };
 }

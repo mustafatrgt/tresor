@@ -182,6 +182,10 @@ bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (b
   (overprint) ayarıyla basılı. Varsayılan çizim üst baskıyı taklit edip altını bordonun üstüne
   mürekkep gibi karıştırıyor; logo koyu kahve görünüyor. Gerçekte yaldız örtücü olduğu için
   `-O 0` ile altın tonunda çizilir.
+- **Altın yaldız:** baskılardaki bütün altın çizgiler (cephe, kapak, pasta kutuları) maket açılırken
+  dokunun renginden ayıklanır: sıcak, doygun, parlak altın tonu. Bu alanlar metal ve pürüzsüz gösterilir;
+  stüdyonun ışıklarını yansıtır ve bakış açısıyla parlar. Hafif bir öz parlaklıkları da var, köşelerde
+  kahveye dönmesinler diye (`parts.ts` → `foilTexture`, `applyFoil`).
 
 ## Fiesta kutu (3B maket)
 

@@ -188,3 +188,52 @@ export function greyboardTexture(paper: string, aniso: number) {
   tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.anisotropy = aniso;
   return tex;
 }
+
+/**
+ * Gold foil, found in a print by its colour: the warm, saturated, bright gold of the ALTIN VARAK lines, as against
+ * the bordo ground and the cream panels. Returns one map for both `metalnessMap` (blue: foil is metal) and
+ * `roughnessMap` (green: foil is smoother than the board around it), with the material's metalness at 1 and its
+ * roughness the board's. Edges where the gold blends into the ground get partial foil, as the print's own do.
+ * Also a glow map, the print's gold alone: metal only shows what it reflects, and in the studio's dim corners foil
+ * went olive brown; a little of its own colour keeps it gold from every side, the reflections adding the shine.
+ */
+export const FOIL_ROUGHNESS = .3;
+export function foilTexture(image: CanvasImageSource & {width: number; height: number}, aniso: number, size = 2048) {
+  const w = Math.min(size, image.width), h = Math.round(w * image.height / image.width);
+  const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+  const g = canvas.getContext('2d', {willReadFrequently: true})!;
+  g.drawImage(image, 0, 0, w, h);
+  const img = g.getImageData(0, 0, w, h), d = img.data, glow = g.createImageData(w, h), e = glow.data;
+  const ramp = (x: number, a: number, b: number) => clamp01((x - a) / (b - a));
+  const smooth = Math.round(255 * FOIL_ROUGHNESS);
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i] / 255, gr = d[i + 1] / 255, b = d[i + 2] / 255;
+    const max = Math.max(r, gr, b), min = Math.min(r, gr, b), chroma = max - min;
+    let foil = 0;
+    if (chroma > 0 && max === r && gr >= b) {
+      const hue = 60 * (gr - b) / chroma; // 0–60°: red to yellow
+      foil = ramp(hue, 12, 26) * ramp(chroma / max, .28, .42) * ramp(max, .45, .62);
+    }
+    e[i] = d[i] * foil; e[i + 1] = d[i + 1] * foil; e[i + 2] = d[i + 2] * foil; e[i + 3] = 255;
+    d[i] = 0; d[i + 1] = Math.round(255 - foil * (255 - smooth)); d[i + 2] = Math.round(foil * 255); d[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const glowCanvas = document.createElement('canvas'); glowCanvas.width = w; glowCanvas.height = h;
+  glowCanvas.getContext('2d')!.putImageData(glow, 0, 0);
+  const surface = new THREE.CanvasTexture(canvas), shine = new THREE.CanvasTexture(glowCanvas);
+  surface.anisotropy = shine.anisotropy = aniso;
+  shine.colorSpace = THREE.SRGBColorSpace;
+  return {surface, glow: shine};
+}
+/** Lets a material show the foil in its print: metal where the map says so, board everywhere else. */
+export function applyFoil(material: THREE.MeshStandardMaterial, foil: {surface: THREE.Texture; glow: THREE.Texture}) {
+  material.metalnessMap = material.roughnessMap = foil.surface; material.metalness = 1;
+  material.emissiveMap = foil.glow; material.emissive.set(0xffffff); material.emissiveIntensity = .32;
+  // Foil reflects far more of the studio than the board's dim environment light gives it: brighten what the metal
+  // mirrors (only there; metalness is 0 on the board), so it flashes as the view turns.
+  material.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_end>',
+      '#include <lights_fragment_end>\n\treflectedLight.indirectSpecular *= 1.0 + 2.6 * metalnessFactor;');
+  };
+  material.needsUpdate = true;
+}
