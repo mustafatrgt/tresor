@@ -159,6 +159,26 @@ kenarları, yarım kalan altın çizgileri ve kayık kareleri düzeltilmiş hali
   Aynı yöntem başka düz renkli illüstrasyonlara da uygulanır: `araclar/svg_etiket.py`
   başındaki `FILLS` / `LINE` renklerini o görselin ölçülmüş renkleriyle değiştirin.
 
+## Votre Palais kutu (3B maket)
+
+Panelde `/panel/ambalaj/votre-palais`. Kalın (gri) mukavvadan, beş bölmeli kademeli kale:
+bölmeler 1-2-3-2-1 kat yüksekliğinde, dış ölçü 40,8 × 8,6 × 24,6 cm (bir kat 8,2 cm). Ölçüler
+`TRESOR-04-VOTRE-PALAIS-KADEMELI-CMYK-BASKI.pdf` bıçak çizgilerinden (`src/lib/packaging/palais-dieline.ts`).
+
+- **Açılım:** ortada taban; önüne süslü cephe (bıçakta baş aşağı çizilir, kalkınca düz okunur),
+  arkasına mesaj cephesi bağlı. Yan duvarlar süslü cephenin kenarlarından, her kat ayrı katlanır.
+  PDF'te yalnızca cepheler basılı; taban ve yan duvarlar düz bordo.
+- **Mesaj kapağı:** mesaj cephesinin üstüne yapıştırılan ince baskılı katman. Dört kemerli pencere
+  (her biri iki kanatlı kapı) fotoğrafları, borazanlı tırtıklı şerit mesajı örter. Panelde
+  "Mesaj katmanı → Açık" ya da "Açık" görünümü: kapılar açılır, şerit yırtılıp düşer.
+- **Pasta kutuları** (`VOTRE-PALAIS-KALE-IC-PASTA-KUTUSU-…pdf`): 7,6 × 8,3 cm taban, 8 cm duvar,
+  baskısı içte. Beşi bölmelerin açık tepelerine, üst kenarın 1 mm altına oturur. Yüksek
+  bölmelerdeki taşıyıcı raf PDF'lerde yok; maket bunu varsayar.
+- Dokular `design/araclar/palais-doku.py` ile üretilir. Önce iki PDF CMYK çizilir, sonra FOGRA39
+  üzerinden sRGB'ye çevrilir: dış 180 dpi, iç `-z 1` ile (bıçak gizli) 216 dpi. Bıçak
+  çizgisinin cephe kenarındaki kırmızı izi zemin rengiyle örtülür. Çıktılar `private/ambalaj/`
+  altında: `palais-dis.jpg` (bütün açılım), `palais-kapak.jpg`, `palais-kutu.jpg`.
+
 ## Fiesta kutu (3B maket)
 
 Panelde `/panel/ambalaj/fiesta`. Fiesta, Kaleido ile **aynı bıçakla** kesilir:

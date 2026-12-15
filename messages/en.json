@@ -3458,7 +3458,7 @@
     "section": "Catalogue",
     "title": "Packaging",
     "intro": "Each product's box, folded into a 3D mockup from its print files. Only owners and admins see this; the designs are not released yet.",
-    "itemIntro": "{kind} · {width} × {depth} × {height} cm, E-flute board. A 3D mockup folded from the print files.",
+    "itemIntro": "{kind} · {width} × {depth} × {height} cm, {board}. A 3D mockup folded from the print files.",
     "size": "{width} × {depth} × {height} cm",
     "open": "Open 3D mockup",
     "viewerLabel": "3D mockup of the {name}",
@@ -3499,7 +3499,11 @@
       "sides": "Side walls (double)",
       "lidFlaps": "Lid flaps",
       "closing": "Closing the lid",
-      "closed": "Closed"
+      "closed": "Closed",
+      "walls": "Side walls",
+      "backFacade": "Back facade (message side)",
+      "cover": "Gluing the message cover",
+      "cakeBoxes": "Setting the cake boxes in"
     },
     "items": {
       "kaleido": {
@@ -3509,7 +3513,16 @@
       "fiesta": {
         "name": "Fiesta box",
         "kind": "Pizza-style box"
+      },
+      "votre-palais": {
+        "name": "Votre Palais box",
+        "kind": "Stepped castle box"
       }
-    }
+    },
+    "boards": {
+      "eFlute": "E-flute board",
+      "rigid": "rigid board"
+    },
+    "reveal": "Message cover"
   }
 }

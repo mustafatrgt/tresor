@@ -21,10 +21,12 @@ export default async function PackagingItemPage({params}: PageProps<'/[locale]/p
   const cm = (mm: number) => new Intl.NumberFormat(locale, {maximumFractionDigits: 1}).format(mm / 10);
   const {width, depth, height} = packaging.size;
   const texture = (side: PackagingSide) => getPathname({href: `/panel/ambalaj/${slug}/doku/${side}`, locale});
+  const printed = (side: PackagingSide) => packaging.prints[side] ? texture(side) : undefined;
   const name = t(`items.${packaging.slug}.name`);
   return <>
     <AdminPageHeader section={<Link href="/panel/ambalaj">{t('title')}</Link>} title={name}
-      intro={t('itemIntro', {kind: t(`items.${packaging.slug}.kind`), width: cm(width), depth: cm(depth), height: cm(height)})}/>
-    <BoxMockup outsideUrl={texture('dis')} insideUrl={packaging.prints.ic ? texture('ic') : undefined} separatorUrl={packaging.prints.ayirici ? texture('ayirici') : undefined} portionUrl={packaging.prints.porsiyon ? texture('porsiyon') : undefined} name={name} fileName={packaging.slug}/>
+      intro={t('itemIntro', {kind: t(`items.${packaging.slug}.kind`), board: t(`boards.${packaging.board}`), width: cm(width), depth: cm(depth), height: cm(height)})}/>
+    <BoxMockup model={packaging.model} outsideUrl={texture('dis')} insideUrl={printed('ic')} separatorUrl={printed('ayirici')} portionUrl={printed('porsiyon')}
+      coverUrl={printed('kapak')} cakeBoxUrl={printed('kutu')} name={name} fileName={packaging.slug}/>
   </>;
 }

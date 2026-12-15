@@ -3458,7 +3458,7 @@
     "section": "Katalog",
     "title": "Ambalaj",
     "intro": "Her ürünün kutusu baskı dosyalarından katlanmış 3B maket olarak burada. Yalnızca sahip ve yöneticiler görür; tasarımlar henüz yayında değil.",
-    "itemIntro": "{kind} · {width} × {depth} × {height} cm, E dalga mukavva. Baskı dosyalarından katlanmış 3B maket.",
+    "itemIntro": "{kind} · {width} × {depth} × {height} cm, {board}. Baskı dosyalarından katlanmış 3B maket.",
     "size": "{width} × {depth} × {height} cm",
     "open": "3B maketi aç",
     "viewerLabel": "{name} 3B maketi",
@@ -3499,7 +3499,11 @@
       "sides": "Yan duvarlar (çift kat)",
       "lidFlaps": "Kapak kulakları",
       "closing": "Kapak kapanıyor",
-      "closed": "Kapalı"
+      "closed": "Kapalı",
+      "walls": "Yan duvarlar",
+      "backFacade": "Arka cephe (mesaj yüzü)",
+      "cover": "Mesaj kapağı yapıştırılıyor",
+      "cakeBoxes": "Pasta kutuları yerleşiyor"
     },
     "items": {
       "kaleido": {
@@ -3509,7 +3513,16 @@
       "fiesta": {
         "name": "Fiesta kutu",
         "kind": "Pizza tipi kutu"
+      },
+      "votre-palais": {
+        "name": "Votre Palais kutu",
+        "kind": "Kademeli kale kutu"
       }
-    }
+    },
+    "boards": {
+      "eFlute": "E dalga mukavva",
+      "rigid": "kalın mukavva"
+    },
+    "reveal": "Mesaj katmanı"
   }
 }
