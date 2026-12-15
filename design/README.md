@@ -252,8 +252,8 @@ yatık durmalı; 35 cm'lik kutu 30 cm'lik derinliğe sığmaz. Makette körüğ�
 - **Baskı:** bordo zemin; yüzde kale ve kemer desenleri, körükte hediye, balon ve pasta dilimi simgeleri.
   Altın çizgiler `ALTIN LAK` ayrımında: altın mürekkep, üstünde kabarık parlak lak. TRÉSOR logosu `KABARTMA`
   ayrımında: altın yaldız, kabartmalı (kâğıttan yukarı kalkık).
-- **İçindeki kutular:** son adımda Kaleido, Fiesta ve Dolce kutuları kapalı, yatık ve üst üste (alttan
-  üste bu sırayla) çantanın tabanına iner; yanlarda 2, önde ve arkada 4 mm pay kalır (`catalog.ts` →
+- **İçindeki kutular:** son adımda Kaleido, Dolce ve Fiesta kutuları kapalı, yatık ve üst üste (alttan
+  üste bu sırayla, en üstte Fiesta) çantanın tabanına iner; yanlarda 2, önde ve arkada 4 mm pay kalır (`catalog.ts` →
   `carries`).
 - Doku: `python3 -P design/araclar/canta-doku.py <pdf> <fogra39.icc> <çalışma> private/ambalaj/ortak-canta-dis.jpg ortak`.
 

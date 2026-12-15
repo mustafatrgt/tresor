@@ -42,7 +42,7 @@ export const PACKAGING: readonly Packaging[] = [
   {slug: 'dolce', model: 'kaleido', board: 'eFlute', insert: 'dolce', size: KALEIDO_MM, prints: {dis: 'dolce-dis.jpg', ic: 'dolce-ic.jpg', ayirici: 'dolce-ayirici.jpg', porsiyon: 'dolce-porsiyon.jpg'}},
   {slug: 'votre-palais', model: 'palais', board: 'rigid', size: PALAIS_MM, prints: {dis: 'palais-dis.jpg', kapak: 'palais-kapak.jpg', kutu: 'palais-kutu.jpg'}},
   {slug: 'votre-palais-canta', model: 'palaisBag', board: 'paper', carries: ['votre-palais'], size: BAG_MM, prints: {dis: 'palais-canta-dis.jpg'}},
-  {slug: 'ortak-canta', model: 'sharedBag', board: 'paper', carries: ['kaleido', 'fiesta', 'dolce'], size: SHARED_BAG_MM, prints: {dis: 'ortak-canta-dis.jpg'}}
+  {slug: 'ortak-canta', model: 'sharedBag', board: 'paper', carries: ['kaleido', 'dolce', 'fiesta'], size: SHARED_BAG_MM, prints: {dis: 'ortak-canta-dis.jpg'}}
 ];
 
 export const packagingBySlug = (slug: string) => PACKAGING.find(p => p.slug === slug);
