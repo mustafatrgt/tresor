@@ -185,7 +185,8 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   // The floor has the page's colour and no lighting, so it never shows a horizon; shadows are drawn on top of it.
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000).rotateX(-RIGHT), new THREE.MeshBasicMaterial({color: background, toneMapped: false}));
   ground.position.y = -.05;
-  const catcher = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000).rotateX(-RIGHT), new THREE.ShadowMaterial({opacity: .2, depthWrite: false}));
+  const catcherMat = new THREE.ShadowMaterial({opacity: .2, depthWrite: false});
+  const catcher = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000).rotateX(-RIGHT), catcherMat);
   catcher.position.y = .02; catcher.receiveShadow = true;
   scene.add(ground, catcher);
 
@@ -195,13 +196,16 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   const rtA = new THREE.WebGLRenderTarget(CS.res, CS.res), rtB = new THREE.WebGLRenderTarget(CS.res, CS.res);
   rtA.texture.generateMipmaps = rtB.texture.generateMipmaps = false;
   const csGeo = new THREE.PlaneGeometry(CS.size, CS.size).rotateX(RIGHT);
-  const csPlane = new THREE.Mesh(csGeo, new THREE.MeshBasicMaterial({map: rtA.texture, opacity: .72, transparent: true, depthWrite: false}));
+  const csMat = new THREE.MeshBasicMaterial({map: rtA.texture, opacity: .72, transparent: true, depthWrite: false});
+  const csPlane = new THREE.Mesh(csGeo, csMat);
   csPlane.renderOrder = 1; csPlane.scale.y = -1;
   const blurPlane = new THREE.Mesh(csGeo); blurPlane.visible = false;
   const csCam = new THREE.OrthographicCamera(-CS.size / 2, CS.size / 2, CS.size / 2, -CS.size / 2, 0, CS.height);
   csCam.rotation.x = RIGHT;
   contact.add(csPlane, blurPlane, csCam);
-  const depthMat = new THREE.MeshDepthMaterial({depthTest: false, depthWrite: false});
+  // Only the surface nearest the floor counts, with no blending: overlapping board layers would otherwise be mixed in
+  // whatever order they happen to be drawn, and that order changes while the box folds — the shadow jumped frame to frame.
+  const depthMat = new THREE.MeshDepthMaterial({blending: THREE.NoBlending});
   const darkness = {value: 1.25};
   depthMat.onBeforeCompile = shader => {
     shader.uniforms.darkness = darkness;
@@ -293,7 +297,13 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
     }
     const f = flipAt(t);
     root.rotation.z = Math.PI * (1 - f);
-    root.position.y = T * (1 - f) + Math.sin(Math.PI * f) * (halfWidth + 12);
+    const lift = Math.sin(Math.PI * f) * (halfWidth + 12);
+    root.position.y = T * (1 - f) + lift;
+    // A sheet turning over in the air stands almost edge-on to the key light: its sliver of shadow is thinner than the
+    // shadow map can hold steadily and shimmered. Under soft studio light a raised object's shadow fades anyway.
+    const grounded = 1 - clamp01(lift / 60);
+    catcherMat.opacity = .2 * grounded;
+    csMat.opacity = .72 * grounded;
     options.onFold(t);
   }
 

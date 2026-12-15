@@ -311,7 +311,7 @@ depthMat.onBeforeCompile = sh => {
     'gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );',
     'gl_FragColor = vec4( vec3( 0.0 ), ( 1.0 - fragCoordZ ) * darkness );');
 };
-depthMat.depthTest = false; depthMat.depthWrite = false;
+depthMat.blending = THREE.NoBlending; // en alttaki yüzey kazanır; katman sırası değişince gölge sıçramasın
 const hBlur = new THREE.ShaderMaterial(HorizontalBlurShader); hBlur.depthTest = false;
 const vBlur = new THREE.ShaderMaterial(VerticalBlurShader); vBlur.depthTest = false;
 function blurShadow(amount) {
@@ -502,7 +502,12 @@ function applyFold(t) {
   }
   const f = seg(t, 0, FLIP_END);
   root.rotation.z = Math.PI * (1 - f);
-  root.position.y = T * (1 - f) + Math.sin(Math.PI * f) * (halfWidth + 12);
+  const lift = Math.sin(Math.PI * f) * (halfWidth + 12);
+  root.position.y = T * (1 - f) + lift;
+  // havada dönen tabaka ışığa neredeyse yan durur; ince gölgesi titrer — yükseldikçe söndür
+  const grounded = 1 - clamp01(lift / 60);
+  shadowCatcher.material.opacity = 0.2 * grounded;
+  csPlane.material.opacity = CS.opacity * grounded;
   document.getElementById('stage').textContent = stageName(t);
 }
 
@@ -616,7 +621,7 @@ function renderFrame() {
 }
 setCam(POSES.closed.pos, POSES.closed.tgt);
 applyFold(1);
-window.kutu = {scene, camera, controls, renderer, key, applyFold, setCam, MATS}; // konsoldan ayar için
+window.kutu = {scene, camera, controls, renderer, key, applyFold, setCam, MATS, renderFrame, depthMat}; // konsoldan ayar için
 
 renderer.setAnimationLoop(now => {
   if (tween) {
