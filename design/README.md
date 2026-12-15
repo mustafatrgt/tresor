@@ -173,6 +173,10 @@ yalnızca baskılar farklıdır.
   ~71 mm çizilmiş (bıçakta 60 mm). Duvarlar düz bordo olduğu için doku, bordo zemin üzerine
   taban ve kapak panellerinin ayrı ayrı bıçaktaki yerlerine oturtulmasıyla üretilir →
   `private/ambalaj/fiesta-ic.jpg`.
+  Bu dosya FOGRA39 değil CGATS TR 001 (SWOP) profiliyle dışa aktarılmış; aynı CMYK ekranda daha koyu
+  çıkıyordu. Dış yüzle aynı görünsün diye CMYK olarak çizilip dış PDF'teki FOGRA39 profiliyle
+  sRGB'ye çevrilir: `mutool draw -c cmyk -r 117.9` → `magick -profile fogra39.icc -profile sRGB`
+  (profil: `mutool show -b FIESTA-DIS-….pdf 5`).
 
 ## Kaleido kutu (3B maket)
 
