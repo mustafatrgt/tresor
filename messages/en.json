@@ -3539,5 +3539,15 @@
       "paper": "paper"
     },
     "reveal": "Message cover"
+  },
+  "Reminder": {
+    "label": "Upcoming special day",
+    "daysLeft": "{count} days until {day}",
+    "tomorrow": "{day} is tomorrow",
+    "today": "{day} is today",
+    "cta": "Choose your gift now",
+    "urgent": "Order by {time} for same-day delivery",
+    "link": "Explore",
+    "close": "Close reminder"
   }
 }
