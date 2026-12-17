@@ -46,7 +46,12 @@
     "tickerPause": "Kayan yazıyı duraklat",
     "tickerPlay": "Kayan yazıyı devam ettir",
     "backToTop": "Sayfanın başına dön",
-    "breadcrumb": "Sayfa konumu"
+    "breadcrumb": "Sayfa konumu",
+    "featured": "Öne çıkan",
+    "featuredTitle": "Votre Palais",
+    "featuredText": "Saray cephesinden ilham alan, kat kat tatlılarla dolu imza kutumuz.",
+    "featuredAlt": "Bordo mermer kaide üzerinde Votre Palais hediye kutusu ve tatlıları",
+    "discover": "Keşfet"
   },
   "Home": {
     "eyebrow": "Özel günler için, özenle",
