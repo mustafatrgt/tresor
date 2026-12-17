@@ -5,10 +5,10 @@ import {productHref} from '@/lib/product-path';
 import type {Product} from '@/lib/catalog';
 import {FavoriteButton} from './favorites-provider';
 import {PriceTag,ProductBadges} from './merch';
-import {ArchOrnament} from './arch-ornament';
+import {ArchOrnament,StoaColumn} from './arch-ornament';
 /**
- * One bay of the stoa: the photo in an arched window between two columns, and its name and price on the podium
- * they stand on. Every product is personalised before it goes in the bag, so the card only leads to its page.
+ * One bay of the arcade: the photo in an arched window, and its name and price on the podium under it; the
+ * first and last card of a row also carry the row's end columns. Every product is personalised before it goes in the bag, so the card only leads to its page.
  */
 export function ProductCard({product, headingLevel = 'h3'}: {product: Product; headingLevel?: 'h2' | 'h3'}) {
   const Heading = headingLevel;
@@ -18,6 +18,8 @@ export function ProductCard({product, headingLevel = 'h3'}: {product: Product; h
     {product.price !== null && <FavoriteButton productId={product.id} name={name}/>}
     <div className="product-card-window">
       <ArchOrnament/>
+      <StoaColumn side="start"/>
+      <StoaColumn side="end"/>
       <div className="product-card-media">
         <ProductCardGallery product={{slug:product.slug,slugEn:product.slugEn,image:product.image,gallery:product.gallery}} name={name}/>
       </div>
