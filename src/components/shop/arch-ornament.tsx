@@ -5,64 +5,45 @@ import {useId} from 'react';
 // viewBox frames exactly the photo, so everything scales with the card; the card's side padding in
 // globals.css keeps the gap at 48/298 of the photo.
 //
-// Top to bottom: cornice, dentils, meander frieze and architrave (y −32 to 16); the arch's two contours,
+// Top to bottom: the slim moulded beam over the arcade (y 0 to 16); the arch's two contours,
 // 6 and 12 outside the photo, which come down straight to its foot (y 416.5); the three lines of the
 // stylobate (to 423.5). The podium under it, which holds the product's name, is CSS, and so is the
 // frame that carries the contours on down to its foot.
 //
 // The arches stand side by side with no column between them, as in the reference: a row has one column at
 // each end (StoaColumn below), running from under the architrave down to the foot of the podium. Every card
-// draws the ends of the entablature too, and globals.css shows them only on the first and last card of a row.
+// draws the ends of the beam too, and globals.css shows them only on the first and last card of a row.
 
 const R = 346;
 const n = (v: number) => +v.toFixed(2);
 const range = (from: number, to: number) => Array.from({length: to - from}, (_, i) => from + i);
 
-// The entablature. Twenty-one keys of the meander and forty-two dentils fill one bay exactly, with a space
-// centred on each bay's edge, so the bands run on from bay to bay without a seam.
-const KEY = R / 21;
-const DENTIL = R / 42;
-const key = (i: number) => {
-  const x = (KEY - 12) / 2 + i * KEY;
-  return `M${n(x)} 2V-10H${n(x + 12)}V-2H${n(x + 4)}V-6H${n(x + 8)}`;
-};
-const dentil = (i: number) => `M${n((DENTIL - 4) / 2 + i * DENTIL)} -19.5h4v5h-4z`;
-const courses = [16, 4, -12, -21, -32].map(y => `M-.2 ${y}H${R + .2}`).join('');
-const fasciae = [10, 2, -27].map(y => `M-.2 ${y}H${R + .2}`).join('');
+// The beam over the arcade, after the reference: a slim moulded band of pale gold from y 0 to 16, its mouldings
+// drawn as lines along it. At the ends of a row it runs 28 past the bay's edge, past the column's capital.
+const BEAM_END = 28;
+const mouldings = (from: number, to: number) => [0, 2.5, 5.5, 11, 13.5, 16].map(y => `M${from} ${y}H${to}`).join('');
 const stylobate = [416.5, 420, 423.5].map(y => `M-.2 ${y}H${R + .2}`).join('');
 
-/**
- * The end of a row, past the edge at `o` on the side `d`: the architrave and frieze stop flush with the
- * column's capital, and the cornice projects a little further.
- */
+/** The end of the beam past the edge at `o`, on the side `d`, closed by a short upright. */
 function end(o: number, d: 1 | -1) {
-  const x = (v: number) => n(o + d * v);
-  return {
-    tone: {x: Math.min(o, x(24)), width: 24},
-    main: `M${o} 16H${x(24)}V-21H${x(29)}V-27Q${x(32.46)} -28 ${x(33)} -32H${o}`
-      + `M${o} 4H${x(24)}M${o} -12H${x(24)}M${o} -21H${x(24)}`,
-    fine: `M${o} 10H${x(24)}M${o} 2H${x(24)}M${o} -27H${x(29)}${key(d === 1 ? 21 : -1)}${key(d === 1 ? 22 : -2)}`,
-    dentils: (d === 1 ? [42, 43, 44] : [-1, -2, -3]).map(dentil).join('')
-  };
+  const tip = n(o + d * BEAM_END);
+  return {x: Math.min(o, tip), lines: mouldings(o, tip) + `M${tip} 0V16`};
 }
 const ends = {start: end(0, -1), end: end(R, 1)};
 
 export function ArchOrnament() {
   return <svg className="arch-ornament" viewBox="24 44 298 372.5" aria-hidden="true" focusable="false">
-    {/* The entablature and the stylobate, from edge to edge. */}
-    <rect className="arch-ornament-tone" x="0" y="-12" width={R} height="16"/>
-    <path className="arch-ornament-dentils" d={range(0, 42).map(dentil).join('')}/>
-    <path d={courses}/>
-    <path className="arch-ornament-fine" d={fasciae + range(0, 21).map(key).join('')}/>
+    {/* The beam and the stylobate, from edge to edge. */}
+    <rect className="arch-ornament-beam" x="-.5" y="0" width={R + 1} height="16"/>
+    <path className="arch-ornament-fine" d={mouldings(-.2, R + .2)}/>
+    <path d="M-.2 0H346.2M-.2 16H346.2"/>
     <path d={stylobate}/>
     {/* The arch: the archivolt 6 outside the photo and the outer contour 12 outside it, straight down to its foot. */}
     <path d="M18 416.5V193A155 155 0 0 1 328 193V416.5"/>
     <path className="arch-ornament-contour" d="M12 416.5V193A161 161 0 0 1 334 193V416.5"/>
     {(['start', 'end'] as const).map(side => <g key={side} className={`arch-ornament-${side}`}>
-      <rect className="arch-ornament-tone" x={ends[side].tone.x} y="-12" width={ends[side].tone.width} height="16"/>
-      <path className="arch-ornament-dentils" d={ends[side].dentils}/>
-      <path d={ends[side].main}/>
-      <path className="arch-ornament-fine" d={ends[side].fine}/>
+      <rect className="arch-ornament-beam" x={ends[side].x} y="0" width={BEAM_END} height="16"/>
+      <path className="arch-ornament-fine" d={ends[side].lines}/>
     </g>)}
   </svg>;
 }

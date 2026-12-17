@@ -1032,18 +1032,18 @@ legend { font-size: 13px; margin-bottom: 18px; }
 
 
 /* Revak: product cards as the bays of an arcade. The arched windows stand side by side under the row's
-   entablature (architrave, meander frieze, dentils, cornice), framed by two gold contours that run down to
+   slim moulded beam, framed by two gold contours that run down to
    the foot of the podium, and a solid fluted Ionic column stands at each end of the row. The drawing is
    arch-ornament.tsx, in units of one bay: 346 wide, photo 298, gap 48. */
-/* The side padding is the room the cornice needs past the last column (33 of a bay's 346 units). */
+/* The side padding is the room the beam needs past the last column (28 of a bay's 346 units, and air). */
 .colonnade { position:relative; padding-inline:4.6%; }
 /* No column gap: each card's side padding is the gap (half on each side), so an end column always stands on
-   the edge of its card. The row gap is the air between one row's podium and the next row's cornice. */
+   the edge of its card. The row gap is the air between one row's podium and the next row's beam. */
 .colonnade > .product-grid { gap:18px 0; align-items:stretch; }
 .colonnade-header { min-width:0; }
 .colonnade-header .notice { margin:16px 0 0; }
 .colonnade > .empty-state { margin-block:8px 24px; }
-/* --s and --e are 1 on the first and last card of a row: they show the ends of the entablature and the
+/* --s and --e are 1 on the first and last card of a row: they show the ends of the beam and the
    row's two columns. The counts follow the grid's columns: two, then three and four on wide screens. */
 .colonnade > .product-grid > * { --s:0; --e:0; }
 .colonnade > .product-grid > :nth-child(2n+1) { --s:1; }
@@ -1065,9 +1065,9 @@ legend { font-size: 13px; margin-bottom: 18px; }
 }
 
 /* Each card is one bay. Side padding 6.9364% of the grid track makes the gap between two photos (both
-   paddings) exactly 48/298 of a photo's width; the top margin is the height of the entablature, which the
-   drawing sets above the photo (96 of the bay's 346 units). */
-.product-card { position:relative; display:flex; flex-direction:column; min-width:0; margin-top:28%; padding:0 6.9364%; text-align:center; }
+   paddings) exactly 48/298 of a photo's width; the top margin is the room the drawing sets above the photo
+   for the beam and the arch's crown (44 of the bay's 346 units, and a little air). */
+.product-card { position:relative; display:flex; flex-direction:column; min-width:0; margin-top:13.5%; padding:0 6.9364%; text-align:center; }
 /* The foot of the podium: two lines under the whole bay, a step wider at the ends of a row. */
 .product-card::after { content:""; position:absolute; left:calc(var(--s) * -9.5%); right:calc(var(--e) * -9.5%); bottom:0; height:5px; border-block:1px solid var(--color-champagne); pointer-events:none; }
 .product-card-window { position:relative; flex:1; display:flex; flex-direction:column; min-width:0; container-type:inline-size; }
@@ -1075,8 +1075,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .arch-ornament :is(path,rect,circle) { vector-effect:non-scaling-stroke; }
 .arch-ornament-fine { stroke:var(--color-champagne-soft); stroke-width:.75px; }
 .arch-ornament-contour { stroke:var(--color-champagne-pale); }
-.arch-ornament-tone { fill:color-mix(in srgb,var(--color-champagne) 9%,transparent); stroke:none; }
-.arch-ornament-dentils { fill:var(--color-champagne-soft); stroke:none; opacity:.8; }
+.arch-ornament-beam { fill:color-mix(in srgb,var(--color-champagne) 22%,var(--color-cream)); stroke:none; }
 .arch-ornament-start { opacity:var(--s); }
 .arch-ornament-end { opacity:var(--e); }
 /* The end columns, after the reference: cream stone shaded with champagne gold, eight flutes, an Ionic
