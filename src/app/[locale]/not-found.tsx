@@ -19,7 +19,6 @@ export default async function NotFound() {
       <nav className="not-found-links" aria-label={t('elsewhere')}>
         <p>{t('elsewhere')}</p>
         <ul>
-          <li><Link href="/ozel-gunler"><Icon name="gift"/>{n('occasions')}</Link></li>
           {boxBuilderEnabled && <li><Link href="/kutunu-tasarla"><Icon name="pen"/>{n('boxes')}</Link></li>}
           <li><Link href="/siparis-takibi"><Icon name="courier"/>{n('tracking')}</Link></li>
           <li><Link href="/yardim"><Icon name="spark"/>{n('help')}</Link></li>

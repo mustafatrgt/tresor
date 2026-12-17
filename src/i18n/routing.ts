@@ -18,7 +18,6 @@ export const routing = defineRouting({
     '/': '/',
     '/koleksiyonlar': {tr: '/koleksiyonlar', en: '/collections'},
     '/urun/[slug]': {tr: '/urun/[slug]', en: '/product/[slug]'},
-    '/ozel-gunler': {tr: '/ozel-gunler', en: '/occasions'},
     '/kutunu-tasarla': {tr: '/kutunu-tasarla', en: '/build-your-box'},
     '/sepet': {tr: '/sepet', en: '/cart'},
     '/odeme': {tr: '/odeme', en: '/checkout'},

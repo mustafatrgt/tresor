@@ -13,7 +13,6 @@
     "home": "Ana sayfa",
     "collections": "Koleksiyonlar",
     "boxes": "Kutunu tasarla",
-    "occasions": "Özel günler",
     "about": "Hikâyemiz",
     "help": "Yardım",
     "cart": "Sepet",
@@ -2817,20 +2816,9 @@
     "noAction": "Bu sipariş için şu anda kullanabileceğiniz bir durum geçişi bulunmuyor."
   },
   "SpecialDays": {
-    "title": "Her özel ana bir Trésor",
-    "intro": "Bir doğum günü, mesleğinize duyulan saygı, ailece bir kutlama… Sevdiklerinize değer verdiğinizi söylemenin zarif bir yolunu keşfedin.",
-    "explore": "Tüm özel günleri keşfet",
     "family": "Sevdiklerimize özel",
     "professions": "Mesleklere özel günler",
-    "celebrations": "Kutlamalar ve bayramlar",
-    "eyebrow": "Özel günler",
-    "familyLead": "Annenize, babanıza, sevgilinize ya da en yakın dostunuza; sevginizi söylemenin tatlı bir yolu.",
-    "professionsLead": "Emeğiyle hayatımıza dokunanlara, kendi günlerinde zarif bir teşekkür.",
-    "celebrationsLead": "Doğum günlerinden bayramlara, sofrayı ve kalbi bir araya getiren anlar için.",
-    "count": "{count} özel gün",
-    "seeGifts": "Hediyeleri gör",
-    "ctaTitle": "Aradığınız gün listede yok mu?",
-    "ctaText": "Her ana uyan bir kutu tasarlayın: lezzetinizi seçin, notunuzu ekleyin, gerisini biz hazırlayalım."
+    "celebrations": "Kutlamalar ve bayramlar"
   },
   "Personalizer": {
     "title": "Hediyeni kişiselleştir",

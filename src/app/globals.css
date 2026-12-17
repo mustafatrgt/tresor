@@ -987,14 +987,6 @@ legend { font-size: 13px; margin-bottom: 18px; }
 
 
 
-.special-days-invitation { display:grid; gap:22px; align-items:center; padding-block:32px; margin-block:32px; border-block:1px solid var(--color-gold-deep); }
-.special-days-emblem { color:var(--color-gold-deep); font-size:36px; }
-.special-days-invitation h2 { font-size:clamp(28px,3vw,40px); line-height:1.15; margin:10px 0; }
-.special-days-invitation p { color:var(--color-bordo-light); font-size:14px; line-height:1.7; margin:0; max-width:660px; }
-.special-days-invitation>.text-link { justify-self:start; white-space:nowrap; }
-.special-days-links { display:grid; gap:12px; }
-@media(min-width:700px) { .special-days-invitation { grid-template-columns:auto minmax(0,1fr); gap:24px; }.special-days-invitation>.text-link { grid-column:2; }.special-days-links { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(min-width:1000px) { .special-days-invitation { grid-template-columns:auto minmax(0,1fr) auto; padding-block:40px; }.special-days-invitation>.text-link { grid-column:auto; }.special-days-links { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 
 /* Box designer: equal compact cards and a bounded, searchable occasion library. */
 .builder-occasion-picker>.field-hint { margin:0 0 18px; line-height:1.7; }
@@ -4574,38 +4566,6 @@ body:has(.admin-app, .admin-auth) .cookie-notice { display:none; }
 .personalizer-preview-total strong { font-size:27px; line-height:1; }
 
 /* ---------- Özel günler ---------- */
-.special-days-page .page-intro { margin-bottom:12px; }
-.occasion-group { margin-block:56px; }
-.occasion-group-head { display:grid; grid-template-columns:48px minmax(0,1fr); align-items:center; gap:6px 18px; padding-bottom:20px; margin-bottom:26px; border-bottom:1px solid var(--hairline); }
-.occasion-group-icon { display:grid; place-items:center; width:48px; height:48px; border:1px solid var(--hairline); border-radius:50%; background:var(--color-paper); color:var(--color-gold-deep); }
-.occasion-group-head h2 { margin:0; font-size:clamp(26px,2.6vw,34px); font-weight:400; line-height:1.15; }
-.occasion-group-head p { margin:6px 0 0; max-width:620px; font-size:14px; line-height:1.6; color:var(--color-bordo-light); }
-.occasion-group-count { grid-column:2; justify-self:start; padding:5px 12px; border:1px solid var(--hairline); border-radius:999px; font-size:11px; letter-spacing:.08em; color:var(--color-bordo-light); white-space:nowrap; }
-.occasion-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:0; padding:0; list-style:none; }
-.occasion-tile { position:relative; display:grid; grid-template-rows:auto 1fr auto; justify-items:center; gap:10px; height:100%; min-height:200px; padding:40px 16px 22px; border:1px solid var(--color-cream-dark); border-radius:999px 999px 14px 14px; background:var(--color-paper); text-align:center; color:var(--color-bordo); transition:background .25s, border-color .25s, transform .25s, box-shadow .25s; }
-.occasion-tile::before { content:""; position:absolute; inset:7px; border:1px solid color-mix(in srgb, var(--color-gold) 38%, transparent); border-radius:inherit; pointer-events:none; transition:border-color .25s; }
-.occasion-tile-mark { font-size:15px; color:var(--color-gold-deep); }
-.occasion-tile strong { align-self:center; font-family:var(--font-display); font-size:clamp(20px,2vw,24px); font-weight:500; line-height:1.2; }
-.occasion-tile-cta { display:inline-flex; align-items:center; gap:6px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--color-gold-deep); }
-.occasion-tile-cta svg { width:14px; height:14px; transition:transform .25s; }
-.occasion-tile:hover { border-color:var(--color-bordo-deep); background:var(--color-bordo-deep); color:var(--color-cream); transform:translateY(-3px); box-shadow:0 22px 40px -28px var(--color-bordo-deep); }
-.occasion-tile:hover::before { border-color:color-mix(in srgb, var(--color-gold) 70%, transparent); }
-.occasion-tile:hover .occasion-tile-cta, .occasion-tile:hover .occasion-tile-mark { color:var(--color-gold-bright); }
-.occasion-tile:hover .occasion-tile-cta svg { transform:translateX(3px); }
-.occasion-tile:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:4px; }
-.occasion-cta { display:grid; gap:18px; margin-top:64px; padding:32px 28px; border-radius:16px; background:var(--color-bordo-deep); color:var(--color-cream); }
-.occasion-cta-mark { font-size:26px; color:var(--color-gold-bright); }
-.occasion-cta h2 { margin:0 0 8px; font-size:clamp(26px,2.6vw,34px); font-weight:400; color:var(--color-cream); }
-.occasion-cta p { margin:0; max-width:560px; font-size:14px; line-height:1.7; color:color-mix(in srgb, var(--color-cream) 78%, transparent); }
-.occasion-cta .button { justify-self:start; }
-@media (prefers-reduced-motion: reduce) { .occasion-tile, .occasion-tile-cta svg { transition:none; } .occasion-tile:hover { transform:none; } }
-@media (min-width:700px) {
-  .occasion-group-head { grid-template-columns:48px minmax(0,1fr) auto; }
-  .occasion-group-count { grid-column:auto; justify-self:end; }
-  .occasion-tiles { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-  .occasion-cta { grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:28px; padding:40px 44px; }
-}
-@media (min-width:1100px) { .occasion-tiles { grid-template-columns:repeat(5,minmax(0,1fr)); } }
 
 /* ---------- Hikâyemiz ---------- */
 .about-page.prose-page { max-width:none; }
@@ -4646,9 +4606,6 @@ body:has(.admin-app, .admin-auth) .cookie-notice { display:none; }
   .not-found-actions, .not-found-links ul { justify-content:flex-start; }
 }
 @media (max-width:699px) {
-  .occasion-tiles { gap:10px; }
-  .occasion-tile { min-height:150px; gap:6px; padding:26px 10px 16px; }
-  .occasion-tile strong { font-size:19px; }
   .not-found-page { gap:24px; padding-block:32px 64px; }
   .not-found-arch { width:150px; }
   .not-found-code { font-size:52px; }
@@ -4719,7 +4676,6 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .menu-panel-categories a svg { flex-shrink:0; width:18px; color:var(--color-gold); transition:transform 220ms ease; }
 .menu-panel-categories a:hover { color:var(--color-gold-bright); padding-left:6px; }
 .menu-panel-categories a:hover svg { transform:translateX(4px); }
-.menu-panel-categories .menu-panel-explore { font-style:italic; color:var(--color-gold-bright); border-bottom-color:var(--color-gold-deep); }
 .menu-panel-feature { display:grid; grid-template-columns:112px minmax(0,1fr); gap:20px; align-items:center; margin-top:30px; padding:18px; border:1px solid var(--hairline); background:color-mix(in srgb,var(--color-bordo) 35%,transparent); }
 .menu-panel-arch { position:relative; aspect-ratio:3/4; overflow:hidden; border:1px solid var(--color-gold-deep); border-radius:999px 999px 0 0; background:radial-gradient(90% 70% at 50% 35%,var(--color-bordo-light),var(--color-bordo-deep)); }
 .menu-panel-arch::after { content:""; position:absolute; inset:4px; border:1px solid color-mix(in srgb,var(--color-gold) 45%,transparent); border-radius:inherit; pointer-events:none; }
