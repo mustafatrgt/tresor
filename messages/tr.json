@@ -3539,5 +3539,14 @@
       "paper": "kâğıt"
     },
     "reveal": "Mesaj katmanı"
+  },
+  "Reminder": {
+    "label": "Yaklaşan özel gün",
+    "daysLeft": "{day} için {count} gün kaldı",
+    "tomorrow": "{day} yarın",
+    "today": "Bugün {day}",
+    "cta": "Hediyeni şimdi seç",
+    "urgent": "Bugün teslimat için son sipariş saati {time}",
+    "link": "Keşfet"
   }
 }
