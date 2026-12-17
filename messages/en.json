@@ -13,7 +13,6 @@
     "home": "Home",
     "collections": "Collections",
     "boxes": "Design your box",
-    "occasions": "Occasions",
     "about": "Our story",
     "help": "Help",
     "cart": "Bag",
@@ -2817,20 +2816,9 @@
     "noAction": "There is no status action available to you for this order right now."
   },
   "SpecialDays": {
-    "title": "A Trésor for every special moment",
-    "intro": "A birthday, appreciation for a profession, a family celebration… Discover a thoughtful way to show someone how much they mean to you.",
-    "explore": "Explore all special occasions",
     "family": "For our loved ones",
     "professions": "Professional appreciation days",
-    "celebrations": "Celebrations and holidays",
-    "eyebrow": "Special occasions",
-    "familyLead": "For your mother, father, partner or dearest friend — a sweet way to say how much they mean.",
-    "professionsLead": "An elegant thank-you, on their own day, for those whose work touches our lives.",
-    "celebrationsLead": "From birthdays to holidays, for the moments that bring the table and the heart together.",
-    "count": "{count} occasions",
-    "seeGifts": "See gifts",
-    "ctaTitle": "Can’t find your occasion?",
-    "ctaText": "Design a box for any moment: choose your treat, add your note, and we will prepare the rest."
+    "celebrations": "Celebrations and holidays"
   },
   "Personalizer": {
     "title": "Personalise your gift",

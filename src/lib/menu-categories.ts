@@ -132,3 +132,6 @@ export const specialDayGroups = [
  {key:'celebrations',ids:['dogum-gunu','yil-donumu','mezuniyet','soz-nisan','dugun-nikah','yilbasi','ramazan-bayrami','kurban-bayrami']}
 ] as const;
 export const specialDayCategories = specialDayGroups.flatMap(group=>group.ids.map(id=>menuCategories.find(category=>category.id===id)!));
+
+/** Special days that also stand in the menu on their own; the rest are reached from the collection only. */
+export const menuSpecialDayIds: readonly string[] = ['sevgiliye-ozel', 'dogum-gunu', 'yil-donumu', 'buyuklerimize-ozel'];
