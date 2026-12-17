@@ -3547,7 +3547,6 @@
     "today": "{day} is today",
     "cta": "Choose your gift now",
     "urgent": "Order by {time} for same-day delivery",
-    "link": "Explore",
-    "close": "Close reminder"
+    "link": "Explore"
   }
 }

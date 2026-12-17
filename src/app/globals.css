@@ -4698,8 +4698,8 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .menu-panel-contact a:hover { opacity:1; color:var(--color-gold-bright); }
 @media(max-width:480px) { .menu-panel-account { flex-wrap:nowrap; letter-spacing:.1em; } .menu-panel-account a { padding-inline:9px; white-space:nowrap; } .menu-panel-feature { grid-template-columns:92px minmax(0,1fr); gap:16px; padding:14px; } .menu-panel-feature h2 { font-size:22px; } }
 
-/* Yaklaşan özel gün hatırlatıcısı: başlığın üstünde tek satır. Son günlerde altın zemine geçip teslim saatini söyler. */
-.day-reminder { position:relative; display:flex; align-items:center; justify-content:center; min-height:38px; padding:7px 48px; background:var(--color-bordo-deep); color:var(--color-cream); border-bottom:1px solid color-mix(in srgb,var(--color-gold) 35%,transparent); }
+/* Yaklaşan özel gün hatırlatıcısı: başlığın üstünde tek satır, kapatılamaz. Son günlerde altın zemine geçip teslim saatini söyler. */
+.day-reminder { position:relative; display:flex; align-items:center; justify-content:center; min-height:38px; padding:7px 16px; background:var(--color-bordo-deep); color:var(--color-cream); border-bottom:1px solid color-mix(in srgb,var(--color-gold) 35%,transparent); }
 .day-reminder p { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 10px; margin:0; font-size:12px; letter-spacing:.05em; text-align:center; }
 .day-reminder strong { font-family:var(--font-display); font-size:14px; font-weight:500; letter-spacing:.02em; color:var(--color-gold-bright); }
 .day-reminder-icon { flex-shrink:0; color:var(--color-gold-bright); stroke-width:1.5; }
@@ -4707,12 +4707,10 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .day-reminder-detail { opacity:.88; }
 .day-reminder-link { display:inline-flex; align-items:center; gap:6px; min-height:28px; padding-inline:2px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--color-gold-bright); border-bottom:1px solid currentColor; }
 .day-reminder-link:hover { color:var(--color-cream); }
-.day-reminder-close { position:absolute; right:max(8px,env(safe-area-inset-right,0px)); top:50%; translate:0 -50%; display:grid; place-items:center; width:32px; height:32px; color:var(--color-cream); opacity:.7; }
-.day-reminder-close:hover { opacity:1; }
 .day-reminder.is-urgent { background:linear-gradient(90deg,var(--color-gold-deep),var(--color-gold-bright),var(--color-gold-deep)); color:var(--color-bordo-deep); }
-.day-reminder.is-urgent :is(strong,.day-reminder-icon,.day-reminder-sep,.day-reminder-link,.day-reminder-close) { color:var(--color-bordo-deep); }
+.day-reminder.is-urgent :is(strong,.day-reminder-icon,.day-reminder-sep,.day-reminder-link) { color:var(--color-bordo-deep); }
 @media (max-width:599px) {
-  .day-reminder { padding:6px 44px 6px 14px; justify-content:flex-start; }
+  .day-reminder { padding:6px 14px; justify-content:flex-start; }
   .day-reminder p { justify-content:flex-start; text-align:left; font-size:11px; gap:2px 8px; }
   .day-reminder-sep { display:none; }
   .day-reminder-detail { flex-basis:100%; order:3; padding-left:25px; }

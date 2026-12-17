@@ -3547,7 +3547,6 @@
     "today": "Bugün {day}",
     "cta": "Hediyeni şimdi seç",
     "urgent": "Bugün teslimat için son sipariş saati {time}",
-    "link": "Keşfet",
-    "close": "Hatırlatıcıyı kapat"
+    "link": "Keşfet"
   }
 }
