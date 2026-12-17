@@ -1,8 +1,8 @@
 import type {ReactNode} from 'react';
 
 /**
- * Product cards as a stoa (the "Revak" design): every card is one bay, an arched window between two Ionic
- * columns under the row's entablature, standing on a podium that carries the product's name. The cards draw
+ * Product cards as an arcade (the "Revak" design): every card is one bay, an arched window under the row's
+ * beam, standing on a podium that carries the product's name, with a column at each end of the row. The cards draw
  * the architecture themselves (see arch-ornament.tsx); this is the frame they stand in. `header` (filters,
  * sorting) stands above the first row; `empty` takes the cards' place when there are none.
  */
