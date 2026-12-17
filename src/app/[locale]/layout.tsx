@@ -21,7 +21,7 @@ import {Footer} from '@/components/layout/footer';
 import {Announcement} from '@/components/layout/announcement';
 import {PreviewBar} from '@/components/layout/preview-bar';
 import {canIndex, siteUrl} from '@/lib/seo';
-import {storeSettings} from '@/lib/settings';
+import {storeSettings, whatsappHref} from '@/lib/settings';
 import {readCutoff, readWindows, sameDayDeadline} from '@/lib/commerce/delivery-windows';
 import {readPickupDiscount} from '@/lib/delivery';
 
@@ -82,7 +82,7 @@ export default async function LocaleLayout({
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas} discount={readPickupDiscount(settings.pickup_discount_cents)}><CartProvider catalogue={catalogue.products} bag={bag}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><CookieConsent/><PreviewBar/><Announcement/><Header deadline={deadline}/>{children}<Footer/><CartDrawer deadline={deadline}/><Toaster/><BackToTop/><AnalyticsBeacon/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
+        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas} discount={readPickupDiscount(settings.pickup_discount_cents)}><CartProvider catalogue={catalogue.products} bag={bag}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><CookieConsent/><PreviewBar/><Announcement/><Header deadline={deadline} contact={{phone: settings.contact_phone, email: settings.contact_email, whatsapp: whatsappHref(settings.whatsapp)}}/>{children}<Footer/><CartDrawer deadline={deadline}/><Toaster/><BackToTop/><AnalyticsBeacon/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
       </body>
     </html>
   );

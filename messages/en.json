@@ -46,7 +46,12 @@
     "tickerPause": "Pause scrolling message",
     "tickerPlay": "Resume scrolling message",
     "backToTop": "Back to top",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "featured": "Featured",
+    "featuredTitle": "Votre Palais",
+    "featuredText": "Our signature box, inspired by a palace façade and filled tier upon tier with sweets.",
+    "featuredAlt": "The Votre Palais gift box and its sweets on a burgundy marble pedestal",
+    "discover": "Discover"
   },
   "Home": {
     "eyebrow": "For your special moments",
