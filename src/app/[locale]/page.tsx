@@ -5,6 +5,7 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {JsonLd, pageMetadata, siteUrl} from '@/lib/seo';
 import {HeroStage} from '@/components/home/hero-stage';
+import {BoxStory} from '@/components/home/box-story';
 import {ProductCard} from '@/components/shop/product-card';
 import {ProductGrid} from '@/components/shop/product-grid';
 import {FaqSection} from '@/components/shop/faq';
@@ -24,7 +25,7 @@ export default async function HomePage({params}: PageProps<'/[locale]'>) {
   <section className="section container"><div className="section-heading"><div><span className="eyebrow">Douceurs</span><h2>{(await getTranslations('Shop'))('standardProducts')}</h2></div><Link href={{pathname: '/koleksiyonlar', query: {category: 'douceurs'}}} className="text-link">{n('all')}<Icon name="arrow"/></Link></div><ProductGrid>{products.filter(product => product.kind === 'standard').map(product => <ProductCard key={product.id} product={product}/>)}</ProductGrid></section>
   <SetShowcase sets={sets} bag={bag}/>
   <section className="section container featured-section"><div className="section-heading"><div><span className="eyebrow">{t('featuredLabel')}</span><h2>{t('featured')}</h2></div><Link href="/koleksiyonlar" className="text-link">{n('all')}<Icon name="arrow"/></Link></div><ProductGrid>{products.filter(product => product.kind === 'gift').map(product => <ProductCard product={product} key={product.id}/>)}</ProductGrid></section>
-  <section className="story-section"><div className="container story-grid"><div className="story-image"><Image src="/images/box-teacher-open.webp" alt={t('storyTitle')} width={850} height={740} sizes="(max-width: 800px) 90vw, 48vw"/></div><div className="story-copy"><span className="eyebrow">{t('storyLabel')}</span><h2>{t('storyTitle')}</h2><Divider/><p>{t('storyText')}</p><Link href="/hikayemiz" className="button button-outline">{t('storyLink')}<Icon name="arrow"/></Link></div></div></section>
+  <section className="story-section"><div className="container story-grid"><BoxStory poster="/images/story/dolce-acik.webp"/><div className="story-copy"><span className="eyebrow">{t('storyLabel')}</span><h2>{t('storyTitle')}</h2><Divider/><p>{t('storyText')}</p><Link href="/hikayemiz" className="button button-outline">{t('storyLink')}<Icon name="arrow"/></Link></div></div></section>
   <section className="values container">{(['craft', 'personal', 'keep'] as const).map((key, i) => <div key={key}><Icon name={(['flower', 'spark', 'gift'] as const)[i]}/><div><h2>{t(key)}</h2><p>{t(`${key}Text`)}</p></div></div>)}</section>
   {boxBuilderEnabled && <section className="custom-section"><div className="container custom-grid"><div><span className="eyebrow">{t('customLabel')}</span><h2>{t('customTitle')}</h2><p>{t('customText')}</p><Link href="/kutunu-tasarla" className="button">{t('design')}<Icon name="arrow"/></Link></div><div className="custom-image"><Image src="/images/box-mothers.webp" alt={o('mothers')} fill sizes="(max-width: 700px) 90vw, 40vw"/></div></div></section>}
   <FaqSection className="container" id="home-faq-title" eyebrow="Trésor" title={t('faqTitle')} text={f('more')} link={{href: '/yardim', label: f('all'), icon: 'arrow'}}
