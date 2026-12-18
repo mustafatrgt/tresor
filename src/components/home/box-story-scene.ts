@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {addSweets} from './box-story-sweets';
 
 /**
  * "Kutunun hikâyesi" bölümünün 3D sahnesi. Her model (public/models/kutular) kapalı kutudur ve içinde "open"
@@ -9,8 +10,11 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
  * kapak kanatları açılır. Sahne yalnızca bir şey değiştiğinde çizilir; bölüm ekranda değilken hiç çizim yapılmaz.
  */
 export type BoxStoryScene = {
-  /** Gösterilecek kutu; model ilk istendiğinde yüklenir, sonra bellekte kalır. Yüklendiğinde çözülür. */
-  show(url: string): Promise<void>;
+  /**
+   * Gösterilecek kutu: model ve kaplarındaki tatlıların üstüne gelecek lezzet fotoğrafları. İlk istendiğinde yüklenir,
+   * sonra bellekte kalır. Yüklendiğinde çözülür.
+   */
+  show(url: string, tops: readonly string[]): Promise<void>;
   /** Kapağın açıklığı, 0..1. */
   setOpen(open: number): void;
   /** Kutunun dikey eksen etrafındaki dönüşü (radyan). */
@@ -63,11 +67,13 @@ export function createBoxStoryScene(canvas: HTMLCanvasElement): BoxStoryScene {
   const cache = new Map<string, Promise<Loaded>>();
   let current: Loaded | null = null, open = 0, yaw = 0, active = false, dirty = true, frame = 0, disposed = false;
 
-  function load(url: string) {
+  function load(url: string, tops: readonly string[]) {
     let entry = cache.get(url);
     if (!entry) {
-      entry = loader.loadAsync(url).then(gltf => {
+      entry = loader.loadAsync(url).then(async gltf => {
         const root = gltf.scene;
+        // Kaplar boş gelir; tatlılar burada kurulur.
+        await addSweets(root, tops);
         const clip = gltf.animations.find(a => a.name === 'open') ?? gltf.animations[0] ?? new THREE.AnimationClip('open', 1, []);
         const mixer = new THREE.AnimationMixer(root);
         const action = mixer.clipAction(clip);
@@ -133,8 +139,8 @@ export function createBoxStoryScene(canvas: HTMLCanvasElement): BoxStoryScene {
   resize.observe(canvas);
 
   return {
-    async show(url) {
-      const model = await load(url);
+    async show(url, tops) {
+      const model = await load(url, tops);
       if (disposed) return;
       if (current) turntable.remove(current.root);
       current = model;
@@ -151,17 +157,16 @@ export function createBoxStoryScene(canvas: HTMLCanvasElement): BoxStoryScene {
       disposed = true;
       cancelAnimationFrame(frame);
       resize.disconnect();
-      scene.traverse(o => {
+      const release = (o: THREE.Object3D) => {
         if (!(o instanceof THREE.Mesh)) return;
         o.geometry.dispose();
         for (const m of [o.material].flat()) {
           for (const value of Object.values(m)) if (value instanceof THREE.Texture) value.dispose();
           m.dispose();
         }
-      });
-      cache.forEach(entry => entry.then(model => model.root.traverse(o => {
-        if (o instanceof THREE.Mesh) { o.geometry.dispose(); for (const m of [o.material].flat()) m.dispose(); }
-      })).catch(() => {}));
+      };
+      scene.traverse(release);
+      cache.forEach(entry => entry.then(model => model.root.traverse(release)).catch(() => {}));
       [envMap, shadowTexture].forEach(t => t.dispose());
       pmrem.dispose(); renderer.dispose();
     }

@@ -8,6 +8,14 @@ import type {BoxStoryScene} from './box-story-scene';
 const BOXES = ['dolce', 'kaleido', 'fiesta', 'votre-palais'] as const;
 type Box = typeof BOXES[number];
 const modelUrl = (box: Box) => `/models/kutular/${box}.glb`;
+/** Her kutunun mağazadaki lezzetleri; fotoğrafları kaplardaki tatlıların üstüne sırayla gelir. */
+const FLAVOURS: Record<Box, readonly string[]> = {
+  dolce: ['pistachio', 'strawberry', 'darkChocolate', 'saltedCaramel', 'forestFruits', 'tiramisu'],
+  kaleido: ['strawberry', 'pistachio', 'mango', 'darkChocolate', 'lemon', 'blueberry', 'saltedCaramel', 'vanilla'],
+  fiesta: ['raspberry', 'pistachio', 'lemon', 'darkChocolate', 'strawberry', 'caramelHazelnut', 'tiramisu', 'crumble'],
+  'votre-palais': ['strawberryCream', 'pistachio', 'darkChocolate', 'blueberry', 'tiramisu']
+};
+const flavourPhotos = (box: Box) => FLAVOURS[box].map(f => `/images/showcase/flavors/${box}-${f}.webp`);
 
 /** Kutunun kendi ekseni etrafında, kaydırma boyunca döndüğü toplam açı (radyan). */
 const SWEEP = 1.5;
@@ -108,7 +116,7 @@ export function BoxStory({poster}: {poster: string}) {
     void ready.current?.then(async s => {
       if (!s) return;
       try {
-        await Promise.all([s.show(modelUrl(box)), new Promise(r => setTimeout(r, shownOnce.current ? 280 : 0))]);
+        await Promise.all([s.show(modelUrl(box), flavourPhotos(box)), new Promise(r => setTimeout(r, shownOnce.current ? 280 : 0))]);
         if (cancelled) return;
         shownOnce.current = true;
         current.current = box; sync.current();
