@@ -482,20 +482,19 @@ legend { font-size: 13px; margin-bottom: 18px; }
 @media (max-width: 899px) { .builder { padding-bottom: 130px; } .builder-bottom { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding-bottom: max(18px, env(safe-area-inset-bottom)); } }
 
 .promo-ticker { position: sticky; top: 65px; z-index: 29; flex-shrink: 0; overflow: hidden; min-height: 33px; background: var(--color-bordo); color: var(--color-cream); border-bottom: 1px solid var(--hairline); }
-.promo-track { display: flex; width: max-content; animation: promo-travel 50s linear infinite; }
-.promo-group { display: flex; flex-shrink: 0; min-width: 100vw; justify-content: space-around; }
-.promo-group > span { display: inline-flex; align-items: center; min-height: 32px; padding-inline: 24px; white-space: nowrap; font-size: 11px; letter-spacing: .08em; }
-.promo-star { padding-left: 48px; color: var(--color-gold-bright); font-size: 10px; }
+.promo-rotator { display: grid; height: 32px; overflow: hidden; }
+/* Every sentence shares one cell; waiting ones sit above the strip and jump there without a transition. */
+.promo-line { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; min-width: 0; padding-inline: 16px; white-space: nowrap; font-size: 11px; letter-spacing: .08em; opacity: 0; transform: translateY(-100%); }
+.promo-line[data-state="active"] { opacity: 1; transform: none; transition: transform .7s cubic-bezier(.22,.8,.3,1), opacity .7s ease; }
+.promo-line[data-state="past"] { opacity: 0; transform: translateY(100%); transition: transform .7s cubic-bezier(.55,0,.7,.2), opacity .5s ease; }
+.promo-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .promo-icon { flex-shrink: 0; margin-right: 10px; color: var(--color-gold-bright); stroke-width: 1.5; }
-@keyframes promo-travel { to { transform: translateX(-50%); } }
+@media (max-width: 480px) { .promo-line { font-size: 10px; letter-spacing: .05em; } }
 @media (prefers-reduced-motion: reduce) {
-  .promo-track { animation: none; width: 100%; }
-  /* Without motion the messages sit still, wrapping onto a second line on narrow screens. */
-  .promo-group { min-width: 0; width: 100%; flex-wrap: wrap; justify-content: center; column-gap: 8px; padding-block: 4px; }
-  .promo-group + .promo-group, .promo-star { display: none; }
-  .promo-group > span { min-height: 26px; padding-inline: 12px; font-size: 10px; }
+  /* Without motion the sentences still change, but as a gentle fade in place. */
+  .promo-line, .promo-line[data-state="past"] { transform: none; }
+  .promo-line[data-state="active"], .promo-line[data-state="past"] { transition: opacity .4s ease; }
 }
-
 @media (min-width: 900px) { .promo-ticker { top: 73px; } }
 
 .home-hero { height: auto; min-height: 680px; max-height: none; }
