@@ -5,6 +5,7 @@ import {useTranslations} from 'next-intl';
 import {productImageUrl,type Product} from '@/lib/catalog';
 import {createGalleryGestures} from '@/lib/gallery-gestures';
 import {ProductVisual} from './product-visual';
+import {CardDeliveryBadge} from './same-day-countdown';
 import styles from './product-gallery.module.css';
 export function ProductGallery({product}:{product:Product}){
  const p=useTranslations('Products'),t=useTranslations('DetailGallery'),s=useTranslations('Shop');
@@ -38,6 +39,7 @@ export function ProductGallery({product}:{product:Product}){
    if(['ArrowLeft','ArrowRight','Enter',' '].includes(event.key)){event.preventDefault();move(event.key==='ArrowLeft'?-1:1);}
   }}>
    <ProductVisual image={images[index]??null} name={p.raw(`${product.id}.name`)} sizes={zoomed?'(max-width: 599px) 180vw, 1360px':'(max-width: 599px) 95vw, 680px'} preload/>
+   {product.price!==null&&<CardDeliveryBadge large/>}
   </div>
   {count>0&&<p className={styles.touchHint}>{t(count>1?'touchHint':'touchZoomHint')}</p>}
   {count>1&&<span className="sr-only" aria-live="polite" aria-atomic="true">{index+1} / {count}</span>}

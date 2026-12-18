@@ -1086,6 +1086,11 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .product-card .product-card-media:has(.card-delivery-badge) .card-gallery-dots { bottom:54px; }
 .card-delivery-badge[data-day=tomorrow] { background:color-mix(in srgb,var(--color-bordo-deep) 90%,transparent); }
 @media(max-width:599px) { .product-card .product-card-media:has(.card-delivery-badge) .card-gallery-dots { bottom:44px; } .card-delivery-badge { bottom:15px; gap:5px; padding:4px 10px 4px 8px; } .card-delivery-badge svg { width:16px; height:16px; } .card-delivery-badge span { font-size:13px; } }
+/* On the product page the label sits at the foot of the large photo, a size up. */
+.card-delivery-badge[data-size=large] { bottom:18px; gap:9px; padding:7px 17px 7px 13px; }
+.card-delivery-badge[data-size=large] svg { width:24px; height:24px; }
+.card-delivery-badge[data-size=large] span { font-size:20px; }
+@media(max-width:599px) { .card-delivery-badge[data-size=large] { bottom:12px; padding:5px 13px 5px 10px; } .card-delivery-badge[data-size=large] svg { width:19px; height:19px; } .card-delivery-badge[data-size=large] span { font-size:16px; } }
 @media(prefers-reduced-motion:reduce) { .card-delivery-badge { animation:none; } }
 /* Favourite: a small round button set on the crown of the arch. */
 .product-card > .favorite-button { position:absolute; z-index:3; top:-16px; left:50%; translate:-50% 0; width:32px; height:32px; border:1px solid var(--color-champagne); background:var(--color-cream); backdrop-filter:none; color:var(--color-bordo); transition:background-color .2s,color .2s,border-color .2s; }
