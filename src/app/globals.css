@@ -1078,6 +1078,14 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .product-card .product-placeholder>small { font-size:10px; letter-spacing:.09em; line-height:1.6; }
 .product-card .card-gallery-link:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:-5px; border-radius:999px 999px 0 0; }
 .product-card .card-gallery-dots { bottom:12px; }
+/* "Today / tomorrow at your door" on the card's photo: centred just above the gallery dots, clear of the arch's
+   curve and the heart at its crown, and of the "New" badge on the seam below. Bordo plaque, gold italic serif. */
+.card-delivery-badge { position:absolute; z-index:2; bottom:40px; left:50%; translate:-50% 0; display:flex; align-items:center; gap:7px; width:max-content; margin:0; padding:5px 13px 5px 10px; color:var(--color-gold-bright); background:color-mix(in srgb,var(--color-bordo) 92%,transparent); border-radius:999px; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-gold) 60%,transparent), inset 0 0 0 2.5px var(--color-bordo), inset 0 0 0 3px color-mix(in srgb,var(--color-gold) 28%,transparent), 0 4px 14px -6px color-mix(in srgb,var(--color-bordo-deep) 70%,transparent); pointer-events:none; animation:delivery-badge-in .5s ease-out both; }
+.card-delivery-badge svg { flex-shrink:0; width:16px; height:16px; color:var(--color-gold); }
+.card-delivery-badge span { font-family:var(--font-display); font-style:italic; font-weight:600; font-size:16px; line-height:1.2; letter-spacing:.01em; }
+.card-delivery-badge[data-day=tomorrow] { background:color-mix(in srgb,var(--color-bordo-deep) 90%,transparent); }
+@media(max-width:599px) { .card-delivery-badge { bottom:32px; gap:5px; padding:4px 10px 4px 8px; } .card-delivery-badge svg { width:13px; height:13px; } .card-delivery-badge span { font-size:13px; } }
+@media(prefers-reduced-motion:reduce) { .card-delivery-badge { animation:none; } }
 /* Favourite: a small round button set on the crown of the arch. */
 .product-card > .favorite-button { position:absolute; z-index:3; top:-16px; left:50%; translate:-50% 0; width:32px; height:32px; border:1px solid var(--color-champagne); background:var(--color-cream); backdrop-filter:none; color:var(--color-bordo); transition:background-color .2s,color .2s,border-color .2s; }
 .product-card > .favorite-button svg { width:15px; height:15px; }
@@ -3624,16 +3632,7 @@ form[data-pending] .pl-search svg { animation: nav-wait 1s ease-in-out infinite;
 .product-delivery-note { display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%; margin:0 0 20px; padding:8px 14px 8px 10px; font-size:12.5px; line-height:1.5; color:var(--color-ink); border:1px solid var(--hairline); border-radius:999px; }
 .product-delivery-note svg { flex-shrink:0; width:18px; height:18px; color:var(--color-gold-deep); }
 .product-delivery-note strong { font-weight:600; color:var(--color-bordo); }
-/* "Today / tomorrow at your door" on the product photo: a small bordo plaque with a gold hairline inside it, gold
-   serif name and a quiet second line. It never takes clicks, so tapping the photo still turns the gallery. */
-.delivery-day-badge { position:absolute; top:14px; left:14px; z-index:2; display:flex; align-items:center; gap:10px; margin:0; padding:8px 14px 8px 11px; color:var(--color-gold-bright); background:color-mix(in srgb,var(--color-bordo) 94%,transparent); border-radius:6px; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-gold) 55%,transparent), inset 0 0 0 3px var(--color-bordo), inset 0 0 0 3.6px color-mix(in srgb,var(--color-gold) 30%,transparent), 0 6px 18px -8px color-mix(in srgb,var(--color-bordo-deep) 70%,transparent); pointer-events:none; animation:delivery-badge-in .5s ease-out both; }
-.delivery-day-badge svg { flex-shrink:0; width:20px; height:20px; color:var(--color-gold); }
-.delivery-day-badge span { display:flex; flex-direction:column; line-height:1.15; }
-.delivery-day-badge strong { font-family:var(--font-display); font-style:italic; font-size:19px; font-weight:600; letter-spacing:.01em; }
-.delivery-day-badge small { margin-top:2px; font-size:10px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:color-mix(in srgb,var(--color-ink-inverse) 82%,transparent); }
-@keyframes delivery-badge-in { from { opacity:0; transform:translateY(-4px); } }
-@media(max-width:599px) { .delivery-day-badge { top:10px; left:10px; gap:8px; padding:6px 11px 6px 9px; } .delivery-day-badge svg { width:17px; height:17px; } .delivery-day-badge strong { font-size:16px; } .delivery-day-badge small { font-size:9px; } }
-@media(prefers-reduced-motion:reduce) { .delivery-day-badge { animation:none; } }
+@keyframes delivery-badge-in { from { opacity:0; } }
 
 /* The flavours, under the description: a row of medallions like the slices set round the lid's seal, each
    photo in a circle with a gold ring standing just off it and its name beneath in the display face. */

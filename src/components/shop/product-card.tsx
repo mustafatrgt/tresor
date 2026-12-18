@@ -6,6 +6,7 @@ import type {Product} from '@/lib/catalog';
 import {FavoriteButton} from './favorites-provider';
 import {PriceTag,ProductBadges} from './merch';
 import {ArchOrnament,StoaColumn} from './arch-ornament';
+import {CardDeliveryBadge} from './same-day-countdown';
 /**
  * One bay of the arcade: the photo in an arched window, and its name and price on the podium under it; the
  * first and last card of a row also carry the row's end columns. Every product is personalised before it goes in the bag, so the card only leads to its page.
@@ -22,6 +23,7 @@ export function ProductCard({product, headingLevel = 'h3'}: {product: Product; h
       <StoaColumn side="end"/>
       <div className="product-card-media">
         <ProductCardGallery product={{slug:product.slug,slugEn:product.slugEn,image:product.image,gallery:product.gallery}} name={name}/>
+        {product.price !== null && <CardDeliveryBadge/>}
       </div>
       <div className="product-card-body">
         <ProductBadges product={product} className="product-badges card-badges"/>

@@ -96,7 +96,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   return <main id="main" className="container page-section" data-product-id={product.id}>
     <Breadcrumbs label={n('breadcrumb')} items={[{label: n('home'), href: '/'}, {label: t('collection'), href: '/koleksiyonlar'}, ...(standard ? [{label: t('standardProducts'), href: {pathname: '/koleksiyonlar' as const, query: {category: 'douceurs'}}}] : []), {label: name}]}/>
     <div className="product-detail">
-      <ProductGallery key={product.id} product={product} deadline={hours.orders_open && product.price !== null ? deadline : null}/>
+      <ProductGallery key={product.id} product={product}/>
       <div className="product-info">
         {/* "New", "Bestseller" and discount sit on the category line above the name, not between the name and price. */}
         <div className="product-eyebrow">

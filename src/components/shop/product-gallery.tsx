@@ -5,10 +5,8 @@ import {useTranslations} from 'next-intl';
 import {productImageUrl,type Product} from '@/lib/catalog';
 import {createGalleryGestures} from '@/lib/gallery-gestures';
 import {ProductVisual} from './product-visual';
-import {DeliveryDayBadge} from './same-day-countdown';
 import styles from './product-gallery.module.css';
-/** `deadline` is the same-day order cut-off ("18:00"); with it a "today / tomorrow at your door" badge sits on the photo. */
-export function ProductGallery({product,deadline=null}:{product:Product;deadline?:string|null}){
+export function ProductGallery({product}:{product:Product}){
  const p=useTranslations('Products'),t=useTranslations('DetailGallery'),s=useTranslations('Shop');
  const images=[...new Set([product.image,...product.gallery].filter((path):path is string=>Boolean(path)))];
  const count=images.length;
@@ -40,7 +38,6 @@ export function ProductGallery({product,deadline=null}:{product:Product;deadline
    if(['ArrowLeft','ArrowRight','Enter',' '].includes(event.key)){event.preventDefault();move(event.key==='ArrowLeft'?-1:1);}
   }}>
    <ProductVisual image={images[index]??null} name={p.raw(`${product.id}.name`)} sizes={zoomed?'(max-width: 599px) 180vw, 1360px':'(max-width: 599px) 95vw, 680px'} preload/>
-   {deadline&&<DeliveryDayBadge deadline={deadline}/>}
   </div>
   {count>0&&<p className={styles.touchHint}>{t(count>1?'touchHint':'touchZoomHint')}</p>}
   {count>1&&<span className="sr-only" aria-live="polite" aria-atomic="true">{index+1} / {count}</span>}

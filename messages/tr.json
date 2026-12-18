@@ -1919,9 +1919,7 @@
     "m": "dk",
     "s": "sn",
     "badgeToday": "Bugün kapında",
-    "badgeTomorrow": "Yarın kapında",
-    "badgeUntil": "Son sipariş {time}",
-    "badgeAfter": "Şimdi sipariş verin"
+    "badgeTomorrow": "Yarın kapında"
   },
   "Pickup": {
     "method": "Teslim alma yöntemi",

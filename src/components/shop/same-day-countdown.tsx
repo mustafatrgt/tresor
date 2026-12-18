@@ -1,5 +1,5 @@
 'use client';
-import {useSyncExternalStore} from 'react';
+import {createContext,useContext,useSyncExternalStore,type ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
 import {Icon} from '@/components/ui';
 
@@ -30,16 +30,17 @@ export function SameDayCountdown({deadline}: {deadline: string}) {
   </p>;
 }
 
-/**
- * "Today at your door" over the product photo until the same-day deadline (Istanbul time), then "Tomorrow at your
- * door" until midnight, when it turns back. Nothing is drawn on the server, so the label never shows the wrong day.
- */
-export function DeliveryDayBadge({deadline}: {deadline: string}) {
-  const t = useTranslations('ProductDelivery'), now = useSyncExternalStore(subscribeSecond, istanbulSeconds, () => null);
-  if (now === null) return null;
+
+/** The same-day order cut-off for the whole shop ("18:00"), or null when there are no windows or orders are paused. */
+const DeadlineContext = createContext<string | null>(null);
+export function SameDayDeadlineProvider({deadline, children}: {deadline: string | null; children: ReactNode}) {
+  return <DeadlineContext.Provider value={deadline}>{children}</DeadlineContext.Provider>;
+}
+
+/** The same label on a product card's arched photo, one line, reading the cut-off from the layout. */
+export function CardDeliveryBadge() {
+  const deadline = useContext(DeadlineContext), t = useTranslations('ProductDelivery'), now = useSyncExternalStore(subscribeSecond, istanbulSeconds, () => null);
+  if (!deadline || now === null) return null;
   const [h, m] = deadline.split(':').map(Number), today = now < h * 3600 + m * 60;
-  return <p className="delivery-day-badge" data-day={today ? 'today' : 'tomorrow'}>
-    <Icon name="courier"/>
-    <span><strong>{t(today ? 'badgeToday' : 'badgeTomorrow')}</strong><small>{today ? t('badgeUntil', {time: deadline}) : t('badgeAfter')}</small></span>
-  </p>;
+  return <p className="card-delivery-badge" data-day={today ? 'today' : 'tomorrow'}><Icon name="courier"/><span>{t(today ? 'badgeToday' : 'badgeTomorrow')}</span></p>;
 }

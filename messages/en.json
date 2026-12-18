@@ -1919,9 +1919,7 @@
     "m": "m",
     "s": "s",
     "badgeToday": "At your door today",
-    "badgeTomorrow": "At your door tomorrow",
-    "badgeUntil": "Last order {time}",
-    "badgeAfter": "Order now"
+    "badgeTomorrow": "At your door tomorrow"
   },
   "Pickup": {
     "method": "How would you like to receive your order?",
