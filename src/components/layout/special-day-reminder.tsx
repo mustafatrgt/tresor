@@ -29,7 +29,7 @@ export function SpecialDayReminder({deadline}: {deadline: string | null}) {
 
   return <aside className={`day-reminder${day.urgent ? ' is-urgent' : ''}`} aria-label={t('label')}>
     <p><Icon name={day.urgent ? 'clock' : 'gift'} className="day-reminder-icon" width={15} height={15}/><strong>{headline}</strong><span className="day-reminder-sep" aria-hidden="true">·</span><span className="day-reminder-detail">{detail}</span>
-      <Link href={{pathname: '/koleksiyonlar', query: {category: day.id}}} className="day-reminder-link">{t('link')}</Link></p>
+      <Link href={{pathname: '/koleksiyonlar', query: {category: day.id}}} className="day-reminder-link"><span>{t('link')}</span></Link></p>
   </aside>;
 }
 
