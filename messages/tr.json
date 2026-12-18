@@ -1917,7 +1917,11 @@
     "left": "{hours} saat {minutes} dakika kaldı",
     "h": "sa",
     "m": "dk",
-    "s": "sn"
+    "s": "sn",
+    "badgeToday": "Bugün kapında",
+    "badgeTomorrow": "Yarın kapında",
+    "badgeUntil": "Son sipariş {time}",
+    "badgeAfter": "Şimdi sipariş verin"
   },
   "Pickup": {
     "method": "Teslim alma yöntemi",

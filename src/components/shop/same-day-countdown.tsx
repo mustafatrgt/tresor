@@ -29,3 +29,17 @@ export function SameDayCountdown({deadline}: {deadline: string}) {
     </span>
   </p>;
 }
+
+/**
+ * "Today at your door" over the product photo until the same-day deadline (Istanbul time), then "Tomorrow at your
+ * door" until midnight, when it turns back. Nothing is drawn on the server, so the label never shows the wrong day.
+ */
+export function DeliveryDayBadge({deadline}: {deadline: string}) {
+  const t = useTranslations('ProductDelivery'), now = useSyncExternalStore(subscribeSecond, istanbulSeconds, () => null);
+  if (now === null) return null;
+  const [h, m] = deadline.split(':').map(Number), today = now < h * 3600 + m * 60;
+  return <p className="delivery-day-badge" data-day={today ? 'today' : 'tomorrow'}>
+    <Icon name="courier"/>
+    <span><strong>{t(today ? 'badgeToday' : 'badgeTomorrow')}</strong><small>{today ? t('badgeUntil', {time: deadline}) : t('badgeAfter')}</small></span>
+  </p>;
+}
