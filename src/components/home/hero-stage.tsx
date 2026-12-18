@@ -37,11 +37,14 @@ export function HeroStage({image, skipLabel, children}: {image?: StageImage; ski
     const stage = root.current;
     if (!stage) return;
     if (stage.dataset.state === 'closed' && (introPlayed || matchMedia('(prefers-reduced-motion: reduce)').matches)) stage.dataset.state = 'open';
-    // Başlık şeritlerinin yüksekliği ekran genişliğiyle değişir; sahnenin üst kenarı her boyut değişiminde yeniden ölçülür.
+    // Başlık şeritlerinin yüksekliği ekran genişliğiyle değişir, bazıları (özel gün hatırlatıcısı) sayfa açıldıktan sonra gelir;
+    // sahnenin üst kenarı sayfanın boyu her değiştiğinde yeniden ölçülür. Aynı değer yeniden yazılınca bir şey değişmez, döngü olmaz.
     const measure = () => stage.style.setProperty('--hero-top', `${Math.round(stage.getBoundingClientRect().top + window.scrollY)}px`);
     measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
     window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+    return () => { observer.disconnect(); window.removeEventListener('resize', measure); };
   }, []);
 
   useEffect(() => {
