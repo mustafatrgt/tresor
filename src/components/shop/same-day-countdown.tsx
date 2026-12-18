@@ -1,5 +1,5 @@
 'use client';
-import {useSyncExternalStore} from 'react';
+import {createContext,useContext,useSyncExternalStore,type ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
 import {Icon} from '@/components/ui';
 
@@ -28,4 +28,19 @@ export function SameDayCountdown({deadline}: {deadline: string}) {
       {[[hours, t('h')], [minutes, t('m')], [seconds, t('s')]].map(([value, unit], index) => <span key={index} aria-hidden="true"><b>{pad(value as number)}</b><i>{unit}</i></span>)}
     </span>
   </p>;
+}
+
+
+/** The same-day order cut-off for the whole shop ("18:00"), or null when there are no windows or orders are paused. */
+const DeadlineContext = createContext<string | null>(null);
+export function SameDayDeadlineProvider({deadline, children}: {deadline: string | null; children: ReactNode}) {
+  return <DeadlineContext.Provider value={deadline}>{children}</DeadlineContext.Provider>;
+}
+
+/** The same label on a product card's arched photo (and, `large`, on the product page's photo), one line, reading the cut-off from the layout. */
+export function CardDeliveryBadge({large = false}: {large?: boolean}) {
+  const deadline = useContext(DeadlineContext), t = useTranslations('ProductDelivery'), now = useSyncExternalStore(subscribeSecond, istanbulSeconds, () => null);
+  if (!deadline || now === null) return null;
+  const [h, m] = deadline.split(':').map(Number), today = now < h * 3600 + m * 60;
+  return <p className="card-delivery-badge" data-size={large ? 'large' : undefined} data-day={today ? 'today' : 'tomorrow'}><Icon name="scooter"/><span>{t(today ? 'badgeToday' : 'badgeTomorrow')}</span></p>;
 }

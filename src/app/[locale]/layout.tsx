@@ -9,6 +9,7 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
 import '../globals.css';
 import {DeliveryProvider} from '@/components/shop/delivery-provider';
+import {SameDayDeadlineProvider} from '@/components/shop/same-day-countdown';
 import {CartProvider} from '@/components/shop/cart-provider';
 import {CartDrawer} from '@/components/shop/cart-drawer';
 import {FavoritesProvider} from '@/components/shop/favorites-provider';
@@ -82,7 +83,7 @@ export default async function LocaleLayout({
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas} discount={readPickupDiscount(settings.pickup_discount_cents)}><CartProvider catalogue={catalogue.products} bag={bag}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><CookieConsent/><PreviewBar/><Announcement/><Header deadline={deadline} contact={{phone: settings.contact_phone, email: settings.contact_email, whatsapp: whatsappHref(settings.whatsapp)}}/>{children}<Footer/><CartDrawer deadline={deadline}/><Toaster/><BackToTop/><AnalyticsBeacon/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
+        <NextIntlClientProvider><ToastProvider><DeliveryProvider areas={catalogue.areas} discount={readPickupDiscount(settings.pickup_discount_cents)}><CartProvider catalogue={catalogue.products} bag={bag}><FavoritesProvider catalogue={catalogue.products}><QuickViewProvider><CookieConsent/><PreviewBar/><Announcement/><Header deadline={deadline} contact={{phone: settings.contact_phone, email: settings.contact_email, whatsapp: whatsappHref(settings.whatsapp)}}/><SameDayDeadlineProvider deadline={settings.orders_open ? deadline : null}>{children}</SameDayDeadlineProvider><Footer/><CartDrawer deadline={deadline}/><Toaster/><BackToTop/><AnalyticsBeacon/></QuickViewProvider></FavoritesProvider></CartProvider></DeliveryProvider></ToastProvider></NextIntlClientProvider>
       </body>
     </html>
   );
