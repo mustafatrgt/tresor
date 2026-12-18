@@ -2513,7 +2513,7 @@ body:has(.admin-app, .admin-auth) :is(.site-footer, .back-to-top) { display: non
 @media (max-width:640px) { .settings-form .admin-form-grid { grid-template-columns:minmax(0,1fr); } }
 
 /* Maintenance screen: the shop chrome steps aside and the brand holds the page. */
-body:has(.maintenance-page) :is(.skip-link,.sticky-header,.subnav,.promo-ticker,.site-footer,.announcement-bar,.back-to-top) { display:none; }
+body:has(.maintenance-page) :is(.skip-link,.sticky-header,.subnav,.day-reminder,.promo-ticker,.site-footer,.announcement-bar,.back-to-top) { display:none; }
 /* The coming-soon page is the home page's curtain on its own: it fills the screen and opens on the notice. */
 /* Perde her zaman tam ekran: görünen alan kadar (mobilde adres çubuğu açılıp kapandıkça da), ne uzun ne kısa. */
 .maintenance-page { flex:none; display:block; height:100vh; height:100dvh; overflow:hidden; background:var(--color-bordo-deep); color:var(--color-cream); text-align:center; }
@@ -4517,7 +4517,7 @@ body:has(.admin-app, .admin-auth) .cookie-notice { display:none; }
 
 /* Yazdırma: yalnızca metin; site kabuğu, araçlar ve çerez bildirimi gizlenir. */
 @media print {
-  body:has(.legal-page) :is(.skip-link,.sticky-header,.subnav,.promo-ticker,.announcement-bar,.preview-bar,.site-footer,.back-to-top,.toast-region,.cookie-notice,.cookie-dialog,.breadcrumbs,.legal-aside,.legal-tools,.legal-top) { display:none !important; }
+  body:has(.legal-page) :is(.skip-link,.sticky-header,.subnav,.day-reminder,.promo-ticker,.announcement-bar,.preview-bar,.site-footer,.back-to-top,.toast-region,.cookie-notice,.cookie-dialog,.breadcrumbs,.legal-aside,.legal-tools,.legal-top) { display:none !important; }
   body:has(.legal-page) { background:none; color:var(--color-ink); }
   .legal-page { padding:0; min-height:0; }
   .legal-page .legal-layout { display:block; }
@@ -4698,8 +4698,8 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .menu-panel-contact a:hover { opacity:1; color:var(--color-gold-bright); }
 @media(max-width:480px) { .menu-panel-account { flex-wrap:nowrap; letter-spacing:.1em; } .menu-panel-account a { padding-inline:9px; white-space:nowrap; } .menu-panel-feature { grid-template-columns:92px minmax(0,1fr); gap:16px; padding:14px; } .menu-panel-feature h2 { font-size:22px; } }
 
-/* Yaklaşan özel gün hatırlatıcısı: başlığın üstünde tek satır, kapatılamaz. Son günlerde altın zemine geçip teslim saatini söyler. */
-.day-reminder { position:relative; display:flex; align-items:center; justify-content:center; min-height:38px; padding:7px 16px; background:var(--color-bordo-deep); color:var(--color-cream); border-bottom:1px solid color-mix(in srgb,var(--color-gold) 35%,transparent); }
+/* Yaklaşan özel gün hatırlatıcısı: logonun altında, eski Koleksiyonlar/Hikâyemiz satırının yerinde; kapatılamaz. Son günlerde altın zemine geçip teslim saatini söyler. */
+.day-reminder { position:relative; display:flex; align-items:center; justify-content:center; min-height:42px; padding:0 16px; background:var(--color-bordo-deep); color:var(--color-cream); border-top:1px solid var(--hairline); }
 .day-reminder p { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 10px; margin:0; font-size:12px; letter-spacing:.05em; text-align:center; }
 .day-reminder strong { font-family:var(--font-display); font-size:14px; font-weight:500; letter-spacing:.02em; color:var(--color-gold-bright); }
 .day-reminder-icon { flex-shrink:0; color:var(--color-gold-bright); stroke-width:1.5; }
@@ -4710,10 +4710,11 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .day-reminder.is-urgent { background:linear-gradient(90deg,var(--color-gold-deep),var(--color-gold-bright),var(--color-gold-deep)); color:var(--color-bordo-deep); }
 .day-reminder.is-urgent :is(strong,.day-reminder-icon,.day-reminder-sep,.day-reminder-link) { color:var(--color-bordo-deep); }
 @media (max-width:599px) {
-  .day-reminder { padding:6px 14px; justify-content:flex-start; }
-  .day-reminder p { justify-content:flex-start; text-align:left; font-size:11px; gap:2px 8px; }
-  .day-reminder-sep { display:none; }
-  .day-reminder-detail { flex-basis:100%; order:3; padding-left:25px; }
-  .day-reminder-link { order:2; }
+  /* Telefonda tek satır kalır ki perde aşağı itilmesin; teslim saati zaten alttaki kayan şeritte yazıyor. */
+  .day-reminder { padding:0 12px; }
+  .day-reminder p { flex-wrap:nowrap; font-size:11px; gap:8px; }
+  .day-reminder strong { font-size:13px; white-space:nowrap; }
+  .day-reminder :is(.day-reminder-sep,.day-reminder-detail) { display:none; }
+  .day-reminder-link { font-size:10px; letter-spacing:.12em; white-space:nowrap; }
 }
-body:has(.maintenance-page) .day-reminder { display:none; }
+@media (min-width:900px) { .day-reminder { min-height:40px; } }
