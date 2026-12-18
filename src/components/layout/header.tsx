@@ -19,7 +19,10 @@ export type HeaderContact = {phone: string; email: string; whatsapp: string | nu
 export function Header({deadline, contact}: {deadline: string | null; contact: HeaderContact}) {
   const t = useTranslations('Nav'); const c = useTranslations('CategoryMenu'); const locale = useLocale(); const pathname = usePathname(); const params = useParams();
   // This page in the other language. Product and legal pages then forward to their own address in that language.
-  const here = {pathname, params} as unknown as ComponentProps<typeof Link>['href'];
+  // In maintenance a shop address is shown the maintenance page, so the route's own params (a product's slug) are
+  // missing; the language switch then points at the home page instead of failing to build the address.
+  const complete = [...pathname.matchAll(/\[(?:\.\.\.)?(\w+)\]/g)].every(([, key]) => params[key] !== undefined);
+  const here = (complete ? {pathname, params} : '/') as unknown as ComponentProps<typeof Link>['href'];
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
