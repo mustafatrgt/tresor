@@ -4672,9 +4672,12 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .menu-panel-label { margin:26px 0 4px; font-family:var(--font-sans); font-size:10px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:var(--color-gold); }
 .menu-panel-categories { display:grid; }
 .menu-panel-categories a { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:52px; padding:10px 0; border-bottom:1px solid var(--hairline); font-family:var(--font-display); font-size:22px; font-weight:500; line-height:1.15; color:var(--color-cream); transition:color 180ms ease,padding 220ms ease; }
-.menu-panel-categories a svg { flex-shrink:0; width:18px; color:var(--color-gold); transition:transform 220ms ease; }
+.menu-panel-categories a > svg { flex-shrink:0; width:18px; color:var(--color-gold); transition:transform 220ms ease; }
 .menu-panel-categories a:hover { color:var(--color-gold-bright); padding-left:6px; }
-.menu-panel-categories a:hover svg { transform:translateX(4px); }
+.menu-panel-categories a:hover > svg { transform:translateX(4px); }
+.menu-category-name { display:inline-flex; align-items:center; gap:14px; }
+.menu-category-icon { flex-shrink:0; width:17px; height:17px; color:var(--color-gold); opacity:.62; transition:opacity 180ms ease,color 180ms ease; }
+.menu-panel-categories a:hover .menu-category-icon,.menu-panel-categories a:focus-visible .menu-category-icon { opacity:1; color:var(--color-gold-bright); }
 .menu-panel-feature { display:grid; grid-template-columns:112px minmax(0,1fr); gap:20px; align-items:center; margin-top:30px; padding:18px; border:1px solid var(--hairline); background:color-mix(in srgb,var(--color-bordo) 35%,transparent); }
 .menu-panel-arch { position:relative; aspect-ratio:3/4; overflow:hidden; border:1px solid var(--color-gold-deep); border-radius:999px 999px 0 0; background:radial-gradient(90% 70% at 50% 35%,var(--color-bordo-light),var(--color-bordo-deep)); }
 .menu-panel-arch::after { content:""; position:absolute; inset:4px; border:1px solid color-mix(in srgb,var(--color-gold) 45%,transparent); border-radius:inherit; pointer-events:none; }
