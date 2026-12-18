@@ -4709,7 +4709,7 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 /* Ayırıcı, soldaki yazılar arasındakiyle aynı nokta. */
 .day-reminder-link::before { content:'·'; font-family:var(--font-sans); font-weight:400; color:var(--color-gold); }
 /* Kelime genişliğinde ince altın alt çizgi; üzerine gelince soldan sağa yeniden çizilir. */
-.day-reminder-link span { padding-bottom:4px; margin-bottom:-4px; background:linear-gradient(color-mix(in srgb,var(--color-gold) 70%,transparent),color-mix(in srgb,var(--color-gold) 70%,transparent)) left bottom / 100% 1px no-repeat; }
+.day-reminder-link span { line-height:1.2; padding-bottom:1px; background:linear-gradient(color-mix(in srgb,var(--color-gold) 70%,transparent),color-mix(in srgb,var(--color-gold) 70%,transparent)) left 0 bottom 0 / 100% 1px no-repeat; }
 .day-reminder-link:hover span { background-image:linear-gradient(var(--color-cream),var(--color-cream)); animation:reminder-underline .45s ease-out; }
 @keyframes reminder-underline { from { background-size:0 1px; } }
 @media (prefers-reduced-motion: reduce) { .day-reminder-link:hover span { animation:none; } }
