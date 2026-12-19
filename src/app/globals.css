@@ -759,6 +759,8 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .assurance-line { fill:none; }
 .assurance-line.faint { opacity:.5; }
 .assurance-ink { fill:var(--color-bordo-deep); }
+.assurance-limb-edge { fill:none; stroke:var(--color-gold-bright); }
+.assurance-limb-fill { fill:none; stroke:var(--color-bordo-deep); }
 .assurance-sparkle { fill:var(--color-gold-bright); stroke:none; transform-box:fill-box; transform-origin:center; animation:assurance-twinkle 3.2s ease-in-out infinite; }
 .assurance-sparkle.delayed { animation-delay:-1.1s; }
 .assurance-sparkle.late { animation-delay:-2.2s; }

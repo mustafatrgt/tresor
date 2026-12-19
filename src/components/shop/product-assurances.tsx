@@ -13,6 +13,29 @@ import {useTranslations} from 'next-intl';
 const sparkle = (x: number, y: number, r: number) =>
   `M${x} ${y - r}c${r * .18} ${r * .62} ${r * .2} ${r * .64} ${r} ${r}c-${r * .8} ${r * .36} -${r * .82} ${r * .38} -${r} ${r}c-${r * .18} -${r * .62} -${r * .2} -${r * .64} -${r} -${r}c${r * .8} -${r * .36} ${r * .82} -${r * .38} ${r} -${r}Z`;
 
+/* Seated courier with real proportions: torso, bent arm reaching the grip,
+   thigh and shin to the floorboard. Each limb is a thick gold stroke with a
+   slightly thinner fill on top, so joints merge into one clean outline. */
+type Limb = [d: string, width: number];
+function Limbs({parts}: {parts: Limb[]}) {
+  return <g>
+    {parts.map(([d, w]) => <path key={`e${d}`} className="assurance-limb-edge" d={d} strokeWidth={w}/>)}
+    {parts.map(([d, w]) => <path key={`f${d}`} className="assurance-limb-fill" d={d} strokeWidth={w - 4.4}/>)}
+  </g>;
+}
+
+function Courier() {
+  return <g className="assurance-rider">
+    <Limbs parts={[['M162 126L208 132', 18], ['M208 132L220 179', 13], ['M219 183L234 185', 9]]}/>
+    <Limbs parts={[['M160 121L176 82', 28], ['M179 74L181 68', 9]]}/>
+    <path className="assurance-line faint" d="M171 94l-6 24"/>
+    <Limbs parts={[['M177 82L197 106', 12], ['M197 106L229 100', 10]]}/>
+    <rect className="assurance-ink" x="228" y="94" width="11" height="11" rx="4"/>
+    <circle className="assurance-ink" cx="184" cy="57" r="14"/>
+    <path className="assurance-ink" d="M187 50h9c2 0 4 1 5 3l2 8h-16Z"/>
+  </g>;
+}
+
 function CourierArtwork() {
   return <svg viewBox="0 0 360 250" aria-hidden="true" className="assurance-artwork">
     <g className="assurance-strokes">
@@ -27,18 +50,8 @@ function CourierArtwork() {
         <path className="assurance-line faint" d="M122 172c22-10 52-12 82-9"/>
         <path className="assurance-ink" d="M132 148c0-7 5-11 12-11h46c6 0 9 5 8 11Z"/>
         <path className="assurance-line" d="M156 190h80"/>
-        {/* Courier: helmet, jacket, arm to the grip, leg down to the floorboard. */}
-        <g className="assurance-rider">
-          <path className="assurance-ink" d="M168 132c-2-24 4-46 18-56 8-4 18-2 22 6l-8 50Z"/>
-          <path className="assurance-ink" d="M168 122h44c8 0 12 7 10 14l4 46h8c4 0 6 4 4 8h-22l-3-46h-45Z"/>
-          <path className="assurance-ink" d="M198 80l23 19 16-14 5 6-19 19c-2 2-5 2-7 0l-20-16Z"/>
-          <path className="assurance-line faint" d="M190 84l-4 30"/>
-          <path className="assurance-line" d="M198 68v8"/>
-          <path className="assurance-ink" d="M184 66c0-11 7-19 16-19s15 8 15 18v5h-12l-4 4h-15Z"/>
-          <path className="assurance-ink" d="M201 57h14v9h-11Z"/>
-        </g>
         {/* Leg shield, steering column, handlebar and lamp. */}
-        <path className="assurance-ink" d="M236 190c2-32 6-60 12-86h16c2 28 6 48 12 66A30 30 0 0 0 248 189Z"/>
+        <path className="assurance-ink" d="M236 190c2-30 6-54 12-78h16c2 24 6 42 12 58A30 30 0 0 0 248 189Z"/>
         <path className="assurance-line" d="M246 200a30 30 0 0 1 60 0"/>
         </g>
         {[125, 276].map(cx => <g key={cx} className="assurance-wheel">
@@ -47,12 +60,12 @@ function CourierArtwork() {
           <path className="assurance-line faint" d={`M${cx - 15} 200h8M${cx + 7} 200h8M${cx} 185v8M${cx} 207v8`}/>
         </g>)}
         <g className="assurance-ride">
-        <path className="assurance-line" d="M256 104l-2-18M228 86h44"/>
-        {/* Gloved fist closes over the grip, drawn above the bar. */}
-        <path className="assurance-ink" d="M234 81h9a5 5 0 0 1 5 5v1a5 5 0 0 1-5 5h-9Z"/>
-        <path className="assurance-line faint" d="M240 81v11"/>
-        <path className="assurance-ink" d="M265 109h8a6 6 0 0 1 0 12h-7"/>
-        <path className="assurance-line faint" d="M285 111l9-3M286 115h10M285 119l9 3"/>
+        {/* Column, handlebar cover and the grip pointing back to the rider. */}
+        <path className="assurance-line" d="M257 112v-8M248 99h-14"/>
+        <path className="assurance-ink" d="M249 93h20a6 6 0 0 1 0 12h-20a6 6 0 0 1 0-12Z"/>
+        <path className="assurance-ink" d="M266 118h7a6 6 0 0 1 0 12h-6"/>
+        <path className="assurance-line faint" d="M285 120l9-3M286 124h10M285 128l9 3"/>
+        <Courier/>
         {/* Gift box on the rear rack, tied with a ribbon. */}
         <path className="assurance-line" d="M86 141h50M110 141l2 13"/>
         <rect className="assurance-ink" x="91" y="111" width="42" height="30" rx="1.5"/>
