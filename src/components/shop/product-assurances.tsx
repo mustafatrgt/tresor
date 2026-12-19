@@ -27,6 +27,17 @@ function CourierArtwork() {
         <path className="assurance-line faint" d="M122 172c22-10 52-12 82-9"/>
         <path className="assurance-ink" d="M132 148c0-7 5-11 12-11h46c6 0 9 5 8 11Z"/>
         <path className="assurance-line" d="M156 190h80"/>
+        {/* Courier: helmet, jacket, arm to the grip, leg down to the floorboard. */}
+        <g className="assurance-rider">
+          <path className="assurance-ink" d="M168 132c-2-24 4-46 18-56 8-4 18-2 22 6l-8 50Z"/>
+          <path className="assurance-ink" d="M168 122h44c8 0 12 7 10 14l4 46h8c4 0 6 4 4 8h-22l-3-46h-45Z"/>
+          <path className="assurance-ink" d="M198 80l23 19 16-14 5 6-19 19c-2 2-5 2-7 0l-20-16Z"/>
+          <circle className="assurance-ink" cx="241" cy="87" r="4"/>
+          <path className="assurance-line faint" d="M190 84l-4 30"/>
+          <path className="assurance-line" d="M198 68v8"/>
+          <path className="assurance-ink" d="M184 66c0-11 7-19 16-19s15 8 15 18v5h-12l-4 4h-15Z"/>
+          <path className="assurance-ink" d="M201 57h14v9h-11Z"/>
+        </g>
         {/* Leg shield, steering column, handlebar and lamp. */}
         <path className="assurance-ink" d="M236 190c2-32 6-60 12-86h16c2 28 6 48 12 66A30 30 0 0 0 248 189Z"/>
         <path className="assurance-line" d="M246 200a30 30 0 0 1 60 0"/>
