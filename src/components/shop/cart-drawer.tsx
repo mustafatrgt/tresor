@@ -93,7 +93,7 @@ export function CartDrawer({deadline}:{deadline:string|null}){
      </dl>
      <Link href="/odeme" className="button button-block" onClick={closeDrawer}><Icon name="lock"/><span>{c('checkout')}</span><Icon name="arrow"/></Link>
      <div className="drawer-links"><Link href="/sepet" className="text-link" onClick={closeDrawer}>{t('viewCart')}</Link><button type="button" className="text-link" onClick={closeDrawer}>{t('continue')}</button></div>
-     {!pickup&&<p className="drawer-assurance"><Icon name="courier"/>{nav('tickerCourier')}</p>}
+     {!pickup&&<p className="drawer-assurance"><Icon name="scooter"/>{nav('tickerCourier')}</p>}
     </footer>
    </>}
   </div>

@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {Icon} from '@/components/ui';
 
 const items = [
-  {key: 'tickerCourier', icon: 'courier'},
+  {key: 'tickerCourier', icon: 'scooter'},
   {key: 'tickerSameDay', icon: 'clock'},
   {key: 'tickerSecure', icon: 'shield'},
   {key: 'tickerMessage', icon: 'gift'}
