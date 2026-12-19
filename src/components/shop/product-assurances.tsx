@@ -33,8 +33,10 @@ function CourierArtwork() {
         {/* Leg shield, steering column, handlebar and lamp. */}
         <path className="assurance-ink" d="M236 190c2-32 6-60 12-86h16c2 28 10 52 28 72-14 3-26 8-36 14Z"/>
         <path className="assurance-ink" d="M256 196c2-18 12-26 22-26 12 0 21 10 22 26"/>
-        <path className="assurance-line" d="M256 104l-2-18M236 86h36M236 86l-6-3"/>
-        <circle className="assurance-ink" cx="278" cy="91" r="7"/>
+        <path className="assurance-line" d="M256 104l-2-18M238 86h32"/>
+        <path className="assurance-line" d="M236 86h-4M272 86h4"/>
+        <path className="assurance-ink" d="M265 109h8a6 6 0 0 1 0 12h-7"/>
+        <path className="assurance-line faint" d="M285 111l9-3M286 115h10M285 119l9 3"/>
         {/* Gift box on the rear rack, tied with a ribbon. */}
         <path className="assurance-line" d="M86 141h50M110 141l2 13"/>
         <rect className="assurance-ink" x="91" y="111" width="42" height="30" rx="1.5"/>
