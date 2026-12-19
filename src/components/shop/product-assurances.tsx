@@ -21,18 +21,18 @@ function CourierArtwork() {
         <g className="assurance-speed">
           <path className="assurance-line" d="M58 166h26M48 179h30M62 192h22"/>
         </g>
-        {[125, 274].map(cx => <g key={cx}>
+        {/* Rear cowl wraps the back wheel; seat sits on top. */}
+        <path className="assurance-ink" d="M98.5 186C98 162 116 148 144 148h56c10 0 14 8 12 20l-4 18h-56.5A30 30 0 0 0 98.5 186Z"/>
+        <path className="assurance-line faint" d="M122 172c22-10 52-12 82-9"/>
+        <path className="assurance-ink" d="M132 148c0-7 5-11 12-11h46c6 0 9 5 8 11Z"/>
+        <path className="assurance-line" d="M156 190h80"/>
+        {/* Leg shield, steering column, handlebar and lamp. */}
+        <path className="assurance-ink" d="M236 190c2-32 6-60 12-86h16c2 28 6 48 12 66A30 30 0 0 0 248 189Z"/>
+        <path className="assurance-line" d="M246 200a30 30 0 0 1 60 0"/>
+        {[125, 276].map(cx => <g key={cx}>
           <circle className="assurance-ink" cx={cx} cy="200" r="24"/>
           <circle className="assurance-line faint" cx={cx} cy="200" r="7"/>
         </g>)}
-        {/* Rear cowl wraps the back wheel; seat sits on top. */}
-        <path className="assurance-ink" d="M100 192c-2-27 16-44 44-44h56c10 0 14 8 12 20l-4 18h-56c-2-14-12-22-26-22s-24 10-26 28Z"/>
-        <path className="assurance-line faint" d="M122 172c22-10 52-12 82-9"/>
-        <path className="assurance-ink" d="M132 148c0-7 5-11 12-11h46c6 0 9 5 8 11Z"/>
-        <path className="assurance-line" d="M154 190h96"/>
-        {/* Leg shield, steering column, handlebar and lamp. */}
-        <path className="assurance-ink" d="M236 190c2-32 6-60 12-86h16c2 28 10 52 28 72-14 3-26 8-36 14Z"/>
-        <path className="assurance-ink" d="M256 196c2-18 12-26 22-26 12 0 21 10 22 26"/>
         <path className="assurance-line" d="M256 104l-2-18M238 86h32"/>
         <path className="assurance-line" d="M236 86h-4M272 86h4"/>
         <path className="assurance-ink" d="M265 109h8a6 6 0 0 1 0 12h-7"/>
