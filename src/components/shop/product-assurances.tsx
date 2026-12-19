@@ -32,7 +32,6 @@ function CourierArtwork() {
           <path className="assurance-ink" d="M168 132c-2-24 4-46 18-56 8-4 18-2 22 6l-8 50Z"/>
           <path className="assurance-ink" d="M168 122h44c8 0 12 7 10 14l4 46h8c4 0 6 4 4 8h-22l-3-46h-45Z"/>
           <path className="assurance-ink" d="M198 80l23 19 16-14 5 6-19 19c-2 2-5 2-7 0l-20-16Z"/>
-          <circle className="assurance-ink" cx="241" cy="87" r="4"/>
           <path className="assurance-line faint" d="M190 84l-4 30"/>
           <path className="assurance-line" d="M198 68v8"/>
           <path className="assurance-ink" d="M184 66c0-11 7-19 16-19s15 8 15 18v5h-12l-4 4h-15Z"/>
@@ -48,8 +47,10 @@ function CourierArtwork() {
           <path className="assurance-line faint" d={`M${cx - 15} 200h8M${cx + 7} 200h8M${cx} 185v8M${cx} 207v8`}/>
         </g>)}
         <g className="assurance-ride">
-        <path className="assurance-line" d="M256 104l-2-18M238 86h32"/>
-        <path className="assurance-line" d="M236 86h-4M272 86h4"/>
+        <path className="assurance-line" d="M256 104l-2-18M228 86h44"/>
+        {/* Gloved fist closes over the grip, drawn above the bar. */}
+        <path className="assurance-ink" d="M234 81h9a5 5 0 0 1 5 5v1a5 5 0 0 1-5 5h-9Z"/>
+        <path className="assurance-line faint" d="M240 81v11"/>
         <path className="assurance-ink" d="M265 109h8a6 6 0 0 1 0 12h-7"/>
         <path className="assurance-line faint" d="M285 111l9-3M286 115h10M285 119l9 3"/>
         {/* Gift box on the rear rack, tied with a ribbon. */}
