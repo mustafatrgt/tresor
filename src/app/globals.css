@@ -778,6 +778,15 @@ legend { font-size: 13px; margin-bottom: 18px; }
 @keyframes assurance-speed-fade { from { opacity:1; } to { opacity:.45; } }
 @keyframes assurance-shield-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 .assurance-speed { opacity:.45; }
+/* Riding loop: wheels turn, the body rocks a hair, road and streaks run back. */
+.assurance-wheel { transform-box:fill-box; transform-origin:center; animation:assurance-wheel-turn 1s linear infinite; }
+.assurance-ride { animation:assurance-ride-bob .5s ease-in-out infinite alternate; }
+.assurance-road { stroke-dasharray:28 14; animation:assurance-road-run .6s linear infinite; }
+.assurance-streak { stroke-dasharray:14 10; animation:assurance-streak-run .4s linear infinite; }
+@keyframes assurance-wheel-turn { to { transform:rotate(360deg); } }
+@keyframes assurance-ride-bob { from { transform:translateY(0); } to { transform:translateY(-1.5px); } }
+@keyframes assurance-road-run { to { stroke-dashoffset:42; } }
+@keyframes assurance-streak-run { to { stroke-dashoffset:24; } }
 @media(prefers-reduced-motion:reduce) { .product-assurances *,.product-assurances .assurance-sparkle { animation:none!important; } .product-assurances .assurance-card { opacity:1!important; transform:none!important; } }
 
 .about-actions { display:flex; flex-wrap:wrap; gap:16px; margin-top:32px; }

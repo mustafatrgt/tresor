@@ -16,11 +16,12 @@ const sparkle = (x: number, y: number, r: number) =>
 function CourierArtwork() {
   return <svg viewBox="0 0 360 250" aria-hidden="true" className="assurance-artwork">
     <g className="assurance-strokes">
-      <path className="assurance-line faint" d="M78 226h214"/>
+      <path className="assurance-line faint assurance-road" d="M78 226h214"/>
       <g className="assurance-scooter">
         <g className="assurance-speed">
-          <path className="assurance-line" d="M58 166h26M48 179h30M62 192h22"/>
+          <path className="assurance-line assurance-streak" d="M58 166h26M48 179h30M62 192h22"/>
         </g>
+        <g className="assurance-ride">
         {/* Rear cowl wraps the back wheel; seat sits on top. */}
         <path className="assurance-ink" d="M98.5 186C98 162 116 148 144 148h56c10 0 14 8 12 20l-4 18h-56.5A30 30 0 0 0 98.5 186Z"/>
         <path className="assurance-line faint" d="M122 172c22-10 52-12 82-9"/>
@@ -29,10 +30,13 @@ function CourierArtwork() {
         {/* Leg shield, steering column, handlebar and lamp. */}
         <path className="assurance-ink" d="M236 190c2-32 6-60 12-86h16c2 28 6 48 12 66A30 30 0 0 0 248 189Z"/>
         <path className="assurance-line" d="M246 200a30 30 0 0 1 60 0"/>
-        {[125, 276].map(cx => <g key={cx}>
+        </g>
+        {[125, 276].map(cx => <g key={cx} className="assurance-wheel">
           <circle className="assurance-ink" cx={cx} cy="200" r="24"/>
           <circle className="assurance-line faint" cx={cx} cy="200" r="7"/>
+          <path className="assurance-line faint" d={`M${cx - 15} 200h8M${cx + 7} 200h8M${cx} 185v8M${cx} 207v8`}/>
         </g>)}
+        <g className="assurance-ride">
         <path className="assurance-line" d="M256 104l-2-18M238 86h32"/>
         <path className="assurance-line" d="M236 86h-4M272 86h4"/>
         <path className="assurance-ink" d="M265 109h8a6 6 0 0 1 0 12h-7"/>
@@ -43,6 +47,7 @@ function CourierArtwork() {
         <rect className="assurance-ink" x="87" y="101" width="50" height="10" rx="1.5"/>
         <path className="assurance-line" d="M112 101v40"/>
         <path className="assurance-ink" d="M112 101c-5-9-15-11-15-4 0 4 8 5 15 4Zm0 0c5-9 15-11 15-4 0 4-8 5-15 4Z"/>
+        </g>
       </g>
       <path className="assurance-sparkle" d={sparkle(296, 72, 7)}/>
     </g>
