@@ -6,8 +6,8 @@
     "categories": "Douceurs · Fleurs · Cadeaux"
   },
   "Metadata": {
-    "title": "Trésor — Hediye Etme Sanatı",
-    "description": "El yapımı tatlılar, çiçekler ve açıldığında bir hikâyeye dönüşen özel tasarım hediye kutuları. Trésor koleksiyonlarını keşfedin, kendi kutunuzu tasarlayın."
+    "title": "Trésor — Adana'da Tatlı, Çiçek ve Hediye Kutusu Siparişi",
+    "description": "El yapımı tatlılar, taze buket çiçekler ve açıldığında bir hikâyeye dönüşen hediye kutuları. Seyhan, Çukurova, Yüreğir ve Sarıçam'a teslimat."
   },
   "Nav": {
     "home": "Ana sayfa",
@@ -50,7 +50,8 @@
     "featuredTitle": "Votre Palais",
     "featuredText": "Saray cephesinden ilham alan, kat kat tatlılarla dolu imza kutumuz.",
     "featuredAlt": "Bordo mermer kaide üzerinde Votre Palais hediye kutusu ve tatlıları",
-    "discover": "Keşfet"
+    "discover": "Keşfet",
+    "guide": "Rehber"
   },
   "Home": {
     "eyebrow": "Özel günler için, özenle",
@@ -283,7 +284,6 @@
     "view": "Kutuyu keşfet",
     "from": "Başlangıç",
     "preview": "Test koleksiyonu · Gerçek sipariş veya ödeme oluşturulmaz.",
-    "noCategory": "Bu kategori için ayrı ürünler henüz eklenmedi. Birlikte sunulan hediye kutularını keşfedebilir veya kendi kutunuzu tasarlayabilirsiniz.",
     "related": "Biraz daha ilham",
     "details": "Kutu hakkında",
     "contents": "İçindekiler",
@@ -609,7 +609,8 @@
     "corporate": "Kurumsal",
     "professions": "Mesleklere Özel",
     "contact": "İletişim",
-    "empty": "Bu kategoriye henüz ürün eklenmedi."
+    "empty": "Bu kategoriye henüz ürün eklenmedi.",
+    "flowersAndDesserts": "Çiçek ve Tatlı"
   },
   "Cheesecake": {
     "flavors": {
@@ -2058,7 +2059,8 @@
       "mothers": "Her gün yanınızda olan sevgiye, ona özel bir karşılık.",
       "valentines": "Sevdiğinize, yalnızca ona ait bir an armağan edin.",
       "sweets": "Paylaşıldıkça güzelleşen tatlar, özenle bir arada.",
-      "gifts": "Bir araya gelen küçük sürprizler, unutulmayacak bir an."
+      "gifts": "Bir araya gelen küçük sürprizler, unutulmayacak bir an.",
+      "flowersAndDesserts": "Bir buket çiçek gözü, el yapımı bir tatlı kalbi mutlu eder."
     }
   },
   "Legal": {
@@ -2820,7 +2822,17 @@
   "SpecialDays": {
     "family": "Sevdiklerimize özel",
     "professions": "Mesleklere özel günler",
-    "celebrations": "Kutlamalar ve bayramlar"
+    "celebrations": "Kutlamalar ve bayramlar",
+    "title": "Her özel ana bir Trésor",
+    "intro": "Bir doğum günü, mesleğinize duyulan saygı, ailece bir kutlama… Sevdiklerinize değer verdiğinizi söylemenin zarif bir yolunu keşfedin.",
+    "eyebrow": "Özel günler",
+    "familyLead": "Annenize, babanıza, sevgilinize ya da en yakın dostunuza; sevginizi söylemenin tatlı bir yolu.",
+    "professionsLead": "Emeğiyle hayatımıza dokunanlara, kendi günlerinde zarif bir teşekkür.",
+    "celebrationsLead": "Doğum günlerinden bayramlara, sofrayı ve kalbi bir araya getiren anlar için.",
+    "count": "{count} özel gün",
+    "seeGifts": "Hediyeleri gör",
+    "ctaTitle": "Aradığınız gün listede yok mu?",
+    "ctaText": "Her ana uyan bir kutu tasarlayın: lezzetinizi seçin, notunuzu ekleyin, gerisini biz hazırlayalım."
   },
   "Personalizer": {
     "title": "Hediyeni kişiselleştir",
@@ -3550,5 +3562,412 @@
     "cta": "Hediyeni şimdi seç",
     "urgent": "Bugün teslimat için son sipariş saati {time}",
     "link": "Keşfet"
+  },
+  "SeoPages": {
+    "faqTitle": "Sık sorulan sorular",
+    "pages": {
+      "collection": {
+        "title": "Hediye Kutusu ve Tatlı Kutusu Siparişi — Adana | Trésor",
+        "description": "El yapımı tatlılarla hazırlanan hediye kutuları, çiçekli setler ve kişiye özel kutular. Adana'da Seyhan, Çukurova, Yüreğir ve Sarıçam'a teslimat.",
+        "h1": "Hediye Kutuları",
+        "intro": "Trésor'da her hediye kutusu, açıldığında bir hikâyeye dönüşsün diye hazırlanır. El yapımı tatlılar, taze çiçekler, balonlar ve peluşlar; bir teşekkürden unutulmaz bir kutlamaya kadar her anı tamamlar.[[if:builder]] Hazır kutularımızdan birini seçebilir ya da kendi kutunuzu tasarlayabilirsiniz.[[/if]]",
+        "sections": [
+          {
+            "title": "Tatlı kutuları",
+            "body": "[[if:baseCheesecake,sanSebastianMagnum,waffleTaco,anadolu,tiramisu]]Paylaşmalık 8'li kutular: Base Cheesecake, San Sebastian Magnum, Waffle Taco, Anadolu ve Tiramisu. Her kutuda birden fazla lezzet var. Böylece herkes kendi favorisini bulur.[[/if]]"
+          },
+          {
+            "title": "Hediye sepeti yerine hediye kutusu",
+            "body": "Hediye sepetinin bolluğunu, özenle tasarlanmış bir kutunun zarafetiyle buluşturuyoruz. Çiçekli setler, balonlu kutlama paketleri ve peluşlu kutular tek bir pakette gelir."
+          },
+          {
+            "title": "Kişiye özel hediye",
+            "body": "Hediye mesajınızı ürün sayfasında yazın.[[if:builder]] Lezzetleri ve kutunun içeriğini kendiniz seçmek isterseniz [Kutunu Tasarla](/kutunu-tasarla) ile kişiye özel bir hediye hazırlayın.[[/if]]"
+          },
+          {
+            "title": "Her özel gün için bir kutu",
+            "body": "Doğum günü, yıldönümü, Sevgililer Günü, Anneler Günü, Öğretmenler Günü… Tüm koleksiyonlar [Özel Günler](/ozel-gunler) sayfasında."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Hediye kutusuna not ekleyebilir miyim?",
+            "a": "Evet. Ürün sayfasında 120 karaktere kadar mesaj yazabilirsiniz."
+          },
+          {
+            "q": "Kutunun içeriğini değiştirebilir miyim?",
+            "a": "Hazır kutularımızın içeriği sabittir.[[if:builder]] Lezzetleri kendiniz seçmek için Kutunu Tasarla sayfasını kullanabilirsiniz.[[/if]]"
+          },
+          {
+            "q": "Hangi bölgelere teslim ediyorsunuz?",
+            "a": "Adana'da Seyhan, Çukurova, Yüreğir ve Sarıçam."
+          },
+          {
+            "q": "Mağazadan teslim alabilir miyim?",
+            "a": "[[if:discount]]Evet. Mağazadan teslim alınan siparişlerde sepet toplamından {discount} düşülür.[[/if]]"
+          }
+        ]
+      },
+      "flowers": {
+        "title": "Adana Çiçekçi — Çiçek Siparişi ve Buket | Trésor",
+        "description": "Adana'da çiçek siparişi: taze buket çiçekler, tatlı ve hediye kutularıyla. Seyhan, Çukurova, Yüreğir ve Sarıçam'a teslimat.",
+        "h1": "Adana'da Çiçek Siparişi",
+        "intro": "Bir buket çiçek, söylemek istediğiniz şeyi sizden önce anlatır. Trésor'da çiçekleri tek başına değil, hikâyesini tamamlayan bir hediye olarak hazırlıyoruz. Taze buketler; el yapımı tatlılar, balonlar ve peluşlarla aynı hediyede buluşuyor. Adana'da sevdiğiniz birine çiçek göndermek için siparişinizi verin, teslimat gününü ve saat aralığını seçin, gerisini bize bırakın.",
+        "sections": [
+          {
+            "title": "Adana'nın dört ilçesine çiçek teslimatı",
+            "body": "Çiçek siparişlerinizi Seyhan, Çukurova, Yüreğir ve Sarıçam'daki adreslere teslim ediyoruz. Ürün sayfasında mahallenizi seçtiğinizde, adresinize teslimat yapılıp yapılmadığını hemen görürsünüz.[[if:discount]] Çiçeği kendiniz almak isterseniz \"Mağazadan teslim alacağım\" seçeneği siparişinize {discount} indirim uygular.[[/if]]"
+          },
+          {
+            "title": "Buket çiçek mi, çiçekli hediye kutusu mu?",
+            "body": "Yalnızca çiçek göndermek isteyenler için buketlerimiz var. Biraz daha fazlasını söylemek isteyenler için de çiçek ve tatlıyı bir araya getiren setlerimiz var.[[if:sanSebastianBouquet,cheesecakeBouquet]] 8'li San Sebastian Magnum ya da Base Cheesecake kutusuyla gelen buketler, doğum günü ve yıldönümü kutlamalarında en çok tercih edilen seçenekler.[[/if]]"
+          },
+          {
+            "title": "Mevsimin en taze çiçekleri",
+            "body": "Çiçeklerimizi her gün taze alıyoruz. Bu yüzden buketinizdeki çiçeklerin türü ve tonu, mevsime göre görseldekinden biraz farklı olabilir. Özen ve zarafet ise her zaman aynıdır."
+          },
+          {
+            "title": "Hangi gün için çiçek gönderilir?",
+            "body": "Doğum günü, yıldönümü, yeni iş, geçmiş olsun, teşekkür ya da hiçbir sebep olmadan… Her duygu için hazırlanmış koleksiyonları [Özel Günler](/ozel-gunler) sayfasında bulabilirsiniz. Hangi çiçeğin ne anlattığını merak ediyorsanız [Çiçeklerin Anlamı](/rehber/ciceklerin-anlami) rehberimize göz atın."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Adana'da hangi bölgelere çiçek gönderebilirim?",
+            "a": "Şu anda Seyhan, Çukurova, Yüreğir ve Sarıçam ilçelerindeki adreslere teslimat yapıyoruz."
+          },
+          {
+            "q": "Teslimat saatini seçebilir miyim?",
+            "a": "Evet. Ödeme adımında teslimat gününü ve size uygun saat aralığını seçebilirsiniz."
+          },
+          {
+            "q": "Çiçeğe not ekleyebilir miyim?",
+            "a": "Evet. Ürün sayfasında 120 karaktere kadar kişisel bir mesaj yazabilirsiniz."
+          },
+          {
+            "q": "Buketteki çiçekler görseldekiyle birebir aynı mı olur?",
+            "a": "Çiçeklerimiz günlük ve mevsimsel olduğu için tür ve renkte küçük farklar olabilir."
+          },
+          {
+            "q": "Mağazadan teslim alırsam indirim var mı?",
+            "a": "[[if:discount]]Evet. Mağazadan teslim alınan siparişlerde sepet toplamından {discount} düşülür.[[/if]]"
+          }
+        ]
+      },
+      "birthday": {
+        "title": "Doğum Günü Hediyesi ve Doğum Günü Tatlısı — Adana | Trésor",
+        "description": "Doğum günü için paylaşmalık tatlı kutuları, buket çiçek, balon ve peluşlu hediye setleri. Adana'da Seyhan, Çukurova, Yüreğir ve Sarıçam'a teslimat.",
+        "h1": "Doğum Günü Hediyesi ve Doğum Günü Tatlısı",
+        "intro": "Yeni bir yaş, hep hatırlanacak bir anı hak eder. Trésor'un doğum günü koleksiyonunda masaya konduğunda herkesi bir araya getiren paylaşmalık tatlı kutuları var. Bunlar buket çiçek, uçan balon ve peluşlarla tamamlanabiliyor. Sevdiğiniz kişiye doğum günü hediyesi arıyorsanız, kutlamanın tamamını tek bir kutuda gönderebilirsiniz.",
+        "sections": [
+          {
+            "title": "Doğum günü pastasına paylaşmalık bir alternatif",
+            "body": "Klasik pasta yerine herkesin kendi lezzetini seçtiği bir tatlı kutusu:\n\n[[if:baseCheesecake]]- **Base Cheesecake:** Frambuazdan tuzlu karamele 8 farklı lezzet, 8 üçgen dilim, 6–8 kişilik.[[/if]]\n[[if:sanSebastianMagnum]]- **San Sebastian Magnum:** 8'li kutu.[[/if]]\n[[if:tiramisu]]- **Tiramisu:** 6 lezzet, 8–10 kişilik.[[/if]]\n[[if:waffleTaco]]- **Waffle Taco:** 8 çeşit.[[/if]]\n\nMumu üzerine koyun, kutlama hazır."
+          },
+          {
+            "title": "Doğum günü hediye setleri",
+            "body": "[[if:sanSebastianBouquet]]- *Sevgiliye:* San Sebastian + buket çiçek ya da kalpli balonlu setler.[[/if]]\n[[if:cheesecakeBouquet]]- *Anneye:* Base Cheesecake + buket çiçek.[[/if]]\n[[if:laJoieBirthday,chickBouquet]]- *Çocuklara:* La Joie Doğum Günü Paketi (4 uçan balon, peluş oyuncak ve 8'li La Joie Anadolu) ya da Civciv + Buket Çiçek.[[/if]]\n[[if:cheesecakeBouquetBearBalloon]]- *Kalabalık kutlamalara:* Base Cheesecake, buket çiçek, peluş ayıcık ve uçan balon bir arada.[[/if]]"
+          },
+          {
+            "title": "Doğum gününe çiçek eklemek",
+            "body": "Bir buket çiçek, doğum günü hediyesini tamamlar. Şakayık ve karışık buketler doğum günlerinin en sevilenleri. Tüm buketleri [Çiçekler](/koleksiyonlar/cicekler) sayfasında görebilirsiniz."
+          },
+          {
+            "title": "Notunuz da hediyenin parçası",
+            "body": "Ürün sayfasında 120 karaktere kadar bir doğum günü mesajı yazın. Mesajınızı kutuyla birlikte teslim ediyoruz."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Doğum günü pastası yapıyor musunuz?",
+            "a": "Klasik katlı pasta hazırlamıyoruz. Bunun yerine 6–10 kişilik, paylaşmalık tatlı kutuları sunuyoruz. Doğum günü masasına pasta gibi konur, herkes kendi lezzetini seçer."
+          },
+          {
+            "q": "Doğum günü hediyesi hangi gün teslim edilir?",
+            "a": "Ödeme adımında seçtiğiniz gün ve saat aralığında teslim ederiz."
+          },
+          {
+            "q": "Hediyeye balon ve peluş ekleyebilir miyim?",
+            "a": "Evet. Balonlu ve peluşlu setlerimiz var; balon ve peluşları ayrıca da sepete ekleyebilirsiniz."
+          },
+          {
+            "q": "Hangi bölgelere teslimat yapıyorsunuz?",
+            "a": "Adana'da Seyhan, Çukurova, Yüreğir ve Sarıçam."
+          }
+        ]
+      },
+      "valentines": {
+        "title": "Sevgililer Günü Hediyesi ve Çiçek — Adana | Trésor",
+        "description": "14 Şubat için gül buketi, çiçekli tatlı kutuları ve sevgiliye özel hediyeler. Adana'da Seyhan, Çukurova, Yüreğir ve Sarıçam'a teslimat.",
+        "h1": "Sevgililer Günü Hediyesi",
+        "intro": "14 Şubat, sevginizi bir kez daha seçtiğinizi söylemenin en güzel bahanesi. Trésor'un Sevgililer Günü koleksiyonunda güller, el yapımı tatlılar ve kalpli balonlar, açıldığında yüzünü güldüren tek bir hediyede buluşuyor.",
+        "sections": [
+          {
+            "title": "Klasik ama asla sıradan değil: gül buketi",
+            "body": "Kırmızı gül tutkuyu, beyaz gül sade ve saf bir sevgiyi anlatır. Buketinizi tek başına ya da bir tatlı kutusuyla birlikte gönderebilirsiniz."
+          },
+          {
+            "title": "Çiçek ve tatlı bir arada",
+            "body": "Sevdiğiniz kişi hem tatlıya hem çiçeğe dayanamıyorsa ikisini aynı hediyede gönderin.[[if:sanSebastianBouquet,cheesecakeBouquet]] San Sebastian ya da cheesecake kutusuyla hazırlanan buketlerimiz 14 Şubat'ın en sevilenleri arasında.[[/if]]"
+          },
+          {
+            "title": "Kalpli balonlar ve peluşlar",
+            "body": "[[if:redHeartBalloon]]Kırmızı kalpli bir uçan balon ya da sarılmalık bir peluş, hediyenizi sürprize dönüştürür.[[/if]]"
+          },
+          {
+            "title": "14 Şubat'ta geç kalmamak için",
+            "body": "Sevgililer Günü en yoğun teslimat günümüzdür. Siparişinizi birkaç gün önceden verip teslimat saat aralığını şimdiden seçmenizi öneririz."
+          }
+        ],
+        "faq": [
+          {
+            "q": "14 Şubat'ta teslimat yapıyor musunuz?",
+            "a": "Evet. Ödeme adımında 14 Şubat'ı ve uygun saat aralığını seçebilirsiniz."
+          },
+          {
+            "q": "Hediyeye not ekleyebilir miyim?",
+            "a": "Evet. Ürün sayfasındaki mesaj alanına 120 karaktere kadar yazabilirsiniz."
+          },
+          {
+            "q": "Hangi bölgelere teslimat yapıyorsunuz?",
+            "a": "Adana'da Seyhan, Çukurova, Yüreğir ve Sarıçam."
+          }
+        ]
+      },
+      "mothers": {
+        "title": "Anneler Günü Hediyesi ve Çiçek — Adana | Trésor",
+        "description": "Anneler Günü için çiçekli tatlı kutuları, buketler ve anneye özel hediyeler. Adana'da Seyhan, Çukurova, Yüreğir ve Sarıçam'a teslimat.",
+        "h1": "Anneler Günü Hediyesi",
+        "intro": "Sevgisiyle her yeri ev yapan annelere, emeğine yakışan bir teşekkür. Trésor'un Anneler Günü koleksiyonunda taze çiçekler, el yapımı tatlılar ve ona özel yazdığınız bir not, tek bir zarif hediyede buluşuyor.",
+        "sections": [
+          {
+            "title": "Anneye çiçek: lilyum, lale ve pembe gül",
+            "body": "Lilyum zarafeti, lale ilkbaharın neşesini, pembe gül şefkati anlatır. Mayıs'ın en sevilen buketleri ve çiçekli setler [Çiçekler](/koleksiyonlar/cicekler) sayfasında."
+          },
+          {
+            "title": "Çiçek ve tatlı bir arada",
+            "body": "[[if:cheesecakeBouquet,sanSebastianBouquet]]Base Cheesecake + Buket Çiçek ya da San Sebastian + Buket Çiçek: annenizin sofrasına hem renk hem tat getiren, ailece paylaşılacak bir hediye.[[/if]]"
+          },
+          {
+            "title": "Anneler Günü'ne özel kutu",
+            "body": "[[if:mother]]\"İyi ki Varsın Canım Annem\" kutusunda altı makaron, kuru çiçekler ve kapağı açıldığında yükselen çiçekli bir kâğıt sahne var.[[/if]]"
+          },
+          {
+            "title": "Notunuzu unutmayın",
+            "body": "Anneler Günü'nde en çok saklanan şey hediyenin yanındaki nottur. Ürün sayfasında 120 karaktere kadar mesajınızı yazın."
+          },
+          {
+            "title": "Anneler Günü'nde geç kalmamak için",
+            "body": "Anneler Günü haftası en yoğun dönemimizdir. Siparişinizi birkaç gün önceden verip teslimat saat aralığını seçmenizi öneririz."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Anneler Günü'nde teslimat yapıyor musunuz?",
+            "a": "Evet. Ödeme adımında Anneler Günü'nü ve uygun saat aralığını seçebilirsiniz."
+          },
+          {
+            "q": "Anneme farklı bir ilçeye gönderebilir miyim?",
+            "a": "Seyhan, Çukurova, Yüreğir ve Sarıçam'daki tüm adreslere gönderebilirsiniz."
+          },
+          {
+            "q": "Hediyeye not ekleyebilir miyim?",
+            "a": "Evet, 120 karaktere kadar."
+          }
+        ]
+      },
+      "teachers": {
+        "title": "Öğretmenler Günü Hediyesi — Adana | Trésor",
+        "description": "24 Kasım için öğretmene teşekkür kutuları, makaron, çiçek ve tatlı hediyeleri. Adana'da Seyhan, Çukurova, Yüreğir ve Sarıçam'a teslimat.",
+        "h1": "Öğretmenler Günü Hediyesi",
+        "intro": "İz bırakan öğretmenlere, kendi günlerinde içten bir teşekkür. 24 Kasım'da öğretmeninize ya da çocuğunuzun öğretmenine, emeğini hatırladığınızı gösteren zarif bir hediye gönderin.",
+        "sections": [
+          {
+            "title": "Öğretmenlere teşekkür kutusu",
+            "body": "[[if:teacher]]\"İyi ki Varsınız Öğretmenim\" kutusunun kapağı açıldığında kitaplar, çiçekler ve bir teşekkür sahnesi canlanır. İçinde sekiz makaron ve sizin mesajınız var.[[/if]]"
+          },
+          {
+            "title": "Öğretmene çiçek",
+            "body": "Orkide ve lilyum, teşekkürün en zarif hâlidir. Sade bir buket ya da çiçekli bir tatlı kutusu, öğretmenler odasında paylaşılacak bir sürpriz olur."
+          },
+          {
+            "title": "Sınıfça hediye",
+            "body": "Bir sınıfın velileri birlikte hediye vermek istiyorsa, paylaşmalık 8'li tatlı kutuları tüm öğretmenler odasına yeter."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Okula teslimat yapıyor musunuz?",
+            "a": "Okul, teslimat bölgemizdeyse (Seyhan, Çukurova, Yüreğir, Sarıçam) evet. Ödeme adımında okulun adresini ve uygun saat aralığını girin."
+          },
+          {
+            "q": "Kartta sınıfın adını yazabilir miyim?",
+            "a": "Evet. Hediye mesajı alanına 120 karaktere kadar yazabilirsiniz."
+          }
+        ]
+      },
+      "newYear": {
+        "title": "Yılbaşı Hediyesi, Kokina ve Hediye Kutuları — Adana | Trésor",
+        "description": "Yeni yıl için tatlı kutuları, kokina ve çiçekli hediyeler, kurumsal yılbaşı hediyeleri. Adana'da Seyhan, Çukurova, Yüreğir ve Sarıçam'a teslimat.",
+        "h1": "Yılbaşı Hediyesi",
+        "intro": "Yeni bir yıla tatlı bir başlangıç. Trésor'un yılbaşı koleksiyonunda sevdiklerinizle, ekibinizle ya da müşterilerinizle paylaşacağınız tatlı kutuları ve çiçekli hediyeler var.",
+        "sections": [
+          {
+            "title": "Kokina: yeni yılın şans çiçeği",
+            "body": "[[if:kokina]]Kırmızı meyveleriyle kokina, yeni yılda şans ve bereket dilemenin geleneksel yoludur. Kokinalı buketler, sezon boyunca stok durumuna göre koleksiyonda yer alır.[[/if]]"
+          },
+          {
+            "title": "Yılbaşı hediye kutusu",
+            "body": "Paylaşmalık 8'li kutular yılbaşı sofrasının ve ofisteki kutlamanın yıldızıdır.[[if:baseCheesecake,sanSebastianMagnum,tiramisu]] Base Cheesecake, San Sebastian Magnum ve Tiramisu kalabalık masalar için idealdir.[[/if]]"
+          },
+          {
+            "title": "Kurumsal yılbaşı hediyeleri",
+            "body": "Ekibinize ya da müşterilerinize toplu yılbaşı hediyesi göndermek için [Kurumsal](/koleksiyonlar/kurumsal) sayfamıza göz atın ya da bize yazın."
+          }
+        ],
+        "faq": [
+          {
+            "q": "31 Aralık'ta teslimat yapıyor musunuz?",
+            "a": "Ödeme adımında açık olan günleri ve saat aralıklarını görebilirsiniz. Yılbaşı haftası yoğun olduğu için erken sipariş vermenizi öneririz."
+          },
+          {
+            "q": "Toplu sipariş verebilir miyim?",
+            "a": "Evet. Kurumsal ve toplu siparişler için bizimle iletişime geçin."
+          }
+        ]
+      },
+      "flowersAndDesserts": {
+        "title": "Çiçek ve Tatlı Hediye Kutuları — Adana | Trésor",
+        "description": "Taze buket çiçek ile el yapımı San Sebastian ve cheesecake aynı hediyede. Adana'da çiçekli tatlı kutusu siparişi verin.",
+        "h1": "Çiçek ve Tatlı, Aynı Hediyede",
+        "intro": "Bazı hediyeler tek başına yeterli değildir. Bir buket çiçek gözü, el yapımı bir tatlı kalbi mutlu eder.[[if:sanSebastianBouquet,cheesecakeBouquet]] Trésor'da ikisini aynı hediyede buluşturuyoruz: taze buketler, 8'li San Sebastian ya da cheesecake kutusuyla birlikte, isterseniz bir balon ya da peluşla tamamlanarak kapınıza geliyor.[[/if]]",
+        "sections": [
+          {
+            "title": "Çiçek ve çikolata yerine çiçek ve patisserie",
+            "body": "Klasik çiçek-çikolata ikilisinin Trésor yorumu: günlük hazırlanan tatlılar. Paylaşmalık 8'li kutular, bir kutlamayı masaya taşır."
+          },
+          {
+            "title": "Hangi set kime?",
+            "body": "[[if:sanSebastianBouquet]]- *Sevgiliye ve yıldönümüne:* San Sebastian + buket çiçek[[/if]]\n[[if:cheesecakeBouquetBearBalloon]]- *Doğum gününe:* Base Cheesecake + buket + peluş ayıcık + uçan balon[[/if]]\n[[if:chickBouquet]]- *Çocuklara ve yeni doğana:* Civciv + buket çiçek[[/if]]\n- *Geçmiş olsun için:* Sade bir buket ve tatlı kutusu"
+          },
+          {
+            "title": "Tazelik notu",
+            "body": "Çiçeklerimiz günlük alınır; tür ve renkleri mevsime göre değişebilir. Tatlıların içerik ve alerjen bilgileri her ürünün sayfasında yer alır."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Çiçek ve tatlı aynı anda mı teslim edilir?",
+            "a": "Evet. Set olarak hazırlanır ve tek teslimatta gelir."
+          },
+          {
+            "q": "Tatlının lezzetini seçebilir miyim?",
+            "a": "Setlerdeki kutular karışık lezzetlidir.[[if:builder]] Lezzetleri kendiniz seçmek için Kutunu Tasarla sayfasını kullanabilirsiniz.[[/if]]"
+          }
+        ]
+      }
+    }
+  },
+  "Guides": {
+    "eyebrow": "Rehber",
+    "title": "Rehber",
+    "intro": "Çiçek ve hediye seçerken işinize yarayacak kısa yazılar.",
+    "read": "Yazıyı oku",
+    "articles": {
+      "flowerMeanings": {
+        "title": "Çiçeklerin Anlamı: Hangi Çiçek Kime Gönderilir? | Trésor",
+        "description": "Kırmızı gül, beyaz gül, şakayık, lilyum, orkide, lale ve papatya ne anlatır? Doğru çiçeği doğru kişiye göndermek için kısa rehber.",
+        "h1": "Çiçeklerin Anlamı: Hangi Çiçek Kime Gönderilir?",
+        "intro": "Çiçek göndermek, duygunuzu kelimelere dökmeden anlatmanın en eski yollarından biridir. Ama her çiçek aynı şeyi söylemez. Bu rehberde en sevilen çiçeklerin neyi anlattığını ve hangi durumda tercih edildiğini derledik. Böylece göndereceğiniz buket, söylemek istediğinizi tam olarak söyler.",
+        "sections": [
+          {
+            "title": "Kırmızı gül: tutku ve aşk",
+            "body": "Sevgililer Günü'nün ve yıldönümlerinin vazgeçilmezi. Tek bir kırmızı gül bile güçlü bir mesajdır. Buket hâlinde ise \"seni seçiyorum\" demenin en klasik yoludur."
+          },
+          {
+            "title": "Beyaz gül: saflık, yeni başlangıç ve saygı",
+            "body": "Nişan ve düğünlerde, yeni bir başlangıcı kutlarken ya da derin bir saygıyı ifade ederken tercih edilir. Sade ve zarif bir jest arayanlara uygundur."
+          },
+          {
+            "title": "Şakayık: mutluluk ve bolluk",
+            "body": "Kat kat açan yapraklarıyla romantik ve şenlikli bir çiçektir. Doğum günleri, bebek müjdeleri ve evlilik yıldönümleri için çok yakışır. Mevsimi ilkbahar başıdır; en gösterişli hâlini bu dönemde alır."
+          },
+          {
+            "title": "Lilyum: zarafet ve asalet",
+            "body": "Güçlü kokusu ve büyük çiçekleriyle etkileyici bir hediyedir. Annelere, tebrik ve yeni iş kutlamalarına uygundur. Kokuya hassas kişiler ve evcil hayvan bulunan evler için başka bir çiçek seçmek daha doğru olabilir."
+          },
+          {
+            "title": "Orkide: uzun ömürlü bir sevgi",
+            "body": "Saksıda uzun süre yaşayan orkide kalıcılığı anlatır. İş yeri açılışları, yeni ev ve öğretmenlere teşekkür için sık tercih edilir."
+          },
+          {
+            "title": "Lale: zarif bir ilkbahar mesajı",
+            "body": "İlkbaharın simgesidir ve Nisan'da en çok aranan buketlerden biridir. Sade, şık ve neşelidir; Anneler Günü öncesinde de güzel bir seçimdir."
+          },
+          {
+            "title": "Papatya: içtenlik ve neşe",
+            "body": "Gösterişsiz ama içten. Arkadaşlara, \"iyi ki varsın\" demek için ya da hiçbir sebep olmadan gönderilebilecek en samimi çiçek."
+          },
+          {
+            "title": "Kokina: yeni yılın şans çiçeği",
+            "body": "Kırmızı meyveleriyle kokina, yılbaşında şans ve bereket dilemek için verilir. Aralık'ın en çok aranan buketidir."
+          },
+          {
+            "title": "Kısa seçim tablosu",
+            "body": "| Durum | Önerilen çiçek |\n|---|---|\n| Sevgiliye, yıldönümü | Kırmızı gül, şakayık |\n| Anneye | Lilyum, lale, pembe gül |\n| Doğum günü | Şakayık, papatya, karışık buket |\n| Yeni iş, açılış | Orkide, lilyum |\n| Geçmiş olsun | Papatya, beyaz gül (kokusuz tercih edin) |\n| Teşekkür, öğretmene | Orkide, lale |\n| Yılbaşı | Kokina |"
+          }
+        ],
+        "closing": "Hangi çiçeği seçerseniz seçin, yanına küçük bir tatlı eklemek mesajınızı tamamlar. [Çiçek ve tatlı setlerimize](/koleksiyonlar/cicek-ve-tatli) göz atın."
+      },
+      "giftIdeas": {
+        "title": "Anlamlı ve Farklı Hediye Fikirleri: Unutulmayacak 10 Öneri | Trésor",
+        "description": "Sevgiliye, anneye, arkadaşa ya da erkeğe alınacak en anlamlı hediye ne? Kişiye özel, deneyim ve tatlı odaklı farklı hediye fikirleri.",
+        "h1": "Anlamlı ve Farklı Hediye Fikirleri",
+        "intro": "En anlamlı hediye en pahalı olanı değil, karşınızdakini gerçekten tanıdığınızı gösterendir. \"Ne alsam?\" sorusuna takıldıysanız, işte unutulmayacak, farklı ve kalpten gelen hediye fikirleri.",
+        "sections": [
+          {
+            "title": "1. Onun için tasarlanmış bir kutu",
+            "body": "Sevdiği tatlıları, en sevdiği çiçeği ve kendi yazdığınız bir notu tek bir kutuda toplayın. Kişiye özel bir hediye, \"seni düşündüm\" demenin en güçlü yoludur.[[if:builder]] [Kutunu Tasarla](/kutunu-tasarla)[[/if]]"
+          },
+          {
+            "title": "2. Anlamı olan bir çiçek",
+            "body": "Gülün tutkuyu, papatyanın içtenliği anlattığını bilerek seçilen bir buket, sıradan bir çiçekten çok daha fazlasını söyler. [Çiçeklerin Anlamı](/rehber/ciceklerin-anlami)"
+          },
+          {
+            "title": "3. Paylaşmalık bir tatlı sofrası",
+            "body": "Hediyeyi birlikte yaşanan bir ana dönüştürün.[[if:sanSebastianMagnum,baseCheesecake]] 8'li bir San Sebastian ya da cheesecake kutusu, akşamı küçük bir kutlamaya çevirir.[[/if]]"
+          },
+          {
+            "title": "4. El yazısıyla bir mektup",
+            "body": "Dijital çağda el yazısı bir not, en uzun saklanan hediyelerden biridir. Hediyenize mutlaka kısa bir mesaj ekleyin."
+          },
+          {
+            "title": "5. Bir anıyı canlandıran hediye",
+            "body": "İlk buluşmada yediğiniz tatlı ya da birlikte gittiğiniz bir yerin çiçeği… Ortak bir anıya gönderme yapan hediyeler unutulmaz."
+          },
+          {
+            "title": "6. Sürpriz teslimat",
+            "body": "Hediyenin kendisi kadar nasıl ulaştığı da önemlidir. İş yerine ya da kapıya beklenmedik bir anda gelen bir kutu, günün tamamını değiştirir."
+          },
+          {
+            "title": "7. Erkeğe alınacak anlamlı hediye",
+            "body": "Erkeklere de çiçek gönderilir! Sade bir buket, yanında sevdiği tatlı ve kısa bir not, beklenmedik ve akılda kalan bir jesttir."
+          },
+          {
+            "title": "8. Anneye: emeğine teşekkür eden bir hediye",
+            "body": "Lilyum ya da lale buketiyle paylaşmalık bir tatlı kutusu, \"iyi ki varsın\"ın en tatlı hâlidir."
+          },
+          {
+            "title": "9. Çocuklara: oyun ve tatlı bir arada",
+            "body": "Balonlar, peluş bir arkadaş ve küçük bir tatlı kutusu, çocukların hatırlayacağı bir sürprizdir."
+          },
+          {
+            "title": "10. Sebepsiz bir hediye",
+            "body": "En anlamlı hediye bazen hiçbir özel günü beklemeden gönderilendir. \"İçimden geldi\" demek yeter."
+          }
+        ],
+        "closing": "Trésor'da her hediye, açıldığında bir hikâyeye dönüşsün diye hazırlanır. [Koleksiyonlarımızı](/koleksiyonlar) keşfedin[[if:builder]] ya da kendi kutunuzu tasarlayın[[/if]]."
+      }
+    }
   }
 }

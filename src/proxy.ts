@@ -3,6 +3,8 @@ import {refreshStoreSession} from '@/lib/supabase/session';
 import {NextResponse, type NextRequest} from 'next/server';
 import {maintenanceExempt, maintenanceOn, PREVIEW_COOKIE} from '@/lib/maintenance';
 import {routing} from '@/i18n/routing';
+import {getPathname} from '@/i18n/navigation';
+import {collectionPageHref, legacyCollectionTarget} from '@/lib/collection-pages';
 
 // Next.js 16'da `middleware` dosya kuralı `proxy` olarak yeniden adlandırıldı.
 // next-intl'in createMiddleware'i döndürdüğü fonksiyon aynı imzayı kullanır.
@@ -19,7 +21,25 @@ export default async function proxy(request: NextRequest) {
   response.headers.set('Cache-Control', 'no-store');
   return response;
  }
+ const moved = movedCollection(request);
+ if (moved) return moved;
  return refreshStoreSession(request, internationalize(request));
+}
+
+/**
+ * Categories used to be filters of one page (/koleksiyonlar?category=<id>, ?occasion=<id>). Each now has its own
+ * address, so the old ones move there permanently (308) and search engines carry them over.
+ */
+function movedCollection(request: NextRequest) {
+ const {pathname, searchParams} = request.nextUrl;
+ const match = /^(?:\/(tr|en))?\/(?:koleksiyonlar|collections)\/?$/.exec(pathname);
+ if (!match || (!searchParams.has('category') && !searchParams.has('occasion'))) return null;
+ const locale = match[1] === 'en' || pathname.startsWith('/en') ? 'en' : 'tr';
+ const page = legacyCollectionTarget(searchParams.get('category'), searchParams.get('occasion'));
+ const url = request.nextUrl.clone();
+ url.pathname = getPathname({locale, href: page ? collectionPageHref(page, locale) : '/koleksiyonlar'});
+ url.searchParams.delete('category'); url.searchParams.delete('occasion');
+ return NextResponse.redirect(url, 308);
 }
 
 export const config = {

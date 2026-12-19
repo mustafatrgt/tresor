@@ -4744,3 +4744,84 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
   .day-reminder-link { gap:8px; font-size:13px; white-space:nowrap; }
 }
 @media (min-width:900px) { .day-reminder { min-height:40px; } }
+
+/* Özel günler hub sayfası (/ozel-gunler) */
+.special-days-page .page-intro { margin-bottom:12px; }
+.occasion-group { margin-block:56px; }
+.occasion-group-head { display:grid; grid-template-columns:48px minmax(0,1fr); align-items:center; gap:6px 18px; padding-bottom:20px; margin-bottom:26px; border-bottom:1px solid var(--hairline); }
+.occasion-group-icon { display:grid; place-items:center; width:48px; height:48px; border:1px solid var(--hairline); border-radius:50%; background:var(--color-paper); color:var(--color-gold-deep); }
+.occasion-group-head h2 { margin:0; font-size:clamp(26px,2.6vw,34px); font-weight:400; line-height:1.15; }
+.occasion-group-head p { margin:6px 0 0; max-width:620px; font-size:14px; line-height:1.6; color:var(--color-bordo-light); }
+.occasion-group-count { grid-column:2; justify-self:start; padding:5px 12px; border:1px solid var(--hairline); border-radius:999px; font-size:11px; letter-spacing:.08em; color:var(--color-bordo-light); white-space:nowrap; }
+.occasion-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:0; padding:0; list-style:none; }
+.occasion-tile { position:relative; display:grid; grid-template-rows:auto 1fr auto; justify-items:center; gap:10px; height:100%; min-height:200px; padding:40px 16px 22px; border:1px solid var(--color-cream-dark); border-radius:999px 999px 14px 14px; background:var(--color-paper); text-align:center; color:var(--color-bordo); transition:background .25s, border-color .25s, transform .25s, box-shadow .25s; }
+.occasion-tile::before { content:""; position:absolute; inset:7px; border:1px solid color-mix(in srgb, var(--color-gold) 38%, transparent); border-radius:inherit; pointer-events:none; transition:border-color .25s; }
+.occasion-tile-mark { font-size:15px; color:var(--color-gold-deep); }
+.occasion-tile strong { align-self:center; font-family:var(--font-display); font-size:clamp(20px,2vw,24px); font-weight:500; line-height:1.2; }
+.occasion-tile-cta { display:inline-flex; align-items:center; gap:6px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--color-gold-deep); }
+.occasion-tile-cta svg { width:14px; height:14px; transition:transform .25s; }
+.occasion-tile:hover { border-color:var(--color-bordo-deep); background:var(--color-bordo-deep); color:var(--color-cream); transform:translateY(-3px); box-shadow:0 22px 40px -28px var(--color-bordo-deep); }
+.occasion-tile:hover::before { border-color:color-mix(in srgb, var(--color-gold) 70%, transparent); }
+.occasion-tile:hover .occasion-tile-cta, .occasion-tile:hover .occasion-tile-mark { color:var(--color-gold-bright); }
+.occasion-tile:hover .occasion-tile-cta svg { transform:translateX(3px); }
+.occasion-tile:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:4px; }
+.occasion-cta { display:grid; gap:18px; margin-top:64px; padding:32px 28px; border-radius:16px; background:var(--color-bordo-deep); color:var(--color-cream); }
+.occasion-cta-mark { font-size:26px; color:var(--color-gold-bright); }
+.occasion-cta h2 { margin:0 0 8px; font-size:clamp(26px,2.6vw,34px); font-weight:400; color:var(--color-cream); }
+.occasion-cta p { margin:0; max-width:560px; font-size:14px; line-height:1.7; color:color-mix(in srgb, var(--color-cream) 78%, transparent); }
+.occasion-cta .button { justify-self:start; }
+@media (prefers-reduced-motion: reduce) { .occasion-tile, .occasion-tile-cta svg { transition:none; } .occasion-tile:hover { transform:none; } }
+@media (min-width:700px) {
+  .occasion-group-head { grid-template-columns:48px minmax(0,1fr) auto; }
+  .occasion-group-count { grid-column:auto; justify-self:end; }
+  .occasion-tiles { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .occasion-cta { grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:28px; padding:40px 44px; }
+}
+@media (min-width:1100px) { .occasion-tiles { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+@media (max-width:699px) { .occasion-tiles { gap:10px; } .occasion-tile { min-height:150px; gap:6px; padding:26px 10px 16px; } .occasion-tile strong { font-size:19px; } }
+
+/* Sayfa metni: kategori ve özel gün sayfalarında ürünlerin altındaki giriş, bölümler ve SSS; rehber yazıları */
+.page-content { display:grid; gap:56px; margin-top:72px; padding-top:56px; border-top:1px solid var(--hairline); }
+.page-content-body { position:relative; max-width:760px; color:var(--color-ink); font-size:15px; line-height:1.8; }
+.page-content-mark { display:block; margin-bottom:18px; font-size:18px; color:var(--color-gold-deep); }
+.page-content-intro p { margin:0 0 18px; font-family:var(--font-display); font-size:clamp(20px,2vw,24px); line-height:1.5; color:var(--color-bordo); }
+.page-content-section { margin-top:40px; }
+.page-content-section h2 { margin:0 0 14px; font-size:clamp(26px,2.6vw,32px); line-height:1.2; color:var(--color-bordo); }
+.page-content-section p { margin:0 0 14px; }
+.page-content-body ul { display:grid; gap:10px; margin:0 0 16px; padding:0; list-style:none; }
+.page-content-body li { position:relative; padding-left:22px; }
+.page-content-body li::before { content:"✦"; position:absolute; left:0; top:.15em; font-size:10px; color:var(--color-gold-deep); }
+.page-content-body strong { font-weight:600; color:var(--color-bordo); }
+.page-content-body em { font-family:var(--font-display); font-size:1.1em; color:var(--color-bordo); }
+.page-content-body a { color:var(--color-bordo); border-bottom:1px solid var(--color-gold); transition:color .2s, border-color .2s; }
+.page-content-body a:hover { color:var(--color-bordo-light); border-color:var(--color-gold-deep); }
+.page-content-closing { margin-top:40px; padding-top:24px; border-top:1px solid var(--hairline); font-family:var(--font-display); font-size:20px; line-height:1.5; color:var(--color-bordo); }
+.page-content-closing p { margin:0; }
+.page-content-table { overflow-x:auto; margin:6px 0 16px; border:1px solid var(--color-cream-dark); border-radius:12px; background:var(--color-paper); }
+.page-content-table table { width:100%; border-collapse:collapse; font-size:14px; }
+.page-content-table th, .page-content-table td { padding:12px 16px; text-align:left; vertical-align:top; border-bottom:1px solid var(--color-cream-dark); }
+.page-content-table thead th { font-size:10px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--color-bordo-light); }
+.page-content-table tbody th { font-weight:500; color:var(--color-bordo); }
+.page-content-table tr:last-child > * { border-bottom:0; }
+.page-content-faq { max-width:860px; }
+.page-content-faq h2 { margin:0 0 20px; font-size:clamp(26px,2.6vw,34px); color:var(--color-bordo); }
+@media (min-width:1000px) { .page-content { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:72px; align-items:start; } .page-content-faq { position:sticky; top:calc(var(--sticky-header-offset) + 24px); } }
+@media (prefers-reduced-motion: reduce) { .page-content-body a { transition:none; } }
+
+.guide-list { display:grid; gap:16px; margin:0; padding:0; list-style:none; }
+.guide-card { display:grid; gap:10px; height:100%; padding:32px 28px 26px; border:1px solid var(--color-cream-dark); border-radius:16px; background:var(--color-paper); color:var(--color-bordo); transition:border-color .25s, transform .25s, box-shadow .25s; }
+.guide-card-mark { font-size:15px; color:var(--color-gold-deep); }
+.guide-card h2 { margin:0; font-size:clamp(24px,2.4vw,30px); line-height:1.2; }
+.guide-card p { margin:0; font-size:14px; line-height:1.7; color:var(--color-bordo-light); }
+.guide-card-cta { display:inline-flex; align-items:center; gap:6px; margin-top:6px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--color-gold-deep); }
+.guide-card-cta svg { width:14px; height:14px; }
+.guide-card:hover { border-color:var(--color-gold); transform:translateY(-3px); box-shadow:0 22px 40px -30px var(--color-bordo-deep); }
+.guide-card:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:4px; }
+@media (min-width:800px) { .guide-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { .guide-card { transition:none; } .guide-card:hover { transform:none; } }
+.guide-article { display:grid; gap:48px; max-width:820px; margin-inline:auto; }
+.guide-head h1 { margin:14px 0 10px; font-size:clamp(36px,4.6vw,58px); line-height:1.1; color:var(--color-bordo); }
+.guide-date { margin:0 0 28px; font-size:12px; letter-spacing:.08em; color:var(--color-bordo-light); }
+.guide-art { position:relative; aspect-ratio:16 / 9; overflow:hidden; border-radius:999px 999px 16px 16px; background:var(--color-cream-dark); }
+.guide-art img { object-fit:cover; }
+.guide-article .page-content-body { max-width:none; }

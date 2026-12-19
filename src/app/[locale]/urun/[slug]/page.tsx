@@ -20,6 +20,7 @@ import {PriceTag,ProductBadges} from '@/components/shop/merch';
 import {redirect} from '@/i18n/navigation';
 import {Breadcrumbs} from '@/components/breadcrumbs';
 import {findBySlug, localizedSlug, productHref} from '@/lib/product-path';
+import {categoryHref} from '@/lib/collection-pages';
 import {FavoriteButton} from '@/components/shop/favorites-provider';
 import {ProductShare} from '@/components/shop/product-share';
 import {SameDayCountdown} from '@/components/shop/same-day-countdown';
@@ -94,7 +95,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
     : (details?.flavors ?? []).map(id => ({key: id, name: c.raw(`flavors.${id}.name`) as string, note: '', image: details?.flavorImages?.[id] ?? null}));
   const deliveryNote = deadline ? <SameDayCountdown deadline={deadline}/> : null;
   return <main id="main" className="container page-section" data-product-id={product.id}>
-    <Breadcrumbs label={n('breadcrumb')} items={[{label: n('home'), href: '/'}, {label: t('collection'), href: '/koleksiyonlar'}, ...(standard ? [{label: t('standardProducts'), href: {pathname: '/koleksiyonlar' as const, query: {category: 'douceurs'}}}] : []), {label: name}]}/>
+    <Breadcrumbs label={n('breadcrumb')} items={[{label: n('home'), href: '/'}, {label: t('collection'), href: '/koleksiyonlar'}, ...(standard ? [{label: t('standardProducts'), href: categoryHref('douceurs', locale)}] : []), {label: name}]}/>
     <div className="product-detail">
       <ProductGallery key={product.id} product={product}/>
       <div className="product-info">

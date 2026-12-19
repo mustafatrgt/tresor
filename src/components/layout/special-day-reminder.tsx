@@ -1,9 +1,10 @@
 'use client';
 import {useEffect, useState} from 'react';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
 import {Icon} from '@/components/ui';
 import {menuCategories} from '@/lib/menu-categories';
+import {categoryHref} from '@/lib/collection-pages';
 import {upcomingSpecialDay, type UpcomingDay} from '@/lib/special-day-calendar';
 
 /**
@@ -12,6 +13,7 @@ import {upcomingSpecialDay, type UpcomingDay} from '@/lib/special-day-calendar';
  * the reminder stays in view until the day has passed.
  */
 export function SpecialDayReminder({deadline}: {deadline: string | null}) {
+  const locale = useLocale();
   const t = useTranslations('Reminder');
   const c = useTranslations('CategoryMenu');
   const [day, setDay] = useState<UpcomingDay | null>(null);
@@ -29,7 +31,7 @@ export function SpecialDayReminder({deadline}: {deadline: string | null}) {
 
   return <aside className={`day-reminder${day.urgent ? ' is-urgent' : ''}`} aria-label={t('label')}>
     <p><Icon name={day.urgent ? 'clock' : 'gift'} className="day-reminder-icon" width={15} height={15}/><strong>{headline}</strong><span className="day-reminder-sep" aria-hidden="true">·</span><span className="day-reminder-detail">{detail}</span>
-      <Link href={{pathname: '/koleksiyonlar', query: {category: day.id}}} className="day-reminder-link"><span>{t('link')}</span></Link></p>
+      <Link href={categoryHref(day.id, locale)} className="day-reminder-link"><span>{t('link')}</span></Link></p>
   </aside>;
 }
 
