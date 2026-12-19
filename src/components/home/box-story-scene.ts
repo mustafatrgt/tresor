@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
-import {addSweets} from './box-story-sweets';
 
 /**
  * "Kutunun hikâyesi" bölümünün 3D sahnesi. Her model (public/models/kutular) kapalı kutudur ve içinde "open"
@@ -10,11 +9,8 @@ import {addSweets} from './box-story-sweets';
  * kapak kanatları açılır. Sahne yalnızca bir şey değiştiğinde çizilir; bölüm ekranda değilken hiç çizim yapılmaz.
  */
 export type BoxStoryScene = {
-  /**
-   * Gösterilecek kutu: model ve kaplarındaki tatlıların üstüne gelecek lezzet fotoğrafları. İlk istendiğinde yüklenir,
-   * sonra bellekte kalır. Yüklendiğinde çözülür.
-   */
-  show(url: string, tops: readonly string[]): Promise<void>;
+  /** Gösterilecek kutu; model ilk istendiğinde yüklenir, sonra bellekte kalır. Yüklendiğinde çözülür. */
+  show(url: string): Promise<void>;
   /** Kapağın açıklığı, 0..1. */
   setOpen(open: number): void;
   /** Kutunun dikey eksen etrafındaki dönüşü (radyan). */
@@ -25,7 +21,7 @@ export type BoxStoryScene = {
 
 const DEG = Math.PI / 180;
 /** Kamera, kutuya hafif yukarıdan ve önden bakar. */
-const ELEVATION = 24 * DEG;
+const ELEVATION = 30 * DEG;
 
 type Loaded = {root: THREE.Object3D; mixer: THREE.AnimationMixer; action: THREE.AnimationAction; fade: THREE.Material[]; radius: number; centre: THREE.Vector3};
 
@@ -67,13 +63,11 @@ export function createBoxStoryScene(canvas: HTMLCanvasElement): BoxStoryScene {
   const cache = new Map<string, Promise<Loaded>>();
   let current: Loaded | null = null, open = 0, yaw = 0, active = false, dirty = true, frame = 0, disposed = false;
 
-  function load(url: string, tops: readonly string[]) {
+  function load(url: string) {
     let entry = cache.get(url);
     if (!entry) {
-      entry = loader.loadAsync(url).then(async gltf => {
+      entry = loader.loadAsync(url).then(gltf => {
         const root = gltf.scene;
-        // Kaplar boş gelir; tatlılar burada kurulur.
-        await addSweets(root, tops);
         const clip = gltf.animations.find(a => a.name === 'open') ?? gltf.animations[0] ?? new THREE.AnimationClip('open', 1, []);
         const mixer = new THREE.AnimationMixer(root);
         const action = mixer.clipAction(clip);
@@ -85,14 +79,13 @@ export function createBoxStoryScene(canvas: HTMLCanvasElement): BoxStoryScene {
           o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone();
           for (const m of [o.material].flat()) { m.transparent = true; fade.push(m); }
         });
-        // Çerçeve, açık hâle göre ölçülür: kapak kalkınca kutu yükselir, yine de kadrajda kalmalı.
-        pose({mixer, action, fade}, clip.duration);
+        // Çerçeve kapalı kutuya göre ölçülür (bölüm kutuyu kapalı gösterir).
+        pose({mixer, action, fade}, 0);
         const box = new THREE.Box3().setFromObject(root);
         const centre = box.getCenter(new THREE.Vector3());
         root.position.set(-centre.x, -box.min.y, -centre.z);
-        pose({mixer, action, fade}, 0);
         const sphere = box.getBoundingSphere(new THREE.Sphere());
-        return {root, mixer, action, fade, radius: sphere.radius, centre: new THREE.Vector3(0, (box.max.y - box.min.y) * .42, 0)};
+        return {root, mixer, action, fade, radius: sphere.radius, centre: new THREE.Vector3(0, (box.max.y - box.min.y) * .5, 0)};
       });
       cache.set(url, entry);
     }
@@ -139,8 +132,8 @@ export function createBoxStoryScene(canvas: HTMLCanvasElement): BoxStoryScene {
   resize.observe(canvas);
 
   return {
-    async show(url, tops) {
-      const model = await load(url, tops);
+    async show(url) {
+      const model = await load(url);
       if (disposed) return;
       if (current) turntable.remove(current.root);
       current = model;

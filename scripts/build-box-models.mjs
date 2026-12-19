@@ -46,18 +46,6 @@ if (kind === 'palais') {
   track(banner, 'translation', steps, steps.map(s => { const g = s / .4; return [t[0], t[1] - 60 * g, t[2] - 90 * g * g]; }));
 }
 console.log('animated nodes', n);
-// Tatlıların yerleri (box-story-sweets.ts): porsiyon kapları ve Votre Palais'in kek kutuları, extras ile işaretlenir.
-const size = node => { const p = node.getMesh()?.listPrimitives()[0]?.getAttribute('POSITION'); if (!p) return null; const a = p.getMin([]), b = p.getMax([]); return b.map((v, k) => v - a[k]); };
-let marked = 0;
-for (const node of L) {
-  const kids = node.listChildren();
-  // Kap: ayırıcının altında duran, tabanı ilk çocuğu olan ve duvarları katlanmış grup.
-  if (kind !== 'palais' && kids.length >= 3 && kids[0].getMesh()?.listPrimitives().length >= 2 && node.getTranslation()[1] < -10 && size(kids[0])?.[1] < 1) { node.setExtras({sweet: 'cup'}); marked++; }
-  // Kek kutusu: içi açık, PET küpü (üç parça) çocuğu olan kutu.
-  const s = size(node);
-  if (kind === 'palais' && s && kids.length === 3 && Math.abs(s[0] - 74) < 4 && Math.abs(s[1] - 79) < 4) { node.setExtras({sweet: 'cake'}); marked++; }
-}
-console.log('sweet spots', marked);
 // Dışa aktarıcı, yüzü olmayan kenar grubunu dizinsiz yazmış: tüm yüzleri kenar dokusuyla yeniden çizip baskıyı örtüyor.
 let dropped = 0;
 for (const mesh of doc.getRoot().listMeshes()) {

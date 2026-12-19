@@ -1,42 +1,31 @@
 'use client';
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import Image from 'next/image';
 import {useTranslations} from 'next-intl';
 import type {BoxStoryScene} from './box-story-scene';
+import {STORY_BOXES as BOXES, type StoryBox, type StoryFlavour} from './box-story-data';
 
-/** Bölümde gösterilen güncel kutular; modeller public/models/kutular altında (meshopt + webp, kapak canlandırmalı). */
-const BOXES = ['dolce', 'kaleido', 'fiesta', 'votre-palais'] as const;
-type Box = typeof BOXES[number];
-const modelUrl = (box: Box) => `/models/kutular/${box}.glb`;
-/** Her kutunun mağazadaki lezzetleri; fotoğrafları kaplardaki tatlıların üstüne sırayla gelir. */
-const FLAVOURS: Record<Box, readonly string[]> = {
-  dolce: ['pistachio', 'strawberry', 'darkChocolate', 'saltedCaramel', 'forestFruits', 'tiramisu'],
-  kaleido: ['strawberry', 'pistachio', 'mango', 'darkChocolate', 'lemon', 'blueberry', 'saltedCaramel', 'vanilla'],
-  fiesta: ['raspberry', 'pistachio', 'lemon', 'darkChocolate', 'strawberry', 'caramelHazelnut', 'tiramisu', 'crumble'],
-  'votre-palais': ['strawberryCream', 'pistachio', 'darkChocolate', 'blueberry', 'tiramisu']
-};
-const flavourPhotos = (box: Box) => FLAVOURS[box].map(f => `/images/showcase/flavors/${box}-${f}.webp`);
+const modelUrl = (box: StoryBox) => `/models/kutular/${box}.glb`;
 
 /** Kutunun kendi ekseni etrafında, kaydırma boyunca döndüğü toplam açı (radyan). */
 const SWEEP = 1.5;
 /** Her kutunun kameraya döndüğü başlangıç açısı: kapağın açıldığı (Votre Palais'te mesaj kapağının olduğu) yüz önde. */
-const FRONT: Record<Box, number> = {dolce: Math.PI - .35, kaleido: Math.PI - .35, fiesta: Math.PI - .35, 'votre-palais': -.35};
+const FRONT: Record<StoryBox, number> = {dolce: Math.PI - .35, kaleido: Math.PI - .35, fiesta: Math.PI - .35, 'votre-palais': -.35};
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-const smooth = (a: number, b: number, v: number) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 /**
- * "Kutunun hikâyesi" görseli: güncel kutuların 3D modeli. Sayfa kaydırıldıkça kutu yavaşça döner ve kapağı açılır;
- * fareyle ya da parmakla yatay sürüklenerek çevrilir, alttaki altın noktalar kutular arasında geçiş yapar.
- * three.js ve model, bölüm ekrana yaklaşınca yüklenir; o zamana kadar (ve WebGL yoksa) durağan görsel görünür.
- * Azaltılmış hareket isteyenlerde kutu açık ve sabit durur, yalnızca sürükleyerek döner.
+ * "Kutunun hikâyesi" görseli: güncel kutuların kapalı 3D modeli. Sayfa kaydırıldıkça kutu yavaşça döner; fareyle ya
+ * da parmakla yatay sürüklenerek çevrilir. Altında o kutunun mağazadaki lezzet fotoğrafları, en altta kutular arasında
+ * geçiş yapan altın noktalar. three.js ve model, bölüm ekrana yaklaşınca yüklenir; o zamana kadar (ve WebGL yoksa)
+ * durağan görsel görünür. Azaltılmış hareket isteyenlerde kutu sabit durur, yalnızca sürükleyerek döner.
  */
-export function BoxStory({poster}: {poster: string}) {
+export function BoxStory({poster, flavours}: {poster: string; flavours: Record<StoryBox, StoryFlavour[]>}) {
   const t = useTranslations('Home');
   const stage = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<BoxStoryScene | null>(null), ready = useRef<Promise<BoxStoryScene | null> | null>(null);
-  const [box, setBox] = useState<Box>('dolce');
+  const [box, setBox] = useState<StoryBox>('dolce');
   const [state, setState] = useState<'idle' | 'loading' | 'shown' | 'failed'>('idle');
-  const drag = useRef(0), current = useRef<Box>('dolce'), sync = useRef(() => {});
+  const drag = useRef(0), current = useRef<StoryBox>('dolce'), sync = useRef(() => {});
 
   useEffect(() => {
     const element = stage.current, surface = canvas.current;
@@ -50,7 +39,6 @@ export function BoxStory({poster}: {poster: string}) {
       if (!s) return;
       const rect = element.getBoundingClientRect(), view = innerHeight;
       const progress = clamp01((view - rect.top) / (view + rect.height));
-      s.setOpen(still.matches ? 1 : smooth(.22, .52, progress));
       s.setYaw(FRONT[current.current] + (still.matches ? 0 : (progress - .5) * SWEEP) + drag.current);
     };
 
@@ -116,7 +104,7 @@ export function BoxStory({poster}: {poster: string}) {
     void ready.current?.then(async s => {
       if (!s) return;
       try {
-        await Promise.all([s.show(modelUrl(box), flavourPhotos(box)), new Promise(r => setTimeout(r, shownOnce.current ? 280 : 0))]);
+        await Promise.all([s.show(modelUrl(box)), new Promise(r => setTimeout(r, shownOnce.current ? 280 : 0))]);
         if (cancelled) return;
         shownOnce.current = true;
         current.current = box; sync.current();
@@ -133,12 +121,17 @@ export function BoxStory({poster}: {poster: string}) {
   const name = t(`storyBoxes.${box}`);
   return <div className="story-visual" data-state={state}>
     <div className="story-stage" ref={stage}>
-      <Image className="story-poster" src={poster} alt={t('storyPosterAlt')} width={900} height={900} sizes="(max-width: 800px) 90vw, 48vw"/>
+      <Image className="story-poster" src={poster} alt={t('storyPosterAlt')} width={900} height={720} sizes="(max-width: 800px) 90vw, 48vw"/>
       <canvas ref={canvas} className="story-canvas" role="img" aria-label={t('storyModelLabel', {name})}/>
       {state === 'shown' && <p className="story-hint" aria-hidden="true">{t('storyDrag')}</p>}
     </div>
     {state !== 'failed' && <div className="story-picker">
       <p className="story-name" lang="fr" aria-live="polite">{name}</p>
+      <ul className="story-flavours" key={box} aria-label={t('storyFlavoursLabel', {name})}>
+        {flavours[box].map((flavour, i) => <li key={flavour.image} style={{'--i': i} as CSSProperties}>
+          <Image src={flavour.image} alt={flavour.name} title={flavour.name} width={120} height={120} sizes="64px"/>
+        </li>)}
+      </ul>
       <div className="story-dots" role="group" aria-label={t('storyBoxesLabel')}>
         {BOXES.map(b => <button key={b} type="button" aria-pressed={b === box} aria-label={t(`storyBoxes.${b}`)} onClick={() => setBox(b)}/>)}
       </div>
