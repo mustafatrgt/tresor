@@ -42,5 +42,5 @@ export function CardDeliveryBadge({large = false}: {large?: boolean}) {
   const deadline = useContext(DeadlineContext), t = useTranslations('ProductDelivery'), now = useSyncExternalStore(subscribeSecond, istanbulSeconds, () => null);
   if (!deadline || now === null) return null;
   const [h, m] = deadline.split(':').map(Number), today = now < h * 3600 + m * 60;
-  return <p className="card-delivery-badge" data-size={large ? 'large' : undefined} data-day={today ? 'today' : 'tomorrow'}><Icon name="courier"/><span>{t(today ? 'badgeToday' : 'badgeTomorrow')}</span></p>;
+  return <p className="card-delivery-badge" data-size={large ? 'large' : undefined} data-day={today ? 'today' : 'tomorrow'}><Icon name="scooter"/><span>{t(today ? 'badgeToday' : 'badgeTomorrow')}</span></p>;
 }
