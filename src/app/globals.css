@@ -746,50 +746,67 @@ legend { font-size: 13px; margin-bottom: 18px; }
 .pickup-notice { padding:14px; border:1px solid var(--hairline); background:var(--color-cream-dark); color:var(--color-bordo); font-size:13px; line-height:1.6; }
 .order-summary .pickup-discount-row { color:var(--color-bordo); font-weight:500; }
 
-/* Assurance cards: thin gold line art kept inside the arch. The cards rise
-   once, one after another, when the section scrolls into view. */
+/* Original vector assurances: the labels remain still while the artwork rises. */
 .product-assurances { margin-top:56px; }
 .assurance-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-.assurance-card { min-width:0; }
-.assurance-visual { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:1.4; border-radius:100px 100px 0 0; }
-.assurance-window { position:absolute; inset:0; overflow:hidden; background:var(--color-bordo-deep); border:1px solid var(--color-gold-deep); border-bottom:0; border-radius:inherit; }
+.assurance-card { min-width:0; overflow:visible; }
+.assurance-visual { position:relative; isolation:isolate; overflow:visible; clip-path:inset(-30% -6% 0); aspect-ratio:1.4; }
+.assurance-scene { position:relative; width:100%; height:100%; overflow:visible; }
+.assurance-window { position:absolute; inset:0; overflow:hidden; background:var(--color-bordo-deep); border:1px solid var(--color-gold-deep); border-bottom:0; border-radius:100px 100px 0 0; }
 .assurance-halo { position:absolute; inset:16% 12% -20%; border:1px solid var(--hairline); border-radius:50% 50% 0 0; background:radial-gradient(ellipse at center,color-mix(in srgb,var(--color-gold) 13%,transparent),transparent 70%); }
-.assurance-artwork { display:block; position:relative; width:100%; height:100%; }
-.assurance-strokes { fill:none; stroke:var(--color-gold-bright); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
-.assurance-line { fill:none; }
-.assurance-line.faint { opacity:.5; }
-.assurance-ink { fill:var(--color-bordo-deep); }
-.assurance-limb-edge { fill:none; stroke:var(--color-gold-bright); }
-.assurance-limb-fill { fill:none; stroke:var(--color-bordo-deep); }
-.assurance-sparkle { fill:var(--color-gold-bright); stroke:none; transform-box:fill-box; transform-origin:center; animation:assurance-twinkle 3.2s ease-in-out infinite; }
-.assurance-sparkle.delayed { animation-delay:-1.1s; }
-.assurance-sparkle.late { animation-delay:-2.2s; }
-@keyframes assurance-twinkle { 0%,100% { opacity:.55; transform:scale(.85); } 50% { opacity:1; transform:scale(1.05); } }
+.assurance-artwork { display:block; position:relative; width:100%; height:100%; overflow:visible; transform-origin:center bottom; animation:assurance-step-forward 4s cubic-bezier(.22,.7,.3,1) infinite both; filter:drop-shadow(0 4px 3px color-mix(in srgb,var(--color-bordo-deep) 24%,transparent)); }
+/* Art comes in front of the arch, then fits back inside before the descent. */
+@keyframes assurance-step-forward { 0%,8%,76%,100% { transform:scale(1); } 22%,58% { transform:scale(1.1); } }
+.assurance-line { fill:none; stroke:var(--color-gold-bright); }
+.assurance-line.faint { opacity:.55; }
+.assurance-wheel { fill:var(--color-bordo); stroke:var(--color-gold-bright); }
+.assurance-cream { fill:var(--color-cream); stroke:var(--color-gold-deep); }
+.assurance-gold { fill:var(--color-gold-bright); stroke:var(--color-gold-deep); }
+.assurance-burgundy { fill:var(--color-bordo); stroke:var(--color-gold-bright); }
+.assurance-star { fill:var(--color-gold-bright); stroke:none; }
+.assurance-glint { pointer-events:none; position:absolute; inset:0; background:radial-gradient(ellipse at 65% 28%,color-mix(in srgb,var(--color-gold-bright) 55%,transparent),transparent 62%); opacity:0; animation:assurance-glint 4s ease-out infinite both; mix-blend-mode:screen; }
 
 .assurance-card h3 { position:relative; z-index:2; display:flex; flex-direction:column; justify-content:center; min-height:76px; margin:0; padding:14px 8px; border:1px solid var(--color-gold-deep); border-radius:0 0 4px 4px; color:var(--color-cream); background:var(--color-bordo); text-align:center; font-family:var(--font-inter); font-size:clamp(12px,1.3vw,16px); font-weight:500; line-height:1.6; }
 .assurance-card h3 span { display:block; color:var(--color-gold-bright); }
+/* The scene stays in place; only the artwork grows and shrinks (4s loop). */
+@keyframes assurance-glint { 0%,5%,16%,100% { opacity:0; } 8% { opacity:.5; } }
+@media(prefers-reduced-motion:reduce) { .assurance-scene { animation:none; transform:none; } .assurance-glint { display:none; } }
 
-/* Entrance: short, soft and staggered; the scooter eases forward a little. */
-.product-assurances[data-motion="armed"] .assurance-card { opacity:0; transform:translateY(20px); }
-.product-assurances[data-motion="in"] .assurance-card { animation:assurance-card-in .7s cubic-bezier(.22,.7,.3,1) calc(var(--assurance-index,0) * 140ms) both; }
-.product-assurances[data-motion="in"] .assurance-scooter { animation:assurance-scoot-in .9s cubic-bezier(.22,.7,.3,1) .15s both; }
-.product-assurances[data-motion="in"] .assurance-speed { animation:assurance-speed-fade 1.2s ease-out .15s both; }
-.product-assurances[data-motion="in"] .assurance-shield { animation:assurance-shield-in .8s cubic-bezier(.22,.7,.3,1) .3s both; }
-@keyframes assurance-card-in { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
-@keyframes assurance-scoot-in { from { transform:translateX(-22px); } to { transform:none; } }
-@keyframes assurance-speed-fade { from { opacity:1; } to { opacity:.45; } }
-@keyframes assurance-shield-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
-.assurance-speed { opacity:.45; }
-/* Riding loop: wheels turn, the body rocks a hair, road and streaks run back. */
-.assurance-wheel { transform-box:fill-box; transform-origin:center; animation:assurance-wheel-turn 1s linear infinite; }
-.assurance-ride { animation:assurance-ride-bob .5s ease-in-out infinite alternate; }
-.assurance-road { stroke-dasharray:28 14; animation:assurance-road-run .6s linear infinite; }
-.assurance-streak { stroke-dasharray:14 10; animation:assurance-streak-run .4s linear infinite; }
+.assurance-logo-plate { fill:var(--color-bordo-deep); stroke:var(--color-gold-bright); stroke-width:2; }
+.assurance-parcel-logo { overflow:hidden; filter:brightness(1.12); }
+
+
+/* Independent motion starts immediately and continues while the scene is visible. */
+.assurance-ground-shadow { fill:var(--color-gold-deep); opacity:.18; }
+.assurance-detail-shadow { fill:var(--color-bordo-deep); opacity:.2; stroke:none; }
+.assurance-detail-highlight { fill:var(--color-gold-bright); opacity:.22; stroke:none; }
+.assurance-wheel-spin,.assurance-parcel-sway,.assurance-hand-wave,.assurance-gift-reveal,.assurance-star-twinkle,.assurance-shield-float { transform-box:fill-box; transform-origin:center; animation-iteration-count:infinite; animation-fill-mode:both; }
+.assurance-wheel-spin { animation:assurance-wheel-turn 1.2s linear infinite; }
+.assurance-parcel-sway { transform-origin:center bottom; animation:assurance-parcel-tilt 1.8s ease-in-out infinite; }
+.assurance-hand-wave { transform-origin:center bottom; transform:translate(10px,20px) rotate(18deg); animation:assurance-hand-greet 4s ease-in-out infinite; }
+.assurance-gift-reveal { transform:none; }
+.assurance-star-twinkle { animation:assurance-spark 2s ease-in-out infinite; }
+.assurance-shield-float { animation:assurance-shield-lift 2s ease-in-out infinite; }
+/* Short gold streaks travel backwards behind the courier, never over the logo. */
+.assurance-speed-trail { pointer-events:none; }
+.assurance-speed-glow { fill:var(--color-gold-bright); opacity:.1; }
+.assurance-speed-streak { stroke-width:2.5; stroke-dasharray:18 46; animation:assurance-speed .7s linear infinite; }
+.assurance-speed-streak-two { animation-delay:-.23s; stroke-width:1.8; }
+.assurance-speed-streak-three { animation-delay:-.46s; stroke-width:1.5; }
 @keyframes assurance-wheel-turn { to { transform:rotate(360deg); } }
-@keyframes assurance-ride-bob { from { transform:translateY(0); } to { transform:translateY(-1.5px); } }
-@keyframes assurance-road-run { to { stroke-dashoffset:42; } }
-@keyframes assurance-streak-run { to { stroke-dashoffset:24; } }
-@media(prefers-reduced-motion:reduce) { .product-assurances *,.product-assurances .assurance-sparkle { animation:none!important; } .product-assurances .assurance-card { opacity:1!important; transform:none!important; } }
+@keyframes assurance-parcel-tilt { 0%,100% { transform:rotate(-2deg); } 50% { transform:rotate(2deg); } }
+/* Hands rest at the start of each 4s loop, then wave while the artwork is enlarged. */
+@keyframes assurance-hand-greet {
+  0%,8%,72%,100% { transform:translate(10px,20px) rotate(18deg); }
+  18% { transform:translate(0,-3px) rotate(0); }
+  26%,42% { transform:translate(0,-3px) rotate(7deg); }
+  34%,50% { transform:translate(0,-3px) rotate(-7deg); }
+  58% { transform:translate(0,-3px) rotate(0); }
+}
+@keyframes assurance-spark { 0%,100% { transform:scale(.8) rotate(-8deg); opacity:.55; } 50% { transform:scale(1.08) rotate(8deg); opacity:1; } }
+@keyframes assurance-shield-lift { 0%,100% { transform:translateY(2px); } 50% { transform:translateY(-3px); } }
+@keyframes assurance-speed { from { stroke-dashoffset:-64; opacity:.7; } to { stroke-dashoffset:0; opacity:.7; } }
+@media(prefers-reduced-motion:reduce) { .assurance-artwork,.assurance-artwork * { animation:none!important; } }
 
 .about-actions { display:flex; flex-wrap:wrap; gap:16px; margin-top:32px; }
 .about-page section { margin-block:36px; }

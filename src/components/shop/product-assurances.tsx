@@ -1,145 +1,95 @@
 'use client';
-import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {useTranslations} from 'next-intl';
 
-/*
- * Thin gold line art, drawn in the same hand as the menu category icons.
- * Everything stays inside the arch: on phones the arch top becomes a full
- * semicircle (centre 180,180 · r 180 in viewBox units), so each drawing is
- * kept within r ≈ 160 of that centre.
- * `assurance-ink` fills a shape with the arch colour so lines behind it are
- * hidden, which keeps overlapping outlines clean without heavy fills.
- */
-const sparkle = (x: number, y: number, r: number) =>
-  `M${x} ${y - r}c${r * .18} ${r * .62} ${r * .2} ${r * .64} ${r} ${r}c-${r * .8} ${r * .36} -${r * .82} ${r * .38} -${r} ${r}c-${r * .18} -${r * .62} -${r * .2} -${r * .64} -${r} -${r}c${r * .8} -${r * .36} ${r * .82} -${r * .38} ${r} -${r}Z`;
-
-/* Seated courier with real proportions: torso, bent arm reaching the grip,
-   thigh and shin to the floorboard. Each limb is a thick gold stroke with a
-   slightly thinner fill on top, so joints merge into one clean outline. */
-type Limb = [d: string, width: number];
-function Limbs({parts}: {parts: Limb[]}) {
-  return <g>
-    {parts.map(([d, w]) => <path key={`e${d}`} className="assurance-limb-edge" d={d} strokeWidth={w}/>)}
-    {parts.map(([d, w]) => <path key={`f${d}`} className="assurance-limb-fill" d={d} strokeWidth={w - 4.4}/>)}
-  </g>;
+function CourierArtwork(){
+ return <svg viewBox="0 0 360 250" aria-hidden="true" className="assurance-artwork"><g strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+  <ellipse className="assurance-ground-shadow" cx="182" cy="225" rx="132" ry="8"/>
+  <g className="assurance-speed-trail">
+   <path className="assurance-speed-glow" d="M12 178c34-12 65-10 111-4v17c-46-8-78-9-111-3Z"/>
+   <path className="assurance-line assurance-speed-streak assurance-speed-streak-one" d="M9 170h48M20 183h43M8 196h39"/>
+   <path className="assurance-line assurance-speed-streak assurance-speed-streak-two" d="M32 54h68M18 64h58M9 174h49"/>
+   <path className="assurance-line assurance-speed-streak assurance-speed-streak-three" d="M18 211h35M34 222h36"/>
+  </g>
+  {[120,273].map(cx=><g key={cx} className="assurance-wheel-spin"><circle className="assurance-wheel" cx={cx} cy="198" r="29"/><circle className="assurance-line" cx={cx} cy="198" r="13"/><path className="assurance-line" d={`M${cx} 172v13M${cx} 211v13M${cx-26} 198h13M${cx+13} 198h13`}/></g>)}
+  <path className="assurance-cream" d="M82 184c0-27 18-44 43-44h52l24 32h24c7-35 16-60 28-81h17l-12 41c27 6 45 25 48 48h-56c-5 18-19 27-37 27h-57l-1-9a35 35 0 0 0-70 0h-3Z"/>
+  <path className="assurance-detail-shadow" d="M154 195h62c10 0 18-6 23-15h11c-5 18-19 27-37 27h-57Z"/>
+  <path className="assurance-line" d="M126 154h42M188 182h28"/>
+  <g className="assurance-steering">
+   <path className="assurance-line" d="m246 137 13-39M239 101h28M248 99l-10-10"/>
+   <rect className="assurance-burgundy" x="234" y="98" width="17" height="7" rx="3.5"/>
+   <path className="assurance-gold" d="M255 84h17c8 0 13 5 13 12s-5 12-13 12h-17l4-12Z"/>
+   <ellipse className="assurance-cream" cx="279" cy="96" rx="7" ry="11"/>
+   <path className="assurance-line" d="M278 90v12"/>
+   <path className="assurance-detail-highlight" d="m288 91 33-10v30l-33-10Z"/>
+   <path className="assurance-line faint" d="M297 96h22M294 86l16-5M294 106l16 5"/>
+   <path className="assurance-line" d="m260 84-6-14"/>
+   <ellipse className="assurance-burgundy" cx="251" cy="65" rx="9" ry="6"/>
+  </g>
+  <g className="assurance-rider">
+   {/* Far arm and leg sit behind the tailored jacket. */}
+   <path className="assurance-burgundy" d="m178 129 31 13-9 32h-14l4-23-26-9Z"/>
+   <path className="assurance-burgundy" d="M185 172h17l10 7v6h-30Z"/>
+   <path className="assurance-gold" d="m195 83 18 10 16 15 15-15 8 7-21 24c-3 3-7 3-10 0l-25-20Z"/>
+   <path className="assurance-cream" d="m243 94 7-6c3-2 6 0 5 3l-2 3 5 1c5 1 4 8-1 8h-10Z"/>
+   {/* Jacket, collar and seam make the rider silhouette legible at small sizes. */}
+   <path className="assurance-gold" d="M175 83c6-5 15-5 22-1l14 13-12 35h-42l4-29Z"/>
+   <path className="assurance-burgundy" d="m181 82 8 9 8-9-4-7h-9Z"/>
+   <path className="assurance-line" d="m188 94-7 28M166 122h29"/>
+   <path className="assurance-cream" d="m160 129 35 4 20 15c3 2 4 6 2 9l-13 22h-16l12-23-30-9c-9-3-14-10-10-18Z"/>
+   <path className="assurance-line faint" d="m171 139 34 13-11 22"/>
+   <path className="assurance-burgundy" d="M187 176h18l12 7c4 2 4 8-1 8h-33v-8Z"/>
+   <path className="assurance-line" d="M185 187h30M199 179l-3 4"/>
+   {/* Near sleeve, cuff and gloved fingers are distinct from the handlebar. */}
+   <path className="assurance-gold" d="M197 90c5-4 10-2 13 3l14 18 18-10 6 11-25 15c-4 2-8 1-11-2l-22-23Z"/>
+   <path className="assurance-burgundy" d="m239 101 7-4 8 12-8 5Z"/>
+   <path className="assurance-cream" d="m247 98 6-5c3-2 6 1 4 4l-1 2 8-1c7-1 9 7 3 9l-13 3Z"/>
+   <path className="assurance-line faint" d="m257 102 8-1M257 106l7-1"/>
+   {/* Helmet, face and transparent-looking visor. */}
+   <path className="assurance-cream" d="M194 54h22v17l-6 8h-12l-7-10Z"/>
+   <path className="assurance-burgundy" d="m211 64 9 5-6 4h-5Z"/>
+   <path className="assurance-gold" d="M176 58c0-15 10-25 24-25s25 11 25 26v5h-30l-10 9-9-8Z"/>
+   <path className="assurance-cream" d="M194 53h31v9h-31Z"/>
+   <path className="assurance-line faint" d="M182 53c1-9 7-15 15-16M192 69l6 12h12"/>
+  </g>
+  <g className="assurance-parcel-sway">
+  <rect className="assurance-burgundy" x="18" y="76" width="132" height="88" rx="5"/>
+  <path className="assurance-detail-highlight" d="M23 81h122v5H23Z"/>
+  <path className="assurance-line" d="M18 96h132M84 77v19M70 67c-8-12 5-20 14 8 9-28 22-20 14-8L84 88Z"/>
+  <rect className="assurance-logo-plate" x="23" y="102" width="122" height="48" rx="3"/>
+  <svg x="26" y="109" width="116" height="34" viewBox="0 0 700 145" preserveAspectRatio="xMidYMid meet" className="assurance-parcel-logo"><image href="/images/logo.svg" width="700" height="215"/></svg>
+  </g>
+  <path className="assurance-star assurance-star-twinkle" d="m282 45 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
+ </g></svg>;
 }
-
-function Courier() {
-  return <g className="assurance-rider">
-    <Limbs parts={[['M162 126L208 132', 18], ['M208 132L220 179', 13], ['M219 183L234 185', 9]]}/>
-    <Limbs parts={[['M160 121L176 82', 28], ['M179 74L181 68', 9]]}/>
-    <path className="assurance-line faint" d="M171 94l-6 24"/>
-    <Limbs parts={[['M177 82L197 106', 12], ['M197 106L229 100', 10]]}/>
-    <rect className="assurance-ink" x="228" y="94" width="11" height="11" rx="4"/>
-    <circle className="assurance-ink" cx="184" cy="57" r="14"/>
-    <path className="assurance-ink" d="M187 50h9c2 0 4 1 5 3l2 8h-16Z"/>
-  </g>;
+function CareArtwork(){
+ const hand=<>
+  {/* Palm faces the viewer; the thumb points inward toward the parcel. */}
+  <path className="assurance-cream" d="M23 111v-15c-8-8-13-18-15-29L3 42c-2-9 8-12 11-3l8 23-6-45c-1-9 10-11 12-2l7 43-1-51c0-9 11-10 12-1l2 52 5-43c1-9 12-8 11 1l-4 55 11-14c6-8 15-1 10 7L65 92c-5 8-9 12-9 19Z"/>
+  <path className="assurance-detail-shadow" d="M23 78c4 7 8 12 14 16v14H25V96c-5-6-9-12-11-19Z"/>
+  <path className="assurance-line faint" d="M25 67c10-4 20-3 29 1M53 77c-9 3-13 10-13 18M35 58v10M48 58v10"/>
+  <path className="assurance-burgundy" d="M19 106h41v18H19Z"/>
+  <path className="assurance-line" d="M23 119h33"/>
+ </>;
+ return <svg viewBox="0 0 360 250" aria-hidden="true" className="assurance-artwork"><g strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+  <ellipse className="assurance-ground-shadow" cx="180" cy="228" rx="116" ry="7"/>
+  <g className="assurance-gift-reveal">
+  <rect className="assurance-gold" x="123" y="126" width="114" height="75" rx="3"/>
+  <path className="assurance-detail-shadow" d="M126 188h108v10H126Z"/>
+  <path className="assurance-cream" d="M117 111h126v23H117Z"/>
+  <path className="assurance-burgundy" d="M170 111h20v90h-20Z"/>
+  <path className="assurance-line" d="m180 111-21-10c-24-14-6-33 7-14l14 24 14-24c13-19 31 0 7 14Z"/>
+  </g>
+  <g transform="translate(62 69) scale(.9)"><g className="assurance-hand-wave">{hand}</g></g><g transform="translate(298 69) scale(-.9 .9)"><g className="assurance-hand-wave">{hand}</g></g>
+  <g className="assurance-shield-float">
+  <path className="assurance-cream" d="m180 34 23 9v19c0 17-12 28-23 34-11-6-23-17-23-34V43Z"/>
+  <path className="assurance-line" d="m169 63 8 8 15-19"/>
+  </g>
+  <path className="assurance-star assurance-star-twinkle" d="m275 75 3 10 10 3-10 3-3 10-3-10-10-3 10-3ZM84 48l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
+ </g></svg>;
 }
-
-function CourierArtwork() {
-  return <svg viewBox="0 0 360 250" aria-hidden="true" className="assurance-artwork">
-    <g className="assurance-strokes">
-      <path className="assurance-line faint assurance-road" d="M78 226h214"/>
-      <g className="assurance-scooter">
-        <g className="assurance-speed">
-          <path className="assurance-line assurance-streak" d="M58 166h26M48 179h30M62 192h22"/>
-        </g>
-        <g className="assurance-ride">
-        {/* Rear cowl wraps the back wheel; seat sits on top. */}
-        <path className="assurance-ink" d="M98.5 186C98 162 116 148 144 148h56c10 0 14 8 12 20l-4 18h-56.5A30 30 0 0 0 98.5 186Z"/>
-        <path className="assurance-line faint" d="M122 172c22-10 52-12 82-9"/>
-        <path className="assurance-ink" d="M132 148c0-7 5-11 12-11h46c6 0 9 5 8 11Z"/>
-        <path className="assurance-line" d="M156 190h80"/>
-        {/* Leg shield, steering column, handlebar and lamp. */}
-        <path className="assurance-ink" d="M236 190c2-30 6-54 12-78h16c2 24 6 42 12 58A30 30 0 0 0 248 189Z"/>
-        <path className="assurance-line" d="M246 200a30 30 0 0 1 60 0"/>
-        </g>
-        {[125, 276].map(cx => <g key={cx} className="assurance-wheel">
-          <circle className="assurance-ink" cx={cx} cy="200" r="24"/>
-          <circle className="assurance-line faint" cx={cx} cy="200" r="7"/>
-          <path className="assurance-line faint" d={`M${cx - 15} 200h8M${cx + 7} 200h8M${cx} 185v8M${cx} 207v8`}/>
-        </g>)}
-        <g className="assurance-ride">
-        {/* Column, handlebar cover and the grip pointing back to the rider. */}
-        <path className="assurance-line" d="M257 112v-8M248 99h-14"/>
-        <path className="assurance-ink" d="M249 93h20a6 6 0 0 1 0 12h-20a6 6 0 0 1 0-12Z"/>
-        <path className="assurance-ink" d="M266 118h7a6 6 0 0 1 0 12h-6"/>
-        <path className="assurance-line faint" d="M285 120l9-3M286 124h10M285 128l9 3"/>
-        <Courier/>
-        {/* Gift box on the rear rack, tied with a ribbon. */}
-        <path className="assurance-line" d="M86 141h50M110 141l2 13"/>
-        <rect className="assurance-ink" x="91" y="111" width="42" height="30" rx="1.5"/>
-        <rect className="assurance-ink" x="87" y="101" width="50" height="10" rx="1.5"/>
-        <path className="assurance-line" d="M112 101v40"/>
-        <path className="assurance-ink" d="M112 101c-5-9-15-11-15-4 0 4 8 5 15 4Zm0 0c5-9 15-11 15-4 0 4-8 5-15 4Z"/>
-        </g>
-      </g>
-      <path className="assurance-sparkle" d={sparkle(296, 72, 7)}/>
-    </g>
-  </svg>;
-}
-
-function CareArtwork() {
-  return <svg viewBox="0 0 360 250" aria-hidden="true" className="assurance-artwork">
-    <g className="assurance-strokes">
-      <path className="assurance-line faint" d="M104 226h152"/>
-      {/* Shield with a check: sealed, untouched packaging. */}
-      <g className="assurance-shield">
-        <path className="assurance-ink" d="M180 42l25 9v20c0 18-12 29-25 35-13-6-25-17-25-35V51Z"/>
-        <path className="assurance-line" d="m169 72 8 8 15-17"/>
-        <path className="assurance-line faint" d="M144 60l-9-4M216 60l9-4M146 80h-9M214 80h9"/>
-      </g>
-      {/* Gift box: lid, body and a single ribbon band with a bow. */}
-      <g className="assurance-box">
-        <rect className="assurance-ink" x="128" y="150" width="104" height="74" rx="2"/>
-        <rect className="assurance-ink" x="120" y="132" width="120" height="20" rx="2"/>
-        <path className="assurance-line" d="M172 132v92M188 132v92"/>
-        <path className="assurance-line faint" d="M134 158h32M194 158h32"/>
-        <path className="assurance-ink" d="M180 132c-9-17-31-21-30-8 1 8 15 9 30 8Zm0 0c9-17 31-21 30-8-1 8-15 9-30 8Z"/>
-        <path className="assurance-line" d="m180 132-9 14M180 132l9 14"/>
-        <circle className="assurance-ink" cx="180" cy="132" r="4"/>
-      </g>
-      <path className="assurance-sparkle" d={sparkle(98, 118, 9)}/>
-      <path className="assurance-sparkle delayed" d={sparkle(264, 104, 6)}/>
-      <path className="assurance-sparkle late" d={sparkle(252, 196, 4.5)}/>
-    </g>
-  </svg>;
-}
-
-type Motion = 'static' | 'armed' | 'in';
-
-export function ProductAssurances() {
-  const t = useTranslations('Assurances');
-  const ref = useRef<HTMLElement>(null);
-  const [motion, setMotion] = useState<Motion>('static');
-
-  // Cards stay visible without JS; they are only hidden for the entrance
-  // when the section is still below the fold and motion is allowed.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    setMotion('armed');
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        setMotion('in');
-        observer.disconnect();
-      }
-    }, {threshold: .25});
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return <section ref={ref} className="product-assurances" data-motion={motion} aria-label={t('title')}>
-    <div className="assurance-grid">{(['delivery', 'care'] as const).map((kind, index) =>
-      <article className={`assurance-card assurance-${kind}`} key={kind} style={{'--assurance-index': index} as CSSProperties}>
-        <div className="assurance-visual">
-          <div className="assurance-window" aria-hidden="true"><span className="assurance-halo"/></div>
-          {kind === 'delivery' ? <CourierArtwork/> : <CareArtwork/>}
-        </div>
-        <h3>{t(`${kind}Top`)}<span>{t(`${kind}Bottom`)}</span></h3>
-      </article>)}
-    </div>
-  </section>;
+export function ProductAssurances(){
+ const t=useTranslations('Assurances');
+ return <section className="product-assurances" aria-label={t('title')}>
+  <div className="assurance-grid">{['delivery','care'].map(kind=><article className={`assurance-card assurance-${kind}`} key={kind}><div className="assurance-visual"><div className="assurance-scene"><div className="assurance-window" aria-hidden="true"><span className="assurance-halo"/><span className="assurance-glint"/></div>{kind==='delivery'?<CourierArtwork/>:<CareArtwork/>}</div></div><h3>{t(`${kind}Top`)}<span>{t(`${kind}Bottom`)}</span></h3></article>)}</div>
+ </section>;
 }
