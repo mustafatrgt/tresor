@@ -97,7 +97,6 @@
       "graduation": "Graduation gifts"
     },
     "scenes": {
-      "label": "Scene {index} of {total}",
       "choose": "Choose a scene",
       "birthday": {
         "title": "Birthday",

@@ -189,7 +189,6 @@ export function GiftScenes() {
       {scenes.map((scene, index) => <figure key={scene.id} className="gift-scene" data-active={index === active || undefined} data-visible={visible || undefined} aria-hidden={index !== active}>
         <svg viewBox="16 22 328 236" role="img" aria-label={t(`${scene.id}.alt`)} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{scene.art}</svg>
         <figcaption>
-          <span className="eyebrow">{t('label', {index: index + 1, total: scenes.length})}</span>
           <Link href={scene.category ? categoryHref(scene.category, locale) : '/koleksiyonlar'} tabIndex={index === active ? undefined : -1}>{t(`${scene.id}.title`)}<Icon name="arrow"/></Link>
         </figcaption>
       </figure>)}

@@ -97,7 +97,6 @@
       "graduation": "Mezuniyet hediyesi"
     },
     "scenes": {
-      "label": "Sahne {index} / {total}",
       "choose": "Sahne seçin",
       "birthday": {
         "title": "Doğum günü",

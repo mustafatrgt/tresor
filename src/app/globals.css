@@ -222,8 +222,7 @@ img { max-width: 100%; }
 .gift-scene .scene-fill { fill: currentColor; stroke: none; }
 .gift-scene .scene-fill-soft { fill: currentColor; fill-opacity: .18; }
 .gift-scene .scene-blush { fill: var(--color-champagne); fill-opacity: .45; stroke: none; }
-.gift-scene figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 22px 18px; border-top: 1px solid color-mix(in srgb, var(--color-gold) 18%, transparent); margin-top: auto; }
-.gift-scene figcaption .eyebrow { color: var(--color-gold); }
+.gift-scene figcaption { display: flex; align-items: baseline; justify-content: center; gap: 16px; padding: 14px 22px 18px; border-top: 1px solid color-mix(in srgb, var(--color-gold) 18%, transparent); margin-top: auto; }
 .gift-scene figcaption a { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 22px; color: var(--color-cream); }
 .gift-scene figcaption a svg { width: 18px; height: 18px; padding: 0; color: var(--color-gold-bright); transition: transform .2s; }
 .gift-scene figcaption a:hover svg { transform: translateX(4px); }
