@@ -10,6 +10,8 @@ import {AdminPageHeader} from '@/components/admin/page-header';
 import {AdminIcon,type AdminIconName} from '@/components/admin/admin-nav';
 import {OrderPayment} from '@/components/admin/order-payment';
 import {paymentOverdue, vatIncluded} from '@/lib/commerce/payment';
+import {validOrderSource} from '@/lib/order-source';
+import {categoryTitle} from '@/components/shop/category-hero';
 export const dynamic='force-dynamic';
 export const metadata={robots:{index:false,follow:false}};
 
@@ -27,10 +29,12 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
   const {locale,id}=await params;setRequestLocale(locale);const session=await staffSession();if(!session?.can('orders.view')) return redirect({href:'/panel',locale});
   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) notFound();
   const t=await getTranslations('OrderAdmin'),d=await getTranslations('OrderAdmin.view'),l=await getTranslations('OrderAdmin.list'),a=await getTranslations('Admin'),w=await getTranslations('OrderWorkflow'),pickup=await getTranslations('Pickup'),b=await getTranslations('Builder'),s=await getTranslations('Shop'),o=await getTranslations('Occasions');
-  const [orderResult,itemResult,eventResult]=await Promise.all([
+  const [orderResult,itemResult,eventResult,sourceResult]=await Promise.all([
     session.client.from('store_orders').select('id,number,status,payment_status,subtotal_cents,discount_cents,delivery_cents,total_cents,email,delivery_address,fulfillment_method,is_test,created_at,gift_message,payment_method,payment_due_at,paid_at').eq('id',id).maybeSingle(),
     session.client.from('store_order_items').select('id,name_snapshot,quantity,unit_price_cents,line_total_cents,configuration,vat_rate').eq('order_id',id),
-    session.client.from('store_order_events').select('id,status,note,created_at').eq('order_id',id).order('created_at')]);
+    session.client.from('store_order_events').select('id,status,note,created_at').eq('order_id',id).order('created_at'),
+    // Read on its own so the page still opens before the order-source migration is applied.
+    session.client.from('store_orders').select('source_occasion').eq('id',id).maybeSingle()]);
   if(orderResult.error||itemResult.error||eventResult.error) return <><Link href="/panel/siparisler" className="text-link">← {t('title')}</Link><p className="notice" role="alert">{t('loadError')}</p></>;
   const order=orderResult.data;if(!order) notFound();
   const p=await getTranslations('OrderPayment'),when=(value:string|null)=>value?orderDate(value,locale):null;
@@ -54,12 +58,14 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
   const relative=address.date===today?l('today'):address.date===next.toISOString().slice(0,10)?l('tomorrow'):'';
   const window=parseWindowKey(address.window);
   const whatsapp=address.phone?whatsappNumber(address.phone):null;
+  const sourceId=sourceResult.data?.source_occasion;
+  const source=validOrderSource(sourceId)?{id:sourceId,name:await categoryTitle(sourceId)}:null;
   const pieces=itemResult.data.reduce((sum,item)=>sum+item.quantity,0);
 
   return <>
     <AdminPageHeader section={<Link href="/panel/siparisler">← {t('title')}</Link>}
       title={<>{t('order')} {order.is_test?'TEST-':'#'}{order.number}</>}
-      intro={<span className="od-intro"><span><AdminIcon name="clock"/><time dateTime={order.created_at}>{orderDate(order.created_at,locale)}</time></span><span><AdminIcon name={isPickup?'store':'delivery'}/>{isPickup?l('pickup'):d('homeDelivery')}</span><span><AdminIcon name="products"/>{d('pieces',{count:pieces})}</span></span>}
+      intro={<span className="od-intro"><span><AdminIcon name="clock"/><time dateTime={order.created_at}>{orderDate(order.created_at,locale)}</time></span><span><AdminIcon name={isPickup?'store':'delivery'}/>{isPickup?l('pickup'):d('homeDelivery')}</span><span><AdminIcon name="products"/>{d('pieces',{count:pieces})}</span>{source&&<span className="od-source" title={d('sourceNote')}><AdminIcon name="calendar"/>{d('sourcePage',{name:source.name})}</span>}</span>}
       actions={<span className={`order-state order-state-${order.status} od-state`}><AdminIcon name={stepIcon[order.status]??'orders'}/>{statusLabel(order.status)}</span>}/>
     {order.is_test&&<p className="od-test"><AdminIcon name="alert"/>{t('testDetail')}</p>}
 
@@ -135,6 +141,7 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
           <h2 id="od-delivery"><AdminIcon name={isPickup?'store':'delivery'}/>{t('delivery')}</h2>
           <ul className="od-facts">
             <li><AdminIcon name={isPickup?'store':'delivery'}/><span><small>{t('method')}</small>{isPickup?pickup('pickup'):pickup('delivery')}</span></li>
+            {source&&<li><AdminIcon name="flag"/><span><small>{d('source')}</small><Link href={`/panel/siparisler?source=${source.id}`}>{d('sourcePage',{name:source.name})}</Link></span></li>}
             <li><AdminIcon name="calendar"/><span><small>{t('date')}</small>{longDate||address.date||t('missing')}{relative&&<em className="od-relative">{relative}</em>}</span></li>
             {address.window&&<li><AdminIcon name="clock"/><span><small>{t('window')}</small>{window?formatWindow(window):address.window}</span></li>}
             {!isPickup&&<li><AdminIcon name="pin"/><span><small>{d('address')}</small>

@@ -2741,7 +2741,11 @@
       "noDate": "No date chosen",
       "today": "Today",
       "tomorrow": "Tomorrow",
-      "emptyAll": "No orders yet. The first order will appear here."
+      "emptyAll": "No orders yet. The first order will appear here.",
+      "sourceFilter": "Special day source",
+      "sourceAll": "All orders",
+      "sourceAny": "From special-day pages",
+      "sourceTag": "{name} page"
     },
     "view": {
       "progress": "Order progress",
@@ -2761,7 +2765,10 @@
       "address": "Address",
       "building": "No. {value}",
       "floor": "Floor {value}",
-      "apartment": "Flat {value}"
+      "apartment": "Flat {value}",
+      "source": "Came from",
+      "sourcePage": "{name} page",
+      "sourceNote": "The customer added the product to the bag while browsing this special-day page."
     }
   },
   "Tracking": {

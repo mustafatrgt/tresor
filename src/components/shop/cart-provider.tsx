@@ -7,6 +7,7 @@ import type {Product} from '@/lib/catalog';
 import {CART_KEY, parseCart} from '@/lib/cart';
 import type {AppliedCoupon, CartItem} from '@/types/shop';
 import {trackEvent} from '@/components/analytics-beacon';
+import {clearOrderSource, stampOrderSource} from '@/lib/order-source';
 type DrawerMode = 'closed' | 'open';
 type AddOptions = {notify?: boolean; product?: string};
 const COUPON_KEY = 'tresor-coupon-v1';
@@ -43,6 +44,7 @@ export function CartProvider({children,catalogue,bag}: {children: React.ReactNod
   const commit = useCallback((transform: (old: CartItem[]) => CartItem[]) => {
     setItems(old => {
       const next = transform(old);
+      if (!next.length) clearOrderSource();
       try { localStorage.setItem(CART_KEY, JSON.stringify(next)); } catch { queueMicrotask(() => setStorageError(true)); }
       return next;
     });
@@ -52,6 +54,7 @@ export function CartProvider({children,catalogue,bag}: {children: React.ReactNod
     const existing = old.find(i => i.key === key);
     return existing ? old.map(i => i.key === key ? {...i, quantity: Math.min(20, i.quantity + item.quantity)} : i) : [...old, {...item, key}];
   });
+    stampOrderSource();
     trackEvent('cart', {product: options.product ?? (item.productId.startsWith('set:') || item.productId === 'custom' ? undefined : item.productId)});
     if (options.notify !== false) notify({key: 'cart', title: toast('added'), detail: item.config ? builder('custom') : productText.raw(`${item.productId}.name`), action: {kind: 'bag'}});
   };
