@@ -143,12 +143,18 @@ const scenes: Scene[] = [
     <path d={heart(264, 100)} className="scene-soft"/>
   </>},
   {id: 'delivery', category: null, art: <>
-    <path d="M8 166h204M8 172h204M12 198v-12a10 10 0 0 1 20 0v12M36 198v-12a10 10 0 0 1 20 0v12M60 198v-12a10 10 0 0 1 20 0v12M84 198v-12a10 10 0 0 1 20 0v12M108 198v-12a10 10 0 0 1 20 0v12M132 198v-12a10 10 0 0 1 20 0v12M156 198v-12a10 10 0 0 1 20 0v12M180 198v-12a10 10 0 0 1 20 0v12M8 172v26h4M32 198h4M56 198h4M80 198h4M104 198h4M128 198h4M152 198h4M176 198h4M200 198h12v-26M8 166v6M212 166v6" className="scene-soft"/>
-    <path d="M4 202h214M22 208h44M96 208h60" className="scene-faint"/>
-    <path d="M232 198V96l2-12 2 12V198M230 118h8M230 140h8M244 198V96l2-12 2 12V198M242 118h8M242 140h8M316 198V96l2-12 2 12V198M314 118h8M314 140h8M328 198V96l2-12 2 12V198M326 118h8M326 140h8M220 198V114l2-12 2 12V198M218 136h8M340 198V114l2-12 2 12V198M338 136h8" className="scene-soft"/>
-    <path d="M256 198v-46h52v46M262 152v-4h40v4M264 148a18 18 0 0 1 36 0M254 152a6 6 0 0 1 12 0M298 152a6 6 0 0 1 12 0M282 130v-6M276 198v-14a6 6 0 0 1 12 0v14M262 172h8M294 172h8" className="scene-soft"/>
-    <path d="M284 122a4 4 0 1 1-3-6 3 3 0 1 0 3 6Z" className="scene-soft"/>
-    <path d="M24 240h312" className="scene-soft"/>
+    <path d="M26 58c4-6 12-6 16-1 4-5 12-5 15 1h30M110 40c4-5 11-5 14 0 4-4 10-4 13 1h24M196 70c3-4 9-4 12 0 3-3 8-3 11 1h18" className="scene-soft"/>
+    <path d="M16 150h328" className="scene-soft"/>
+    <path d="M232 150V88l1.5-10 1.5 10V150M230 102h7M241 150V66l1.5-10 1.5 10V150M239 80h7M239 96h7M250 150V56l1.5-10 1.5 10V150M248 70h7M248 86h7M311 150V56l1.5-10 1.5 10V150M309 70h7M309 86h7M320 150V66l1.5-10 1.5 10V150M318 80h7M318 96h7M329 150V88l1.5-10 1.5 10V150M327 102h7" className="scene-soft"/>
+    <path d="M260 150v-20h44v20M264 130v-3h36v3M266 127a16 16 0 0 1 32 0M256 130a7 7 0 0 1 14 0M294 130a7 7 0 0 1 14 0M282 111v-5M268 150v-8a3 3 0 0 1 6 0v8M279 150v-10a3 3 0 0 1 6 0v10M290 150v-8a3 3 0 0 1 6 0v8" className="scene-soft"/>
+    <path d="M284 103a3.5 3.5 0 1 1-2.6-5.2 2.6 2.6 0 1 0 2.6 5.2Z" className="scene-soft"/>
+    <path d="M200 150V76M200 78c7-3 13 3 20 0v13c-7 3-13-3-20 0Z" className="scene-soft"/>
+    <path d="M212 84.5a3 3 0 1 0 0 3.5 2.4 2.4 0 1 1 0-3.5Z" className="scene-soft"/>
+    <path d="M176 150c-1-7 8-9 10-4 2-6 11-4 9 4M208 150c-1-6 8-8 10-3 2-4 7-3 6 3M336 150c-1-6 6-8 8-3" className="scene-soft"/>
+    <path d="M16 164h328M16 170h328M16 200h328M16 200a40 40 0 0 1 70 0M102 200a40 40 0 0 1 70 0M188 200a40 40 0 0 1 70 0M274 200a40 40 0 0 1 70 0" />
+    <path d="M20 200a36 36 0 0 1 62 0M106 200a36 36 0 0 1 62 0M192 200a36 36 0 0 1 62 0M278 200a36 36 0 0 1 62 0" className="scene-soft"/>
+    <path d="M40 212h24M90 218q6-3 12 0t12 0M160 212h30M220 220q6-3 12 0t12 0M286 212h28M60 228h30M140 230q6-3 12 0t12 0M250 236h34M30 244h20M190 246h28" className="scene-faint"/>
+    <g transform="translate(-24 -25.6) scale(.8)" strokeWidth="2">
     <rect x="58" y="142" width="40" height="34" rx="3" className="scene-solid"/>
     <path d="M78 142v34M58 158h40M78 142c-6-9-15-9-13-3 1 4 13 3 13 3Zm0 0c6-9 15-9 13-3-1 4-13 3-13 3Z"/>
     <path d="M62 180h40" className="scene-soft"/>
@@ -162,8 +168,8 @@ const scenes: Scene[] = [
     <path d="M78 222h-12" className="scene-soft"/>
     <circle cx="96" cy="222" r="15" className="scene-solid"/><circle cx="212" cy="222" r="15" className="scene-solid"/><circle cx="96" cy="222" r="3" className="scene-fill"/><circle cx="212" cy="222" r="3" className="scene-fill"/>
     <Character x={128} y={205} s={.9} arms={['M-25 -56q8 14 22 20', 'M25 -56q28-14 50-14']} legs="M-9 -30l26 6 8 34h8M9 -30l22 4 10 34h8"/>
-    <path d="M22 132h26M14 120h30" className="scene-soft"/>
-    <path d={`${spark(180, 56, 6)}${spark(110, 80, 4)}`}/>
+    </g>
+    <path d={`${spark(176, 44, 5)}${spark(330, 30, 4)}`}/>
   </>}
 ];
 
