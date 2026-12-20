@@ -97,7 +97,6 @@
       "graduation": "Graduation gifts"
     },
     "scenes": {
-      "label": "Scene {index} of {total}",
       "choose": "Choose a scene",
       "birthday": {
         "title": "Birthday",
@@ -128,7 +127,7 @@
         "alt": "The Trésor box pushes a pram beneath the moon and stars"
       },
       "delivery": {
-        "title": "Same-day delivery in Adana",
+        "title": "Same-day delivery",
         "alt": "The Trésor box rides a scooter with a gift on the back past Adana's Stone Bridge and Sabancı Mosque"
       }
     },

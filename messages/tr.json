@@ -97,7 +97,6 @@
       "graduation": "Mezuniyet hediyesi"
     },
     "scenes": {
-      "label": "Sahne {index} / {total}",
       "choose": "Sahne seçin",
       "birthday": {
         "title": "Doğum günü",
@@ -128,7 +127,7 @@
         "alt": "Trésor kutusu ay ve yıldızların altında bebek arabası itiyor"
       },
       "delivery": {
-        "title": "Adana'ya aynı gün teslimat",
+        "title": "Aynı gün teslimat",
         "alt": "Trésor kutusu arkasında hediye paketiyle motosikletle Adana'da teslimata gidiyor; arkada Taşköprü ve Sabancı Camii"
       }
     },
