@@ -198,13 +198,15 @@ img { max-width: 100%; }
 .story-section { background: var(--color-bordo); color: var(--color-cream); padding-block: 60px; }
 .story-grid { display: grid; gap: 40px; align-items: center; }
 .story-copy h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.12; margin: 18px 0; letter-spacing: .01em; }
-.story-points { list-style: none; padding: 0; margin: 26px 0; display: grid; gap: 18px; }
+.story-points { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 18px; }
 .story-points li { display: flex; gap: 14px; align-items: flex-start; }
 .story-points svg { flex: none; color: var(--color-gold-bright); margin-top: 2px; }
 .story-points h3 { font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--color-cream); margin: 0 0 4px; }
-.story-copy .story-points p { margin: 0; font-size: 13px; opacity: .8; }
-.story-links { border-top: 1px solid var(--hairline); padding-top: 22px; margin-bottom: 30px; }
-.story-links h3 { margin: 0 0 12px; font-weight: 400; }
+.story-points p { margin: 0; font-size: 13px; opacity: .8; }
+.story-footer { grid-column: 1 / -1; display: grid; gap: 26px; align-items: center; border-top: 1px solid var(--hairline); padding-top: 30px; }
+.story-footer .button { justify-self: start; color: var(--color-gold-bright); border-color: var(--color-gold); }
+.story-footer .button:hover { background: var(--color-bordo-deep); }
+.story-links h3 { margin: 0 0 12px; font-weight: 400; color: var(--color-gold-bright); }
 .story-links ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .story-links a { display: block; padding: 7px 13px; border: 1px solid var(--hairline); border-radius: 999px; font-size: 12px; color: var(--color-ink-inverse); transition: border-color .2s, color .2s, background-color .2s; }
 .story-links a:hover, .story-links a:focus-visible { border-color: var(--color-gold); color: var(--color-gold-bright); background: var(--color-bordo-deep); }
@@ -475,7 +477,9 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
  .product-title-row :is(h2, h3) { font-size: 25px; }
  .story-section { padding-block: 90px; }
- .story-grid { grid-template-columns: 1.1fr 1fr; gap: 70px; }
+ .story-grid { grid-template-columns: 1.15fr 1fr; gap: 50px 70px; }
+ .story-footer { grid-template-columns: 1fr auto; gap: 40px; }
+ .story-footer .button { justify-self: end; }
  .story-copy p { font-size: 14px; }
  .values { grid-template-columns: repeat(3, 1fr); padding-block: 45px; }
  .values > div { justify-content: center; border-right: 1px solid var(--hairline); }
