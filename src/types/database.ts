@@ -583,6 +583,7 @@ export type Database = {
           is_test: boolean
           legal_accepted_at: string | null
           legal_version: string | null
+          source_occasion: string | null
           number: number
           paid_at: string | null
           paid_by: string | null
@@ -613,6 +614,7 @@ export type Database = {
           is_test?: boolean
           legal_accepted_at?: string | null
           legal_version?: string | null
+          source_occasion?: string | null
           number?: never
           paid_at?: string | null
           paid_by?: string | null
@@ -643,6 +645,7 @@ export type Database = {
           is_test?: boolean
           legal_accepted_at?: string | null
           legal_version?: string | null
+          source_occasion?: string | null
           number?: never
           paid_at?: string | null
           paid_by?: string | null
@@ -992,6 +995,7 @@ export type Database = {
       store_change_order_status: { Args: { p_order: string; p_expected: string; p_status: string; p_note?: string }; Returns: undefined }
       store_track_order: { Args: { p_reference: string; p_code: string }; Returns: Json }
       store_record_legal_consent: { Args: { p_reference: string; p_code: string; p_version: string }; Returns: boolean }
+      store_record_order_source: { Args: { p_reference: string; p_code: string; p_source: string }; Returns: boolean }
       store_product_reviews: { Args: { p_product: string }; Returns: Json }
       store_submit_review: { Args: { p_product: string; p_rating: number; p_body: string }; Returns: undefined }
       store_admin_reviews: { Args: { p_status: string }; Returns: Json }

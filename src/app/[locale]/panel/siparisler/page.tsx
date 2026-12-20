@@ -10,6 +10,8 @@ import {AdminIcon} from '@/components/admin/admin-nav';
 import {orderStatuses, orderAddress} from '@/lib/commerce/order-display';
 import {formatWindow, parseWindowKey} from '@/lib/commerce/delivery-windows';
 import {paymentOverdue} from '@/lib/commerce/payment';
+import {occasionSourceIds} from '@/lib/order-source';
+import {categoryTitle} from '@/components/shop/category-hero';
 export const dynamic = 'force-dynamic';
 export const metadata = {robots: {index: false, follow: false}};
 
@@ -28,6 +30,8 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
 
   const status = orderStatuses.find(value => value === q.status) ?? '';
   const kind = kinds.find(value => value === q.kind) ?? '';
+  // `any` is every order from a special-day page; an id is one page.
+  const source = q.source === 'any' || occasionSourceIds.includes(q.source ?? '') ? q.source ?? '' : '';
   const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul'}).format(new Date());
   const day = q.day === 'today' ? today : '';
   // Older links used ?number=12; the search box now takes a number, a name or an e-mail.
@@ -35,10 +39,12 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
   const page = Math.min(100000, Math.max(1, Number.parseInt(q.page ?? '1', 10) || 1));
 
   let list = session.client.from('store_orders')
-    .select('id,number,status,payment_status,total_cents,email,delivery_address,fulfillment_method,is_test,created_at,payment_method,payment_due_at,store_order_items(name_snapshot,quantity)', {count: 'exact'})
+    .select('id,number,status,payment_status,total_cents,email,delivery_address,fulfillment_method,is_test,created_at,payment_method,payment_due_at,source_occasion,store_order_items(name_snapshot,quantity)', {count: 'exact'})
     .order('created_at', {ascending: false}).order('id');
   if (status) list = list.eq('status', status);
   if (kind) list = list.eq('is_test', kind === 'test');
+  if (source === 'any') list = list.not('source_occasion', 'is', null);
+  else if (source) list = list.eq('source_occasion', source);
   if (day) list = list.eq('delivery_address->>date', day).neq('status', 'cancelled');
   if (/^#?\d{1,12}$/.test(search)) list = list.eq('number', Number(search.replace('#', '')));
   else if (search) {
@@ -50,7 +56,9 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
   // A light second read for the counters: every order's status, kind, payment state and delivery day.
   let summary = session.client.from('store_orders').select('status,is_test,payment_method,payment_status,payment_due_at,delivery_address').limit(5000);
   if (kind) summary = summary.eq('is_test', kind === 'test');
-  const [{data: orders, error, count}, {data: counted}] = await Promise.all([list.range((page - 1) * perPage, page * perPage - 1), summary]);
+  const [{data: orders, error, count}, {data: counted}, sourceNames] = await Promise.all([list.range((page - 1) * perPage, page * perPage - 1), summary, Promise.all(occasionSourceIds.map(async id => [id, await categoryTitle(id)] as const))]);
+  const sourceName = new Map(sourceNames);
+  const sourceOptions = [...sourceNames].sort((x, y) => x[1].localeCompare(y[1], locale));
 
   const all = counted ?? [];
   const countOf = (value: string) => all.filter(order => !value || order.status === value).length;
@@ -62,13 +70,13 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
   ];
 
   const href = (next: Record<string, string>) => {
-    const state: Record<string, string> = {status, kind, day: day ? 'today' : '', q: search, ...next};
+    const state: Record<string, string> = {status, kind, source, day: day ? 'today' : '', q: search, ...next};
     const params = new URLSearchParams(Object.entries(state).filter(([, value]) => value));
     const text = params.toString();
     return text ? `/panel/siparisler?${text}` : '/panel/siparisler';
   };
   const total = count ?? 0, from = total ? (page - 1) * perPage + 1 : 0, to = Math.min(total, page * perPage);
-  const filtered = Boolean(status || kind || day || search);
+  const filtered = Boolean(status || kind || source || day || search);
   const placed = new Intl.DateTimeFormat(locale, {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul'});
   const deliveryDay = new Intl.DateTimeFormat(locale, {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
   const dayLabel = (value: string) => {
@@ -101,10 +109,19 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
     <Form action="" className="pl-filters" role="search">
       {status && <input type="hidden" name="status" value={status}/>}
       {day && <input type="hidden" name="day" value="today"/>}
+      {kind && <input type="hidden" name="kind" value={kind}/>}
       <label className="pl-search">
         <span className="sr-only">{l('searchLabel')}</span>
         <AdminIcon name="search"/>
         <input name="q" type="search" defaultValue={search} placeholder={l('searchPlaceholder')} maxLength={80}/>
+      </label>
+      <label className="pl-select">
+        <span>{l('sourceFilter')}</span>
+        <select name="source" defaultValue={source}>
+          <option value="">{l('sourceAll')}</option>
+          <option value="any">{l('sourceAny')}</option>
+          {sourceOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
       </label>
       <nav className="admin-segments ol-kind" aria-label={t('kind')}>
         {(['', ...kinds] as const).map(value => <Link key={value || 'all'} href={href({kind: value, page: ''})} aria-current={kind === value ? 'page' : undefined}>{value ? t(value) : t('allKinds')}</Link>)}
@@ -138,6 +155,7 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
             <span role="cell" className="ol-ref">
               <Link href={`/panel/siparisler/${order.id}`}>{order.is_test ? <><span className="ol-test" title={t('testNote')}>{l('testTag')}</span>{order.number}</> : `#${order.number}`}</Link>
               <small><time dateTime={order.created_at}>{placed.format(new Date(order.created_at))}</time></small>
+              {order.source_occasion && <small className="ol-source"><AdminIcon name="calendar"/>{l('sourceTag', {name: sourceName.get(order.source_occasion) ?? order.source_occasion})}</small>}
             </span>
             <span role="cell" className="ol-customer">
               <span className="admin-avatar-sm" aria-hidden="true">{name.charAt(0).toLocaleUpperCase(locale)}</span>

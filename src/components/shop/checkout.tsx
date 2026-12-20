@@ -17,6 +17,7 @@ import type {CheckoutCustomer} from '@/lib/commerce/customer';
 import {formatIban} from '@/lib/commerce/payment';
 import type {BankAccount} from '@/lib/settings';
 import {firstDeliveryDate, formatWindow, windowKey, windowOpen, type DeliveryWindow} from '@/lib/commerce/delivery-windows';
+import {orderSource} from '@/lib/order-source';
 
 /** What checkout may offer. Null methods are switched off; with none on, the shop is still in its test setup. */
 export type CheckoutPayment = {transfer: {accounts: BankAccount[]; hours: number; note: string} | null; cod: {note: string} | null; codSignIn?: boolean};
@@ -60,7 +61,7 @@ export function Checkout({customer,payment,hours}:{customer:CheckoutCustomer;pay
     if (!live && scenario === 'declined') {setError(t('failed'));return;}
     if (live) {if (!method) {setError(t('chooseMethod'));return;} data.set('payment', method);}
     const subtotal=cartTotal(items,catalogue),cut=couponDiscount(coupon,subtotal,pickupDiscount(subtotal,delivery.pickup,delivery.discount));
-    data.set('items',JSON.stringify(items));data.set('coupon',cut>0&&coupon?coupon.code:'');data.set('expectedTotal',String(payableTotal(subtotal,delivery.pickup,delivery.discount)-cut));
+    data.set('items',JSON.stringify(items));data.set('source',orderSource());data.set('coupon',cut>0&&coupon?coupon.code:'');data.set('expectedTotal',String(payableTotal(subtotal,delivery.pickup,delivery.discount)-cut));
     const body=JSON.stringify([...data.entries()]);
     if(!attempt.current||attempt.current.body!==body) attempt.current={body,key:crypto.randomUUID()};
     data.set('key',attempt.current.key);

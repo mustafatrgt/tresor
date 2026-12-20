@@ -2741,7 +2741,11 @@
       "noDate": "Tarih seçilmedi",
       "today": "Bugün",
       "tomorrow": "Yarın",
-      "emptyAll": "Henüz sipariş yok. İlk sipariş geldiğinde burada görünecek."
+      "emptyAll": "Henüz sipariş yok. İlk sipariş geldiğinde burada görünecek.",
+      "sourceFilter": "Geldiği özel gün",
+      "sourceAll": "Tüm siparişler",
+      "sourceAny": "Özel gün sayfalarından",
+      "sourceTag": "{name} sayfası"
     },
     "view": {
       "progress": "Sipariş akışı",
@@ -2761,7 +2765,10 @@
       "address": "Adres",
       "building": "No {value}",
       "floor": "Kat {value}",
-      "apartment": "Daire {value}"
+      "apartment": "Daire {value}",
+      "source": "Geldiği sayfa",
+      "sourcePage": "{name} sayfası",
+      "sourceNote": "Müşteri ürünü bu özel gün sayfasını gezerken sepete ekledi."
     }
   },
   "Tracking": {
