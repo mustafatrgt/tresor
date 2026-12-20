@@ -81,10 +81,14 @@ export function firstDeliveryDate(windows: DeliveryWindow[], cutoff: number, now
   return next.toISOString().slice(0, 10);
 }
 
+/** Latest order time for a same-day window: its start minus the cut-off ("12:00" with no cut-off). */
+export function orderDeadline(window: DeliveryWindow, cutoff: number) {
+  const at = Math.max(0, minutes(window.start) - cutoff);
+  return `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`;
+}
+
 /** Latest order time for same-day delivery: the last window's start minus the cut-off ("17:00"), or null without windows. */
 export function sameDayDeadline(windows: DeliveryWindow[], cutoff: number) {
   const last = windows.at(-1);
-  if (!last) return null;
-  const at = Math.max(0, minutes(last.start) - cutoff);
-  return `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`;
+  return last ? orderDeadline(last, cutoff) : null;
 }
