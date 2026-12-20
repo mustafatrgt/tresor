@@ -53,19 +53,23 @@ export function windowsFromForm(form: FormData) {
   return 'error' in checked ? checked : {windows: checked.windows, cutoff};
 }
 
-/** Date and minutes since midnight in Istanbul, where the shop delivers. */
+/** Date, minutes and seconds since midnight in Istanbul, where the shop delivers. */
 export function istanbulNow(now = new Date()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'})
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'})
     .formatToParts(now).map(p => [p.type, p.value]));
-  return {date: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute)};
+  const minutes = Number(parts.hour) * 60 + Number(parts.minute);
+  return {date: `${parts.year}-${parts.month}-${parts.day}`, minutes, seconds: minutes * 60 + Number(parts.second)};
 }
 
-/** Whether a window can still be chosen for a date: same-day windows close `cutoff` minutes before they start. */
+/**
+ * Whether a window can still be chosen for a date: same-day windows close `cutoff` minutes before they start.
+ * Counted to the second, as create_order does: with no cut-off, 12:00–15:00 is open until 12:00:00 and closed at 12:00:01.
+ */
 export function windowOpen(window: DeliveryWindow, date: string, cutoff: number, now = new Date()) {
   const here = istanbulNow(now);
   if (date > here.date) return true;
   if (date < here.date) return false;
-  return here.minutes + cutoff <= minutes(window.start);
+  return here.seconds + cutoff * 60 <= minutes(window.start) * 60;
 }
 
 /** The first date with an open window: today, or tomorrow once today's last window has closed. */
@@ -77,10 +81,14 @@ export function firstDeliveryDate(windows: DeliveryWindow[], cutoff: number, now
   return next.toISOString().slice(0, 10);
 }
 
+/** Latest order time for a same-day window: its start minus the cut-off ("12:00" with no cut-off). */
+export function orderDeadline(window: DeliveryWindow, cutoff: number) {
+  const at = Math.max(0, minutes(window.start) - cutoff);
+  return `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`;
+}
+
 /** Latest order time for same-day delivery: the last window's start minus the cut-off ("17:00"), or null without windows. */
 export function sameDayDeadline(windows: DeliveryWindow[], cutoff: number) {
   const last = windows.at(-1);
-  if (!last) return null;
-  const at = Math.max(0, minutes(last.start) - cutoff);
-  return `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`;
+  return last ? orderDeadline(last, cutoff) : null;
 }
