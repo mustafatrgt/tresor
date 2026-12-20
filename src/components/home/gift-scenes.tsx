@@ -158,7 +158,7 @@ const scenes: Scene[] = [
     <path d="M148 214h38"/>
     <path d="M186 214c6-18 8-36 8-56h10c0 22-4 42-10 56Z" className="scene-solid"/>
     <path d="M199 158l5-16M194 142h18"/>
-    <circle cx="210" cy="152" r="4"/>
+    <path d="M204 170h3a5 5 0 0 1 0 10h-4"/>
     <path d="M196 216a16 16 0 0 1 32 0" className="scene-soft"/>
     <path d="M78 222h-12" className="scene-soft"/>
     <circle cx="96" cy="222" r="15" className="scene-solid"/><circle cx="212" cy="222" r="15" className="scene-solid"/><circle cx="96" cy="222" r="3" className="scene-fill"/><circle cx="212" cy="222" r="3" className="scene-fill"/>
