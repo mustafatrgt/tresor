@@ -23,6 +23,10 @@ function Character({x, y = 240, s = 1, flip, arms = restingArms, legs = standing
   return <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
     <path d={legs}/>
     <path d={arms[0] + arms[1]}/>
+    {arms.map(arm => {
+      const [x, y, , , dx, dy] = arm.match(/-?\d*\.?\d+/g)!.map(Number);
+      return <circle key={arm} cx={x + dx} cy={y + dy} r="2.6" className="scene-solid"/>;
+    })}
     <rect x="-25" y="-72" width="50" height="42" rx="4" className="scene-solid"/>
     <rect x="-28" y="-82" width="56" height="12" rx="2.5" className="scene-solid"/>
     <path d="M0 -82v12M-25 -40h50" className="scene-soft"/>
@@ -70,13 +74,13 @@ const scenes: Scene[] = [
     <path d="M166 72a8 8 0 0 1 6-6" className="scene-soft"/>
     <path d="M176 112h8l-4 4ZM180 116c-2 18-10 30-19 42"/>
     <Character x={115} arms={['M-25 -56q-10 8-13 22', 'M25 -56q14-10 21-26']}/>
-    <Character x={250} s={.92} flip arms={['M-25 -56q-10 8-13 22', 'M25 -56q14-2 22-12']} extra={<g><path d="M49 -70c-4-12 4-18 9-12 5-6 13 0 9 12-3 7-9 9-9 9s-6-2-9-9Z"/><path d="M58 -61v18M58 -50c4-3 8-3 10 0" className="scene-soft"/></g>}/>
+    <Character x={250} s={.92} flip arms={['M-25 -56q-10 8-13 22', 'M25 -56q18-4 33 4']} extra={<g><path d="M49 -70c-4-12 4-18 9-12 5-6 13 0 9 12-3 7-9 9-9 9s-6-2-9-9Z"/><path d="M58 -61v18M58 -50c4-3 8-3 10 0" className="scene-soft"/></g>}/>
     <path d={`${heart(78, 66)}${heart(292, 92)}`} className="scene-soft"/>
     <path d={`${spark(120, 40, 5)}${spark(250, 44, 7)}${spark(320, 150, 4)}`}/>
   </>},
   {id: 'mothers', category: 'anneler-gunu', art: <>
     {ground}
-    <Character x={130} arms={['M-25 -56q14 14 40 12', 'M25 -56q12 8 28 4']}/>
+    <Character x={130} arms={['M-25 -56q-10 8-13 22', 'M25 -56q20 2 34-2']}/>
     <path d="M170 150l46-8-14 58Z"/>
     <path d="M174 160l36-6M180 172l30-5" className="scene-soft"/>
     <path d="M196 184c-8 6-16 4-16 4s6-8 16-4Zm0 0c8 6 16 4 16 4s-6-8-16-4Z"/>
@@ -119,7 +123,7 @@ const scenes: Scene[] = [
     {ground}
     <path d="M110 230c-26-20-34-60-18-96M250 230c26-20 34-60 18-96" className="scene-soft"/>
     {[[100, 210, -40], [92, 186, -30], [88, 162, -16], [90, 140, 0], [260, 210, 40], [268, 186, 30], [272, 162, 16], [270, 140, 0]].map(([x, y, r]) => <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="4" ry="9" transform={`rotate(${r} ${x} ${y})`}/>)}
-    <Character x={180} arms={['M-25 -56q-14-10-20-30', 'M25 -56q12 4 18 14']} hat={<g><path d="M-32 -92 0 -104 32 -92 0 -80Z"/><path d="M-17 -88v8q17 7 34 0v-8"/><path d="M0 -92l22 5v16" /><path d="M20 -71h4l1 7h-6Z" className="scene-fill"/></g>} extra={<g><rect x="34" y="-46" width="30" height="10" rx="5" transform="rotate(-20 49 -41)"/><path d="M46 -48l4 12" className="scene-soft"/></g>}/>
+    <Character x={180} arms={['M-25 -56q-14-10-20-30', 'M25 -56q14 2 24 15']} hat={<g><path d="M-32 -92 0 -104 32 -92 0 -80Z"/><path d="M-17 -88v8q17 7 34 0v-8"/><path d="M0 -92l22 5v16" /><path d="M20 -71h4l1 7h-6Z" className="scene-fill"/></g>} extra={<g><rect x="34" y="-46" width="30" height="10" rx="5" transform="rotate(-20 49 -41)"/><path d="M46 -48l4 12" className="scene-soft"/></g>}/>
     <path d="M92 62 110 55 128 62 110 69ZM244 48l14-6 14 6-14 6Z" className="scene-soft"/>
     <path d={`${spark(180, 40, 7)}${spark(60, 100, 5)}${spark(310, 94, 6)}${spark(150, 70, 3.5)}${spark(214, 66, 3.5)}`}/>
   </>},
@@ -134,26 +138,33 @@ const scenes: Scene[] = [
     <circle cx="196" cy="228" r="11"/><circle cx="280" cy="228" r="11"/><circle cx="196" cy="228" r="2.5" className="scene-fill"/><circle cx="280" cy="228" r="2.5" className="scene-fill"/>
     <path d="M190 176l-18-18h-8"/>
     <path d="M250 172c0-10 8-16 16-12" className="scene-soft"/>
-    <Character x={112} arms={['M-25 -56q20 2 42 -8', 'M25 -56q16 0 27 -8']}/>
+    <Character x={112} arms={['M-25 -56q-10 8-13 22', 'M25 -56q18-8 27-26']}/>
     <path d="M296 124v20M296 144a6 6 0 1 0 .1 0" className="scene-soft"/>
     <path d={heart(264, 100)} className="scene-soft"/>
   </>},
   {id: 'delivery', category: null, art: <>
-    <path d="M20 196h320" className="scene-soft"/>
-    <path d="M30 196a18 18 0 0 1 36 0M70 196a18 18 0 0 1 36 0M110 196a18 18 0 0 1 36 0M150 196a18 18 0 0 1 36 0M190 196a18 18 0 0 1 36 0" className="scene-faint"/>
-    <path d="M26 190h204" className="scene-faint"/>
-    <path d="M262 196v-26a26 26 0 0 1 52 0v26M288 144v-6M252 196v-60M324 196v-60M244 196v-44M332 196v-44" className="scene-faint"/>
-    <path d="M250 136l2-8 2 8M322 136l2-8 2 8M242 152l2-7 2 7M330 152l2-7 2 7" className="scene-faint"/>
+    <path d="M8 166h204M8 172h204M12 198v-12a10 10 0 0 1 20 0v12M36 198v-12a10 10 0 0 1 20 0v12M60 198v-12a10 10 0 0 1 20 0v12M84 198v-12a10 10 0 0 1 20 0v12M108 198v-12a10 10 0 0 1 20 0v12M132 198v-12a10 10 0 0 1 20 0v12M156 198v-12a10 10 0 0 1 20 0v12M180 198v-12a10 10 0 0 1 20 0v12" className="scene-soft"/>
+    <path d="M4 202h214M22 208h44M96 208h60" className="scene-faint"/>
+    <path d="M232 198V96l2-12 2 12v102M226 118h12M226 140h12M326 198V96l2-12 2 12v102M320 118h12M320 140h12" className="scene-soft"/>
+    <path d="M244 198v-80l2-10 2 10v80M240 132h10M340 198v-80l2-10 2 10v80M336 132h10" className="scene-soft"/>
+    <path d="M256 198v-46h60v46M260 152a20 20 0 0 1 52 0M256 152a10 10 0 0 1 18-6M316 152a10 10 0 0 0-18-6M286 126v-10M280 198v-14a6 6 0 0 1 12 0v14M264 172h8M300 172h8" className="scene-soft"/>
+    <path d="M288 112a4 4 0 1 1-3-6 3 3 0 1 0 3 6Z" className="scene-soft"/>
     <path d="M24 240h312" className="scene-soft"/>
-    <circle cx="128" cy="222" r="17"/><circle cx="238" cy="222" r="17"/><circle cx="128" cy="222" r="3" className="scene-fill"/><circle cx="238" cy="222" r="3" className="scene-fill"/>
-    <path d="M110 206q20-10 40 0h56l18-12 14 28"/>
-    <path d="M224 194l-12-46h-10M212 148h14"/>
-    <path d="M150 206l6-18h34" className="scene-soft"/>
-    <rect x="96" y="160" width="44" height="36" rx="3" className="scene-solid"/>
-    <path d="M118 160v36M96 176h44M118 160c-6-9-15-9-13-3 1 4 13 3 13 3Zm0 0c6-9 15-9 13-3-1 4-13 3-13 3Z"/>
-    <Character x={172} y={234} s={.9} arms={['M-25 -56q12 6 26 4', 'M25 -56q14-10 22-34']} legs="M-9 -30l12 6h12M9 -30l12 6h10"/>
-    <path d="M44 184h40M30 200h48M56 168h28" className="scene-soft"/>
-    <path d={`${spark(200, 50, 6)}${spark(80, 70, 4)}`}/>
+    <rect x="58" y="142" width="40" height="34" rx="3" className="scene-solid"/>
+    <path d="M78 142v34M58 158h40M78 142c-6-9-15-9-13-3 1 4 13 3 13 3Zm0 0c6-9 15-9 13-3-1 4-13 3-13 3Z"/>
+    <path d="M62 180h40" className="scene-soft"/>
+    <path d="M76 214c-4-20 8-32 28-32h44c6 0 8 4 6 10l-6 22Z" className="scene-solid"/>
+    <path d="M108 181c4-7 34-7 40 0"/>
+    <path d="M148 214h38"/>
+    <path d="M186 214c6-18 8-36 8-56h10c0 22-4 42-10 56Z" className="scene-solid"/>
+    <path d="M199 158l5-16M194 142h18"/>
+    <circle cx="210" cy="152" r="4"/>
+    <path d="M196 216a16 16 0 0 1 32 0" className="scene-soft"/>
+    <path d="M78 222h-12" className="scene-soft"/>
+    <circle cx="96" cy="222" r="15" className="scene-solid"/><circle cx="212" cy="222" r="15" className="scene-solid"/><circle cx="96" cy="222" r="3" className="scene-fill"/><circle cx="212" cy="222" r="3" className="scene-fill"/>
+    <Character x={128} y={205} s={.9} arms={['M-25 -56q8 14 22 20', 'M25 -56q28-14 50-14']} legs="M-9 -30l26 6 8 34h8M9 -30l22 4 10 34h8"/>
+    <path d="M22 132h26M14 120h30" className="scene-soft"/>
+    <path d={`${spark(180, 56, 6)}${spark(110, 80, 4)}`}/>
   </>}
 ];
 
