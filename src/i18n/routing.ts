@@ -17,6 +17,13 @@ export const routing = defineRouting({
   pathnames: {
     '/': '/',
     '/koleksiyonlar': {tr: '/koleksiyonlar', en: '/collections'},
+    // Category and special-day slugs differ by language: see src/lib/collection-pages.ts.
+    '/koleksiyonlar/[kategori]': {tr: '/koleksiyonlar/[kategori]', en: '/collections/[kategori]'},
+    '/ozel-gunler': {tr: '/ozel-gunler', en: '/occasions'},
+    '/ozel-gunler/[gun]': {tr: '/ozel-gunler/[gun]', en: '/occasions/[gun]'},
+    '/rehber': {tr: '/rehber', en: '/guide'},
+    // Article slugs differ by language: see src/lib/guides.ts.
+    '/rehber/[slug]': {tr: '/rehber/[slug]', en: '/guide/[slug]'},
     '/urun/[slug]': {tr: '/urun/[slug]', en: '/product/[slug]'},
     '/kutunu-tasarla': {tr: '/kutunu-tasarla', en: '/build-your-box'},
     '/sepet': {tr: '/sepet', en: '/cart'},

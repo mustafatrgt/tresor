@@ -6,8 +6,8 @@
     "categories": "Douceurs · Fleurs · Cadeaux"
   },
   "Metadata": {
-    "title": "Trésor — The Art of Giving",
-    "description": "Handcrafted sweets, flowers and bespoke gift boxes that unfold into a story. Discover the Trésor collections and create a gift of your own."
+    "title": "Trésor — Desserts, Flowers and Gift Boxes Delivered in Adana",
+    "description": "Handmade desserts, fresh bouquets and gift boxes that become a story when opened. Delivery to Seyhan, Çukurova, Yüreğir and Sarıçam."
   },
   "Nav": {
     "home": "Home",
@@ -50,7 +50,8 @@
     "featuredTitle": "Votre Palais",
     "featuredText": "Our signature box, inspired by a palace façade and filled tier upon tier with sweets.",
     "featuredAlt": "The Votre Palais gift box and its sweets on a burgundy marble pedestal",
-    "discover": "Discover"
+    "discover": "Discover",
+    "guide": "Guide"
   },
   "Home": {
     "eyebrow": "For your special moments",
@@ -283,7 +284,6 @@
     "view": "Discover the box",
     "from": "From",
     "preview": "Test collection · No real order or payment is created.",
-    "noCategory": "Individual products for this category have not been added yet. Explore our combined gift boxes or design your own.",
     "related": "A little more inspiration",
     "details": "About the box",
     "contents": "What’s inside",
@@ -609,7 +609,8 @@
     "corporate": "Corporate Gifts",
     "professions": "Gifts by Profession",
     "contact": "Contact",
-    "empty": "No products have been added to this category yet."
+    "empty": "No products have been added to this category yet.",
+    "flowersAndDesserts": "Flowers & Desserts"
   },
   "Cheesecake": {
     "flavors": {
@@ -2058,7 +2059,8 @@
       "mothers": "A special gesture for the love that is always there.",
       "valentines": "Give someone you love a moment that is theirs alone.",
       "sweets": "Flavours to share, thoughtfully brought together.",
-      "gifts": "Little surprises, together in one unforgettable moment."
+      "gifts": "Little surprises, together in one unforgettable moment.",
+      "flowersAndDesserts": "Flowers delight the eye; a handmade dessert delights the heart."
     }
   },
   "Legal": {
@@ -2820,7 +2822,17 @@
   "SpecialDays": {
     "family": "For our loved ones",
     "professions": "Professional appreciation days",
-    "celebrations": "Celebrations and holidays"
+    "celebrations": "Celebrations and holidays",
+    "title": "A Trésor for every special moment",
+    "intro": "A birthday, appreciation for a profession, a family celebration… Discover a thoughtful way to show someone how much they mean to you.",
+    "eyebrow": "Special occasions",
+    "familyLead": "For your mother, father, partner or dearest friend — a sweet way to say how much they mean.",
+    "professionsLead": "An elegant thank-you, on their own day, for those whose work touches our lives.",
+    "celebrationsLead": "From birthdays to holidays, for the moments that bring the table and the heart together.",
+    "count": "{count} occasions",
+    "seeGifts": "See gifts",
+    "ctaTitle": "Can’t find your occasion?",
+    "ctaText": "Design a box for any moment: choose your treat, add your note, and we will prepare the rest."
   },
   "Personalizer": {
     "title": "Personalise your gift",
@@ -3550,5 +3562,412 @@
     "cta": "Choose your gift now",
     "urgent": "Order by {time} for same-day delivery",
     "link": "Explore"
+  },
+  "SeoPages": {
+    "faqTitle": "Frequently asked questions",
+    "pages": {
+      "collection": {
+        "title": "Gift Boxes and Dessert Boxes Delivered in Adana | Trésor",
+        "description": "Gift boxes filled with handmade desserts, flower sets and personalised boxes. Delivery in Adana to Seyhan, Çukurova, Yüreğir and Sarıçam.",
+        "h1": "Gift Boxes",
+        "intro": "Every Trésor gift box is made to become a story the moment it is opened. Handmade desserts, fresh flowers, balloons and plush toys round off every occasion, from a simple thank-you to a celebration no one forgets.[[if:builder]] Choose one of our ready-made boxes or design your own.[[/if]]",
+        "sections": [
+          {
+            "title": "Dessert boxes",
+            "body": "[[if:baseCheesecake,sanSebastianMagnum,waffleTaco,anadolu,tiramisu]]Boxes of eight, made for sharing: Base Cheesecake, San Sebastian Magnum, Waffle Taco, Anadolu and Tiramisu. Each box holds more than one flavour, so everyone finds a favourite.[[/if]]"
+          },
+          {
+            "title": "A gift box instead of a gift basket",
+            "body": "All the generosity of a gift basket, with the elegance of a carefully designed box. Flower sets, balloon celebration packs and boxes with a plush toy all arrive as one package."
+          },
+          {
+            "title": "Personalised gifts",
+            "body": "Write your gift message on the product page.[[if:builder]] To pick the flavours and what goes in the box yourself, create a personalised gift with [Design your box](/kutunu-tasarla).[[/if]]"
+          },
+          {
+            "title": "A box for every occasion",
+            "body": "Birthdays, anniversaries, Valentine's Day, Mother's Day, Teachers' Day… You will find every collection on our [Occasions](/ozel-gunler) page."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Can I add a note to a gift box?",
+            "a": "Yes. You can write a message of up to 120 characters on the product page."
+          },
+          {
+            "q": "Can I change what is in a box?",
+            "a": "Our ready-made boxes have fixed contents.[[if:builder]] To choose the flavours yourself, use the Design your box page.[[/if]]"
+          },
+          {
+            "q": "Where do you deliver?",
+            "a": "In Adana, to Seyhan, Çukurova, Yüreğir and Sarıçam."
+          },
+          {
+            "q": "Can I collect my order from the shop?",
+            "a": "[[if:discount]]Yes. Orders collected from the shop get {discount} off the bag total.[[/if]]"
+          }
+        ]
+      },
+      "flowers": {
+        "title": "Florist in Adana — Flower and Bouquet Delivery | Trésor",
+        "description": "Order flowers in Adana: fresh bouquets, on their own or with desserts and gift boxes. Delivery to Seyhan, Çukurova, Yüreğir and Sarıçam.",
+        "h1": "Flower Delivery in Adana",
+        "intro": "A bouquet says what you want to say before you do. At Trésor, flowers are never just flowers: we prepare them as a gift that completes a story. Fresh bouquets come together with handmade desserts, balloons and plush toys. To send flowers to someone in Adana, place your order, choose the delivery day and time slot, and leave the rest to us.",
+        "sections": [
+          {
+            "title": "Flower delivery across four districts of Adana",
+            "body": "We deliver flower orders to addresses in Seyhan, Çukurova, Yüreğir and Sarıçam. Choose your neighbourhood on the product page and you will see straight away whether we deliver to your address.[[if:discount]] If you would rather collect the flowers yourself, the \"I'll collect from the shop\" option takes {discount} off your order.[[/if]]"
+          },
+          {
+            "title": "A bouquet, or a gift box with flowers?",
+            "body": "For those who simply want to send flowers, there are our bouquets. For those who want to say a little more, there are sets that bring flowers and desserts together.[[if:sanSebastianBouquet,cheesecakeBouquet]] Bouquets that come with a box of eight San Sebastian Magnum or Base Cheesecake are the most popular choice for birthdays and anniversaries.[[/if]]"
+          },
+          {
+            "title": "The freshest flowers of the season",
+            "body": "We buy our flowers fresh every day. That is why the variety and shade of the flowers in your bouquet may differ slightly from the photo, depending on the season. The care and elegance never change."
+          },
+          {
+            "title": "Which days call for flowers?",
+            "body": "A birthday, an anniversary, a new job, get well soon, thank you, or no reason at all… You will find a collection for every feeling on our [Occasions](/ozel-gunler) page. Curious what each flower says? Take a look at our [Flower Meanings](/rehber/ciceklerin-anlami) guide."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Which areas of Adana can I send flowers to?",
+            "a": "We currently deliver to addresses in the Seyhan, Çukurova, Yüreğir and Sarıçam districts."
+          },
+          {
+            "q": "Can I choose the delivery time?",
+            "a": "Yes. At checkout you can choose the delivery day and the time slot that suits you."
+          },
+          {
+            "q": "Can I add a note to the flowers?",
+            "a": "Yes. You can write a personal message of up to 120 characters on the product page."
+          },
+          {
+            "q": "Will the flowers look exactly like the photo?",
+            "a": "Our flowers are bought daily and change with the seasons, so there may be small differences in variety and colour."
+          },
+          {
+            "q": "Is there a discount if I collect from the shop?",
+            "a": "[[if:discount]]Yes. Orders collected from the shop get {discount} off the bag total.[[/if]]"
+          }
+        ]
+      },
+      "birthday": {
+        "title": "Birthday Gifts and Birthday Desserts in Adana | Trésor",
+        "description": "Dessert boxes for sharing, bouquets, and birthday gift sets with balloons and plush toys. Delivery in Adana to Seyhan, Çukurova, Yüreğir and Sarıçam.",
+        "h1": "Birthday Gifts and Birthday Desserts",
+        "intro": "A new year of life deserves a moment to remember. Trésor's birthday collection has dessert boxes made for sharing, the kind that brings everyone round the table. They can be paired with a bouquet, a helium balloon or a plush toy. If you are looking for a birthday gift for someone you love, you can send the whole celebration in a single box.",
+        "sections": [
+          {
+            "title": "A sharing alternative to a birthday cake",
+            "body": "Instead of a classic cake, a box of desserts where everyone picks their own flavour:\n\n[[if:baseCheesecake]]- **Base Cheesecake:** 8 different flavours from raspberry to salted caramel, 8 triangular slices, serves 6–8.[[/if]]\n[[if:sanSebastianMagnum]]- **San Sebastian Magnum:** a box of eight.[[/if]]\n[[if:tiramisu]]- **Tiramisu:** 6 flavours, serves 8–10.[[/if]]\n[[if:waffleTaco]]- **Waffle Taco:** 8 varieties.[[/if]]\n\nAdd a candle on top and the party is ready."
+          },
+          {
+            "title": "Birthday gift sets",
+            "body": "[[if:sanSebastianBouquet]]- *For your partner:* San Sebastian with a bouquet, or one of the sets with heart balloons.[[/if]]\n[[if:cheesecakeBouquet]]- *For your mum:* Base Cheesecake with a bouquet.[[/if]]\n[[if:laJoieBirthday,chickBouquet]]- *For children:* the La Joie Birthday Pack (4 helium balloons, a plush toy and La Joie Anadolu, box of eight), or the Chick and Bouquet set.[[/if]]\n[[if:cheesecakeBouquetBearBalloon]]- *For a big celebration:* Base Cheesecake, a bouquet, a plush teddy bear and a helium balloon, all together.[[/if]]"
+          },
+          {
+            "title": "Adding flowers to a birthday",
+            "body": "A bouquet completes a birthday gift. Peonies and mixed bouquets are birthday favourites. See every bouquet on our [Flowers](/koleksiyonlar/cicekler) page."
+          },
+          {
+            "title": "Your note is part of the gift",
+            "body": "Write a birthday message of up to 120 characters on the product page. We deliver it together with the box."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Do you make birthday cakes?",
+            "a": "We do not make classic layer cakes. Instead we offer dessert boxes for sharing that serve 6–10. They go on the birthday table just like a cake, and everyone chooses their own flavour."
+          },
+          {
+            "q": "On which day is a birthday gift delivered?",
+            "a": "We deliver on the day and in the time slot you choose at checkout."
+          },
+          {
+            "q": "Can I add balloons and a plush toy to the gift?",
+            "a": "Yes. We have sets with balloons and plush toys, and you can also add balloons and plush toys to your bag separately."
+          },
+          {
+            "q": "Where do you deliver?",
+            "a": "In Adana, to Seyhan, Çukurova, Yüreğir and Sarıçam."
+          }
+        ]
+      },
+      "valentines": {
+        "title": "Valentine's Day Gifts and Flowers in Adana | Trésor",
+        "description": "Rose bouquets, dessert boxes with flowers and gifts for your loved one for 14 February. Delivery in Adana to Seyhan, Çukurova, Yüreğir and Sarıçam.",
+        "h1": "Valentine's Day Gifts",
+        "intro": "14 February is the loveliest excuse to say you would choose them all over again. In Trésor's Valentine's Day collection, roses, handmade desserts and heart balloons come together in one gift that makes them smile the moment it is opened.",
+        "sections": [
+          {
+            "title": "Classic, never ordinary: a bouquet of roses",
+            "body": "Red roses speak of passion, white roses of a pure and simple love. Send your bouquet on its own or together with a box of desserts."
+          },
+          {
+            "title": "Flowers and desserts together",
+            "body": "If the one you love can resist neither desserts nor flowers, send both in the same gift.[[if:sanSebastianBouquet,cheesecakeBouquet]] Our bouquets with a box of San Sebastian or cheesecake are among the favourites on 14 February.[[/if]]"
+          },
+          {
+            "title": "Heart balloons and plush toys",
+            "body": "[[if:redHeartBalloon]]A red heart-shaped helium balloon or a cuddly plush toy turns your gift into a surprise.[[/if]]"
+          },
+          {
+            "title": "Don't leave it too late for 14 February",
+            "body": "Valentine's Day is our busiest delivery day. We recommend ordering a few days ahead and choosing your delivery time slot early."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Do you deliver on 14 February?",
+            "a": "Yes. At checkout you can choose 14 February and a time slot that suits you."
+          },
+          {
+            "q": "Can I add a note to the gift?",
+            "a": "Yes. You can write up to 120 characters in the message field on the product page."
+          },
+          {
+            "q": "Where do you deliver?",
+            "a": "In Adana, to Seyhan, Çukurova, Yüreğir and Sarıçam."
+          }
+        ]
+      },
+      "mothers": {
+        "title": "Mother's Day Gifts and Flowers in Adana | Trésor",
+        "description": "Dessert boxes with flowers, bouquets and gifts made for mums, for Mother's Day. Delivery in Adana to Seyhan, Çukurova, Yüreğir and Sarıçam.",
+        "h1": "Mother's Day Gifts",
+        "intro": "For the mums whose love makes every place feel like home, a thank-you worthy of all they do. In Trésor's Mother's Day collection, fresh flowers, handmade desserts and a note written just for her come together in one elegant gift.",
+        "sections": [
+          {
+            "title": "Flowers for mum: lilies, tulips and pink roses",
+            "body": "Lilies speak of elegance, tulips of the joy of spring, pink roses of tenderness. May's favourite bouquets and flower sets are on our [Flowers](/koleksiyonlar/cicekler) page."
+          },
+          {
+            "title": "Flowers and desserts together",
+            "body": "[[if:cheesecakeBouquet,sanSebastianBouquet]]Base Cheesecake with a bouquet, or San Sebastian with a bouquet: a gift for the whole family to share that brings both colour and flavour to your mum's table.[[/if]]"
+          },
+          {
+            "title": "A box made for Mother's Day",
+            "body": "[[if:mother]]The \"İyi ki Varsın Canım Annem\" box holds six macarons, dried flowers and a paper scene of flowers that rises as the lid opens.[[/if]]"
+          },
+          {
+            "title": "Don't forget your note",
+            "body": "On Mother's Day, the thing kept longest is the note beside the gift. Write your message of up to 120 characters on the product page."
+          },
+          {
+            "title": "Don't leave it too late for Mother's Day",
+            "body": "Mother's Day week is our busiest time. We recommend ordering a few days ahead and choosing your delivery time slot."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Do you deliver on Mother's Day?",
+            "a": "Yes. At checkout you can choose Mother's Day and a time slot that suits you."
+          },
+          {
+            "q": "Can I send it to my mum in another district?",
+            "a": "You can send it to any address in Seyhan, Çukurova, Yüreğir and Sarıçam."
+          },
+          {
+            "q": "Can I add a note to the gift?",
+            "a": "Yes, up to 120 characters."
+          }
+        ]
+      },
+      "teachers": {
+        "title": "Teachers' Day Gifts in Adana | Trésor",
+        "description": "Thank-you boxes, macarons, flowers and desserts for teachers on 24 November. Delivery in Adana to Seyhan, Çukurova, Yüreğir and Sarıçam.",
+        "h1": "Teachers' Day Gifts",
+        "intro": "A heartfelt thank-you, on their own day, for the teachers who leave a mark. On 24 November, send your teacher or your child's teacher an elegant gift that shows you remember all their effort.",
+        "sections": [
+          {
+            "title": "A thank-you box for teachers",
+            "body": "[[if:teacher]]When the lid of the \"İyi ki Varsınız Öğretmenim\" box opens, a scene of books, flowers and thanks comes to life. Inside are eight macarons and your message.[[/if]]"
+          },
+          {
+            "title": "Flowers for a teacher",
+            "body": "Orchids and lilies are the most elegant way to say thank you. A simple bouquet or a dessert box with flowers makes a surprise to share in the staff room."
+          },
+          {
+            "title": "A gift from the whole class",
+            "body": "If a class's parents want to give a gift together, our dessert boxes of eight are made for sharing and go round the whole staff room."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Do you deliver to schools?",
+            "a": "Yes, if the school is in our delivery area (Seyhan, Çukurova, Yüreğir, Sarıçam). Enter the school's address and a suitable time slot at checkout."
+          },
+          {
+            "q": "Can I write the class's name on the card?",
+            "a": "Yes. You can write up to 120 characters in the gift message field."
+          }
+        ]
+      },
+      "newYear": {
+        "title": "New Year Gifts, Kokina and Gift Boxes in Adana | Trésor",
+        "description": "Dessert boxes, kokina and flower gifts for the new year, plus corporate New Year gifts. Delivery in Adana to Seyhan, Çukurova, Yüreğir and Sarıçam.",
+        "h1": "New Year Gifts",
+        "intro": "A sweet start to a new year. Trésor's New Year collection has dessert boxes and flower gifts to share with your loved ones, your team or your clients.",
+        "sections": [
+          {
+            "title": "Kokina: the lucky flower of the new year",
+            "body": "[[if:kokina]]With its red berries, kokina is the traditional way to wish luck and plenty for the year ahead. Bouquets with kokina are in the collection throughout the season, while stocks last.[[/if]]"
+          },
+          {
+            "title": "New Year gift boxes",
+            "body": "Dessert boxes of eight, made for sharing, are the star of the New Year table and the office celebration.[[if:baseCheesecake,sanSebastianMagnum,tiramisu]] Base Cheesecake, San Sebastian Magnum and Tiramisu are ideal for a crowded table.[[/if]]"
+          },
+          {
+            "title": "Corporate New Year gifts",
+            "body": "To send New Year gifts to your team or your clients in bulk, take a look at our [Corporate](/koleksiyonlar/kurumsal) page or get in touch."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Do you deliver on 31 December?",
+            "a": "At checkout you can see which days and time slots are open. New Year's week is busy, so we recommend ordering early."
+          },
+          {
+            "q": "Can I place a bulk order?",
+            "a": "Yes. For corporate and bulk orders, please get in touch with us."
+          }
+        ]
+      },
+      "flowersAndDesserts": {
+        "title": "Flower and Dessert Gift Boxes in Adana | Trésor",
+        "description": "A fresh bouquet with handmade San Sebastian or cheesecake, in one gift. Order a dessert box with flowers in Adana.",
+        "h1": "Flowers and Desserts, in One Gift",
+        "intro": "Some gifts are not quite enough on their own. A bouquet delights the eye, a handmade dessert delights the heart.[[if:sanSebastianBouquet,cheesecakeBouquet]] At Trésor we bring the two together: fresh bouquets arrive at your door with a box of eight San Sebastian or cheesecake, finished with a balloon or a plush toy if you like.[[/if]]",
+        "sections": [
+          {
+            "title": "Flowers and pâtisserie instead of flowers and chocolates",
+            "body": "Trésor's take on the classic flowers-and-chocolates pairing: desserts made daily. Boxes of eight, made for sharing, bring the celebration to the table."
+          },
+          {
+            "title": "Which set for whom?",
+            "body": "[[if:sanSebastianBouquet]]- *For your partner and anniversaries:* San Sebastian with a bouquet[[/if]]\n[[if:cheesecakeBouquetBearBalloon]]- *For birthdays:* Base Cheesecake with a bouquet, a plush teddy bear and a helium balloon[[/if]]\n[[if:chickBouquet]]- *For children and newborns:* the Chick and Bouquet set[[/if]]\n- *To say get well soon:* a simple bouquet and a dessert box"
+          },
+          {
+            "title": "A note on freshness",
+            "body": "We buy our flowers daily; their variety and colours may change with the season. Ingredients and allergen information for each dessert are on its product page."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Are the flowers and desserts delivered together?",
+            "a": "Yes. They are prepared as a set and arrive in a single delivery."
+          },
+          {
+            "q": "Can I choose the dessert flavours?",
+            "a": "The boxes in our sets come in mixed flavours.[[if:builder]] To choose the flavours yourself, use the Design your box page.[[/if]]"
+          }
+        ]
+      }
+    }
+  },
+  "Guides": {
+    "eyebrow": "Guide",
+    "title": "Guide",
+    "intro": "Short reads to help you choose flowers and gifts.",
+    "read": "Read the guide",
+    "articles": {
+      "flowerMeanings": {
+        "title": "Flower Meanings: Which Flower Should You Send? | Trésor",
+        "description": "What do red roses, white roses, peonies, lilies, orchids, tulips and daisies say? A short guide to sending the right flower to the right person.",
+        "h1": "Flower Meanings: Which Flower Should You Send?",
+        "intro": "Sending flowers is one of the oldest ways to express a feeling without putting it into words. But not every flower says the same thing. In this guide we have gathered what the best-loved flowers mean and when they are usually chosen, so the bouquet you send says exactly what you want it to.",
+        "sections": [
+          {
+            "title": "Red rose: passion and love",
+            "body": "A must for Valentine's Day and anniversaries. Even a single red rose sends a strong message. As a bouquet, it is the most classic way of saying \"I choose you\"."
+          },
+          {
+            "title": "White rose: purity, new beginnings and respect",
+            "body": "Chosen for engagements and weddings, to celebrate a new beginning or to express deep respect. Right for anyone looking for a simple, elegant gesture."
+          },
+          {
+            "title": "Peony: happiness and abundance",
+            "body": "With its layer upon layer of petals, the peony is a romantic, festive flower. It suits birthdays, baby announcements and wedding anniversaries beautifully. Its season is early spring, when it is at its most spectacular."
+          },
+          {
+            "title": "Lily: elegance and grace",
+            "body": "With its strong scent and large blooms, the lily makes an impressive gift. It suits mums, congratulations and new-job celebrations. For people sensitive to scent and for homes with pets, another flower may be a better choice."
+          },
+          {
+            "title": "Orchid: a lasting love",
+            "body": "Living for a long time in its pot, the orchid stands for permanence. It is often chosen for business openings, a new home and as a thank-you to teachers."
+          },
+          {
+            "title": "Tulip: an elegant message of spring",
+            "body": "The symbol of spring, and one of the most searched-for bouquets in April. Simple, stylish and cheerful, it is also a lovely choice in the run-up to Mother's Day."
+          },
+          {
+            "title": "Daisy: sincerity and joy",
+            "body": "Unpretentious but heartfelt. The most genuine flower to send to friends, to say \"I'm so glad you're here\", or for no reason at all."
+          },
+          {
+            "title": "Kokina: the lucky flower of the new year",
+            "body": "With its red berries, kokina is given at New Year to wish luck and plenty. It is December's most searched-for bouquet."
+          },
+          {
+            "title": "Quick guide",
+            "body": "| Occasion | Suggested flowers |\n|---|---|\n| For your partner, anniversaries | Red roses, peonies |\n| For mum | Lilies, tulips, pink roses |\n| Birthdays | Peonies, daisies, a mixed bouquet |\n| New job, openings | Orchids, lilies |\n| Get well soon | Daisies, white roses (choose unscented) |\n| Thank you, for a teacher | Orchids, tulips |\n| New Year | Kokina |"
+          }
+        ],
+        "closing": "Whichever flower you choose, adding a little dessert completes your message. Take a look at our [flower and dessert sets](/koleksiyonlar/cicek-ve-tatli)."
+      },
+      "giftIdeas": {
+        "title": "Meaningful and Unique Gift Ideas: 10 Gifts They Won't Forget | Trésor",
+        "description": "What is the most meaningful gift for your partner, your mum, a friend or a man in your life? Personal, experience-led and dessert-filled gift ideas with a difference.",
+        "h1": "Meaningful and Unique Gift Ideas",
+        "intro": "The most meaningful gift is not the most expensive one, but the one that shows you truly know the person. If you are stuck on \"What should I get?\", here are gift ideas that are memorable, different and straight from the heart.",
+        "sections": [
+          {
+            "title": "1. A box designed just for them",
+            "body": "Gather their favourite desserts, their favourite flower and a note in your own words in a single box. A personal gift is the strongest way to say \"I was thinking of you\".[[if:builder]] [Design your box](/kutunu-tasarla)[[/if]]"
+          },
+          {
+            "title": "2. A flower with meaning",
+            "body": "A bouquet chosen knowing that the rose speaks of passion and the daisy of sincerity says far more than an ordinary bunch of flowers. [Flower Meanings](/rehber/ciceklerin-anlami)"
+          },
+          {
+            "title": "3. A dessert table to share",
+            "body": "Turn the gift into a moment you share.[[if:sanSebastianMagnum,baseCheesecake]] A box of eight San Sebastian or cheesecake turns an evening into a small celebration.[[/if]]"
+          },
+          {
+            "title": "4. A handwritten letter",
+            "body": "In a digital age, a handwritten note is one of the gifts people keep the longest. Always add a short message to your gift."
+          },
+          {
+            "title": "5. A gift that brings back a memory",
+            "body": "The dessert you shared on your first date, or a flower from a place you went together… Gifts that recall a shared memory are never forgotten."
+          },
+          {
+            "title": "6. A surprise delivery",
+            "body": "How a gift arrives matters as much as the gift itself. A box that turns up unexpectedly at work or at the door can change the whole day."
+          },
+          {
+            "title": "7. A meaningful gift for a man",
+            "body": "Men get flowers too! A simple bouquet with a dessert he loves and a short note is an unexpected gesture he will remember."
+          },
+          {
+            "title": "8. For mum: a gift that thanks her for everything",
+            "body": "A bouquet of lilies or tulips with a dessert box to share is the sweetest way to say \"I'm so glad I have you\"."
+          },
+          {
+            "title": "9. For children: play and sweets together",
+            "body": "Balloons, a plush friend and a small box of desserts make a surprise children will remember."
+          },
+          {
+            "title": "10. A gift for no reason",
+            "body": "Sometimes the most meaningful gift is the one sent without waiting for a special day. \"I just felt like it\" is reason enough."
+          }
+        ],
+        "closing": "Every Trésor gift is made to become a story the moment it is opened. Explore [our collections](/koleksiyonlar)[[if:builder]] or design your own box[[/if]]."
+      }
+    }
   }
 }

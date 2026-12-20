@@ -10,14 +10,6 @@ const nextConfig: NextConfig = {
   // Keep local production builds from rewriting files used by the running dev server.
   // Vercel reads the build from .next, so its builds keep the default folder.
   distDir: process.env.NODE_ENV === 'development' || process.env.VERCEL ? '.next' : '.next-build',
-  // The special-days page was retired: old links and bookmarks land on the collection instead of a 404.
-  async redirects() {
-    return [
-      {source: '/ozel-gunler', destination: '/koleksiyonlar', permanent: true},
-      {source: '/tr/ozel-gunler', destination: '/koleksiyonlar', permanent: true},
-      {source: '/en/occasions', destination: '/en/collections', permanent: true}
-    ];
-  },
   async headers() {
     return [{source: "/:path*", headers: [
       {key: "X-Content-Type-Options", value: "nosniff"},
