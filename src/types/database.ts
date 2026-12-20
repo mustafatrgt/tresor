@@ -796,7 +796,7 @@ export type Database = {
           // Optional until 20261213140000_product_facts.sql is applied.
           facts?: Json
           flavors?: Json
-          // Optional until 20261220120000_product_trash.sql is applied.
+          // Optional until 20261214001137_product_trash.sql is applied.
           deleted_at?: string | null
           deleted_by?: string | null
           status_before_delete?: string | null
@@ -820,7 +820,7 @@ export type Database = {
           // Optional until 20261213140000_product_facts.sql is applied.
           facts?: Json
           flavors?: Json
-          // Optional until 20261220120000_product_trash.sql is applied.
+          // Optional until 20261214001137_product_trash.sql is applied.
           deleted_at?: string | null
           deleted_by?: string | null
           status_before_delete?: string | null
@@ -844,7 +844,7 @@ export type Database = {
           // Optional until 20261213140000_product_facts.sql is applied.
           facts?: Json
           flavors?: Json
-          // Optional until 20261220120000_product_trash.sql is applied.
+          // Optional until 20261214001137_product_trash.sql is applied.
           deleted_at?: string | null
           deleted_by?: string | null
           status_before_delete?: string | null
