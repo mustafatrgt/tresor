@@ -64,9 +64,74 @@
     "occasionNote": "Bir teşekkür, bir iyi ki, bir seni seviyorum…",
     "featured": "Bir kutudan çok daha fazlası",
     "featuredLabel": "Öne çıkan kutular",
-    "storyLabel": "Kutunun hikâyesi",
-    "storyTitle": "Kapak açılır, sahne ayağa kalkar.",
-    "storyText": "Önce zarif bir kutu. Sonra, yalnızca ona ait bir dünya. Kapağın altında yükselen kâğıt sahne, özenle seçilmiş tatlılar ve sizin kelimeleriniz. Her detay aynı şey için: o ilk gülümseme.",
+    "storyLabel": "Adana'nın hediye kutusu",
+    "storyTitle": "Adana'da tatlı, çiçek ve hediye kutusu siparişi",
+    "storyText": "Trésor, Adana'da özel günler için el yapımı tatlıları, taze buket çiçekleri, balon ve peluşları tek bir hediyede buluşturur. Doğum gününden sevgililer gününe, öğretmenler gününden mezuniyete; seçtiğiniz hediyeyi kişisel mesajınızla birlikte Seyhan, Çukurova, Yüreğir ve Sarıçam'daki sevdiklerinize ulaştırırız.",
+    "storyPoints": {
+      "sameDay": {
+        "title": "Aynı gün teslimat",
+        "text": "Seçtiğiniz saat aralığı başlamadan verilen sipariş aynı gün kapıda."
+      },
+      "courier": {
+        "title": "Kendi kuryemizle elden",
+        "text": "Adana merkezde dört ilçeye özenle, elden teslim."
+      },
+      "card": {
+        "title": "Kişisel mesaj kartı",
+        "text": "120 karaktere kadar notunuz hediyeyle birlikte gelir."
+      },
+      "slot": {
+        "title": "Gün ve saati siz seçin",
+        "text": "Teslimat gününü ve saat aralığını ödeme adımında belirlersiniz."
+      }
+    },
+    "storyLinksTitle": "Özel güne göre hediye",
+    "storyLinks": {
+      "birthday": "Doğum günü hediyesi",
+      "valentines": "Sevgiliye hediye",
+      "mothers": "Anneler Günü hediyesi",
+      "teachers": "Öğretmenler Günü hediyesi",
+      "flowers": "Adana çiçek siparişi",
+      "flowersAndDesserts": "Çiçek ve tatlı",
+      "newYear": "Yılbaşı hediyesi",
+      "graduation": "Mezuniyet hediyesi"
+    },
+    "scenes": {
+      "label": "Sahne {index} / {total}",
+      "choose": "Sahne seçin",
+      "birthday": {
+        "title": "Doğum günü",
+        "alt": "Parti şapkalı Trésor kutusu, mumlu doğum günü pastası ve balonlarla kutlama yapıyor"
+      },
+      "valentines": {
+        "title": "Sevgiliye özel",
+        "alt": "İki Trésor kutusu, aralarında kalp balonla birbirine gül uzatıyor"
+      },
+      "mothers": {
+        "title": "Anneler Günü",
+        "alt": "Trésor kutusu kollarında bir buket çiçek taşıyor, yanında saksıda laleler"
+      },
+      "teachers": {
+        "title": "Öğretmenler Günü",
+        "alt": "Trésor kutusu kara tahtanın önünde, kitapların üzerinde bir elma"
+      },
+      "newYear": {
+        "title": "Yılbaşı",
+        "alt": "Atkılı Trésor kutusu süslenmiş çam ağacı ve hediyelerin yanında kar yağışında el sallıyor"
+      },
+      "graduation": {
+        "title": "Mezuniyet",
+        "alt": "Kep takmış Trésor kutusu elinde diplomayla defne dalları arasında"
+      },
+      "baby": {
+        "title": "Hoş geldin bebek",
+        "alt": "Trésor kutusu ay ve yıldızların altında bebek arabası itiyor"
+      },
+      "delivery": {
+        "title": "Adana'ya aynı gün teslimat",
+        "alt": "Trésor kutusu arkasında hediye paketiyle motosikletle Adana'da teslimata gidiyor; arkada Taşköprü ve Sabancı Camii"
+      }
+    },
     "storyLink": "Trésor’u tanıyın",
     "craft": "Özenle hazırlanan",
     "craftText": "Her detayı düşünülmüş hediye kutuları",

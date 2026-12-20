@@ -197,9 +197,46 @@ img { max-width: 100%; }
 .product-card > p { font-size: 11px; color: var(--color-bordo-light); margin-bottom: 0; }
 .story-section { background: var(--color-bordo); color: var(--color-cream); padding-block: 60px; }
 .story-grid { display: grid; gap: 40px; align-items: center; }
-.story-image { border: 1px solid var(--hairline); padding: 12px; }
-.story-image img { display: block; width: 100%; height: auto; }
-.story-copy h2 { font-size: clamp(36px, 4vw, 54px); line-height: 1.13; margin: 18px 0; text-transform: uppercase; letter-spacing: .04em; }
+.story-copy h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.12; margin: 18px 0; letter-spacing: .01em; }
+.story-points { list-style: none; padding: 0; margin: 26px 0; display: grid; gap: 18px; }
+.story-points li { display: flex; gap: 14px; align-items: flex-start; }
+.story-points svg { flex: none; color: var(--color-gold-bright); margin-top: 2px; }
+.story-points h3 { font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--color-cream); margin: 0 0 4px; }
+.story-copy .story-points p { margin: 0; font-size: 13px; opacity: .8; }
+.story-links { border-top: 1px solid var(--hairline); padding-top: 22px; margin-bottom: 30px; }
+.story-links h3 { margin: 0 0 12px; font-weight: 400; }
+.story-links ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.story-links a { display: block; padding: 7px 13px; border: 1px solid var(--hairline); border-radius: 999px; font-size: 12px; color: var(--color-ink-inverse); transition: border-color .2s, color .2s, background-color .2s; }
+.story-links a:hover, .story-links a:focus-visible { border-color: var(--color-gold); color: var(--color-gold-bright); background: var(--color-bordo-deep); }
+/* Gift scenes: thin gold drawings of the Trésor box, one special day at a time (components/home/gift-scenes.tsx). */
+.gift-scenes { border: 1px solid var(--hairline); padding: 12px; }
+.gift-scenes-stage { position: relative; display: grid; background: var(--color-bordo-deep); border: 1px solid color-mix(in srgb, var(--color-gold) 18%, transparent); }
+.gift-scene { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s .7s; }
+.gift-scene[data-active] { opacity: 1; visibility: visible; transition: opacity .7s ease; }
+.gift-scene svg { display: block; width: 100%; height: auto; padding: 6% 6% 0; color: var(--color-gold-bright); overflow: visible; }
+.gift-scene .scene-soft { opacity: .55; }
+.gift-scene .scene-faint { opacity: .28; }
+.gift-scene .scene-solid { fill: var(--color-bordo-deep); }
+.gift-scene .scene-fill { fill: currentColor; stroke: none; }
+.gift-scene .scene-fill-soft { fill: currentColor; fill-opacity: .18; }
+.gift-scene .scene-blush { fill: var(--color-champagne); fill-opacity: .45; stroke: none; }
+.gift-scene figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 22px 18px; border-top: 1px solid color-mix(in srgb, var(--color-gold) 18%, transparent); margin-top: auto; }
+.gift-scene figcaption .eyebrow { color: var(--color-gold); }
+.gift-scene figcaption a { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 22px; color: var(--color-cream); }
+.gift-scene figcaption a svg { width: 18px; height: 18px; padding: 0; color: var(--color-gold-bright); transition: transform .2s; }
+.gift-scene figcaption a:hover svg { transform: translateX(4px); }
+.gift-scenes[data-ready] .gift-scene svg :is(path, rect, circle, ellipse):not(.scene-fill, .scene-blush) { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.gift-scenes[data-ready] .gift-scene :is(.scene-fill, .scene-blush) { opacity: 0; }
+.gift-scenes[data-ready] .gift-scene[data-active][data-visible] svg :is(path, rect, circle, ellipse):not(.scene-fill, .scene-blush) { animation: scene-draw 2.2s cubic-bezier(.45, .05, .3, 1) forwards; }
+.gift-scenes[data-ready] .gift-scene[data-active][data-visible] :is(.scene-fill, .scene-blush) { animation: scene-fade .6s 1.4s ease forwards; }
+@keyframes scene-draw { to { stroke-dashoffset: 0; } }
+@keyframes scene-fade { to { opacity: 1; } }
+.gift-scenes-dots { display: flex; justify-content: center; gap: 4px; padding-top: 12px; }
+.gift-scenes-dots button { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.gift-scenes-dots button::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--color-gold); transition: background-color .3s, transform .3s; }
+.gift-scenes-dots button[aria-pressed="true"]::before { background: var(--color-gold-bright); transform: scale(1.35); }
+.gift-scenes-dots button:focus-visible { outline: 1px solid var(--color-gold-bright); outline-offset: -2px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .gift-scene { transition: none; } }
 .story-copy .eyebrow { color: var(--color-gold-bright); }
 .story-copy p { color: var(--color-ink-inverse); opacity: .9; font-size: 14px; }
 .story-copy .button { color: var(--color-gold-bright); border-color: var(--color-gold); }
@@ -438,7 +475,7 @@ legend { font-size: 13px; margin-bottom: 18px; }
  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
  .product-title-row :is(h2, h3) { font-size: 25px; }
  .story-section { padding-block: 90px; }
- .story-grid { grid-template-columns: 1.15fr 1fr; gap: 70px; }
+ .story-grid { grid-template-columns: 1.1fr 1fr; gap: 70px; }
  .story-copy p { font-size: 14px; }
  .values { grid-template-columns: repeat(3, 1fr); padding-block: 45px; }
  .values > div { justify-content: center; border-right: 1px solid var(--hairline); }

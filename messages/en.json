@@ -64,9 +64,74 @@
     "occasionNote": "A thank you, a celebration, an I love you…",
     "featured": "So much more than a box",
     "featuredLabel": "Signature gift boxes",
-    "storyLabel": "The story inside",
-    "storyTitle": "The lid opens. A story comes to life.",
-    "storyText": "First, an elegant box. Then, a world made just for them. A rising paper scene, thoughtfully selected sweets and your own words. Every detail for that very first smile.",
+    "storyLabel": "Adana's gift box",
+    "storyTitle": "Desserts, flowers and gift boxes delivered in Adana",
+    "storyText": "Trésor brings handmade desserts, fresh bouquets, balloons and plush toys together in one gift for the days that matter in Adana. From birthdays to Valentine's Day, from Teachers' Day to graduation, we deliver the gift you choose, with your personal message, to your loved ones in Seyhan, Çukurova, Yüreğir and Sarıçam.",
+    "storyPoints": {
+      "sameDay": {
+        "title": "Same-day delivery",
+        "text": "Order before your chosen time slot begins and it arrives the same day."
+      },
+      "courier": {
+        "title": "Hand-delivered by our own courier",
+        "text": "Carefully delivered by hand across four central Adana districts."
+      },
+      "card": {
+        "title": "Personal message card",
+        "text": "Your note of up to 120 characters comes with the gift."
+      },
+      "slot": {
+        "title": "You choose the day and time",
+        "text": "Pick the delivery day and time slot at checkout."
+      }
+    },
+    "storyLinksTitle": "Gifts by occasion",
+    "storyLinks": {
+      "birthday": "Birthday gifts",
+      "valentines": "Valentine's gifts",
+      "mothers": "Mother's Day gifts",
+      "teachers": "Teachers' Day gifts",
+      "flowers": "Flower delivery in Adana",
+      "flowersAndDesserts": "Flowers & desserts",
+      "newYear": "New Year gifts",
+      "graduation": "Graduation gifts"
+    },
+    "scenes": {
+      "label": "Scene {index} of {total}",
+      "choose": "Choose a scene",
+      "birthday": {
+        "title": "Birthday",
+        "alt": "The Trésor box in a party hat celebrates with a candlelit birthday cake and balloons"
+      },
+      "valentines": {
+        "title": "For your love",
+        "alt": "Two Trésor boxes offer each other a rose beneath a heart balloon"
+      },
+      "mothers": {
+        "title": "Mother's Day",
+        "alt": "The Trésor box carries a bouquet in its arms, tulips in a pot beside it"
+      },
+      "teachers": {
+        "title": "Teachers' Day",
+        "alt": "The Trésor box at the chalkboard, an apple resting on a stack of books"
+      },
+      "newYear": {
+        "title": "New Year",
+        "alt": "The Trésor box in a scarf waves beside a decorated tree and presents in the snow"
+      },
+      "graduation": {
+        "title": "Graduation",
+        "alt": "The Trésor box in a graduation cap holds its diploma between laurel branches"
+      },
+      "baby": {
+        "title": "New baby",
+        "alt": "The Trésor box pushes a pram beneath the moon and stars"
+      },
+      "delivery": {
+        "title": "Same-day delivery in Adana",
+        "alt": "The Trésor box rides a scooter with a gift on the back past Adana's Stone Bridge and Sabancı Mosque"
+      }
+    },
     "storyLink": "Meet Trésor",
     "craft": "Thoughtfully made",
     "craftText": "Gift boxes with care in every detail",
