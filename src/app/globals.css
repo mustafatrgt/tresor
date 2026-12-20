@@ -197,8 +197,31 @@ img { max-width: 100%; }
 .product-card > p { font-size: 11px; color: var(--color-bordo-light); margin-bottom: 0; }
 .story-section { background: var(--color-bordo); color: var(--color-cream); padding-block: 60px; }
 .story-grid { display: grid; gap: 40px; align-items: center; }
-.story-image { border: 1px solid var(--hairline); padding: 12px; }
-.story-image img { display: block; width: 100%; height: auto; }
+/* Kutunun hikâyesi: güncel kutuların 3D görünümü (components/home/box-story.tsx). */
+.story-visual { display: grid; gap: 18px; justify-items: center; }
+.story-stage { position: relative; width: 100%; aspect-ratio: 5 / 4; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-bordo-light) 55%, transparent), transparent); }
+.story-stage[data-dragging] { cursor: grabbing; }
+.story-poster, .story-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.story-poster { object-fit: contain; transition: opacity .5s ease; }
+.story-canvas { display: block; opacity: 0; transition: opacity .5s ease; }
+.story-visual[data-state="shown"] .story-poster { opacity: 0; }
+.story-visual[data-state="shown"] .story-canvas { opacity: 1; }
+.story-visual[data-state="shown"] .story-stage[data-switching] .story-canvas { opacity: 0; transition-duration: .25s; }
+.story-hint { position: absolute; left: 0; right: 0; bottom: 4px; margin: 0; text-align: center; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-gold-bright); opacity: .7; pointer-events: none; }
+.story-picker { display: grid; gap: 12px; justify-items: center; }
+.story-name { margin: 0; font-family: var(--font-display); font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-cream); }
+.story-flavours { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 480px; }
+.story-flavours li { width: 36px; aspect-ratio: 1; border: 1px solid var(--hairline); padding: 2px; animation: story-flavour-in .5s ease both; animation-delay: calc(var(--i) * 50ms); }
+.story-flavours img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@keyframes story-flavour-in { from { opacity: 0; transform: translateY(6px); } }
+@media (min-width: 600px) { .story-flavours li { width: 54px; } }
+.story-dots { display: flex; gap: 6px; }
+.story-dots button { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.story-dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--color-gold); transition: background-color .3s ease, transform .3s ease; }
+.story-dots button[aria-pressed="true"]::before { background: var(--color-gold-bright); border-color: var(--color-gold-bright); transform: scale(1.25); }
+.story-dots button:hover::before { background: color-mix(in srgb, var(--color-gold) 45%, transparent); }
+.story-dots button:focus-visible { outline: 1px solid var(--color-gold-bright); outline-offset: 2px; border-radius: 50%; }
 .story-copy h2 { font-size: clamp(36px, 4vw, 54px); line-height: 1.13; margin: 18px 0; text-transform: uppercase; letter-spacing: .04em; }
 .story-copy .eyebrow { color: var(--color-gold-bright); }
 .story-copy p { color: var(--color-ink-inverse); opacity: .9; font-size: 14px; }
