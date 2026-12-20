@@ -38,13 +38,15 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
   const search = (q.q ?? q.number ?? '').trim().slice(0, 80);
   const page = Math.min(100000, Math.max(1, Number.parseInt(q.page ?? '1', 10) || 1));
 
+  // Until the order-source migration is applied the column is missing: the list then loads without the source filter.
+  const listQuery = (withSource: boolean) => {
   let list = session.client.from('store_orders')
-    .select('id,number,status,payment_status,total_cents,email,delivery_address,fulfillment_method,is_test,created_at,payment_method,payment_due_at,source_occasion,store_order_items(name_snapshot,quantity)', {count: 'exact'})
+    .select('id,number,status,payment_status,total_cents,email,delivery_address,fulfillment_method,is_test,created_at,payment_method,payment_due_at,store_order_items(name_snapshot,quantity)', {count: 'exact'})
     .order('created_at', {ascending: false}).order('id');
   if (status) list = list.eq('status', status);
   if (kind) list = list.eq('is_test', kind === 'test');
-  if (source === 'any') list = list.not('source_occasion', 'is', null);
-  else if (source) list = list.eq('source_occasion', source);
+  if (withSource && source === 'any') list = list.not('source_occasion', 'is', null);
+  else if (withSource && source) list = list.eq('source_occasion', source);
   if (day) list = list.eq('delivery_address->>date', day).neq('status', 'cancelled');
   if (/^#?\d{1,12}$/.test(search)) list = list.eq('number', Number(search.replace('#', '')));
   else if (search) {
@@ -52,12 +54,25 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
     const safe = search.replace(/[^\p{L}\p{N}@._+\- ]/gu, '').trim();
     if (safe) list = list.or(`email.ilike.*${safe}*,delivery_address->>name.ilike.*${safe}*`);
   }
+  return list.range((page - 1) * perPage, page * perPage - 1);
+  };
 
   // A light second read for the counters: every order's status, kind, payment state and delivery day.
   let summary = session.client.from('store_orders').select('status,is_test,payment_method,payment_status,payment_due_at,delivery_address').limit(5000);
   if (kind) summary = summary.eq('is_test', kind === 'test');
-  const [{data: orders, error, count}, {data: counted}, sourceNames] = await Promise.all([list.range((page - 1) * perPage, page * perPage - 1), summary, Promise.all(occasionSourceIds.map(async id => [id, await categoryTitle(id)] as const))]);
+  const missingColumn = (code?: string) => code === '42703' || code === 'PGRST204';
+  const loadList = async () => {
+    const first = await listQuery(true);
+    return source && missingColumn(first.error?.code) ? listQuery(false) : first;
+  };
+  const [{data: orders, error, count}, {data: counted}, sourceNames] = await Promise.all([loadList(), summary, Promise.all(occasionSourceIds.map(async id => [id, await categoryTitle(id)] as const))]);
   const sourceName = new Map(sourceNames);
+  // Sources are read on their own, so the list keeps working before the migration (errors leave them empty).
+  const sources = new Map<string, string>();
+  if (orders?.length) {
+    const {data} = await session.client.from('store_orders').select('id,source_occasion').in('id', orders.map(order => order.id));
+    for (const row of data ?? []) if (row.source_occasion) sources.set(row.id, row.source_occasion);
+  }
   const sourceOptions = [...sourceNames].sort((x, y) => x[1].localeCompare(y[1], locale));
 
   const all = counted ?? [];
@@ -155,7 +170,7 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
             <span role="cell" className="ol-ref">
               <Link href={`/panel/siparisler/${order.id}`}>{order.is_test ? <><span className="ol-test" title={t('testNote')}>{l('testTag')}</span>{order.number}</> : `#${order.number}`}</Link>
               <small><time dateTime={order.created_at}>{placed.format(new Date(order.created_at))}</time></small>
-              {order.source_occasion && <small className="ol-source"><AdminIcon name="calendar"/>{l('sourceTag', {name: sourceName.get(order.source_occasion) ?? order.source_occasion})}</small>}
+              {sources.has(order.id) && <small className="ol-source"><AdminIcon name="calendar"/>{l('sourceTag', {name: sourceName.get(sources.get(order.id)!) ?? sources.get(order.id) ?? ''})}</small>}
             </span>
             <span role="cell" className="ol-customer">
               <span className="admin-avatar-sm" aria-hidden="true">{name.charAt(0).toLocaleUpperCase(locale)}</span>
