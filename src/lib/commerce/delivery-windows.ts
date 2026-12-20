@@ -53,19 +53,23 @@ export function windowsFromForm(form: FormData) {
   return 'error' in checked ? checked : {windows: checked.windows, cutoff};
 }
 
-/** Date and minutes since midnight in Istanbul, where the shop delivers. */
+/** Date, minutes and seconds since midnight in Istanbul, where the shop delivers. */
 export function istanbulNow(now = new Date()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'})
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'})
     .formatToParts(now).map(p => [p.type, p.value]));
-  return {date: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute)};
+  const minutes = Number(parts.hour) * 60 + Number(parts.minute);
+  return {date: `${parts.year}-${parts.month}-${parts.day}`, minutes, seconds: minutes * 60 + Number(parts.second)};
 }
 
-/** Whether a window can still be chosen for a date: same-day windows close `cutoff` minutes before they start. */
+/**
+ * Whether a window can still be chosen for a date: same-day windows close `cutoff` minutes before they start.
+ * Counted to the second, as create_order does: with no cut-off, 12:00–15:00 is open until 12:00:00 and closed at 12:00:01.
+ */
 export function windowOpen(window: DeliveryWindow, date: string, cutoff: number, now = new Date()) {
   const here = istanbulNow(now);
   if (date > here.date) return true;
   if (date < here.date) return false;
-  return here.minutes + cutoff <= minutes(window.start);
+  return here.seconds + cutoff * 60 <= minutes(window.start) * 60;
 }
 
 /** The first date with an open window: today, or tomorrow once today's last window has closed. */
