@@ -143,12 +143,12 @@ const scenes: Scene[] = [
     <path d={heart(264, 100)} className="scene-soft"/>
   </>},
   {id: 'delivery', category: null, art: <>
-    <path d="M8 166h204M8 172h204M12 198v-12a10 10 0 0 1 20 0v12M36 198v-12a10 10 0 0 1 20 0v12M60 198v-12a10 10 0 0 1 20 0v12M84 198v-12a10 10 0 0 1 20 0v12M108 198v-12a10 10 0 0 1 20 0v12M132 198v-12a10 10 0 0 1 20 0v12M156 198v-12a10 10 0 0 1 20 0v12M180 198v-12a10 10 0 0 1 20 0v12" className="scene-soft"/>
+    <path d="M8 166h204M8 172h204M12 198v-12a10 10 0 0 1 20 0v12M36 198v-12a10 10 0 0 1 20 0v12M60 198v-12a10 10 0 0 1 20 0v12M84 198v-12a10 10 0 0 1 20 0v12M108 198v-12a10 10 0 0 1 20 0v12M132 198v-12a10 10 0 0 1 20 0v12M156 198v-12a10 10 0 0 1 20 0v12M180 198v-12a10 10 0 0 1 20 0v12M8 172v26h4M32 198h4M56 198h4M80 198h4M104 198h4M128 198h4M152 198h4M176 198h4M200 198h12v-26M8 166v6M212 166v6" className="scene-soft"/>
     <path d="M4 202h214M22 208h44M96 208h60" className="scene-faint"/>
     <path d="M232 198V96l2-12 2 12v102M226 118h12M226 140h12M326 198V96l2-12 2 12v102M320 118h12M320 140h12" className="scene-soft"/>
     <path d="M244 198v-80l2-10 2 10v80M240 132h10M340 198v-80l2-10 2 10v80M336 132h10" className="scene-soft"/>
-    <path d="M256 198v-46h60v46M260 152a20 20 0 0 1 52 0M256 152a10 10 0 0 1 18-6M316 152a10 10 0 0 0-18-6M286 126v-10M280 198v-14a6 6 0 0 1 12 0v14M264 172h8M300 172h8" className="scene-soft"/>
-    <path d="M288 112a4 4 0 1 1-3-6 3 3 0 1 0 3 6Z" className="scene-soft"/>
+    <path d="M256 198v-46h60v46M264 152v-4h44v4M266 148a20 20 0 0 1 40 0M254 152a6 6 0 0 1 12 0M306 152a6 6 0 0 1 12 0M286 128v-6M280 198v-14a6 6 0 0 1 12 0v14M264 172h8M300 172h8" className="scene-soft"/>
+    <path d="M288 120a4 4 0 1 1-3-6 3 3 0 1 0 3 6Z" className="scene-soft"/>
     <path d="M24 240h312" className="scene-soft"/>
     <rect x="58" y="142" width="40" height="34" rx="3" className="scene-solid"/>
     <path d="M78 142v34M58 158h40M78 142c-6-9-15-9-13-3 1 4 13 3 13 3Zm0 0c6-9 15-9 13-3-1 4-13 3-13 3Z"/>
