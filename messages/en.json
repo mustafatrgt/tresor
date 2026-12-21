@@ -320,7 +320,10 @@
     "storageError": "Your bag cannot be saved in this browser; it is available until this page closes.",
     "load": "Preparing your bag…",
     "item": "{count} items",
-    "edit": "Edit"
+    "edit": "Edit",
+    "shippingFree": "Free",
+    "shippingLocation": "Calculated once you pin your door on the map",
+    "shippingTooFar": "No delivery to this address"
   },
   "Checkout": {
     "street": "Street / Avenue name",
@@ -371,7 +374,7 @@
     "dateError": "Please choose today or a future date.",
     "phoneError": "Please enter a valid phone number.",
     "paid": "Test total",
-    "testShipping": "No delivery fee is added in this test.",
+    "testShipping": "Any delivery fee is shown in the order summary.",
     "tooManyOrders": "Too many orders were placed with this email address recently. Please try again in an hour.",
     "pausedTitle": "Orders are paused for a moment",
     "pausedMessage": "We cannot take new orders right now. Please try again later.",
@@ -422,7 +425,8 @@
     "faq": "Frequently asked questions",
     "contact": "Contact",
     "copyright": "© {year} Trésor. The art of giving.",
-    "note": "Test store. No real orders or payments are taken."
+    "note": "Test store. No real orders or payments are taken.",
+    "freeDelivery": "Free delivery within {km} km in Adana."
   },
   "About": {
     "label": "About us",
@@ -466,7 +470,9 @@
     "shippingAreas": "Delivery areas",
     "shippingPickup": "Collect from the shop",
     "shippingPickupText": "Collect your order from the shop and {discount} comes off your bag total.",
-    "shippingPickupPlain": "You can collect your order from the shop, with no address needed."
+    "shippingPickupPlain": "You can collect your order from the shop, with no address needed.",
+    "shippingFee": "Delivery fee",
+    "shippingFeeText": "Delivery is free within {km} km of our shop as the crow flies. For addresses further away, {fee} is added for every started km; you see the amount in the bag once you pin your address on the map."
   },
   "Error": {
     "title": "We couldn’t find this treasure.",
@@ -1378,7 +1384,9 @@
     "scope": "Currently in Adana: Seyhan, Çukurova, Yüreğir and Sarıçam.",
     "checkHint": "Pick your neighbourhood to see straight away whether we deliver there. You will enter the full address in your bag.",
     "checkRequired": "You can add it to your bag without choosing an area; we ask for the address there.",
-    "available": "We deliver to {area}."
+    "available": "We deliver to {area}.",
+    "tooFar": "We can’t deliver to this address. You can collect from the shop or enter another address.",
+    "pinRequired": "Pin your door on the map so we can work out the delivery fee."
   },
   "DeliveryAdmin": {
     "title": "Delivery areas",
@@ -2285,7 +2293,9 @@
       "apartment": "Flat {value}",
       "source": "Came from",
       "sourcePage": "{name} page",
-      "sourceNote": "The customer added the product to the bag while browsing this special-day page."
+      "sourceNote": "The customer added the product to the bag while browsing this special-day page.",
+      "distance": "{km} km from the shop (straight line) ·",
+      "openMap": "Directions on the map"
     }
   },
   "Tracking": {
@@ -3434,5 +3444,44 @@
         "closing": "At Trésor, every gift is prepared to be worthy of the moment it is opened. [Explore our collections](/koleksiyonlar)."
       }
     }
+  },
+  "DeliveryMap": {
+    "title": "Pin your door on the map",
+    "hint": "Delivery is free within {km} km of our shop as the crow flies; beyond that, {fee} is added for every started km.",
+    "mapLabel": "Delivery location map. Tap where your door is, or drag the pin.",
+    "pinLabel": "Delivery location",
+    "useMyLocation": "Use my location",
+    "locating": "Finding you…",
+    "locateError": "We couldn’t get your location. You can tap your door on the map instead.",
+    "pinCentre": "Put the pin in the middle of the map",
+    "missing": "Tap where your door is on the map to see the delivery fee.",
+    "free": "{km} km from our shop · Free delivery",
+    "fee": "{km} km from our shop · Delivery fee {fee}",
+    "tooFar": "{km} km from our shop · We deliver up to {max} km. You can collect from the shop instead."
+  },
+  "DeliveryPricing": {
+    "title": "Delivery fee by distance",
+    "intro": "Distance is measured as the crow flies from the shop. Past the free distance, a fee is added for every started km. Customers see it in the bag once they pin their door on the map.",
+    "off": "No shop location yet: delivery is free and no map pin is asked for.",
+    "preview": "Example fees:",
+    "freeChip": "Free",
+    "tooFar": "No delivery",
+    "location": "Shop location",
+    "locationHint": "In Google Maps, right-click the shop and paste the coordinates (e.g. 37.0412, 35.3121) or a share link. Leave empty to turn the fee off.",
+    "check": "Check on the map",
+    "free": "Free distance",
+    "perKm": "Each extra km",
+    "unit": "TL",
+    "max": "Furthest delivery",
+    "noLimit": "No limit",
+    "hint": "Example: with 7 km free and 100 TL per km, 7.3 km costs 100 TL and 8.6 km costs 200 TL. Leave the furthest delivery empty for no limit.",
+    "save": "Save fee",
+    "saving": "Saving…",
+    "saved": "Delivery fee settings saved.",
+    "failed": "Could not save. Please try again.",
+    "pending": "The database update has not been applied yet; the settings could not be saved.",
+    "denied": "You don’t have permission to change delivery settings.",
+    "invalid": "Enter distances between 0 and 200 km and a per-km fee between 0 and 1,000 TL. The furthest delivery can’t be shorter than the free distance.",
+    "invalidLocation": "Couldn’t read the location. Enter it as “37.0412, 35.3121” or as a Google Maps link."
   }
 }

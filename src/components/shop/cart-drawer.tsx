@@ -6,6 +6,7 @@ import {productHref} from '@/lib/product-path';
 import {cartTotal,couponDiscount,itemPrice} from '@/lib/cart';
 import {money} from '@/lib/catalog';
 import {payableTotal,pickupDiscount} from '@/lib/delivery';
+import {ShippingAmount} from './shipping-amount';
 import {Icon} from '@/components/ui';
 import {useCart} from './cart-provider';
 import {useDelivery} from './delivery-provider';
@@ -35,7 +36,7 @@ function SameDayStrip({deadline}:{deadline:string}){
 
 /** Mini bag that slides in from the right; a native modal <dialog> handles focus, Escape and the backdrop. */
 export function CartDrawer({deadline}:{deadline:string|null}){
- const {items,ready,update,remove,bag:catalogue,coupon,drawer,closeDrawer}=useCart(),{pickup,discount:pickupAmount}=useDelivery();
+ const {items,ready,update,remove,bag:catalogue,coupon,drawer,closeDrawer}=useCart(),{pickup,discount:pickupAmount,fee}=useDelivery();
  const t=useTranslations('CartDrawer'),c=useTranslations('Cart'),pickupText=useTranslations('Pickup'),couponText=useTranslations('Coupon'),nav=useTranslations('Nav'),locale=useLocale(),pathname=usePathname();
  const dialog=useRef<HTMLDialogElement>(null);
  const [leaving,setLeaving]=useState<string[]>([]);
@@ -52,7 +53,7 @@ export function CartDrawer({deadline}:{deadline:string|null}){
   window.setTimeout(()=>{remove(key);setLeaving(old=>old.filter(k=>k!==key));},leaveMs);
  };
  const count=items.reduce((n,i)=>n+i.quantity,0),subtotal=cartTotal(items,catalogue),discount=pickupDiscount(subtotal,pickup,pickupAmount),couponCut=couponDiscount(coupon,subtotal,discount);
- const total=payableTotal(subtotal,pickup,pickupAmount)-couponCut;
+ const total=payableTotal(subtotal,pickup,pickupAmount)-couponCut+fee;
  const href=(id:string)=>{const product=catalogue.find(p=>p.id===id);return product?(product.kind==='addon'?'/sepet':productHref(product,locale)):'/koleksiyonlar';};
  return <dialog ref={dialog} className="cart-drawer" aria-labelledby="cart-drawer-title" onClose={closeDrawer} onClick={event=>{if(event.target===event.currentTarget)closeDrawer();}}>
   <div className="cart-drawer-inner">
@@ -84,7 +85,7 @@ export function CartDrawer({deadline}:{deadline:string|null}){
     <footer className="cart-drawer-foot">
      <dl>
       <div><dt>{c('subtotal')}</dt><dd>{money(subtotal,locale)}</dd></div>
-      <div><dt>{c('shipping')}</dt><dd>{pickup?t('shippingPickup'):c('shippingPending')}</dd></div>
+      <div><dt>{c('shipping')}</dt><dd><ShippingAmount pickupLabel={t('shippingPickup')}/></dd></div>
       {discount>0&&<div className="drawer-saving"><dt>{pickupText('discount')}</dt><dd>−{money(discount,locale)}</dd></div>}
       {couponCut>0&&coupon&&<div className="drawer-saving"><dt>{couponText('row',{code:coupon.code})}</dt><dd>−{money(couponCut,locale)}</dd></div>}
       <div className="cart-drawer-total"><dt>{pickup||couponCut?pickupText('total'):c('total')}</dt><dd key={total}><Money cents={total} locale={locale}/></dd></div>

@@ -5,6 +5,8 @@ import {DeliveryAreas, type DeliveryArea} from '@/components/admin/delivery-area
 import {AdminPageHeader} from '@/components/admin/page-header';
 import {DeliveryHours} from '@/components/admin/delivery-hours';
 import {PickupDiscount} from '@/components/admin/pickup-discount';
+import {DeliveryPricing} from '@/components/admin/delivery-pricing';
+import {readDistancePricing} from '@/lib/delivery-fee';
 import {DEFAULT_PICKUP_DISCOUNT, readPickupDiscount} from '@/lib/delivery';
 import {readCutoff, readWindows} from '@/lib/commerce/delivery-windows';
 export const dynamic = 'force-dynamic';
@@ -32,6 +34,7 @@ export default async function DeliveryAreasPage({params}: PageProps<'/[locale]/p
   return <>{header}
     <DeliveryHours windows={readWindows(settings && 'delivery_windows' in settings ? settings.delivery_windows : undefined)}
       cutoff={readCutoff(settings && 'delivery_cutoff_minutes' in settings ? settings.delivery_cutoff_minutes : undefined)} canEdit={canEdit}/>
+    <DeliveryPricing pricing={readDistancePricing(settings ?? {})} canEdit={canEdit}/>
     <PickupDiscount cents={settings && 'pickup_discount_cents' in settings ? readPickupDiscount(settings.pickup_discount_cents) : DEFAULT_PICKUP_DISCOUNT} canEdit={canEdit}/>
     <DeliveryAreas areas={areas} canEdit={canEdit}/>
   </>;

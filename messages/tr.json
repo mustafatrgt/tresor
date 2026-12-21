@@ -320,7 +320,10 @@
     "storageError": "Sepet bu tarayıcıda saklanamıyor; sayfa kapanana kadar kullanılabilir.",
     "load": "Sepetiniz hazırlanıyor…",
     "item": "{count} ürün",
-    "edit": "Düzenle"
+    "edit": "Düzenle",
+    "shippingFree": "Ücretsiz",
+    "shippingLocation": "Haritada konum seçilince hesaplanır",
+    "shippingTooFar": "Bu adrese teslimat yok"
   },
   "Checkout": {
     "street": "Sokak / Cadde adı",
@@ -371,7 +374,7 @@
     "dateError": "Bugünden önce bir tarih seçemezsiniz.",
     "phoneError": "Geçerli bir telefon numarası girin.",
     "paid": "Test toplamı",
-    "testShipping": "Testte teslimat ücreti eklenmez.",
+    "testShipping": "Teslimat ücreti varsa sipariş özetinde gösterilir.",
     "tooManyOrders": "Bu e-posta adresiyle kısa sürede çok fazla sipariş oluşturuldu. Lütfen bir saat sonra yeniden deneyin.",
     "pausedTitle": "Siparişlere kısa bir ara verdik",
     "pausedMessage": "Şu anda yeni sipariş alamıyoruz. Lütfen daha sonra yeniden deneyin.",
@@ -422,7 +425,8 @@
     "faq": "Sık sorulan sorular",
     "contact": "İletişim",
     "copyright": "© {year} Trésor. Hediye etme sanatı.",
-    "note": "Test mağazası. Gerçek ödeme ve sipariş alınmaz."
+    "note": "Test mağazası. Gerçek ödeme ve sipariş alınmaz.",
+    "freeDelivery": "Adana’da {km} km’ye kadar teslimat ücretsiz."
   },
   "About": {
     "label": "Hakkımızda",
@@ -466,7 +470,9 @@
     "shippingAreas": "Teslimat bölgeleri",
     "shippingPickup": "Mağazadan teslim",
     "shippingPickupText": "Siparişinizi mağazadan teslim alırsanız sepet toplamından {discount} düşülür.",
-    "shippingPickupPlain": "Siparişinizi mağazadan teslim alabilirsiniz; adres girmeniz gerekmez."
+    "shippingPickupPlain": "Siparişinizi mağazadan teslim alabilirsiniz; adres girmeniz gerekmez.",
+    "shippingFee": "Teslimat ücreti",
+    "shippingFeeText": "Mağazamıza kuş uçuşu {km} km’ye kadar teslimat ücretsiz. Daha uzak adreslerde başlayan her km için {fee} eklenir; tutar, haritada adresinizi işaretlediğinizde sepette görünür."
   },
   "Error": {
     "title": "Bu hazineyi bulamadık.",
@@ -1378,7 +1384,9 @@
     "scope": "Şimdilik Adana: Seyhan, Çukurova, Yüreğir ve Sarıçam.",
     "checkHint": "Mahallenizi seçin, teslim edip edemediğimizi hemen görün. Açık adresi sepette gireceksiniz.",
     "checkRequired": "Bölge seçmeden de sepete ekleyebilirsiniz; adres sepette sorulur.",
-    "available": "{area} adresine teslim ediyoruz."
+    "available": "{area} adresine teslim ediyoruz.",
+    "tooFar": "Bu adrese teslimat yapamıyoruz. Mağazadan teslim almayı seçebilir ya da başka bir adres girebilirsiniz.",
+    "pinRequired": "Teslimat ücretini hesaplayabilmemiz için kapınızı haritada işaretleyin."
   },
   "DeliveryAdmin": {
     "title": "Teslimat bölgeleri",
@@ -2285,7 +2293,9 @@
       "apartment": "Daire {value}",
       "source": "Geldiği sayfa",
       "sourcePage": "{name} sayfası",
-      "sourceNote": "Müşteri ürünü bu özel gün sayfasını gezerken sepete ekledi."
+      "sourceNote": "Müşteri ürünü bu özel gün sayfasını gezerken sepete ekledi.",
+      "distance": "Mağazaya {km} km (kuş uçuşu) ·",
+      "openMap": "Haritada yol tarifi"
     }
   },
   "Tracking": {
@@ -3434,5 +3444,44 @@
         "closing": "Trésor’da her hediye, açıldığı ana yakışsın diye hazırlanır. [Koleksiyonlarımızı](/koleksiyonlar) keşfedin."
       }
     }
+  },
+  "DeliveryMap": {
+    "title": "Kapınızı haritada işaretleyin",
+    "hint": "Mağazamıza kuş uçuşu {km} km’ye kadar teslimat ücretsiz; sonrasında başlayan her km için {fee} eklenir.",
+    "mapLabel": "Teslimat konumu haritası. Kapınızın olduğu yere dokunun ya da işareti sürükleyin.",
+    "pinLabel": "Teslimat konumu",
+    "useMyLocation": "Konumumu kullan",
+    "locating": "Konum alınıyor…",
+    "locateError": "Konumunuz alınamadı. Haritada kapınızın olduğu yere dokunabilirsiniz.",
+    "pinCentre": "İşareti harita ortasına koy",
+    "missing": "Haritada kapınızın olduğu yere dokunun; teslimat ücreti hemen görünür.",
+    "free": "Mağazamıza {km} km · Teslimat ücretsiz",
+    "fee": "Mağazamıza {km} km · Teslimat ücreti {fee}",
+    "tooFar": "Mağazamıza {km} km · En fazla {max} km’ye teslimat yapabiliyoruz. Mağazadan teslim almayı seçebilirsiniz."
+  },
+  "DeliveryPricing": {
+    "title": "Mesafeye göre teslimat ücreti",
+    "intro": "Mağazanın konumundan kuş uçuşu mesafe ölçülür. Ücretsiz mesafeden sonra başlayan her km için ücret eklenir. Müşteri ücreti sepette, haritada kapısını işaretlediğinde görür.",
+    "off": "Mağaza konumu girilmedi; teslimat ücretsiz ve haritada işaret istenmiyor.",
+    "preview": "Örnek ücretler:",
+    "freeChip": "Ücretsiz",
+    "tooFar": "Teslimat yok",
+    "location": "Mağaza konumu",
+    "locationHint": "Google Haritalar’da mağazaya sağ tıklayıp çıkan koordinatı (ör. 37.0412, 35.3121) ya da paylaşım bağlantısını yapıştırın. Boş bırakırsanız ücret kapanır.",
+    "check": "Haritada kontrol et",
+    "free": "Ücretsiz mesafe",
+    "perKm": "Her ek km için",
+    "unit": "TL",
+    "max": "En uzak teslimat",
+    "noLimit": "Sınırsız",
+    "hint": "Örnek: 7 km ücretsiz, km başı 100 TL ise 7,3 km 100 TL, 8,6 km 200 TL olur. En uzak teslimatı boş bırakırsanız sınır olmaz.",
+    "save": "Ücreti kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "Teslimat ücreti ayarları kaydedildi.",
+    "failed": "Kaydedilemedi. Lütfen tekrar deneyin.",
+    "pending": "Veritabanı güncellemesi henüz uygulanmamış; ayarlar kaydedilemedi.",
+    "denied": "Teslimat ayarlarını değiştirme yetkiniz yok.",
+    "invalid": "Mesafeleri 0–200 km, km ücretini 0–1.000 TL arasında girin. En uzak teslimat ücretsiz mesafeden kısa olamaz.",
+    "invalidLocation": "Konum okunamadı. “37.0412, 35.3121” biçiminde ya da Google Haritalar bağlantısı olarak girin."
   }
 }

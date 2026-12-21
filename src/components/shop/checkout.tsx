@@ -67,9 +67,9 @@ export function Checkout({customer,payment,hours}:{customer:CheckoutCustomer;pay
  async function submit(event: React.FormEvent<HTMLFormElement>) {
    event.preventDefault(); if (submitLock.current) return; setError('');
    const data = new FormData(event.currentTarget);
-   if(!delivery.complete){setError(d('required'));return;}
+   if(!delivery.complete){setError(!delivery.pickup&&delivery.quote.status==='tooFar'?d('tooFar'):!delivery.pickup&&delivery.quote.status==='missing'&&delivery.area?d('pinRequired'):d('required'));return;}
    data.set('fulfillment',delivery.pickup?'pickup':'delivery');
-   if(delivery.area&&!delivery.pickup){data.set('areaId',delivery.area.id);data.set('city',delivery.area.city);data.set('district',delivery.area.district);data.set('neighborhood',delivery.area.neighborhood);}
+   if(delivery.area&&!delivery.pickup){if(delivery.location){data.set('lat',String(delivery.location.lat));data.set('lng',String(delivery.location.lng));}data.set('areaId',delivery.area.id);data.set('city',delivery.area.city);data.set('district',delivery.area.district);data.set('neighborhood',delivery.area.neighborhood);}
    if (!validPhone(String(data.get('phone')))) {setError(t('phoneError')); return;}
    if (String(data.get('date')) < localDate()) {setError(t('dateError')); return;}
    if(timed&&!activeSlot){setError(t('windowRequired'));return;}
@@ -81,7 +81,7 @@ export function Checkout({customer,payment,hours}:{customer:CheckoutCustomer;pay
     if (!live && scenario === 'declined') {setError(t('failed'));return;}
     if (live) {if (!method) {setError(t('chooseMethod'));return;} data.set('payment', method);}
     const subtotal=cartTotal(items,catalogue),cut=couponDiscount(coupon,subtotal,pickupDiscount(subtotal,delivery.pickup,delivery.discount));
-    data.set('items',JSON.stringify(items));data.set('source',orderSource());data.set('coupon',cut>0&&coupon?coupon.code:'');data.set('expectedTotal',String(payableTotal(subtotal,delivery.pickup,delivery.discount)-cut));
+    data.set('items',JSON.stringify(items));data.set('source',orderSource());data.set('coupon',cut>0&&coupon?coupon.code:'');data.set('expectedTotal',String(payableTotal(subtotal,delivery.pickup,delivery.discount)-cut+delivery.fee));
     const body=JSON.stringify([...data.entries()]);
     if(!attempt.current||attempt.current.body!==body) attempt.current={body,key:crypto.randomUUID()};
     data.set('key',attempt.current.key);

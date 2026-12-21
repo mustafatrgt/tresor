@@ -4879,3 +4879,23 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .guide-art { position:relative; aspect-ratio:16 / 9; overflow:hidden; border-radius:999px 999px 16px 16px; background:var(--color-cream-dark); }
 .guide-art img { object-fit:cover; }
 .guide-article .page-content-body { max-width:none; }
+
+/* Delivery map (checkout and bag): the customer pins their door; the distance from the shop sets the fee. */
+.delivery-map { display:grid; gap:10px; margin-top:6px; }
+.delivery-map-head { display:grid; gap:2px; }
+.delivery-map-head strong { font-size:14px; color:var(--color-bordo-deep); }
+.delivery-map-head small { font-size:12px; line-height:1.5; color:var(--color-bordo-light); }
+.delivery-map-canvas { height:260px; border-radius:14px; overflow:hidden; border:1px solid color-mix(in srgb, var(--color-gold) 40%, transparent); background:var(--color-cream-dark); z-index:0; }
+@media (min-width: 768px) { .delivery-map-canvas { height:320px; } }
+.delivery-map-canvas .leaflet-control-attribution { font-size:10px; }
+.delivery-map-zone { stroke:var(--color-gold-deep); stroke-width:1.5; stroke-dasharray:6 6; fill:var(--color-gold); fill-opacity:.07; }
+.delivery-map-store span { display:block; width:18px; height:18px; border-radius:50%; background:var(--color-bordo); box-shadow:0 0 0 3px var(--color-cream), 0 1px 4px color-mix(in srgb, var(--color-bordo-deep) 40%, transparent); }
+.delivery-map-pin span { display:block; width:30px; height:30px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:var(--color-bordo); box-shadow:inset 0 0 0 9px var(--color-bordo), inset 0 0 0 15px var(--color-cream), 0 2px 6px color-mix(in srgb, var(--color-bordo-deep) 45%, transparent); }
+.delivery-map-actions { display:flex; flex-wrap:wrap; gap:6px 18px; }
+.delivery-map-actions .text-link { display:inline-flex; align-items:center; gap:6px; font-size:13px; }
+.delivery-map-actions svg { width:15px; height:15px; }
+.delivery-map-status { margin:0; padding:10px 12px; border-radius:10px; font-size:13px; font-variant-numeric:tabular-nums; color:var(--color-ink); background:color-mix(in srgb, var(--color-gold) 10%, var(--color-cream)); }
+.delivery-map-status[data-state=free] { color:var(--color-bordo-deep); }
+.delivery-map-status[data-state=fee] { color:var(--color-bordo-deep); font-weight:500; }
+.delivery-map-status[data-state=tooFar] { color:var(--color-cream); background:var(--color-bordo); }
+.dp-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:14px; max-width:620px; }

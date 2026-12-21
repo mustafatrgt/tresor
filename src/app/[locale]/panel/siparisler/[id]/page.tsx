@@ -148,6 +148,7 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
               <b className="od-address">{address.street||t('missing')}</b>
               {[address.buildingNo&&d('building',{value:address.buildingNo}),address.floor&&d('floor',{value:address.floor}),address.apartmentNo&&d('apartment',{value:address.apartmentNo})].filter(Boolean).join(' · ')}
               <span className="od-area">{[address.neighborhood,address.district,address.city].filter(Boolean).join(', ')}</span>
+              {address.pin&&<span className="od-area">{address.distanceKm!==null&&d('distance',{km:new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(address.distanceKm)})} <a href={`https://www.google.com/maps/dir/?api=1&destination=${address.pin.lat},${address.pin.lng}`} target="_blank" rel="noopener">{d('openMap')}</a></span>}
             </span></li>}
           </ul>
         </section>
