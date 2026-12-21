@@ -1458,20 +1458,15 @@
     "scope": "Bu seçim sepetinizdeki tüm ürünler için geçerlidir. Adres girmeden devam edebilirsiniz.",
     "change": "Seçimi düzenle",
     "date": "Tercih edilen teslim alma tarihi",
-    "dateHint": "Tercih ettiğiniz tarihtir; hazırlık onayı anlamına gelmez.",
+    "dateHint": "Mağazamızdan 10:00–19:00 arasında teslim alabilirsiniz. Aynı gün teslim için son sipariş saati 18:00'dir.",
     "saved": "Teslim alma seçiminiz güncellendi.",
     "optionDelivery": "Adrese teslim",
     "optionPickup": "Mağazadan al",
-    "window": "Teslim alma saati",
-    "windowClosed": "Bugün için kapandı",
-    "windowClosedNext": "Bugün için kapandı · {window} seçilebilir",
-    "windowHintToday": "Mağazamız 10:00–19:00 arasında açık; siparişiniz verildikten 30 dakika sonra hazır olur. Bugün {window} arasında teslim almak için son sipariş saati: {deadline}.",
-    "windowHintTomorrow": "Bugün için teslim alma saatleri doldu. Siparişinizi en erken yarın, 10:00–19:00 arasında seçtiğiniz saatte teslim alabilirsiniz.",
-    "windowHint": "Mağazamız 10:00–19:00 arasında açık. Siparişiniz verildikten 30 dakika sonra hazır olur; mağazaya geleceğiniz saati seçin.",
-    "windowHintNone": "Mağazamız 10:00–19:00 arasında açık. Siparişiniz verildikten 30 dakika sonra hazır olur; mağazaya geleceğiniz saati seçin.",
-    "windowRequired": "Lütfen mağazaya geleceğiniz saati seçin.",
-    "windowUnavailable": "Seçtiğiniz teslim alma saati artık uygun değil. Lütfen başka bir saat ya da tarih seçin.",
-    "windowExpired": "Seçtiğiniz teslim alma saati bu tarih için kapandı. Lütfen açık olan bir saat seçin."
+    "closedToday": "Bugünkü siparişler 18:00'de kapandı. Siparişinizi en erken yarın, 10:00–19:00 arasında teslim alabilirsiniz.",
+    "arrival": "Yaklaşık geliş saatiniz (isteğe bağlı)",
+    "arrivalNone": "Belirtmek istemiyorum",
+    "arrivalHint": "Hazırlığı planlamamıza yardımcı olur; bir randevu değildir.",
+    "readyNotice": "Siparişiniz hazır olduğunda sizi WhatsApp üzerinden bilgilendireceğiz; mesajımızdan sonra 19:00'a kadar dilediğiniz saatte gelebilirsiniz."
   },
   "Assurances": {
     "title": "Trésor teslimat ve paketleme özeni",
@@ -2244,7 +2239,7 @@
       "refunded": "İade edildi"
     },
     "window": "Teslimat saati",
-    "pickupWindow": "Teslim alma saati",
+    "pickupArrival": "Yaklaşık geliş saati",
     "list": {
       "tiles": {
         "pending_payment": "Ödeme bekleyen",

@@ -8,22 +8,37 @@ export const defaultWindows: DeliveryWindow[] = [{start: '12:00', end: '15:00'},
 export const defaultCutoff = 60;
 export const maxWindows = 6;
 
+const time = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
+const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
+
 /**
- * Store pickup: the shop hands orders over between 10:00 and 19:00, so a customer picks the hour they will come.
- * An order is ready 30 minutes after it is placed, so a same-day hour can be chosen until it starts: the last
- * same-day order is at 18:00, ready at 18:30. The database repeats these rules (store_private.create_order).
+ * Store pickup: orders are handed over between 10:00 and 19:00 and the shop messages the customer once an order is
+ * ready, so there is no time slot to book. Same-day pickup orders are taken until 18:00; later ones start tomorrow.
+ * A customer may give a rough arrival time, on the half hour. The database repeats these rules (store_private.create_order).
  */
 export const pickupOpen = '10:00';
 export const pickupClose = '19:00';
-export const pickupCutoff = 0;
-const hour = (h: number) => `${String(h).padStart(2, '0')}:00`;
-export const pickupWindows: DeliveryWindow[] = Array.from({length: Number(pickupClose.slice(0, 2)) - Number(pickupOpen.slice(0, 2))}, (_, i) => {
-  const start = Number(pickupOpen.slice(0, 2)) + i;
-  return {start: hour(start), end: hour(start + 1)};
-});
-
-const time = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
-const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
+export const pickupLastOrder = '18:00';
+const clock = (total: number) => `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+export const pickupArrivalTimes = Array.from({length: (minutes(pickupClose) - minutes(pickupOpen)) / 30 + 1}, (_, i) => clock(minutes(pickupOpen) + i * 30));
+/** Whether a same-day pickup order can still be placed: until 18:00:00 in Istanbul. */
+export function pickupOpenToday(now = new Date()) {
+  return istanbulNow(now).seconds <= minutes(pickupLastOrder) * 60;
+}
+/** The first pickup date: today until 18:00, then tomorrow. */
+export function firstPickupDate(now = new Date()) {
+  const today = istanbulNow(now).date;
+  if (pickupOpenToday(now)) return today;
+  const next = new Date(`${today}T12:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return next.toISOString().slice(0, 10);
+}
+/** Arrival times a customer can still pick for a date: on the day itself, only those at least 30 minutes ahead. */
+export function pickupArrivalChoices(date: string, now = new Date()) {
+  const here = istanbulNow(now);
+  if (date !== here.date) return pickupArrivalTimes;
+  return pickupArrivalTimes.filter(time => minutes(time) * 60 >= here.seconds + 30 * 60);
+}
 
 /** "12:00-15:00": how a window is sent with an order and stored on it. */
 export const windowKey = (window: DeliveryWindow) => `${window.start}-${window.end}`;

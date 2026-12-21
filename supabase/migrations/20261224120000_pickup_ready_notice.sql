@@ -1,7 +1,7 @@
--- Store pickup times: the shop hands orders over between 10:00 and 19:00, so a pickup order carries the hour the
--- customer will come (10:00-11:00 ... 18:00-19:00), checked here and kept in the address snapshot as `window`,
--- like a delivery window. An order is ready 30 minutes after it is placed, so a same-day hour can be chosen
--- until it starts: the last same-day order is at 18:00, ready at 18:30. As in 20261223120000_distance_delivery_fee.sql otherwise.
+-- Store pickup: orders are handed over between 10:00 and 19:00 and the shop messages the customer on WhatsApp once
+-- an order is ready, so no time slot is booked. Same-day pickup orders are taken until 18:00 (TR006 after that), and
+-- a customer's optional, rough arrival time is kept in the address snapshot as `arrival`.
+-- As in 20261223120000_distance_delivery_fee.sql otherwise.
 create or replace function store_private.create_order(input jsonb) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare
@@ -10,6 +10,7 @@ declare
  v_result jsonb; v_number bigint; v_order public.store_orders%rowtype;
  v_client text := store_private.client_key(); v_detail text;
  v_window text := nullif(btrim(coalesce(input->'address'->>'window','')),'');
+ v_arrival text;
  v_now timestamp := now() at time zone 'Europe/Istanbul';
  v_delivery boolean := coalesce(input->>'fulfillment','delivery') = 'delivery';
  v_quote jsonb; v_fee integer := 0; v_lat double precision; v_lng double precision; v_inner jsonb;
@@ -38,14 +39,19 @@ begin
       - make_interval(mins => v_settings.delivery_cutoff_minutes) < v_now then
    raise exception 'Delivery window unavailable' using errcode='TR006';
   end if;
- -- Store pickup: one of the hours the shop hands orders over, 10:00-11:00 to 18:00-19:00 (pickupWindows in
- -- src/lib/commerce/delivery-windows.ts). A same-day hour closes when it starts.
+ -- Store pickup: no slot is booked; the shop messages the customer once the order is ready. Same-day pickup
+ -- orders are taken until 18:00 (pickupLastOrder in src/lib/commerce/delivery-windows.ts). An optional, rough
+ -- arrival time between 10:00 and 19:00 is kept with the order; anything else is dropped rather than refused.
  elsif not v_delivery then
-  if v_window is null or v_window not in (
-    select to_char(h, 'FM00')||':00-'||to_char(h + 1, 'FM00')||':00' from generate_series(10, 18) h)
-   or coalesce(input->'address'->>'date','') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
-   or (input->'address'->>'date')::date + split_part(v_window,'-',1)::time < v_now then
-   raise exception 'Pickup time unavailable' using errcode='TR006';
+  if coalesce(input->'address'->>'date','') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+   or (input->'address'->>'date')::date < v_now::date
+   or ((input->'address'->>'date')::date = v_now::date and v_now > v_now::date + time '18:00') then
+   raise exception 'Pickup closed for today' using errcode='TR006';
+  end if;
+  v_window := null;
+  v_arrival := nullif(btrim(coalesce(input->'address'->>'arrival','')),'');
+  if v_arrival is not null and (v_arrival !~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' or v_arrival::time not between time '10:00' and time '19:00') then
+   v_arrival := null;
   end if;
  else
   v_window := null;
@@ -87,6 +93,11 @@ begin
  if v_window is not null then
   update public.store_orders set delivery_address = delivery_address || jsonb_build_object('window', v_window)
   where number = v_number and not (delivery_address ? 'window');
+ end if;
+ -- A pickup customer's rough arrival time, set once.
+ if v_arrival is not null then
+  update public.store_orders set delivery_address = delivery_address || jsonb_build_object('arrival', v_arrival)
+  where number = v_number and not (delivery_address ? 'arrival');
  end if;
  -- The pin, the distance and the fee are set once, with the order.
  if v_lat is not null then

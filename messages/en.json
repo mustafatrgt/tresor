@@ -1458,20 +1458,15 @@
     "scope": "This choice applies to all items in your bag. No delivery address is needed.",
     "change": "Change selection",
     "date": "Preferred collection date",
-    "dateHint": "This is your preferred date, not confirmation that your order is ready.",
+    "dateHint": "You can collect from our shop between 10:00 and 19:00. For same-day collection, the last order time is 18:00.",
     "saved": "Your collection choice was updated.",
     "optionDelivery": "Deliver",
     "optionPickup": "Collect",
-    "window": "Collection time",
-    "windowClosed": "Closed for today",
-    "windowClosedNext": "Closed for today · {window} is still open",
-    "windowHintToday": "Our shop is open 10:00–19:00, and your order is ready 30 minutes after you place it. Last order time to collect today between {window}: {deadline}.",
-    "windowHintTomorrow": "Today's collection times are full. You can collect your order from tomorrow, at the time you choose between 10:00 and 19:00.",
-    "windowHint": "Our shop is open 10:00–19:00. Your order is ready 30 minutes after you place it; choose when you will come to the shop.",
-    "windowHintNone": "Our shop is open 10:00–19:00. Your order is ready 30 minutes after you place it; choose when you will come to the shop.",
-    "windowRequired": "Please choose when you will come to the shop.",
-    "windowUnavailable": "The collection time you chose is no longer available. Please choose another time or date.",
-    "windowExpired": "The collection time you chose has closed for this date. Please choose an open time."
+    "closedToday": "Today's orders closed at 18:00. You can collect your order from tomorrow, between 10:00 and 19:00.",
+    "arrival": "Approximate arrival time (optional)",
+    "arrivalNone": "I'd rather not say",
+    "arrivalHint": "It helps us plan; it is not an appointment.",
+    "readyNotice": "We will message you on WhatsApp as soon as your order is ready; you can then come by any time until 19:00."
   },
   "Assurances": {
     "title": "Trésor delivery and packaging care",
@@ -2244,7 +2239,7 @@
       "refunded": "Refunded"
     },
     "window": "Delivery time",
-    "pickupWindow": "Collection time",
+    "pickupArrival": "Approximate arrival",
     "list": {
       "tiles": {
         "pending_payment": "Awaiting payment",
