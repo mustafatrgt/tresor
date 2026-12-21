@@ -179,158 +179,7 @@
     "birthdayDate": "Her yeni yaşta",
     "anniversaryDate": "Birlikte geçen her yıl"
   },
-  "Products": {
-    "teacher": {
-      "name": "İyi ki Varsınız Öğretmenim",
-      "summary": "8 makaron · pop-up sahne · orta boy",
-      "description": "Geleceğe ışık tutanlara, içten bir teşekkür. Koyu yeşil kutunun kapağı açılır; kitaplar, çiçekler ve bir teşekkür sahnesi canlanır. Sekiz makaron ve sizin mesajınız bu anı tamamlar."
-    },
-    "mother": {
-      "name": "İyi ki Varsın Canım Annem",
-      "summary": "6 makaron · kuru çiçek · pop-up sahne",
-      "description": "Sevgisiyle her yeri ev yapan annelere. Tozlu pembe bir kutuda altı makaron, zarif kuru çiçekler ve açıldığında yükselen çiçekli bir kâğıt sahne bir araya gelir."
-    },
-    "valentine": {
-      "name": "Seni Çok Seviyorum",
-      "summary": "8 makaron · gül · pop-up sahne · büyük boy",
-      "description": "Bazen üç kelime, koca bir dünya. Derin kırmızı bir kutu, sekiz makaron, bir gül ve sevginizi anlatan özel bir kâğıt sahne. Son dokunuş, sizin mesajınız."
-    },
-    "baseCheesecake": {
-      "name": "Base Cheesecake",
-      "summary": "Her lezzetten 1 dilim · toplam 8 üçgen dilim · 6–8 kişilik",
-      "description": "Frambuaz, limon, çikolata, Antep fıstığı, Lotus Biscoff, Oreo, tuzlu karamel ve yaban mersini. Her lezzetten birer üçgen dilim içeren tek kutu Base Cheesecake; toplam 8 dilim, 6–8 kişilik."
-    },
-    "waffleTaco": {
-      "name": "Waffle Taco",
-      "summary": "Her çeşitten 1 adet · toplam 8 Waffle Taco · 6–8 kişilik",
-      "description": "Klasik, Çikolata – Muz, Lotus Dream, Fıstık Rüyası, Bounty, Orman Meyveli, Snickers ve Elma – Tarçın. Her çeşitten birer adet içeren tek kutuda toplam 8 Waffle Taco; 6–8 kişilik."
-    },
-    "sanSebastianMagnum": {
-      "name": "San Sebastian Magnum",
-      "summary": "Her çeşitten 1 adet · toplam 8 San Sebastian Magnum",
-      "description": "Klasik Sütlü, Bitter & Portakal, Antep Fıstığı, Lotus, Frambuaz, Kar Beyazı, Limon ve Ruby. Her çeşitten birer adet içeren tek kutuda toplam 8 San Sebastian Magnum."
-    },
-    "anadolu": {
-      "name": "Anadolu",
-      "summary": "Çilekli Fraisier, Limon & Haşhaş, Lotuslu, Kara Orman, Bitter Çikolata, Fıstık Rüyası, Red Velvet ve Klasik",
-      "description": "Anadolu kutusunda sekiz farklı lezzet: Çilekli Fraisier, Limon & Haşhaş, Lotuslu, Kara Orman, Bitter Çikolata, Fıstık Rüyası, Red Velvet ve Klasik."
-    },
-    "tiramisu": {
-      "name": "Tiramisu",
-      "summary": "6 lezzet · 8–10 kişilik",
-      "description": "Klasik İtalyan, Lotuslu, Fıstıklı, Çilekli, Limonlu ve Karamel & Ceviz lezzetleriyle Tiramisu. 8–10 kişilik kutu."
-    },
-    "magnoliaClassic": {
-      "name": "Magnolia Klasik",
-      "summary": "Klasik Magnolia Vin · 1–2 kişilik",
-      "description": "Klasik Magnolia Vin. 1–2 kişilik, 400–650 g."
-    },
-    "magnoliaOreoChocolate": {
-      "name": "Magnolia Vin Oreo & Çikolata",
-      "summary": "Magnolia Vin Oreo & Çikolata · 1–2 kişilik",
-      "description": "Magnolia Vin Oreo & Çikolata. 1–2 kişilik, 400–650 g."
-    },
-    "magnoliaPistachioRaspberry": {
-      "name": "Magnolia Vin Fıstık & Ahududu",
-      "summary": "Magnolia Vin Fıstık & Ahududu · 1–2 kişilik",
-      "description": "Magnolia Vin Fıstık & Ahududu. 1–2 kişilik, 400–650 g."
-    },
-    "magnoliaBanoffee": {
-      "name": "Magnolia Vin Banoffee",
-      "summary": "Magnolia Vin Banoffee · 1–2 kişilik",
-      "description": "Magnolia Vin Banoffee. 1–2 kişilik, 400–650 g."
-    },
-    "laJoieBearCelebration": {
-      "name": "La Joie Ayıcıklı Kutlama Paketi",
-      "summary": "1 peluş ayı · 4 kırmızı kalp uçan balon · 8’li La Joie Anadolu",
-      "description": "La Joie – Seni Seviyorum. 1 adet peluş ayı, 4 adet kırmızı kalp uçan balon ve 8’li La Joie Anadolu içeren kutlama paketi. Peluş ayı ölçüsü: 50 × 50 × 80 cm."
-    },
-    "mermaidTiramisuFlowersBalloon": {
-      "name": "Denizkızı Tiramisu - Çiçek - Balon",
-      "summary": "6’lı Tiramisu · taze mevsim çiçekleri · kalpli uçan balon",
-      "description": "6’lı Tiramisu, mevsimin en taze çiçekleri ve kalpli uçan balon bir arada."
-    },
-    "laJoieGirlBirthday": {
-      "name": "La Joie Doğum Günü Paketi Kız Çocuk",
-      "summary": "4 uçan balon · 1 sevimli peluş oyuncak · 8’li La Joie Anadolu",
-      "description": "Kız çocuklar için La Joie doğum günü paketi. 4 adet uçan balon, 1 adet sevimli peluş oyuncak ve 8’li La Joie Anadolu içerir."
-    },
-    "magnoliaClassicHeartBalloon": {
-      "name": "Magnolia Vin Klasik",
-      "summary": "Magnolia Vin Klasik · 1 adet kalp balon",
-      "description": "Magnolia Vin Klasik ve 1 adet kalp balon içeren hediye paketi."
-    },
-    "sanSebastianPandaFlowers": {
-      "name": "San Sebastian Magnum, Panda, Uçan Balon, Çiçek",
-      "summary": "1 kalpli balon · 1 panda peluş · 8’li San Sebastian Magnum · çiçek",
-      "description": "1 adet kalpli balon, 1 adet panda peluş oyuncak, 8’li San Sebastian Magnum ve çiçek içeren hediye paketi."
-    },
-    "sanSebastianBouquet": {
-      "name": "San Sebastian + Buket Çiçek",
-      "summary": "8’li San Sebastian Magnum · buket çiçek",
-      "description": "8’li San Sebastian Magnum ve buket çiçek içeren hediye paketi."
-    },
-    "cheesecakeBouquetBearBalloon": {
-      "name": "Base Cheesecake, Buket Çiçek, Peluş Ayıcık, Uçan Balon",
-      "summary": "1 uçan balon · 1 peluş ayıcık · buket çiçek · 8’li Base Cheesecake",
-      "description": "1 adet uçan balon, 1 adet peluş ayıcık, buket çiçek ve 8’li Base Cheesecake içeren hediye paketi."
-    },
-    "cheesecakeBouquet": {
-      "name": "Base Cheesecake + Buket Çiçek",
-      "summary": "8’li Base Cheesecake · buket çiçek",
-      "description": "8’li Base Cheesecake ve buket çiçek içeren hediye paketi."
-    },
-    "cheesecakeBear": {
-      "name": "Base Cheesecake + Peluş Ayıcık",
-      "summary": "8’li Base Cheesecake · 1 peluş ayıcık",
-      "description": "8’li Base Cheesecake ve 1 adet peluş ayıcık içeren hediye paketi."
-    },
-    "pinkStarBalloons": {
-      "name": "Pembe Yıldız Balon Koleksiyonu",
-      "summary": "Pembe yıldız balon koleksiyonu",
-      "description": "Pembe Yıldız Balon Koleksiyonu."
-    },
-    "chickBouquetBalloon": {
-      "name": "Civciv, Buket Çiçek, Uçan Balon",
-      "summary": "Civciv · buket çiçek · uçan balon",
-      "description": "Civciv, buket çiçek ve uçan balon içeren hediye paketi."
-    },
-    "chickBouquet": {
-      "name": "Civciv + Buket Çiçek",
-      "summary": "1 peluş civciv · buket çiçek",
-      "description": "1 adet peluş civciv ve buket çiçek içeren hediye paketi."
-    },
-    "redHeartBalloon": {
-      "name": "Kalpli Uçan Balon Kırmızı",
-      "summary": "Kırmızı kalpli uçan balon",
-      "description": "Kırmızı renkli, kalp şeklinde uçan balon."
-    },
-    "blueHeartStarBalloons": {
-      "name": "Mavi Kalp - Yıldız Uçan Balon Koleksiyonu",
-      "summary": "1 mavi kalp uçan balon · 2 mavi yıldız uçan balon",
-      "description": "1 adet mavi kalp uçan balon ve 2 adet mavi yıldız uçan balon içeren koleksiyon."
-    },
-    "rainbowBalloon": {
-      "name": "Gökkuşağı Uçan Balon",
-      "summary": "Gökkuşağı ve gülen bulut tasarımlı uçan balon",
-      "description": "Gökkuşağı ve gülen bulut tasarımlı uçan balon."
-    },
-    "catBalloons": {
-      "name": "Kedicik Uçan Balon Koleksiyonu",
-      "summary": "Taçlı ve kanatlı kedicik tasarımlı uçan balon koleksiyonu",
-      "description": "Taçlı ve kanatlı kedicik tasarımlarını bir araya getiren uçan balon koleksiyonu."
-    },
-    "plushPanda": {
-      "name": "Peluş Panda",
-      "summary": "Siyah-beyaz panda peluş oyuncak",
-      "description": "Siyah-beyaz panda tasarımlı peluş oyuncak."
-    },
-    "plushKangarooBalloons": {
-      "name": "Peluş Kanguru, Uçan Balon Koleksiyonu",
-      "summary": "Peluş kanguru · kedicik ve yıldız tasarımlı uçan balonlar",
-      "description": "Peluş kanguru ile kedicik ve yıldız tasarımlı uçan balonları bir araya getiren hediye koleksiyonu."
-    }
-  },
+  "Products": {},
   "Shop": {
     "addNamed": "{name} — Sepete ekle",
     "collection": "Koleksiyon",
@@ -586,7 +435,7 @@
     "metaDescription": "Trésor’un dünyasını keşfedin: tatlılar, çiçekler ve kişisel dokunuşlarla hazırlanan hediye kutuları. Adana’da özel anlara eşlik eden hediyeler.",
     "title": "Bir kutudan fazlası, bir his.",
     "intro": "Bazen bir “iyi ki varsın”, bazen içten bir teşekkür, bazen de kelimelere sığmayan bir sevgi… Trésor, bu duyguları bir hediyenin içinde buluşturmak için var. Tatlıları, çiçekleri ve küçük sürprizleri bir araya getirirken yalnızca güzel görünen bir kutu değil, açıldığı anda yüzlerde bir gülümseme bırakan bir deneyim düşünüyoruz.",
-    "imageAlt": "Trésor’un çiçekler ve tatlılarla hazırlanan açık hediye kutusu",
+    "imageAlt": "Trésor’un rengârenk pastalarla dolu Votre Palais kutusu",
     "storyTitle": "Bizim hazinemiz, paylaştığınız anlar.",
     "text": "Fransızcada “hazine” anlamına gelen Trésor, bizim için saklanan bir eşyadan çok, hatırlanan bir anı anlatıyor. Bir kutunun renginden içindeki lezzetlerin uyumuna, çiçeğin dokusundan kişisel mesaja kadar her ayrıntıyı bu anlayışla ele alıyoruz. İstiyoruz ki hediyeniz, kapağı açılmadan merak uyandırsın; açıldığında ise kime ve neden seçildiğini hissettirsin.",
     "tasteTitle": "Tatlı bir buluşma, size ait bir seçim.",
@@ -679,397 +528,6 @@
     "contact": "İletişim",
     "empty": "Bu kategoriye henüz ürün eklenmedi.",
     "flowersAndDesserts": "Çiçek ve Tatlı"
-  },
-  "Cheesecake": {
-    "flavors": {
-      "raspberry": {
-        "name": "Frambuaz",
-        "description": "Frambuaz dolgu, krema ve frambuaz"
-      },
-      "lemon": {
-        "name": "Limon",
-        "description": "Limon dolgu, krema, limon parçaları"
-      },
-      "chocolate": {
-        "name": "Çikolata",
-        "description": "Krema, çikolata ve parça çikolata"
-      },
-      "pistachio": {
-        "name": "Antep Fıstığı",
-        "description": "Antep fıstıklı krema, antep fıstığı"
-      },
-      "lotus": {
-        "name": "Lotus Biscoff",
-        "description": "Lotus dolgu, lotuslu krema, Lotus bisküvi"
-      },
-      "oreo": {
-        "name": "Oreo",
-        "description": "Oreo parçacıklı krema, çikolata ve Oreo bisküvi"
-      },
-      "saltedCaramel": {
-        "name": "Tuzlu Karamel",
-        "description": "Karamel dolgu, krema ve badem parçaları"
-      },
-      "blueberry": {
-        "name": "Yaban Mersini",
-        "description": "Yaban mersinli krema, yaban mersini"
-      }
-    },
-    "flavorsTitle": "Lezzetler ve içerikleri",
-    "specs": "Ürün özellikleri",
-    "servings": "Porsiyon",
-    "servingsValue": "6–8 kişilik",
-    "boxSize": "Kutu ölçüsü",
-    "boxSizeValue": "28 × 29 × 6 cm",
-    "weight": "Gramaj",
-    "weightValue": "1400–1750 g",
-    "candleNote": "Mum dahil değildir. Ödeme sayfasında mum seçeneklerini bulabilirsiniz.",
-    "allergenNote": "İçerikler seçilen lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
-    "slices": "Kutu içeriği",
-    "slicesValue": "Her lezzetten 1 adet, toplam 8 üçgen dilim"
-  },
-  "WaffleTaco": {
-    "flavors": {
-      "classic": {
-        "name": "Klasik",
-        "description": "Krema, taze çilek, muz"
-      },
-      "chocolateBanana": {
-        "name": "Çikolata – Muz",
-        "description": "Çikolatalı krema, muz, parça fındık"
-      },
-      "lotusDream": {
-        "name": "Lotus Dream",
-        "description": "Lotuslu krema, Lotus dolgu, Lotus bisküvi"
-      },
-      "pistachioDream": {
-        "name": "Fıstık Rüyası",
-        "description": "Fıstıklı krema, Antep fıstığı parçaları"
-      },
-      "bounty": {
-        "name": "Bounty",
-        "description": "Beyaz çikolatalı krema, Hindistan cevizi, altın çilek"
-      },
-      "forestFruits": {
-        "name": "Orman Meyveli",
-        "description": "Beyaz çikolatalı orman meyveli krema, çilek, böğürtlen, frambuaz"
-      },
-      "snickers": {
-        "name": "Snickers",
-        "description": "Karamel dolgu, çikolatalı krema, yer fıstığı parçaları"
-      },
-      "appleCinnamon": {
-        "name": "Elma – Tarçın",
-        "description": "Elma, tarçın, ceviz, karamel sos, krema"
-      }
-    },
-    "flavorsTitle": "Lezzetler ve içerikleri",
-    "servings": "Porsiyon",
-    "servingsValue": "6–8 kişilik",
-    "boxSize": "Kutu ölçüsü",
-    "boxSizeValue": "28 × 29 × 6 cm",
-    "weight": "Gramaj",
-    "weightValue": "1100–1350 g",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir.",
-    "pieces": "Kutu içeriği",
-    "piecesValue": "Her çeşitten 1 adet, toplam 8 Waffle Taco"
-  },
-  "SanSebastianMagnum": {
-    "flavors": {
-      "classicMilk": {
-        "name": "Klasik Sütlü",
-        "description": "Sütlü çikolata ve pirinç fındık"
-      },
-      "darkOrange": {
-        "name": "Bitter & Portakal",
-        "description": "Portakal dolgu, bitter çikolata"
-      },
-      "pistachio": {
-        "name": "Antep Fıstığı",
-        "description": "Antep fıstık ezmesi, beyaz çikolata, Antep fıstığı"
-      },
-      "lotus": {
-        "name": "Lotus",
-        "description": "Karamelli çikolata"
-      },
-      "raspberry": {
-        "name": "Frambuaz",
-        "description": "Frambuaz dolgu, frambuazlı çikolata"
-      },
-      "snowWhite": {
-        "name": "Kar Beyazı",
-        "description": "Beyaz çikolata, Hindistan cevizi"
-      },
-      "lemon": {
-        "name": "Limon",
-        "description": "Limon dolgu, beyaz çikolata, limon kabuğu"
-      },
-      "ruby": {
-        "name": "Ruby",
-        "description": "Çilek dolgu, beyaz çikolata, çilek parçaları"
-      }
-    },
-    "flavorsTitle": "Lezzetler ve içerikleri",
-    "pieces": "Kutu içeriği",
-    "piecesValue": "Her çeşitten 1 adet, toplam 8 San Sebastian Magnum",
-    "boxSize": "Kutu ölçüsü",
-    "boxSizeValue": "28 × 29 × 6 cm",
-    "weight": "Gramaj",
-    "weightValue": "1800–2100 g",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "Anadolu": {
-    "flavors": {
-      "strawberryFraisier": {
-        "name": "Çilekli Fraisier",
-        "description": "Sade krema, taze çilek"
-      },
-      "lemonPoppy": {
-        "name": "Limon & Haşhaş",
-        "description": "Limon ve haşhaşlı krema, limon parçaları"
-      },
-      "lotus": {
-        "name": "Lotuslu",
-        "description": "Çikolatalı pandispanya, Lotuslu krema, Lotus bisküvi"
-      },
-      "blackForest": {
-        "name": "Kara Orman",
-        "description": "Çikolatalı pandispanya, krema, vişne"
-      },
-      "darkChocolate": {
-        "name": "Bitter Çikolata",
-        "description": "Browni kek, bitter çikolatalı krema, parça çikolata"
-      },
-      "pistachioDream": {
-        "name": "Fıstık Rüyası",
-        "description": "Sade pandispanya, fıstıklı krema, beyaz çikolata ve fıstık parçaları"
-      },
-      "redVelvet": {
-        "name": "Red Velvet",
-        "description": "Velvet kek, frambuazlı krema, frambuaz"
-      },
-      "classic": {
-        "name": "Klasik",
-        "description": "Çikolatalı pandispanya, krema, çikolata"
-      }
-    },
-    "flavorsTitle": "Lezzetler ve içerikleri",
-    "boxSize": "Kutu ölçüsü",
-    "boxSizeValue": "28 × 29 × 6 cm",
-    "weight": "Gramaj",
-    "weightValue": "1400–1800 g",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "Tiramisu": {
-    "flavors": {
-      "classicItalian": {
-        "name": "Klasik İtalyan"
-      },
-      "lotus": {
-        "name": "Lotuslu"
-      },
-      "pistachio": {
-        "name": "Fıstıklı"
-      },
-      "strawberry": {
-        "name": "Çilekli"
-      },
-      "lemon": {
-        "name": "Limonlu"
-      },
-      "caramelWalnut": {
-        "name": "Karamel & Ceviz"
-      }
-    },
-    "flavorsTitle": "Lezzetler",
-    "servings": "Porsiyon",
-    "servingsValue": "8–10 kişilik",
-    "boxSize": "Kutu ölçüsü",
-    "boxSizeValue": "28 × 29 × 6 cm",
-    "weight": "Gramaj",
-    "weightValue": "1600–1900 g",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "MagnoliaClassic": {
-    "servings": "Porsiyon",
-    "servingsValue": "1–2 kişilik",
-    "weight": "Gramaj",
-    "weightValue": "400–650 g",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "MagnoliaOreoChocolate": {
-    "servings": "Porsiyon",
-    "servingsValue": "1–2 kişilik",
-    "weight": "Gramaj",
-    "weightValue": "400–650 g",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "MagnoliaPistachioRaspberry": {
-    "servings": "Porsiyon",
-    "servingsValue": "1–2 kişilik",
-    "weight": "Gramaj",
-    "weightValue": "400–650 g",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "MagnoliaBanoffee": {
-    "servings": "Porsiyon",
-    "servingsValue": "1–2 kişilik",
-    "weight": "Gramaj",
-    "weightValue": "400–650 g",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "LaJoieBearCelebration": {
-    "theme": "Tema",
-    "themeValue": "La Joie – Seni Seviyorum",
-    "packageSize": "Peluş ayı ölçüsü",
-    "packageSizeValue": "50 × 50 × 80 cm",
-    "bear": "Peluş ayı",
-    "bearValue": "1 adet",
-    "balloons": "Uçan balonlar",
-    "balloonsValue": "4 adet kırmızı kalp uçan balon",
-    "anadolu": "Tatlı kutusu",
-    "anadoluValue": "8’li La Joie Anadolu",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "MermaidTiramisuFlowersBalloon": {
-    "tiramisu": "Tatlı",
-    "tiramisuValue": "6’lı Tiramisu",
-    "flowers": "Çiçekler",
-    "flowersValue": "Mevsimin en taze çiçekleri",
-    "balloon": "Balon",
-    "balloonValue": "Kalpli uçan balon",
-    "seasonalNote": "Çiçeklerimiz günlük taze alındığından, mevsimsel olarak görseldekinden farklılık gösterebilir. Çiçeklerimiz mevsimsel ve taze olarak gönderilmektedir. Renklerinde ve türlerinde değişiklik olabilmektedir.",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "LaJoieGirlBirthday": {
-    "balloons": "Uçan balonlar",
-    "balloonsValue": "4 adet uçan balon",
-    "plush": "Peluş oyuncak",
-    "plushValue": "1 adet sevimli peluş oyuncak",
-    "anadolu": "Tatlı kutusu",
-    "anadoluValue": "8’li La Joie Anadolu",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "MagnoliaClassicHeartBalloon": {
-    "dessert": "Tatlı",
-    "dessertValue": "Magnolia Vin Klasik",
-    "balloon": "Balon",
-    "balloonValue": "1 adet kalp balon",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "SanSebastianPandaFlowers": {
-    "balloon": "Balon",
-    "balloonValue": "1 adet kalpli balon",
-    "panda": "Peluş oyuncak",
-    "pandaValue": "1 adet panda peluş oyuncak",
-    "dessert": "Tatlı kutusu",
-    "dessertValue": "8’li San Sebastian Magnum",
-    "flowers": "Çiçek",
-    "flowersValue": "Çiçek",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "SanSebastianBouquet": {
-    "dessert": "Tatlı kutusu",
-    "dessertValue": "8’li San Sebastian Magnum",
-    "flowers": "Çiçek",
-    "flowersValue": "Buket çiçek",
-    "allergenNote": "İçerikler lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "CheesecakeBouquetBearBalloon": {
-    "balloon": "Balon",
-    "balloonValue": "1 adet uçan balon",
-    "bear": "Peluş oyuncak",
-    "bearValue": "1 adet peluş ayıcık",
-    "flowers": "Çiçek",
-    "flowersValue": "Buket çiçek",
-    "dessert": "Tatlı kutusu",
-    "dessertValue": "8’li Base Cheesecake",
-    "allergenNote": "İçerikler seçilen lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "CheesecakeBouquet": {
-    "dessert": "Tatlı kutusu",
-    "dessertValue": "8’li Base Cheesecake",
-    "flowers": "Çiçek",
-    "flowersValue": "Buket çiçek",
-    "seasonalNote": "Çiçeklerimiz günlük taze alındığından, mevsimsel olarak görseldekinden farklılık gösterebilir. Çiçeklerimiz mevsimsel ve taze olarak gönderilmektedir. Renklerinde ve türlerinde değişiklik olabilmektedir.",
-    "allergenNote": "İçerikler seçilen lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "CheesecakeBear": {
-    "dessert": "Tatlı kutusu",
-    "dessertValue": "8’li Base Cheesecake",
-    "bear": "Peluş oyuncak",
-    "bearValue": "1 adet peluş ayıcık",
-    "allergenNote": "İçerikler seçilen lezzete göre değişir. Kesin alerjen ve çapraz temas bilgileri satışa açılmadan önce eklenecektir."
-  },
-  "PinkStarBalloons": {
-    "color": "Renk",
-    "colorValue": "Pembe",
-    "shape": "Şekil",
-    "shapeValue": "Yıldız",
-    "allergenNote": "Balon adedi, ölçüsü, malzemesi ve kullanım bilgileri henüz belirtilmemiştir.",
-    "careTitle": "Ürün bilgileri"
-  },
-  "ChickBouquetBalloon": {
-    "chick": "Civciv",
-    "chickValue": "Civciv",
-    "flowers": "Çiçek",
-    "flowersValue": "Buket çiçek",
-    "balloon": "Balon",
-    "balloonValue": "Uçan balon",
-    "seasonalNote": "Çiçeklerimiz günlük taze alındığından, mevsimsel olarak görseldekinden farklılık gösterebilir. Çiçeklerimiz mevsimsel ve taze olarak gönderilmektedir. Renklerinde ve türlerinde değişiklik olabilmektedir.",
-    "careTitle": "Ürün bilgileri",
-    "allergenNote": "Civcivin türü, ürün adetleri ve ölçüleri henüz belirtilmemiştir."
-  },
-  "ChickBouquet": {
-    "plush": "Peluş oyuncak",
-    "plushValue": "1 adet peluş civciv",
-    "flowers": "Çiçek",
-    "flowersValue": "Buket çiçek",
-    "seasonalNote": "Çiçeklerimiz günlük taze alındığından, mevsimsel olarak görseldekinden farklılık gösterebilir. Çiçeklerimiz mevsimsel ve taze olarak gönderilmektedir. Renklerinde ve türlerinde değişiklik olabilmektedir.",
-    "careTitle": "Ürün bilgileri",
-    "allergenNote": "Peluş civcivin ölçüsü ve buketin çiçek türleri henüz belirtilmemiştir."
-  },
-  "RedHeartBalloon": {
-    "color": "Renk",
-    "colorValue": "Kırmızı",
-    "shape": "Şekil",
-    "shapeValue": "Kalp",
-    "careTitle": "Ürün bilgileri",
-    "allergenNote": "Balonun ölçüsü, malzemesi ve kullanım bilgileri henüz belirtilmemiştir."
-  },
-  "BlueHeartStarBalloons": {
-    "heart": "Kalp balon",
-    "heartValue": "1 adet mavi kalp uçan balon",
-    "stars": "Yıldız balonlar",
-    "starsValue": "2 adet mavi yıldız uçan balon",
-    "careTitle": "Ürün bilgileri",
-    "allergenNote": "Balonun ölçüsü, malzemesi ve kullanım bilgileri henüz belirtilmemiştir."
-  },
-  "RainbowBalloon": {
-    "design": "Tasarım",
-    "designValue": "Gökkuşağı ve gülen bulutlar",
-    "careTitle": "Ürün bilgileri",
-    "allergenNote": "Balonun ölçüsü, malzemesi ve kullanım bilgileri henüz belirtilmemiştir."
-  },
-  "CatBalloons": {
-    "design": "Tasarım",
-    "designValue": "Taçlı ve kanatlı kedicikler",
-    "careTitle": "Ürün bilgileri",
-    "allergenNote": "Balonun ölçüsü, malzemesi ve kullanım bilgileri henüz belirtilmemiştir."
-  },
-  "PlushPanda": {
-    "design": "Tasarım",
-    "designValue": "Panda",
-    "careTitle": "Ürün bilgileri",
-    "allergenNote": "Ürün ölçüsü, malzeme ve bakım bilgileri henüz belirtilmemiştir."
-  },
-  "PlushKangarooBalloons": {
-    "plush": "Peluş oyuncak",
-    "plushValue": "Peluş kanguru",
-    "balloons": "Uçan balonlar",
-    "balloonsValue": "Kedicik ve yıldız tasarımlı balonlar",
-    "careTitle": "Ürün bilgileri",
-    "allergenNote": "Ürün ölçüleri, malzeme ve bakım bilgileri henüz belirtilmemiştir."
   },
   "Purchase": {
     "packageTitle": "Paket",
@@ -3648,10 +3106,6 @@
         "intro": "Trésor'da her hediye kutusu, açıldığında bir hikâyeye dönüşsün diye hazırlanır. El yapımı tatlılar, taze çiçekler, balonlar ve peluşlar; bir teşekkürden unutulmaz bir kutlamaya kadar her anı tamamlar.[[if:builder]] Hazır kutularımızdan birini seçebilir ya da kendi kutunuzu tasarlayabilirsiniz.[[/if]]",
         "sections": [
           {
-            "title": "Tatlı kutuları",
-            "body": "[[if:baseCheesecake,sanSebastianMagnum,waffleTaco,anadolu,tiramisu]]Paylaşmalık 8'li kutular: Base Cheesecake, San Sebastian Magnum, Waffle Taco, Anadolu ve Tiramisu. Her kutuda birden fazla lezzet var. Böylece herkes kendi favorisini bulur.[[/if]]"
-          },
-          {
             "title": "Hediye sepeti yerine hediye kutusu",
             "body": "Hediye sepetinin bolluğunu, özenle tasarlanmış bir kutunun zarafetiyle buluşturuyoruz. Çiçekli setler, balonlu kutlama paketleri ve peluşlu kutular tek bir pakette gelir."
           },
@@ -3695,7 +3149,7 @@
           },
           {
             "title": "Buket çiçek mi, çiçekli hediye kutusu mu?",
-            "body": "Yalnızca çiçek göndermek isteyenler için buketlerimiz var. Biraz daha fazlasını söylemek isteyenler için de çiçek ve tatlıyı bir araya getiren setlerimiz var.[[if:sanSebastianBouquet,cheesecakeBouquet]] 8'li San Sebastian Magnum ya da Base Cheesecake kutusuyla gelen buketler, doğum günü ve yıldönümü kutlamalarında en çok tercih edilen seçenekler.[[/if]]"
+            "body": "Yalnızca çiçek göndermek isteyenler için buketlerimiz var. Biraz daha fazlasını söylemek isteyenler için de çiçek ve tatlıyı bir araya getiren setlerimiz var."
           },
           {
             "title": "Mevsimin en taze çiçekleri",
@@ -3737,11 +3191,7 @@
         "sections": [
           {
             "title": "Doğum günü pastasına paylaşmalık bir alternatif",
-            "body": "Klasik pasta yerine herkesin kendi lezzetini seçtiği bir tatlı kutusu:\n\n[[if:baseCheesecake]]- **Base Cheesecake:** Frambuazdan tuzlu karamele 8 farklı lezzet, 8 üçgen dilim, 6–8 kişilik.[[/if]]\n[[if:sanSebastianMagnum]]- **San Sebastian Magnum:** 8'li kutu.[[/if]]\n[[if:tiramisu]]- **Tiramisu:** 6 lezzet, 8–10 kişilik.[[/if]]\n[[if:waffleTaco]]- **Waffle Taco:** 8 çeşit.[[/if]]\n\nMumu üzerine koyun, kutlama hazır."
-          },
-          {
-            "title": "Doğum günü hediye setleri",
-            "body": "[[if:sanSebastianBouquet]]- *Sevgiliye:* San Sebastian + buket çiçek ya da kalpli balonlu setler.[[/if]]\n[[if:cheesecakeBouquet]]- *Anneye:* Base Cheesecake + buket çiçek.[[/if]]\n[[if:laJoieBirthday,chickBouquet]]- *Çocuklara:* La Joie Doğum Günü Paketi (4 uçan balon, peluş oyuncak ve 8'li La Joie Anadolu) ya da Civciv + Buket Çiçek.[[/if]]\n[[if:cheesecakeBouquetBearBalloon]]- *Kalabalık kutlamalara:* Base Cheesecake, buket çiçek, peluş ayıcık ve uçan balon bir arada.[[/if]]"
+            "body": "Klasik pasta yerine herkesin kendi lezzetini seçtiği bir tatlı kutusu. Mumu üzerine koyun, kutlama hazır."
           },
           {
             "title": "Doğum gününe çiçek eklemek",
@@ -3783,11 +3233,7 @@
           },
           {
             "title": "Çiçek ve tatlı bir arada",
-            "body": "Sevdiğiniz kişi hem tatlıya hem çiçeğe dayanamıyorsa ikisini aynı hediyede gönderin.[[if:sanSebastianBouquet,cheesecakeBouquet]] San Sebastian ya da cheesecake kutusuyla hazırlanan buketlerimiz 14 Şubat'ın en sevilenleri arasında.[[/if]]"
-          },
-          {
-            "title": "Kalpli balonlar ve peluşlar",
-            "body": "[[if:redHeartBalloon]]Kırmızı kalpli bir uçan balon ya da sarılmalık bir peluş, hediyenizi sürprize dönüştürür.[[/if]]"
+            "body": "Sevdiğiniz kişi hem tatlıya hem çiçeğe dayanamıyorsa ikisini aynı hediyede gönderin."
           },
           {
             "title": "14 Şubat'ta geç kalmamak için",
@@ -3820,14 +3266,6 @@
             "body": "Lilyum zarafeti, lale ilkbaharın neşesini, pembe gül şefkati anlatır. Mayıs'ın en sevilen buketleri ve çiçekli setler [Çiçekler](/koleksiyonlar/cicekler) sayfasında."
           },
           {
-            "title": "Çiçek ve tatlı bir arada",
-            "body": "[[if:cheesecakeBouquet,sanSebastianBouquet]]Base Cheesecake + Buket Çiçek ya da San Sebastian + Buket Çiçek: annenizin sofrasına hem renk hem tat getiren, ailece paylaşılacak bir hediye.[[/if]]"
-          },
-          {
-            "title": "Anneler Günü'ne özel kutu",
-            "body": "[[if:mother]]\"İyi ki Varsın Canım Annem\" kutusunda altı makaron, kuru çiçekler ve kapağı açıldığında yükselen çiçekli bir kâğıt sahne var.[[/if]]"
-          },
-          {
             "title": "Notunuzu unutmayın",
             "body": "Anneler Günü'nde en çok saklanan şey hediyenin yanındaki nottur. Ürün sayfasında 120 karaktere kadar mesajınızı yazın."
           },
@@ -3857,10 +3295,6 @@
         "h1": "Öğretmenler Günü Hediyesi",
         "intro": "İz bırakan öğretmenlere, kendi günlerinde içten bir teşekkür. 24 Kasım'da öğretmeninize ya da çocuğunuzun öğretmenine, emeğini hatırladığınızı gösteren zarif bir hediye gönderin.",
         "sections": [
-          {
-            "title": "Öğretmenlere teşekkür kutusu",
-            "body": "[[if:teacher]]\"İyi ki Varsınız Öğretmenim\" kutusunun kapağı açıldığında kitaplar, çiçekler ve bir teşekkür sahnesi canlanır. İçinde sekiz makaron ve sizin mesajınız var.[[/if]]"
-          },
           {
             "title": "Öğretmene çiçek",
             "body": "Orkide ve lilyum, teşekkürün en zarif hâlidir. Sade bir buket ya da çiçekli bir tatlı kutusu, öğretmenler odasında paylaşılacak bir sürpriz olur."
@@ -3893,7 +3327,7 @@
           },
           {
             "title": "Yılbaşı hediye kutusu",
-            "body": "Paylaşmalık 8'li kutular yılbaşı sofrasının ve ofisteki kutlamanın yıldızıdır.[[if:baseCheesecake,sanSebastianMagnum,tiramisu]] Base Cheesecake, San Sebastian Magnum ve Tiramisu kalabalık masalar için idealdir.[[/if]]"
+            "body": "Paylaşmalık 8'li kutular yılbaşı sofrasının ve ofisteki kutlamanın yıldızıdır."
           },
           {
             "title": "Kurumsal yılbaşı hediyeleri",
@@ -3915,7 +3349,7 @@
         "title": "Çiçek ve Tatlı Hediye Kutuları — Adana | Trésor",
         "description": "Taze buket çiçek ile el yapımı San Sebastian ve cheesecake aynı hediyede. Adana'da çiçekli tatlı kutusu siparişi verin.",
         "h1": "Çiçek ve Tatlı, Aynı Hediyede",
-        "intro": "Bazı hediyeler tek başına yeterli değildir. Bir buket çiçek gözü, el yapımı bir tatlı kalbi mutlu eder.[[if:sanSebastianBouquet,cheesecakeBouquet]] Trésor'da ikisini aynı hediyede buluşturuyoruz: taze buketler, 8'li San Sebastian ya da cheesecake kutusuyla birlikte, isterseniz bir balon ya da peluşla tamamlanarak kapınıza geliyor.[[/if]]",
+        "intro": "Bazı hediyeler tek başına yeterli değildir. Bir buket çiçek gözü, el yapımı bir tatlı kalbi mutlu eder.",
         "sections": [
           {
             "title": "Çiçek ve çikolata yerine çiçek ve patisserie",
@@ -3923,7 +3357,7 @@
           },
           {
             "title": "Hangi set kime?",
-            "body": "[[if:sanSebastianBouquet]]- *Sevgiliye ve yıldönümüne:* San Sebastian + buket çiçek[[/if]]\n[[if:cheesecakeBouquetBearBalloon]]- *Doğum gününe:* Base Cheesecake + buket + peluş ayıcık + uçan balon[[/if]]\n[[if:chickBouquet]]- *Çocuklara ve yeni doğana:* Civciv + buket çiçek[[/if]]\n- *Geçmiş olsun için:* Sade bir buket ve tatlı kutusu"
+            "body": "Geçmiş olsun demek için sade bir buket ve bir tatlı kutusu yeterli."
           },
           {
             "title": "Tazelik notu",
@@ -4010,7 +3444,7 @@
           },
           {
             "title": "3. Paylaşmalık bir tatlı sofrası",
-            "body": "Hediyeyi birlikte yaşanan bir ana dönüştürün.[[if:sanSebastianMagnum,baseCheesecake]] 8'li bir San Sebastian ya da cheesecake kutusu, akşamı küçük bir kutlamaya çevirir.[[/if]]"
+            "body": "Hediyeyi birlikte yaşanan bir ana dönüştürün."
           },
           {
             "title": "4. El yazısıyla bir mektup",

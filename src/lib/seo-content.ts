@@ -15,19 +15,6 @@ import {money} from '@/lib/catalog';
  * id still counts. `contains` matches any product whose name includes the word.
  */
 const productNeeds: Record<string, {ids: string[]; names: string[]; contains?: string}> = {
-  baseCheesecake: {ids: ['baseCheesecake'], names: ['Base Cheesecake']},
-  sanSebastianMagnum: {ids: ['sanSebastianMagnum'], names: ['San Sebastian Magnum']},
-  tiramisu: {ids: ['tiramisu'], names: ['Tiramisu']},
-  waffleTaco: {ids: ['waffleTaco'], names: ['Waffle Taco']},
-  anadolu: {ids: ['anadolu'], names: ['Anadolu']},
-  sanSebastianBouquet: {ids: ['sanSebastianBouquet'], names: ['San Sebastian + Buket Çiçek']},
-  cheesecakeBouquet: {ids: ['cheesecakeBouquet'], names: ['Base Cheesecake + Buket Çiçek']},
-  cheesecakeBouquetBearBalloon: {ids: ['cheesecakeBouquetBearBalloon'], names: ['Base Cheesecake, Buket Çiçek, Peluş Ayıcık, Uçan Balon']},
-  chickBouquet: {ids: ['chickBouquet'], names: ['Civciv + Buket Çiçek']},
-  laJoieBirthday: {ids: ['laJoieGirlBirthday'], names: ['La Joie Doğum Günü Paketi', 'La Joie Doğum Günü Paketi Kız Çocuk']},
-  redHeartBalloon: {ids: ['redHeartBalloon'], names: ['Kalpli Uçan Balon Kırmızı']},
-  mother: {ids: ['mother'], names: ['İyi ki Varsın Canım Annem']},
-  teacher: {ids: ['teacher'], names: ['İyi ki Varsınız Öğretmenim']},
   kokina: {ids: [], names: [], contains: 'kokina'}
 };
 
