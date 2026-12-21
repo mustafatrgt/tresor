@@ -56,7 +56,7 @@
   "Home": {
     "eyebrow": "Özel günler için, özenle",
     "title": "Açıldığında ortaya çıkan bir hazine",
-    "description": "El yapımı tatlılar, zarif çiçekler ve kapağı açıldığında bir hikâyenin canlandığı hediye kutuları.",
+    "description": "El yapımı tatlılar, zarif çiçekler ve kapağı açıldığında renk renk lezzetlerle karşılayan hediye kutuları.",
     "design": "Kutunu tasarla",
     "explore": "Koleksiyonu keşfet",
     "scroll": "Hediye etme sanatını keşfedin",
@@ -142,7 +142,7 @@
     "customTitle": "Onun kadar özel bir kutu.",
     "customText": "Özel günü seçin, içini sevdiği şeylerle doldurun ve kalbinizden geçenleri ekleyin.",
     "faqTitle": "Merak ettikleriniz",
-    "heroAlt": "Öğretmenler, Anneler ve Sevgililer Günü için hazırlanmış Trésor hediye kutuları",
+    "heroAlt": "Trésor’un Fiesta, Kaleido, Dolce ve Votre Palais hediye kutuları",
     "skipIntro": "Geç",
     "showpieceAlt": "Bordo mermer kaide üzerinde, saray cephesi gibi kademeli Votre Palais hediye kutusu ve tatlıları",
     "categorySweets": "Tatlılar",
@@ -439,11 +439,11 @@
     "storyTitle": "Bizim hazinemiz, paylaştığınız anlar.",
     "text": "Fransızcada “hazine” anlamına gelen Trésor, bizim için saklanan bir eşyadan çok, hatırlanan bir anı anlatıyor. Bir kutunun renginden içindeki lezzetlerin uyumuna, çiçeğin dokusundan kişisel mesaja kadar her ayrıntıyı bu anlayışla ele alıyoruz. İstiyoruz ki hediyeniz, kapağı açılmadan merak uyandırsın; açıldığında ise kime ve neden seçildiğini hissettirsin.",
     "tasteTitle": "Tatlı bir buluşma, size ait bir seçim.",
-    "tasteText": "Base Cheesecake, Waffle Taco, San Sebastian Magnum, Anadolu, Tiramisu ve Magnolia Vin… Tatlı koleksiyonumuz, farklı lezzetleri keşfetmeyi ve paylaşmayı sevenler için bir araya geliyor. Çikolatanın yoğunluğundan meyvenin ferahlığına, fıstıktan karamele uzanan seçeneklerle, her kutunun içinde farklı bir zevke yer açıyoruz. İçerik, porsiyon ve gramaj bilgilerini ürün sayfalarında paylaşarak seçiminizi kolaylaştırıyoruz.",
+    "tasteText": "Fiesta dilim pasta, Kaleido cheesecake ve Dolce tiramisu koleksiyonları, bir de seçkin lezzetleri saray cepheli bir kutuda buluşturan Votre Palais… Tatlı koleksiyonumuz, farklı lezzetleri keşfetmeyi ve paylaşmayı sevenler için bir araya geliyor. Çikolatanın yoğunluğundan meyvenin ferahlığına, fıstıktan karamele uzanan seçeneklerle, her kutunun içinde farklı bir zevke yer açıyoruz. İçerik, porsiyon ve gramaj bilgilerini ürün sayfalarında paylaşarak seçiminizi kolaylaştırıyoruz.",
     "momentsTitle": "Yalnızca özel günlerde değil.",
-    "momentsText": "Doğum günleri, yıldönümleri, yeni başlangıçlar ve kutlamalar… Her birinin anlatmak istediği başka bir duygu var. Bazen de bir takvime ihtiyacınız olmaz; yalnızca içinizden gelir. Trésor’da tatlılara eşlik eden çiçekler, balonlar ve peluş oyuncaklarla, hem büyük kutlamalara hem de gündelik hayatı güzelleştiren küçük jestlere yer veriyoruz.",
+    "momentsText": "Doğum günleri, yıldönümleri, yeni başlangıçlar ve kutlamalar… Her birinin anlatmak istediği başka bir duygu var. Bazen de bir takvime ihtiyacınız olmaz; yalnızca içinizden gelir. Trésor’da tatlılara eşlik eden çiçekler, balonlar, peluş oyuncaklar ve mumlarla, hem büyük kutlamalara hem de gündelik hayatı güzelleştiren küçük jestlere yer veriyoruz.",
     "second": "Son dokunuş sizin kelimeleriniz.",
-    "secondText": "Bir hediyeyi kişisel kılan, onu seçerken düşündüğünüz kişidir. Hazır koleksiyonlarımızdan ilham alabilir ya da kutu tasarlama alanında kendi seçimlerinizi bir araya getirebilirsiniz. Eklediğiniz bir not, “tebrikler” ya da “seni düşünüyorum” demenin yalnızca size ait bir yoluna dönüşür.",
+    "secondText": "Bir hediyeyi kişisel kılan, onu seçerken düşündüğünüz kişidir. Koleksiyonlarımızdan birini seçip çiçek, balon, peluş ya da mumla tamamlayabilirsiniz. Kutunun not alanına yazdırdığınız birkaç kelime, “tebrikler” ya da “seni düşünüyorum” demenin yalnızca size ait bir yoluna dönüşür.",
     "careTitle": "Özen, görünmeyen ayrıntılarda da var.",
     "careText": "Bizim için sunum, yalnızca dış görünüşten ibaret değil. Ürün bilgilerinin açık olması, tatlılarla diğer hediye parçalarının uyumu ve paketlemenin düzeni de aynı özenin parçası. Çiçekli seçeneklerde mevsime göre renk ve türlerin değişebileceğini ürün açıklamalarında belirtiyor; hediyenizi seçerken ne bekleyeceğinizi bilmenizi önemsiyoruz.",
     "deliveryTitle": "Adana’dan sevdiklerinize.",
@@ -3291,7 +3291,7 @@
       },
       "teachers": {
         "title": "Öğretmenler Günü Hediyesi — Adana | Trésor",
-        "description": "24 Kasım için öğretmene teşekkür kutuları, makaron, çiçek ve tatlı hediyeleri. Adana'da Seyhan, Çukurova, Yüreğir ve Sarıçam'a teslimat.",
+        "description": "24 Kasım için öğretmene teşekkür kutuları, çiçek ve tatlı hediyeleri. Adana'da Seyhan, Çukurova, Yüreğir ve Sarıçam'a teslimat.",
         "h1": "Öğretmenler Günü Hediyesi",
         "intro": "İz bırakan öğretmenlere, kendi günlerinde içten bir teşekkür. 24 Kasım'da öğretmeninize ya da çocuğunuzun öğretmenine, emeğini hatırladığınızı gösteren zarif bir hediye gönderin.",
         "sections": [
@@ -3301,7 +3301,7 @@
           },
           {
             "title": "Sınıfça hediye",
-            "body": "Bir sınıfın velileri birlikte hediye vermek istiyorsa, paylaşmalık 8'li tatlı kutuları tüm öğretmenler odasına yeter."
+            "body": "Bir sınıfın velileri birlikte hediye vermek istiyorsa, paylaşmalık dilim pasta, cheesecake ve tiramisu kutularımız tüm öğretmenler odasına yeter."
           }
         ],
         "faq": [
@@ -3327,7 +3327,7 @@
           },
           {
             "title": "Yılbaşı hediye kutusu",
-            "body": "Paylaşmalık 8'li kutular yılbaşı sofrasının ve ofisteki kutlamanın yıldızıdır."
+            "body": "Paylaşmalık dilim pasta, cheesecake ve tiramisu kutuları yılbaşı sofrasının ve ofisteki kutlamanın yıldızıdır."
           },
           {
             "title": "Kurumsal yılbaşı hediyeleri",
@@ -3347,13 +3347,13 @@
       },
       "flowersAndDesserts": {
         "title": "Çiçek ve Tatlı Hediye Kutuları — Adana | Trésor",
-        "description": "Taze buket çiçek ile el yapımı San Sebastian ve cheesecake aynı hediyede. Adana'da çiçekli tatlı kutusu siparişi verin.",
+        "description": "Taze buket çiçek ile el yapımı dilim pasta, cheesecake ve tiramisu aynı hediyede. Adana'da çiçekli tatlı kutusu siparişi verin.",
         "h1": "Çiçek ve Tatlı, Aynı Hediyede",
         "intro": "Bazı hediyeler tek başına yeterli değildir. Bir buket çiçek gözü, el yapımı bir tatlı kalbi mutlu eder.",
         "sections": [
           {
             "title": "Çiçek ve çikolata yerine çiçek ve patisserie",
-            "body": "Klasik çiçek-çikolata ikilisinin Trésor yorumu: günlük hazırlanan tatlılar. Paylaşmalık 8'li kutular, bir kutlamayı masaya taşır."
+            "body": "Klasik çiçek-çikolata ikilisinin Trésor yorumu: günlük hazırlanan tatlılar. Paylaşmalık tatlı kutuları, bir kutlamayı masaya taşır."
           },
           {
             "title": "Hangi set kime?",

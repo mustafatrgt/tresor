@@ -56,7 +56,7 @@
   "Home": {
     "eyebrow": "For your special moments",
     "title": "A treasure waiting to unfold",
-    "description": "Handcrafted sweets, delicate flowers and gift boxes that reveal a little world when the lid opens.",
+    "description": "Handcrafted sweets, delicate flowers and gift boxes that greet you with colourful cakes when the lid opens.",
     "design": "Design your box",
     "explore": "Explore the collection",
     "scroll": "Discover the art of giving",
@@ -142,7 +142,7 @@
     "customTitle": "A box as special as they are.",
     "customText": "Choose the occasion, fill it with their favourite things and add a few words from the heart.",
     "faqTitle": "A little more to know",
-    "heroAlt": "Trésor gift boxes for Teachers’ Day, Mother’s Day and Valentine’s Day",
+    "heroAlt": "Trésor’s Fiesta, Kaleido, Dolce and Votre Palais gift boxes",
     "skipIntro": "Skip",
     "showpieceAlt": "The tiered, palace-fronted Votre Palais gift box with its desserts on a burgundy marble plinth",
     "categorySweets": "Sweets",
@@ -439,11 +439,11 @@
     "storyTitle": "Our treasure is the moment you share.",
     "text": "Trésor means “treasure” in French. To us, it describes a memory rather than a possession. From the colour of the box and the balance of its flavours to the flowers and your personal note, every detail serves that idea. We want a gift to inspire curiosity before it opens, then reveal why it was chosen and who it was chosen for.",
     "tasteTitle": "A sweet discovery, chosen by you.",
-    "tasteText": "Base Cheesecake, Waffle Taco, San Sebastian Magnum, Anadolu, Tiramisu and Magnolia Vin: our sweet collection brings together flavours made for discovering and sharing. From rich chocolate to refreshing fruit, pistachio and caramel, there is room for different tastes. Ingredients, serving sizes and weight information on our product pages help you choose.",
+    "tasteText": "The Fiesta sliced cake, Kaleido cheesecake and Dolce tiramisu collections, and Votre Palais, which brings a selection of fine flavours together in a palace-fronted box: our sweet collection is made for discovering and sharing. From rich chocolate to refreshing fruit, pistachio and caramel, there is room for different tastes. Ingredients, serving sizes and weight information on our product pages help you choose.",
     "momentsTitle": "For occasions, and just because.",
-    "momentsText": "Birthdays, anniversaries, new beginnings and celebrations each carry their own feeling. And sometimes, there is no date to remember: you simply want to make someone happy. Alongside sweets, our flowers, balloons and soft toys offer choices for both big celebrations and the small gestures that brighten an ordinary day.",
+    "momentsText": "Birthdays, anniversaries, new beginnings and celebrations each carry their own feeling. And sometimes, there is no date to remember: you simply want to make someone happy. Alongside sweets, our flowers, balloons, soft toys and candles offer choices for both big celebrations and the small gestures that brighten an ordinary day.",
     "second": "Your words make it personal.",
-    "secondText": "What makes a gift personal is the person you have in mind. Explore our ready-made collections or bring your own choices together in our box designer. A note from you turns “congratulations” or “thinking of you” into something only you could say.",
+    "secondText": "What makes a gift personal is the person you have in mind. Choose one of our collections and complete it with flowers, a balloon, a soft toy or a candle. A few words printed in the note area of the box turn “congratulations” or “thinking of you” into something only you could say.",
     "careTitle": "Care extends beyond appearances.",
     "careText": "Presentation means more than the outside of a box. Clear product information, thoughtful combinations and orderly packaging are part of the same care. For gifts with flowers, our descriptions explain that colours and varieties may change with the season. We want you to know what to expect when choosing your gift.",
     "deliveryTitle": "From Adana, to someone you love.",
@@ -3291,7 +3291,7 @@
       },
       "teachers": {
         "title": "Teachers' Day Gifts in Adana | Trésor",
-        "description": "Thank-you boxes, macarons, flowers and desserts for teachers on 24 November. Delivery in Adana to Seyhan, Çukurova, Yüreğir and Sarıçam.",
+        "description": "Thank-you boxes, flowers and desserts for teachers on 24 November. Delivery in Adana to Seyhan, Çukurova, Yüreğir and Sarıçam.",
         "h1": "Teachers' Day Gifts",
         "intro": "A heartfelt thank-you, on their own day, for the teachers who leave a mark. On 24 November, send your teacher or your child's teacher an elegant gift that shows you remember all their effort.",
         "sections": [
@@ -3301,7 +3301,7 @@
           },
           {
             "title": "A gift from the whole class",
-            "body": "If a class's parents want to give a gift together, our dessert boxes of eight are made for sharing and go round the whole staff room."
+            "body": "If a class's parents want to give a gift together, our sliced cake, cheesecake and tiramisu boxes are made for sharing and go round the whole staff room."
           }
         ],
         "faq": [
@@ -3327,7 +3327,7 @@
           },
           {
             "title": "New Year gift boxes",
-            "body": "Dessert boxes of eight, made for sharing, are the star of the New Year table and the office celebration."
+            "body": "Sliced cake, cheesecake and tiramisu boxes, made for sharing, are the star of the New Year table and the office celebration."
           },
           {
             "title": "Corporate New Year gifts",
@@ -3347,13 +3347,13 @@
       },
       "flowersAndDesserts": {
         "title": "Flower and Dessert Gift Boxes in Adana | Trésor",
-        "description": "A fresh bouquet with handmade San Sebastian or cheesecake, in one gift. Order a dessert box with flowers in Adana.",
+        "description": "A fresh bouquet with handmade sliced cake, cheesecake or tiramisu, in one gift. Order a dessert box with flowers in Adana.",
         "h1": "Flowers and Desserts, in One Gift",
         "intro": "Some gifts are not quite enough on their own. A bouquet delights the eye, a handmade dessert delights the heart.",
         "sections": [
           {
             "title": "Flowers and pâtisserie instead of flowers and chocolates",
-            "body": "Trésor's take on the classic flowers-and-chocolates pairing: desserts made daily. Boxes of eight, made for sharing, bring the celebration to the table."
+            "body": "Trésor's take on the classic flowers-and-chocolates pairing: desserts made daily. Dessert boxes made for sharing bring the celebration to the table."
           },
           {
             "title": "Which set for whom?",
