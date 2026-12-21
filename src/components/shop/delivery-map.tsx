@@ -33,13 +33,15 @@ async function findArea(query: string, signal: AbortSignal): Promise<LatLng | nu
  */
 export function DeliveryMap() {
  const t = useTranslations('DeliveryMap'), locale = useLocale();
- const {pricing, location, setLocation, quote, area} = useDelivery();
+ const {pricing, location, setLocation, quote, area, address} = useDelivery();
  const box = useRef<HTMLDivElement>(null);
  const map = useRef<LeafletMap | null>(null), pin = useRef<Marker | null>(null), zone = useRef<Circle | null>(null);
  const leaflet = useRef<typeof import('leaflet') | null>(null);
  const place = useRef(setLocation);
+ // A pin placed for the customer from the typed address; it follows the address until they move it themselves.
+ const [auto, setAuto] = useState(false);
  const [loaded, setLoaded] = useState(false), [locating, setLocating] = useState(false), [locateError, setLocateError] = useState(false);
- useEffect(() => {place.current = setLocation;});
+ useEffect(() => {place.current = point => {setAuto(false); setLocation(point);};});
  const origin = pricing.origin;
  const start = useRef(location ?? origin ?? FALLBACK);
 
@@ -74,15 +76,24 @@ export function DeliveryMap() {
   } else pin.current.setLatLng([location.lat, location.lng]);
  }, [location, loaded, t]);
 
- // With no pin yet, open the map on the chosen neighbourhood so the customer only has to tap their street.
+ // Not everyone can use a map: with no pin of their own yet, the pin is placed from the typed street (or, failing
+ // that, the middle of the neighbourhood), so the fee shows anyway. The customer can still drag it to their door.
  const query = area ? `${area.neighborhood}, ${area.district}, ${area.city}` : '';
+ const street = address.street.trim().length >= 3 ? `${address.street.trim()}${address.buildingNo.trim() ? ` ${address.buildingNo.trim()}` : ''}, ${query}` : '';
  useEffect(() => {
-  if (!loaded || location || !query) return;
+  if (!loaded || !query || (location && !auto)) return;
   const controller = new AbortController();
-  findArea(query, controller.signal).then(point => {if (point) map.current?.setView([point.lat, point.lng], 15);}).catch(() => {});
-  return () => controller.abort();
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the neighbourhood changes, not after every pin move.
- }, [loaded, query]);
+  // Wait for the customer to stop typing; the free place search asks for light use.
+  const timer = window.setTimeout(async () => {
+   try {
+    const point = (street && await findArea(street, controller.signal)) || await findArea(query, controller.signal);
+    if (!point || controller.signal.aborted) return;
+    setAuto(true); setLocation(point); map.current?.setView([point.lat, point.lng], street ? 16 : 15);
+   } catch {/* No search result: the customer places the pin by hand. */}
+  }, location ? 1500 : 600);
+  return () => {controller.abort(); window.clearTimeout(timer);};
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the typed address changes, not after every pin move.
+ }, [loaded, query, street]);
 
  function locateMe() {
   if (!navigator.geolocation) {setLocateError(true); return;}
@@ -107,6 +118,7 @@ export function DeliveryMap() {
    <button type="button" className="text-link" onClick={pinAtCentre} disabled={!loaded}>{t('pinCentre')}</button>
   </div>
   {locateError && <p className="form-error" role="alert">{t('locateError')}</p>}
+  {auto && quote.status !== 'missing' && <p className="delivery-map-auto">{t('autoPlaced')}</p>}
   <p className="delivery-map-status" role="status" data-state={quote.status === 'ok' ? (quote.fee > 0 ? 'fee' : 'free') : quote.status}>{status}</p>
  </div>;
 }

@@ -3457,7 +3457,8 @@
     "missing": "Haritada kapınızın olduğu yere dokunun; teslimat ücreti hemen görünür.",
     "free": "Mağazamıza {km} km · Teslimat ücretsiz",
     "fee": "Mağazamıza {km} km · Teslimat ücreti {fee}",
-    "tooFar": "Mağazamıza {km} km · En fazla {max} km’ye teslimat yapabiliyoruz. Mağazadan teslim almayı seçebilirsiniz."
+    "tooFar": "Mağazamıza {km} km · En fazla {max} km’ye teslimat yapabiliyoruz. Mağazadan teslim almayı seçebilirsiniz.",
+    "autoPlaced": "İşareti yazdığınız adrese göre biz koyduk. Kapınız başka bir yerdeyse işareti sürükleyin ya da haritada doğru yere dokunun."
   },
   "DeliveryPricing": {
     "title": "Mesafeye göre teslimat ücreti",
@@ -3474,7 +3475,7 @@
     "unit": "TL",
     "max": "En uzak teslimat",
     "noLimit": "Sınırsız",
-    "hint": "Örnek: 7 km ücretsiz, km başı 25 TL ise 7,3 km 25 TL, 8,6 km 50 TL olur. En uzak teslimatı boş bırakırsanız sınır olmaz.",
+    "hint": "Örnek: 5 km ücretsiz, km başı 25 TL ise 5,3 km 25 TL, 6,6 km 50 TL olur. En uzak teslimatı boş bırakırsanız sınır olmaz.",
     "save": "Ücreti kaydet",
     "saving": "Kaydediliyor…",
     "saved": "Teslimat ücreti ayarları kaydedildi.",

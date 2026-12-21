@@ -15,7 +15,7 @@ export type DistancePricing = {
 };
 export type DeliveryQuote = {status: 'unconfigured'} | {status: 'missing'} | {status: 'ok'; km: number; fee: number} | {status: 'tooFar'; km: number};
 
-export const DEFAULT_FREE_KM = 7;
+export const DEFAULT_FREE_KM = 5;
 export const DEFAULT_PER_KM_CENTS = 2500;
 export const DEFAULT_MAX_KM = 20;
 export const MAX_PER_KM_CENTS = 100000;

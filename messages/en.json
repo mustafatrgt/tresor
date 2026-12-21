@@ -3457,7 +3457,8 @@
     "missing": "Tap where your door is on the map to see the delivery fee.",
     "free": "{km} km from our shop · Free delivery",
     "fee": "{km} km from our shop · Delivery fee {fee}",
-    "tooFar": "{km} km from our shop · We deliver up to {max} km. You can collect from the shop instead."
+    "tooFar": "{km} km from our shop · We deliver up to {max} km. You can collect from the shop instead.",
+    "autoPlaced": "We placed the pin from the address you typed. If your door is somewhere else, drag the pin or tap the right spot on the map."
   },
   "DeliveryPricing": {
     "title": "Delivery fee by distance",
@@ -3474,7 +3475,7 @@
     "unit": "TL",
     "max": "Furthest delivery",
     "noLimit": "No limit",
-    "hint": "Example: with 7 km free and 25 TL per km, 7.3 km costs 25 TL and 8.6 km costs 50 TL. Leave the furthest delivery empty for no limit.",
+    "hint": "Example: with 5 km free and 25 TL per km, 5.3 km costs 25 TL and 6.6 km costs 50 TL. Leave the furthest delivery empty for no limit.",
     "save": "Save fee",
     "saving": "Saving…",
     "saved": "Delivery fee settings saved.",
