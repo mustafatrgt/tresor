@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
       // Browsers that once reached the shop over HTTPS never fall back to plain HTTP (ignored on http://localhost).
       {key: "Strict-Transport-Security", value: "max-age=63072000"},
       {key: "Referrer-Policy", value: "strict-origin-when-cross-origin"},
-      {key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()"}
+      {key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)"}
     ]}];
   },
   // The packaging mockup's print textures are read from disk by a staff-only route, not served from public/.
