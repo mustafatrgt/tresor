@@ -16,7 +16,7 @@ import {createTestOrder} from '@/app/[locale]/odeme/actions';
 import type {CheckoutCustomer} from '@/lib/commerce/customer';
 import {formatIban} from '@/lib/commerce/payment';
 import type {BankAccount} from '@/lib/settings';
-import {firstDeliveryDate, formatWindow, orderDeadline, pickupLeadMinutes, pickupWindows, windowKey, windowOpen, type DeliveryWindow} from '@/lib/commerce/delivery-windows';
+import {firstDeliveryDate, formatWindow, orderDeadline, pickupCutoff, pickupWindows, windowKey, windowOpen, type DeliveryWindow} from '@/lib/commerce/delivery-windows';
 import {orderSource} from '@/lib/order-source';
 
 /** What checkout may offer. Null methods are switched off; with none on, the shop is still in its test setup. */
@@ -52,8 +52,8 @@ export function Checkout({customer,payment,hours}:{customer:CheckoutCustomer;pay
  // Deliveries use the shop's windows; store pickup offers the hours the shop hands orders over (10:00–19:00).
  const windows=delivery.pickup?pickupWindows:hours.windows;
  const timed=windows.length>0;
- // Same-day cut-off: the shop's setting for deliveries; a pickup order is ready two hours after it is placed.
- const cutoff=delivery.pickup?pickupLeadMinutes:hours.cutoff;
+ // Same-day cut-off: the shop's setting for deliveries; a pickup hour stays open until 30 minutes before it ends.
+ const cutoff=delivery.pickup?pickupCutoff:hours.cutoff;
  // The time picker's wording follows the method: "delivery time" or "pickup time".
  const w=(key:string,values?:Record<string,string|number>)=>delivery.pickup?pickupText(key,values):t(key,values);
  const firstDate=timed?firstDeliveryDate(windows,cutoff,new Date(now)):localDate();

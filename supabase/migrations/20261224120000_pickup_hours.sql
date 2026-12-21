@@ -1,6 +1,7 @@
 -- Store pickup times: the shop hands orders over between 10:00 and 19:00, so a pickup order carries the hour the
 -- customer will come (10:00-11:00 ... 18:00-19:00), checked here and kept in the address snapshot as `window`,
--- like a delivery window. An order is ready two hours after it is placed. As in 20261223120000_distance_delivery_fee.sql otherwise.
+-- like a delivery window. Production runs until 18:30 and an order is ready 30 minutes after it is placed,
+-- so a same-day hour stays open until 30 minutes before it ends (18:00-19:00 until 18:30). As in 20261223120000_distance_delivery_fee.sql otherwise.
 create or replace function store_private.create_order(input jsonb) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare
@@ -38,13 +39,13 @@ begin
    raise exception 'Delivery window unavailable' using errcode='TR006';
   end if;
  -- Store pickup: one of the hours the shop hands orders over, 10:00-11:00 to 18:00-19:00 (pickupWindows in
- -- src/lib/commerce/delivery-windows.ts). An order is ready two hours after it is placed.
+ -- src/lib/commerce/delivery-windows.ts). A same-day hour closes 30 minutes before it ends.
  elsif not v_delivery then
   if v_window is null or v_window not in (
     select to_char(h, 'FM00')||':00-'||to_char(h + 1, 'FM00')||':00' from generate_series(10, 18) h)
    or coalesce(input->'address'->>'date','') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
-   or (input->'address'->>'date')::date + split_part(v_window,'-',1)::time
-      - interval '2 hours' < v_now then
+   or (input->'address'->>'date')::date + split_part(v_window,'-',2)::time
+      - interval '30 minutes' < v_now then
    raise exception 'Pickup time unavailable' using errcode='TR006';
   end if;
  else

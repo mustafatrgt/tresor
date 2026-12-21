@@ -1465,10 +1465,10 @@
     "window": "Collection time",
     "windowClosed": "Closed for today",
     "windowClosedNext": "Closed for today · {window} is still open",
-    "windowHintToday": "Our shop is open 10:00–19:00, and your order is ready two hours after you place it. The earliest you can collect today is {window}. Last order time for it: {deadline}.",
+    "windowHintToday": "Our shop is open 10:00–19:00, and your order is ready 30 minutes after you place it. Last order time to collect today between {window}: {deadline}.",
     "windowHintTomorrow": "Today's collection times are full. You can collect your order from tomorrow, at the time you choose between 10:00 and 19:00.",
-    "windowHint": "Our shop is open 10:00–19:00. Your order is ready two hours after you place it; choose when you will come to the shop.",
-    "windowHintNone": "Our shop is open 10:00–19:00. Choose when you will come to the shop.",
+    "windowHint": "Our shop is open 10:00–19:00. Your order is ready 30 minutes after you place it; choose when you will come to the shop.",
+    "windowHintNone": "Our shop is open 10:00–19:00. Your order is ready 30 minutes after you place it; choose when you will come to the shop.",
     "windowRequired": "Please choose when you will come to the shop.",
     "windowUnavailable": "The collection time you chose is no longer available. Please choose another time or date.",
     "windowExpired": "The collection time you chose has closed for this date. Please choose an open time."
