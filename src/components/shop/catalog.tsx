@@ -10,10 +10,9 @@ import {filterCatalogue, sortProducts} from '@/lib/merchandising';
 import {Link} from '@/i18n/navigation';
 import {menuCategories} from '@/lib/menu-categories';
 import {Icon} from '@/components/ui';
-import {boxBuilderEnabled} from '@/lib/features';
 export function Catalog({category = ''}: {category?: string}) {
   const {catalogue:products} = useCart();
-  const t = useTranslations('Shop'); const c = useTranslations('CategoryMenu'); const selectedCategory = menuCategories.find(item => item.id === category); const n = useTranslations('Nav');
+  const t = useTranslations('Shop'); const c = useTranslations('CategoryMenu'); const selectedCategory = menuCategories.find(item => item.id === category);
   const [sort, setSort] = useState<SortOrder>('featured');
   const filtered = useMemo(() => sortProducts(filterCatalogue(products, category, ''), sort), [products, sort, category]);
   // How many boxes each category holds, by the same rule the filter uses.
@@ -21,5 +20,5 @@ export function Catalog({category = ''}: {category?: string}) {
   // The filters and the sort share one row under the colonnade's architrave; the active chip already shows
   // how many boxes there are, so the count is only announced to screen readers.
   const header = <><div className="catalog-bar"><CategoryStrip category={category} counts={counts} total={products.length}/><SortControl value={sort} onChange={setSort}/></div><p className="catalog-count" role="status">{t('results', {count: filtered.length})}</p></>;
-  return <><ProductGrid header={header} empty={filtered.length ? undefined : <div className="empty-state"><Icon name="search"/><h2>{selectedCategory && !selectedCategory.productIds.length ? c('empty') : t('empty')}</h2>{selectedCategory && <Link className="button" href="/koleksiyonlar">{t('reset')}</Link>}{boxBuilderEnabled && <Link className="text-link" href="/kutunu-tasarla">{n('boxes')} →</Link>}</div>}>{filtered.map(product => <ProductCard headingLevel="h2" key={product.id} product={product}/>)}</ProductGrid><p className="preview-note">{t('preview')}</p></>;
+  return <><ProductGrid header={header} empty={filtered.length ? undefined : <div className="empty-state"><Icon name="search"/><h2>{selectedCategory && !selectedCategory.productIds.length ? c('empty') : t('empty')}</h2>{selectedCategory && <Link className="button" href="/koleksiyonlar">{t('reset')}</Link>}</div>}>{filtered.map(product => <ProductCard headingLevel="h2" key={product.id} product={product}/>)}</ProductGrid><p className="preview-note">{t('preview')}</p></>;
 }

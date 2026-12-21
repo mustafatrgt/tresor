@@ -12,7 +12,6 @@
   "Nav": {
     "home": "Home",
     "collections": "Collections",
-    "boxes": "Design your box",
     "about": "Our story",
     "help": "Help",
     "cart": "Bag",
@@ -57,7 +56,6 @@
     "eyebrow": "For your special moments",
     "title": "A treasure waiting to unfold",
     "description": "Handcrafted sweets, delicate flowers and gift boxes that greet you with colourful cakes when the lid opens.",
-    "design": "Design your box",
     "explore": "Explore the collection",
     "scroll": "Discover the art of giving",
     "occasions": "Every feeling has its day",
@@ -138,9 +136,6 @@
     "personalText": "Your choices, your own message",
     "keep": "Made to be kept",
     "keepText": "A keepsake that lives beyond the gift",
-    "customLabel": "Your imagination, our touch",
-    "customTitle": "A box as special as they are.",
-    "customText": "Choose the occasion, fill it with their favourite things and add a few words from the heart.",
     "faqTitle": "A little more to know",
     "heroAlt": "Trésor’s Fiesta, Kaleido, Dolce and Votre Palais gift boxes",
     "skipIntro": "Skip",
@@ -210,7 +205,6 @@
     "add": "Add to bag",
     "added": "Your gift box has been added.",
     "goCart": "View bag",
-    "customize": "Inspired? Create your own version",
     "gallery": "Product image {number}",
     "handmade": "Handcrafted details",
     "personalize": "Personal message card",
@@ -449,16 +443,13 @@
     "deliveryTitle": "From Adana, to someone you love.",
     "deliveryText": "Our delivery journey begins in Adana’s Seyhan, Çukurova, Yüreğir and Sarıçam districts. Select your delivery area on a product page, then check and update your address in your bag. Delivery beyond Adana is part of our future plans. Today, our focus is on carefully shaping every step of gifting in our own city.",
     "closing": "A little box. An unforgettable moment. Let someone know you are thinking of them, with Trésor.",
-    "explore": "Explore the collections",
-    "design": "Design your box"
+    "explore": "Explore the collections"
   },
   "Help": {
     "title": "Every detail, taken care of.",
     "label": "Help and frequently asked questions",
     "q1": "What is a Trésor gift box?",
     "a1": "A Trésor box brings handcrafted desserts and a note of your own together in a single gift. Open the lid of Fiesta, Kaleido or Dolce and you are first greeted by a design made for that collection, then by neatly arranged, colourful slices. Inside the lid, a note area is set aside for your words alone. Votre Palais takes its inspiration from a palace façade. Its rear façade is reserved for your personal note, and you may adorn its windows with photographs of the people you love, turning your gift into a keepsake.",
-    "q2": "Can I design my own box?",
-    "a2": "Yes. Choose the occasion, colour, size and contents, then add a message of up to 120 characters. Your selections and price summary are carried into your bag.",
     "q3": "Can I place an order now?",
     "a3": "For now you can explore the shop, design your box and try the shopping flow with a test payment. Until payment methods are switched on, orders are saved as test records; no payment is taken and no delivery is arranged.",
     "q5": "Where can I find allergen information?",
@@ -2363,41 +2354,7 @@
     "professionsLead": "An elegant thank-you, on their own day, for those whose work touches our lives.",
     "celebrationsLead": "From birthdays to holidays, for the moments that bring the table and the heart together.",
     "count": "{count} occasions",
-    "seeGifts": "See gifts",
-    "ctaTitle": "Can’t find your occasion?",
-    "ctaText": "Choose one of our collections and add your personal note; we will take care of everything else."
-  },
-  "Personalizer": {
-    "title": "Personalise your gift",
-    "intro": "Choose a favourite treat in its own box, then add an occasion and thoughtful extras.",
-    "product": "Product",
-    "occasion": "Occasion",
-    "extras": "Extra gifts",
-    "note": "Gift note",
-    "review": "Review",
-    "productTitle": "Which treat shall we start with?",
-    "occasionTitle": "What is the occasion?",
-    "extrasTitle": "Complete your gift",
-    "noteTitle": "In your own words",
-    "reviewTitle": "One last look",
-    "ownBox": "The product comes in its own standard box.",
-    "extrasHint": "Optionally add available balloons or plush toys. You can continue without extras.",
-    "noExtras": "No extra gifts are available right now. You can continue.",
-    "unavailable": "No products are available for personalisation yet.",
-    "total": "Products total",
-    "pricing": "Product + your selected extras",
-    "separateItems": "Selected products are added as separate cart items; you can adjust quantities in your cart.",
-    "add": "Add my selections",
-    "added": "Your selections have been added.",
-    "goCart": "Go to cart",
-    "extraCount": "{count} extra gifts selected",
-    "demo": "Try the new product-based personalisation flow.",
-    "oldFlow": "View the previous box designer",
-    "tryNew": "Try the new flow",
-    "noteHint": "Optional · sent along with your order.",
-    "suggestions": "Need a starting point?",
-    "addNote": "Add a note",
-    "previewLabel": "Gift preview"
+    "seeGifts": "See gifts"
   },
   "ProductMedia": {
     "fileTypes": "JPG · PNG · WebP · AVIF",
@@ -2511,8 +2468,7 @@
     "hours": "{hours} h {minutes} min",
     "minutes": "{minutes} min",
     "shippingPickup": "Collected from the shop",
-    "continue": "Continue shopping",
-    "design": "or design your own box"
+    "continue": "Continue shopping"
   },
   "Favorites": {
     "label": "My favourites",
@@ -3103,7 +3059,7 @@
         "title": "Gift Boxes and Dessert Boxes Delivered in Adana | Trésor",
         "description": "The Fiesta, Kaleido, Dolce and Votre Palais dessert collections, completed with flowers, balloons, soft toys and candles. Delivery in Adana to Seyhan, Çukurova, Yüreğir and Sarıçam.",
         "h1": "Gift Boxes",
-        "intro": "At Trésor, every gift box is prepared to be worthy of the moment it is opened. The Fiesta sliced cake, Kaleido cheesecake and Dolce tiramisu collections, and Votre Palais with its fine flavours in a palace-fronted box, can be completed with fresh flowers, balloons, soft toys and candles.[[if:builder]] Choose one of our ready-made boxes or design your own.[[/if]]",
+        "intro": "At Trésor, every gift box is prepared to be worthy of the moment it is opened. The Fiesta sliced cake, Kaleido cheesecake and Dolce tiramisu collections, and Votre Palais with its fine flavours in a palace-fronted box, can be completed with fresh flowers, balloons, soft toys and candles.",
         "sections": [
           {
             "title": "A gift box instead of a gift basket",
@@ -3111,7 +3067,7 @@
           },
           {
             "title": "Personalised gifts",
-            "body": "Write your personal note on the product page, and let it accompany your gift in your own words in the box’s note area.[[if:builder]] To choose the flavours and contents yourself, create a personal gift with [Design your box](/kutunu-tasarla).[[/if]]"
+            "body": "Write your personal note on the product page, and let it accompany your gift in your own words in the box’s note area."
           },
           {
             "title": "A box for every occasion",
@@ -3125,7 +3081,7 @@
           },
           {
             "q": "Can I change what is in a box?",
-            "a": "The flavours in each collection are carefully chosen to complement one another.[[if:builder]] To choose the flavours yourself, use the Design your box page.[[/if]]"
+            "a": "The contents of each collection are carefully chosen so the flavours complement one another, and are prepared exactly as described on the product page; they cannot be changed."
           },
           {
             "q": "Where do you deliver?",
@@ -3371,7 +3327,7 @@
           },
           {
             "q": "Can I choose the dessert flavours?",
-            "a": "The flavours in each collection are carefully chosen to complement one another.[[if:builder]] To choose the flavours yourself, use the Design your box page.[[/if]]"
+            "a": "The contents of each collection are carefully chosen so the flavours complement one another, and are prepared exactly as described on the product page; they cannot be changed."
           }
         ]
       }
@@ -3436,7 +3392,7 @@
         "sections": [
           {
             "title": "1. A box chosen just for them",
-            "body": "Bring their favourite flavours, their favourite flowers and a note in your own words together in a single gift. A personal gift is the most powerful way to say “I thought of you”.[[if:builder]] [Design your box](/kutunu-tasarla)[[/if]]"
+            "body": "Bring their favourite flavours, their favourite flowers and a note in your own words together in a single gift. A personal gift is the most powerful way to say “I thought of you”."
           },
           {
             "title": "2. A flower with meaning",
@@ -3475,7 +3431,7 @@
             "body": "Sometimes the most meaningful gift is the one sent without waiting for a special day. \"I just felt like it\" is reason enough."
           }
         ],
-        "closing": "At Trésor, every gift is prepared to be worthy of the moment it is opened. [Explore our collections](/koleksiyonlar)[[if:builder]] or design your own box[[/if]]."
+        "closing": "At Trésor, every gift is prepared to be worthy of the moment it is opened. [Explore our collections](/koleksiyonlar)."
       }
     }
   }

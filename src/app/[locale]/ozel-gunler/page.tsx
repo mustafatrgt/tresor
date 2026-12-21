@@ -5,7 +5,6 @@ import {categoryHref} from '@/lib/collection-pages';
 import {Icon} from '@/components/ui';
 import {Breadcrumbs} from '@/components/breadcrumbs';
 import {BreadcrumbJsonLd,pageMetadata} from '@/lib/seo';
-import {boxBuilderEnabled} from '@/lib/features';
 const groupIcon = {family: 'heart', professions: 'spark', celebrations: 'gift'} as const;
 export async function generateMetadata({params}:PageProps<'/[locale]/ozel-gunler'>){const {locale}=await params;const t=await getTranslations({locale,namespace:'SpecialDays'});return pageMetadata(locale,'/ozel-gunler',t('title'),t('intro'));}
 /** Every special day in its group, each leading to its own page. Reached from the page copy and breadcrumbs, not the menu. */
@@ -22,7 +21,6 @@ export default async function SpecialDaysPage({params}:PageProps<'/[locale]/ozel
    </header>
    <ul className="occasion-tiles">{group.ids.map(id=>{const category=menuCategories.find(item=>item.id===id)!;return <li key={id}><Link className="occasion-tile" href={categoryHref(id,locale)}><span className="occasion-tile-mark" aria-hidden="true">✦</span><strong>{c(category.key)}</strong><span className="occasion-tile-cta">{t('seeGifts')}<Icon name="arrow"/></span></Link></li>;})}</ul>
   </section>)}
-  {boxBuilderEnabled && <aside className="occasion-cta"><span className="occasion-cta-mark" aria-hidden="true">✦</span><div><h2>{t('ctaTitle')}</h2><p>{t('ctaText')}</p></div><Link href="/kutunu-tasarla" className="button button-light">{n('boxes')}<Icon name="arrow"/></Link></aside>}
   <BreadcrumbJsonLd locale={locale} items={[{name:n('home'),page:'/'},{name:t('eyebrow'),page:'/ozel-gunler'}]}/>
  </main>;
 }

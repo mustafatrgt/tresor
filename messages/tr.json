@@ -12,7 +12,6 @@
   "Nav": {
     "home": "Ana sayfa",
     "collections": "Koleksiyonlar",
-    "boxes": "Kutunu tasarla",
     "about": "Hikâyemiz",
     "help": "Yardım",
     "cart": "Sepet",
@@ -57,7 +56,6 @@
     "eyebrow": "Özel günler için, özenle",
     "title": "Açıldığında ortaya çıkan bir hazine",
     "description": "El yapımı tatlılar, zarif çiçekler ve kapağı açıldığında renk renk lezzetlerle karşılayan hediye kutuları.",
-    "design": "Kutunu tasarla",
     "explore": "Koleksiyonu keşfet",
     "scroll": "Hediye etme sanatını keşfedin",
     "occasions": "Her duygunun bir günü var",
@@ -138,9 +136,6 @@
     "personalText": "Kendi seçiminiz, kendi mesajınız",
     "keep": "Saklamaya değer",
     "keepText": "Hediyeden sonra da yaşayan bir hatıra",
-    "customLabel": "Sizin hayaliniz, bizim dokunuşumuz",
-    "customTitle": "Onun kadar özel bir kutu.",
-    "customText": "Özel günü seçin, içini sevdiği şeylerle doldurun ve kalbinizden geçenleri ekleyin.",
     "faqTitle": "Merak ettikleriniz",
     "heroAlt": "Trésor’un Fiesta, Kaleido, Dolce ve Votre Palais hediye kutuları",
     "skipIntro": "Geç",
@@ -210,7 +205,6 @@
     "add": "Sepete ekle",
     "added": "Kutunuz sepete eklendi.",
     "goCart": "Sepeti gör",
-    "customize": "Bu kutudan ilham al, kendin tasarla",
     "gallery": "Ürün görseli {number}",
     "handmade": "El yapımı detaylar",
     "personalize": "Kişisel mesaj kartı",
@@ -449,16 +443,13 @@
     "deliveryTitle": "Adana’dan sevdiklerinize.",
     "deliveryText": "Trésor’un teslimat yolculuğu Adana’nın Seyhan, Çukurova, Yüreğir ve Sarıçam ilçeleriyle başlıyor. Teslimat bölgenizi ürün sayfasında seçebilir, adresinizi sepetinizde kontrol edip güncelleyebilirsiniz. Şehir dışı gönderim ise ilerleyen dönem için planlarımız arasında. Bugün odağımız, bulunduğumuz şehirde hediyeleşmenin her adımını özenle tasarlamak.",
     "closing": "Küçük bir kutu. Unutulmayacak bir an. Trésor ile sevdiklerinize, onlar için düşündüğünüzü hissettirin.",
-    "explore": "Koleksiyonları keşfet",
-    "design": "Kutunu tasarla"
+    "explore": "Koleksiyonları keşfet"
   },
   "Help": {
     "title": "Her detayda yanınızdayız.",
     "label": "Yardım ve merak edilenler",
     "q1": "Trésor kutusu nedir?",
     "a1": "Trésor kutusu, el yapımı tatlıları ve size ait bir notu tek bir hediyede buluşturur. Fiesta, Kaleido ve Dolce’nin kapağını açtığınızda sizi önce koleksiyona özel bir tasarım karşılar, ardından özenle dizilmiş renk renk dilimler belirir. Kapağın içinde, yalnızca sizin sözlerinize yer açan bir not alanı bulunur. Votre Palais ise ilhamını bir saray cephesinden alır. Arka cephesi kişisel notunuza ayrılmıştır; dilerseniz pencerelerini sevdiklerinizin fotoğraflarıyla süsleyerek hediyenizi saklanacak bir anıya dönüştürebilirsiniz.",
-    "q2": "Kendi kutumu tasarlayabilir miyim?",
-    "a2": "Evet. Özel günü, kutu rengini, boyutunu ve içindekileri seçebilir; 120 karaktere kadar bir hediye mesajı ekleyebilirsiniz. Seçimleriniz ve fiyat özeti sepete aktarılır.",
     "q3": "Şu anda sipariş verebilir miyim?",
     "a3": "Şu anda mağazayı keşfedebilir, kutunuzu tasarlayabilir ve alışveriş akışını test ödemesiyle deneyebilirsiniz. Ödeme yöntemleri açılana kadar verilen siparişler test kaydı olarak saklanır; ödeme alınmaz ve teslimat başlatılmaz.",
     "q5": "Alerjen bilgisine nereden ulaşabilirim?",
@@ -2363,41 +2354,7 @@
     "professionsLead": "Emeğiyle hayatımıza dokunanlara, kendi günlerinde zarif bir teşekkür.",
     "celebrationsLead": "Doğum günlerinden bayramlara, sofrayı ve kalbi bir araya getiren anlar için.",
     "count": "{count} özel gün",
-    "seeGifts": "Hediyeleri gör",
-    "ctaTitle": "Aradığınız gün listede yok mu?",
-    "ctaText": "Koleksiyonlarımızdan birini seçin, kişisel notunuzu ekleyin; gerisini özenle biz hazırlayalım."
-  },
-  "Personalizer": {
-    "title": "Hediyeni kişiselleştir",
-    "intro": "Sevdiğiniz lezzeti seçin. Kendi kutusuyla sunulan ürününüzü, özel bir gün ve zarif ek hediyelerle tamamlayın.",
-    "product": "Ürün",
-    "occasion": "Özel gün",
-    "extras": "Ek hediyeler",
-    "note": "Hediye notu",
-    "review": "Son kontrol",
-    "productTitle": "Hangi lezzetle başlayalım?",
-    "occasionTitle": "Hangi özel an için?",
-    "extrasTitle": "Hediyeni tamamla",
-    "noteTitle": "Sizin kelimelerinizle",
-    "reviewTitle": "Son bir göz atalım",
-    "ownBox": "Ürün, kendi standart kutusunda sunulur.",
-    "extrasHint": "İsterseniz mevcut balon ve peluş seçenekleriyle hediyenizi tamamlayın. Ek ürün seçmeden de devam edebilirsiniz.",
-    "noExtras": "Şu anda ek hediye seçeneği bulunmuyor. Devam edebilirsiniz.",
-    "unavailable": "Kişiselleştirilebilecek ürün henüz bulunmuyor.",
-    "total": "Ürünler toplamı",
-    "pricing": "Ürün + seçtiğiniz ek hediyeler",
-    "separateItems": "Seçilen ürünler sepete ayrı kalemler olarak eklenir; adetlerini sepetten değiştirebilirsiniz.",
-    "add": "Seçimlerimi sepete ekle",
-    "added": "Seçimleriniz sepete eklendi.",
-    "goCart": "Sepete git",
-    "extraCount": "{count} ek hediye seçildi",
-    "demo": "Yeni ürün bazlı kişiselleştirme denemesi.",
-    "oldFlow": "Önceki kutu tasarımını görüntüle",
-    "tryNew": "Yeni akışı dene",
-    "noteHint": "İsteğe bağlı · siparişinizle birlikte iletilir.",
-    "suggestions": "Bir başlangıç ister misiniz?",
-    "addNote": "Not ekle",
-    "previewLabel": "Hediye önizlemesi"
+    "seeGifts": "Hediyeleri gör"
   },
   "ProductMedia": {
     "fileTypes": "JPG · PNG · WebP · AVIF",
@@ -2511,8 +2468,7 @@
     "hours": "{hours} sa {minutes} dk",
     "minutes": "{minutes} dk",
     "shippingPickup": "Mağazadan teslim",
-    "continue": "Alışverişe devam et",
-    "design": "ya da kendi kutunu tasarla"
+    "continue": "Alışverişe devam et"
   },
   "Favorites": {
     "label": "Favorilerim",
@@ -3103,7 +3059,7 @@
         "title": "Hediye Kutusu ve Tatlı Kutusu Siparişi — Adana | Trésor",
         "description": "Fiesta, Kaleido, Dolce ve Votre Palais tatlı koleksiyonları; çiçek, balon, peluş ve mumla tamamlanan hediyeler. Adana’da Seyhan, Çukurova, Yüreğir ve Sarıçam’a teslimat.",
         "h1": "Hediye Kutuları",
-        "intro": "Trésor’da her hediye kutusu, açıldığı ana yakışsın diye hazırlanır. Fiesta dilim pasta, Kaleido cheesecake ve Dolce tiramisu koleksiyonları ile seçkin lezzetleri saray cepheli bir kutuda buluşturan Votre Palais; dilerseniz taze çiçekler, balonlar, peluşlar ve mumlarla tamamlanır.[[if:builder]] Hazır kutularımızdan birini seçebilir ya da kendi kutunuzu tasarlayabilirsiniz.[[/if]]",
+        "intro": "Trésor’da her hediye kutusu, açıldığı ana yakışsın diye hazırlanır. Fiesta dilim pasta, Kaleido cheesecake ve Dolce tiramisu koleksiyonları ile seçkin lezzetleri saray cepheli bir kutuda buluşturan Votre Palais; dilerseniz taze çiçekler, balonlar, peluşlar ve mumlarla tamamlanır.",
         "sections": [
           {
             "title": "Hediye sepeti yerine hediye kutusu",
@@ -3111,7 +3067,7 @@
           },
           {
             "title": "Kişiye özel hediye",
-            "body": "Kişisel notunuzu ürün sayfasında yazın; kutunun not alanında hediyenize sizin sözlerinizle eşlik etsin.[[if:builder]] Lezzetleri ve kutunun içeriğini kendiniz seçmek isterseniz [Kutunu Tasarla](/kutunu-tasarla) ile kişiye özel bir hediye hazırlayın.[[/if]]"
+            "body": "Kişisel notunuzu ürün sayfasında yazın; kutunun not alanında hediyenize sizin sözlerinizle eşlik etsin."
           },
           {
             "title": "Her özel gün için bir kutu",
@@ -3125,7 +3081,7 @@
           },
           {
             "q": "Kutunun içeriğini değiştirebilir miyim?",
-            "a": "Koleksiyonlarımızın lezzet seçkisi, birbirini tamamlayacak şekilde özenle belirlenir.[[if:builder]] Lezzetleri kendiniz seçmek için Kutunu Tasarla sayfasını kullanabilirsiniz.[[/if]]"
+            "a": "Her koleksiyonun içeriği, lezzetler birbirini tamamlasın diye özenle belirlenir ve ürün sayfasında yazdığı şekilde hazırlanır; içerikte değişiklik yapılamaz."
           },
           {
             "q": "Hangi bölgelere teslim ediyorsunuz?",
@@ -3371,7 +3327,7 @@
           },
           {
             "q": "Tatlının lezzetini seçebilir miyim?",
-            "a": "Her koleksiyonun lezzet seçkisi, birbirini tamamlayacak şekilde özenle belirlenir.[[if:builder]] Lezzetleri kendiniz seçmek için Kutunu Tasarla sayfasını kullanabilirsiniz.[[/if]]"
+            "a": "Her koleksiyonun içeriği, lezzetler birbirini tamamlasın diye özenle belirlenir ve ürün sayfasında yazdığı şekilde hazırlanır; içerikte değişiklik yapılamaz."
           }
         ]
       }
@@ -3436,7 +3392,7 @@
         "sections": [
           {
             "title": "1. Onun için seçilmiş bir kutu",
-            "body": "Sevdiği lezzetleri, en sevdiği çiçeği ve kendi sözlerinizle yazdığınız bir notu tek bir hediyede buluşturun. Kişiye özel bir hediye, “seni düşündüm” demenin en güçlü yoludur.[[if:builder]] [Kutunu Tasarla](/kutunu-tasarla)[[/if]]"
+            "body": "Sevdiği lezzetleri, en sevdiği çiçeği ve kendi sözlerinizle yazdığınız bir notu tek bir hediyede buluşturun. Kişiye özel bir hediye, “seni düşündüm” demenin en güçlü yoludur."
           },
           {
             "title": "2. Anlamı olan bir çiçek",
@@ -3475,7 +3431,7 @@
             "body": "En anlamlı hediye bazen hiçbir özel günü beklemeden gönderilendir. \"İçimden geldi\" demek yeter."
           }
         ],
-        "closing": "Trésor’da her hediye, açıldığı ana yakışsın diye hazırlanır. [Koleksiyonlarımızı](/koleksiyonlar) keşfedin[[if:builder]] ya da kendi kutunuzu tasarlayın[[/if]]."
+        "closing": "Trésor’da her hediye, açıldığı ana yakışsın diye hazırlanır. [Koleksiyonlarımızı](/koleksiyonlar) keşfedin."
       }
     }
   }

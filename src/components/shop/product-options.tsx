@@ -3,14 +3,12 @@ import {useLocale, useTranslations} from 'next-intl';
 import {useId, useState, type ReactNode} from 'react';
 import Image from 'next/image';
 import {useSearchParams} from 'next/navigation';
-import {Link} from '@/i18n/navigation';
 import {money, productImageUrl, type Product} from '@/lib/catalog';
 import {setCartId, setSaving, type ProductSet} from '@/lib/sets';
 import {DeliverySelector} from './delivery-selector';
 import {QuantityStepper} from './quantity-stepper';
 import {useCart} from './cart-provider';
 import {Icon} from '@/components/ui';
-import {boxBuilderEnabled} from '@/lib/features';
 type Props = {product: Product; sets?: readonly ProductSet[]; addons?: readonly Product[]; initialSet?: string | null;
   /** Shown under the add-to-bag button (the same-day delivery note). */
   note?: ReactNode};
@@ -77,7 +75,6 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
       <button disabled={!ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
     </div>
     {note}
-    {boxBuilderEnabled && product.kind === 'gift' && !product.details && <Link className="text-link" href={{pathname: '/kutunu-tasarla', query: {occasion: product.occasion}}}>{t('customize')}<Icon name="arrow"/></Link>}
     <DeliverySelector addressFields={false}/>
   </div>;
 }
