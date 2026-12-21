@@ -9,7 +9,7 @@ alter table public.store_settings
  add column store_lat double precision check (store_lat between -90 and 90),
  add column store_lng double precision check (store_lng between -180 and 180),
  add column delivery_free_km numeric(5,2) not null default 7 check (delivery_free_km between 0 and 200),
- add column delivery_per_km_cents integer not null default 10000 check (delivery_per_km_cents between 0 and 100000 and delivery_per_km_cents % 100 = 0),
+ add column delivery_per_km_cents integer not null default 2500 check (delivery_per_km_cents between 0 and 100000 and delivery_per_km_cents % 100 = 0),
  add column delivery_max_km numeric(5,2) check (delivery_max_km is null or delivery_max_km between 0.5 and 200),
  add constraint store_settings_store_location_pair check ((store_lat is null) = (store_lng is null)),
  add constraint store_settings_delivery_max_after_free check (delivery_max_km is null or delivery_max_km >= delivery_free_km);
