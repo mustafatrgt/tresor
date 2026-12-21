@@ -52,7 +52,7 @@ export function Checkout({customer,payment,hours}:{customer:CheckoutCustomer;pay
  // Deliveries use the shop's windows; store pickup offers the hours the shop hands orders over (10:00–19:00).
  const windows=delivery.pickup?pickupWindows:hours.windows;
  const timed=windows.length>0;
- // Same-day cut-off: the shop's setting for deliveries; a pickup hour stays open until 30 minutes before it ends.
+ // Same-day cut-off: the shop's setting for deliveries; a pickup hour stays open until it starts.
  const cutoff=delivery.pickup?pickupCutoff:hours.cutoff;
  // The time picker's wording follows the method: "delivery time" or "pickup time".
  const w=(key:string,values?:Record<string,string|number>)=>delivery.pickup?pickupText(key,values):t(key,values);
