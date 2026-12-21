@@ -41,8 +41,6 @@ export const boxSizes = {small: {price: 65000, capacity: 2}, medium: {price: 850
 export const contents = {macarons: 45000, chocolate: 35000, flowers: 30000, candle: 25000, rose: 20000} as const;
 export const colors = ['green', 'pink', 'red', 'burgundy'] as const;
 export type BoxConfig = {occasion: Occasion; color: (typeof colors)[number]; size: keyof typeof boxSizes; contents: (keyof typeof contents)[]; message: string};
-export function configPrice(config: BoxConfig) { return boxSizes[config.size].price + config.contents.reduce((sum, id) => sum + contents[id], 0); }
-export function configImage() { return 'categories/gifts.webp'; }
 export function validConfig(value: unknown): value is BoxConfig {
   if (!value || typeof value !== 'object') return false;
   const c = value as BoxConfig;

@@ -24,7 +24,7 @@ export function CartProvider({children,catalogue,bag}: {children: React.ReactNod
   const [drawerState, setDrawerState] = useState<{mode: DrawerMode; path: string}>({mode: 'closed', path: ''});
   const drawer: DrawerMode = drawerState.path === pathname ? drawerState.mode : 'closed';
   const setDrawer = (mode: DrawerMode) => setDrawerState({mode, path: pathname});
-  const t = useTranslations('Cart'); const toast = useTranslations('Toast'); const productText = useTranslations('Products'); const builder = useTranslations('Builder');
+  const t = useTranslations('Cart'); const toast = useTranslations('Toast'); const productText = useTranslations('Products');
   const {notify} = useToast();
   useEffect(() => {
     const initialize = () => {
@@ -50,13 +50,13 @@ export function CartProvider({children,catalogue,bag}: {children: React.ReactNod
     });
   }, []);
   const add = (item: Omit<CartItem, 'key'>, options: AddOptions = {}) => {commit(old => {
-    const key = JSON.stringify(item.occasion?[item.productId,item.message,item.config??null,item.occasion]:[item.productId,item.message,item.config??null]);
+    const key = JSON.stringify(item.occasion?[item.productId,item.message,null,item.occasion]:[item.productId,item.message,null]);
     const existing = old.find(i => i.key === key);
     return existing ? old.map(i => i.key === key ? {...i, quantity: Math.min(20, i.quantity + item.quantity)} : i) : [...old, {...item, key}];
   });
     stampOrderSource();
-    trackEvent('cart', {product: options.product ?? (item.productId.startsWith('set:') || item.productId === 'custom' ? undefined : item.productId)});
-    if (options.notify !== false) notify({key: 'cart', title: toast('added'), detail: item.config ? builder('custom') : productText.raw(`${item.productId}.name`), action: {kind: 'bag'}});
+    trackEvent('cart', {product: options.product ?? (item.productId.startsWith('set:') ? undefined : item.productId)});
+    if (options.notify !== false) notify({key: 'cart', title: toast('added'), detail: productText.raw(`${item.productId}.name`), action: {kind: 'bag'}});
   };
   return <Context.Provider value={{catalogue, bag, coupon, setCoupon, items, ready, add, drawer, openDrawer: () => setDrawer('open'), closeDrawer: () => setDrawer('closed'), clear: () => commit(() => []), update: (key, quantity) => commit(old => old.map(i => i.key === key ? {...i, quantity: Math.min(20, Math.max(1, quantity))} : i)), remove: key => commit(old => old.filter(i => i.key !== key))}}>{children}{storageError && <p className="storage-note" role="status">{t('storageError')}</p>}</Context.Provider>;
 }

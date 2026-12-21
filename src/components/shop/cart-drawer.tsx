@@ -13,7 +13,6 @@ import {CartThumbnail,ItemDescription,ItemName} from './cart-view';
 import {FulfillmentChoice} from './fulfillment-choice';
 import {QuantityStepper} from './quantity-stepper';
 import {Money} from './merch';
-import {boxBuilderEnabled} from '@/lib/features';
 
 // Pages that already show the whole bag do not need the side panel.
 export const fullBagPages=new Set(['/sepet','/odeme']);
@@ -54,7 +53,7 @@ export function CartDrawer({deadline}:{deadline:string|null}){
  };
  const count=items.reduce((n,i)=>n+i.quantity,0),subtotal=cartTotal(items,catalogue),discount=pickupDiscount(subtotal,pickup,pickupAmount),couponCut=couponDiscount(coupon,subtotal,discount);
  const total=payableTotal(subtotal,pickup,pickupAmount)-couponCut;
- const href=(id:string)=>{const product=catalogue.find(p=>p.id===id);return product?(product.kind==='addon'?'/sepet':productHref(product,locale)):'/kutunu-tasarla';};
+ const href=(id:string)=>{const product=catalogue.find(p=>p.id===id);return product?(product.kind==='addon'?'/sepet':productHref(product,locale)):'/koleksiyonlar';};
  return <dialog ref={dialog} className="cart-drawer" aria-labelledby="cart-drawer-title" onClose={closeDrawer} onClick={event=>{if(event.target===event.currentTarget)closeDrawer();}}>
   <div className="cart-drawer-inner">
    <header className="cart-drawer-head">
@@ -65,7 +64,6 @@ export function CartDrawer({deadline}:{deadline:string|null}){
     <span className="drawer-empty-mark" aria-hidden="true"><Icon name="bag"/></span>
     <h3>{c('emptyTitle')}</h3><p>{c('emptyText')}</p>
     <Link href="/koleksiyonlar" className="button" onClick={closeDrawer}>{c('continue')}<Icon name="arrow"/></Link>
-    {boxBuilderEnabled && <Link href="/kutunu-tasarla" className="text-link" onClick={closeDrawer}>{t('design')}</Link>}
    </div>:<>
     <div className="drawer-delivery">
      <FulfillmentChoice/>

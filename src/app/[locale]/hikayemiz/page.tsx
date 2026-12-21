@@ -2,7 +2,6 @@ import Image from 'next/image';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {BreadcrumbJsonLd, pageMetadata} from '@/lib/seo';
 import {Link} from '@/i18n/navigation';
-import {boxBuilderEnabled} from '@/lib/features';
 export async function generateMetadata({params}: PageProps<'/[locale]/hikayemiz'>) {
  const {locale}=await params;
  const t=await getTranslations({locale,namespace:'About'});
@@ -24,7 +23,7 @@ export default async function AboutPage({params}: PageProps<'/[locale]/hikayemiz
   <section><h2>{t('careTitle')}</h2><p>{t('careText')}</p></section>
   <section><h2>{t('deliveryTitle')}</h2><p>{t('deliveryText')}</p></section>
   <p>{t('closing')}</p>
-  <div className="about-actions"><Link href="/koleksiyonlar" className="button">{t('explore')} →</Link>{boxBuilderEnabled && <Link href="/kutunu-tasarla" className="button">{t('design')} →</Link>}</div>
+  <div className="about-actions"><Link href="/koleksiyonlar" className="button">{t('explore')} →</Link></div>
  <BreadcrumbJsonLd locale={locale} items={[{name: n('home'), page: '/'}, {name: t('label'), page: '/hikayemiz'}]}/>
  </main>;
 }

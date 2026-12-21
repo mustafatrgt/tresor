@@ -25,7 +25,6 @@ export const routing = defineRouting({
     // Article slugs differ by language: see src/lib/guides.ts.
     '/rehber/[slug]': {tr: '/rehber/[slug]', en: '/guide/[slug]'},
     '/urun/[slug]': {tr: '/urun/[slug]', en: '/product/[slug]'},
-    '/kutunu-tasarla': {tr: '/kutunu-tasarla', en: '/build-your-box'},
     '/sepet': {tr: '/sepet', en: '/cart'},
     '/odeme': {tr: '/odeme', en: '/checkout'},
     '/hesabim': {tr: '/hesabim', en: '/account'},

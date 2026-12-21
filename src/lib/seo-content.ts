@@ -5,7 +5,6 @@ import {storeCatalogue} from '@/lib/commerce/catalogue';
 import {purchasable} from '@/lib/catalog';
 import {readPickupDiscount} from '@/lib/delivery';
 import {storeSettings} from '@/lib/settings';
-import {boxBuilderEnabled} from '@/lib/features';
 import {parseBlocks, plainText, resolveText, type Block} from '@/lib/rich-text';
 import {money} from '@/lib/catalog';
 
@@ -27,7 +26,6 @@ export const contentConditions = cache(async () => {
   const discount = readPickupDiscount(settings.pickup_discount_cents);
   const met = new Set<string>();
   if (discount > 0) met.add('discount');
-  if (boxBuilderEnabled) met.add('builder');
   for (const [key, need] of Object.entries(productNeeds)) {
     const wanted = need.names.map(normalize), word = need.contains && normalize(need.contains);
     if (onSale.some(product => need.ids.includes(product.id) || wanted.includes(product.name) || (word && product.name.includes(word)))) met.add(key);
@@ -38,7 +36,7 @@ export const contentConditions = cache(async () => {
 /** The conditions the copy names that do not hold now, for reports and checks. */
 export async function unmetConditions() {
   const {met} = await contentConditions();
-  return ['discount', 'builder', ...Object.keys(productNeeds)].filter(key => !met.has(key));
+  return ['discount', ...Object.keys(productNeeds)].filter(key => !met.has(key));
 }
 
 type RawSection = {title: string; body: string};

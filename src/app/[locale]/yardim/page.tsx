@@ -30,7 +30,6 @@ export default async function HelpPage({params}: PageProps<'/[locale]/yardim'>) 
   const delivery = await orderingFaq({locale, deadline, areas});
   const items: FaqItem[] = [
     {id: 'box', question: t('q1'), answer: t('a1')},
-    {id: 'design', question: t('q2'), answer: t('a2')},
     {id: 'order', question: t('q3'), answer: ordering},
     ...delivery,
     {id: 'allergens', question: t('q5'), answer: t('a5')}

@@ -1,7 +1,6 @@
 import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {Icon} from '@/components/ui';
-import {boxBuilderEnabled} from '@/lib/features';
 
 export default async function NotFound() {
   const t = await getTranslations('Error');
@@ -19,7 +18,6 @@ export default async function NotFound() {
       <nav className="not-found-links" aria-label={t('elsewhere')}>
         <p>{t('elsewhere')}</p>
         <ul>
-          {boxBuilderEnabled && <li><Link href="/kutunu-tasarla"><Icon name="pen"/>{n('boxes')}</Link></li>}
           <li><Link href="/siparis-takibi"><Icon name="courier"/>{n('tracking')}</Link></li>
           <li><Link href="/yardim"><Icon name="spark"/>{n('help')}</Link></li>
         </ul>
