@@ -9,12 +9,13 @@ export const defaultCutoff = 60;
 export const maxWindows = 6;
 
 /**
- * Store pickup: the shop hands orders over between 10:00 and 18:00, so a customer picks the hour they will come.
- * Same-day hours close with the same cut-off as delivery windows, which gives the kitchen time to prepare.
- * The database repeats these hours (store_private.create_order).
+ * Store pickup: the shop hands orders over between 10:00 and 19:00, so a customer picks the hour they will come.
+ * An order is ready two hours after it is placed, so a same-day hour closes two hours before it starts.
+ * The database repeats these rules (store_private.create_order).
  */
 export const pickupOpen = '10:00';
-export const pickupClose = '18:00';
+export const pickupClose = '19:00';
+export const pickupLeadMinutes = 120;
 const hour = (h: number) => `${String(h).padStart(2, '0')}:00`;
 export const pickupWindows: DeliveryWindow[] = Array.from({length: Number(pickupClose.slice(0, 2)) - Number(pickupOpen.slice(0, 2))}, (_, i) => {
   const start = Number(pickupOpen.slice(0, 2)) + i;
