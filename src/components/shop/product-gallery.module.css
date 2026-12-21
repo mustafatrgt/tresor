@@ -1,6 +1,10 @@
 .gallery { width:100%; max-width:680px; min-width:0; margin-inline:auto; }
 .frame { position:relative; width:100%; height:auto; aspect-ratio:3/4; max-height:min(78svh,600px); overflow:hidden; border:0; border-radius:8px; background:transparent; touch-action:pan-y pinch-zoom; }
 .frame img { object-fit:contain; object-position:center; padding:0; transform-origin:var(--zoom-x,50%) var(--zoom-y,50%); transition:transform 160ms ease; }
+/* The photos sit side by side and slide across when the shown one changes, following the finger while it swipes. */
+.slide { position:absolute; inset:0; translate:calc(var(--slide-offset,0) * 100% + var(--slide-drag,0px)) 0; transition:translate .38s cubic-bezier(.22,.61,.36,1); }
+.slide[data-near=false] { visibility:hidden; transition:none; }
+.frame[data-dragging=true] .slide { transition:none; }
 .frame:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:3px; }
 /* Thumbnails: square crops of each photo, edge to edge; the one on show is ringed in gold, the others rest a little dimmer.
    Five fit across the gallery; more scroll sideways. */
@@ -15,8 +19,9 @@
 @media(min-width:900px) { .gallery { position:sticky; top:calc(var(--sticky-header-offset) + 20px); }.frame { max-height:min(760px,calc(100svh - var(--sticky-header-offset) - 120px)); } }
 
 .frame[data-zoomed=true] { cursor:crosshair; }
-.frame[data-zoomed=true] img { transform:scale(var(--zoom-scale,2.2)); }
-@media(prefers-reduced-motion:reduce) { .frame img { transition:none; } }
+.frame[data-zoomed=true] .slide[data-active=true] img { transform:scale(var(--zoom-scale,2.2)); }
+.frame[data-zoomed=true] .slide[data-active=false] { visibility:hidden; }
+@media(prefers-reduced-motion:reduce) { .frame img,.slide { transition:none; } }
 
 .frame[data-touch-zoomed=true] img { transition:none; }
 .touchHint { display:none; }
