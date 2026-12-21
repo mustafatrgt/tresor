@@ -1,10 +1,10 @@
-import {occasions,configImage, configPrice, products, purchasable, validConfig,type Product} from './catalog';
+import {occasions,configImage, configPrice, purchasable, validConfig,type Product} from './catalog';
 import type {AppliedCoupon,CartItem} from '@/types/shop';
 export const CART_KEY = 'tresor-bag-v1';
-export function itemPrice(item: CartItem,catalogue:readonly Product[]=products) { return item.config ? configPrice(item.config) : catalogue.find(p => p.id === item.productId)?.price ?? 0; }
-export function itemImage(item: CartItem,catalogue:readonly Product[]=products) { return item.config ? configImage(item.config) : catalogue.find(p => p.id === item.productId)?.image ?? null; }
-export function cartTotal(items: CartItem[],catalogue:readonly Product[]=products) { return items.reduce((sum, item) => sum + itemPrice(item,catalogue) * item.quantity, 0); }
-export function parseCart(raw: string | null,catalogue:readonly Product[]=products): CartItem[] {
+export function itemPrice(item: CartItem,catalogue:readonly Product[]=[]) { return item.config ? configPrice(item.config) : catalogue.find(p => p.id === item.productId)?.price ?? 0; }
+export function itemImage(item: CartItem,catalogue:readonly Product[]=[]) { return item.config ? configImage() : catalogue.find(p => p.id === item.productId)?.image ?? null; }
+export function cartTotal(items: CartItem[],catalogue:readonly Product[]=[]) { return items.reduce((sum, item) => sum + itemPrice(item,catalogue) * item.quantity, 0); }
+export function parseCart(raw: string | null,catalogue:readonly Product[]=[]): CartItem[] {
   try {
     const data: unknown = JSON.parse(raw ?? '[]');
     if (!Array.isArray(data)) return [];

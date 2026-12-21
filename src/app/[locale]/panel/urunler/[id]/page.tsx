@@ -4,7 +4,7 @@ import {Link, redirect} from '@/i18n/panel-navigation';
 import {Link as ShopLink} from '@/i18n/navigation';
 import {productHref} from '@/lib/product-path';
 import {staffSession} from '@/lib/supabase/server';
-import {products, productImageUrl} from '@/lib/catalog';
+import {productImageUrl} from '@/lib/catalog';
 import {AdminPageHeader} from '@/components/admin/page-header';
 import {restoreProduct, trashProduct} from '../actions';
 import {AdminIcon} from '@/components/admin/admin-nav';
@@ -38,9 +38,8 @@ export default async function ProductEditPage({params, searchParams}: PageProps<
   // The English address, or undefined (field hidden) while the database has no English slug column yet.
   const english = product.store_product_translations.find(r => r.locale === 'en'), slugEn = english && 'slug' in english ? english.slug ?? '' : undefined;
   const media = [...product.store_product_media].sort((a, b) => a.position - b.position);
-  // Products from the original catalogue may still show photos from the code until the first upload.
   const view = product.presentation && typeof product.presentation === 'object' && !Array.isArray(product.presentation) ? product.presentation : {};
-  const old = products.find(row => row.id === id), legacy = media.length ? [] : old?.gallery.length ? [...old.gallery] : typeof view.image === 'string' ? [view.image] : old?.image ? [old.image] : [];
+  const legacy = media.length ? [] : typeof view.image === 'string' ? [view.image] : [];
   const categories = categoryResult.data.map(category => {const names = category.name as Record<string, string>; return {id: category.id, name: names[locale] ?? names.tr ?? category.id};});
   const merch = 'compare_at_price_cents' in product, trashed = Boolean(product.deleted_at);
 

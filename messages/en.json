@@ -179,158 +179,7 @@
     "birthdayDate": "Every new chapter",
     "anniversaryDate": "Every year together"
   },
-  "Products": {
-    "teacher": {
-      "name": "Thank You, Dear Teacher",
-      "summary": "8 macarons · pop-up scene · medium box",
-      "description": "A heartfelt thank you to those who light the way. Open the deep green box to discover books, flowers and a paper scene of gratitude, with eight macarons and your personal message."
-    },
-    "mother": {
-      "name": "So Glad You’re My Mum",
-      "summary": "6 macarons · dried flowers · pop-up scene",
-      "description": "For the one whose love makes everywhere feel like home. Six macarons, delicate dried flowers and a blossoming paper scene inside a dusty pink gift box."
-    },
-    "valentine": {
-      "name": "I Love You So Much",
-      "summary": "8 macarons · rose · pop-up scene · large box",
-      "description": "Sometimes three words hold an entire world. A deep red gift box, eight macarons, a rose and a romantic paper scene, finished with your own message."
-    },
-    "baseCheesecake": {
-      "name": "Base Cheesecake",
-      "summary": "One slice of each flavour · 8 triangular slices · serves 6–8",
-      "description": "Raspberry, lemon, chocolate, pistachio, Lotus Biscoff, Oreo, salted caramel and blueberry. One triangular slice of each flavour in a single Base Cheesecake box: 8 slices, serving 6–8."
-    },
-    "waffleTaco": {
-      "name": "Waffle Taco",
-      "summary": "One of each flavour · 8 Waffle Tacos · serves 6–8",
-      "description": "Classic, Chocolate – Banana, Lotus Dream, Pistachio Dream, Bounty, Forest Fruits, Snickers and Apple – Cinnamon. One of each flavour in a single box: 8 Waffle Tacos, serving 6–8."
-    },
-    "sanSebastianMagnum": {
-      "name": "San Sebastian Magnum",
-      "summary": "One of each flavour · 8 San Sebastian Magnums",
-      "description": "Classic Milk Chocolate, Dark Chocolate & Orange, Pistachio, Lotus, Raspberry, Snow White, Lemon and Ruby. One of each flavour in a single box: 8 San Sebastian Magnums."
-    },
-    "anadolu": {
-      "name": "Anadolu",
-      "summary": "Strawberry Fraisier, Lemon & Poppy Seed, Lotus, Black Forest, Dark Chocolate, Pistachio Dream, Red Velvet and Classic",
-      "description": "Eight different flavours in the Anadolu box: Strawberry Fraisier, Lemon & Poppy Seed, Lotus, Black Forest, Dark Chocolate, Pistachio Dream, Red Velvet and Classic."
-    },
-    "tiramisu": {
-      "name": "Tiramisu",
-      "summary": "6 flavours · serves 8–10",
-      "description": "Tiramisu in Classic Italian, Lotus, Pistachio, Strawberry, Lemon and Caramel & Walnut flavours. A box serving 8–10."
-    },
-    "magnoliaClassic": {
-      "name": "Classic Magnolia",
-      "summary": "Classic Magnolia Vin · serves 1–2",
-      "description": "Classic Magnolia Vin. Serves 1–2, 400–650 g."
-    },
-    "magnoliaOreoChocolate": {
-      "name": "Magnolia Vin Oreo & Chocolate",
-      "summary": "Magnolia Vin Oreo & Chocolate · serves 1–2",
-      "description": "Magnolia Vin Oreo & Chocolate. Serves 1–2, 400–650 g."
-    },
-    "magnoliaPistachioRaspberry": {
-      "name": "Magnolia Vin Pistachio & Raspberry",
-      "summary": "Magnolia Vin Pistachio & Raspberry · serves 1–2",
-      "description": "Magnolia Vin Pistachio & Raspberry. Serves 1–2, 400–650 g."
-    },
-    "magnoliaBanoffee": {
-      "name": "Magnolia Vin Banoffee",
-      "summary": "Magnolia Vin Banoffee · serves 1–2",
-      "description": "Magnolia Vin Banoffee. Serves 1–2, 400–650 g."
-    },
-    "laJoieBearCelebration": {
-      "name": "La Joie Teddy Bear Celebration Package",
-      "summary": "1 plush teddy bear · 4 red heart floating balloons · 8-piece La Joie Anadolu",
-      "description": "La Joie – I Love You. A celebration package with 1 plush teddy bear, 4 red heart floating balloons and an 8-piece La Joie Anadolu. Teddy bear dimensions: 50 × 50 × 80 cm."
-    },
-    "mermaidTiramisuFlowersBalloon": {
-      "name": "Mermaid Tiramisu - Flowers - Balloon",
-      "summary": "6-piece Tiramisu · fresh seasonal flowers · heart-shaped floating balloon",
-      "description": "6-piece Tiramisu, the freshest seasonal flowers and a heart-shaped floating balloon together."
-    },
-    "laJoieGirlBirthday": {
-      "name": "La Joie Birthday Package for Girls",
-      "summary": "4 floating balloons · 1 adorable plush toy · 8-piece La Joie Anadolu",
-      "description": "A La Joie birthday package for girls with 4 floating balloons, 1 adorable plush toy and an 8-piece La Joie Anadolu."
-    },
-    "magnoliaClassicHeartBalloon": {
-      "name": "Magnolia Vin Classic",
-      "summary": "Magnolia Vin Classic · 1 heart balloon",
-      "description": "A gift package with Magnolia Vin Classic and 1 heart balloon."
-    },
-    "sanSebastianPandaFlowers": {
-      "name": "San Sebastian Magnum, Panda, Floating Balloon, Flowers",
-      "summary": "1 heart balloon · 1 plush panda · 8-piece San Sebastian Magnum · flowers",
-      "description": "A gift package with 1 heart balloon, 1 plush panda toy, an 8-piece San Sebastian Magnum and flowers."
-    },
-    "sanSebastianBouquet": {
-      "name": "San Sebastian + Flower Bouquet",
-      "summary": "8-piece San Sebastian Magnum · flower bouquet",
-      "description": "A gift package with an 8-piece San Sebastian Magnum and a flower bouquet."
-    },
-    "cheesecakeBouquetBearBalloon": {
-      "name": "Base Cheesecake, Flower Bouquet, Teddy Bear, Floating Balloon",
-      "summary": "1 floating balloon · 1 plush teddy bear · flower bouquet · 8-piece Base Cheesecake",
-      "description": "A gift package with 1 floating balloon, 1 plush teddy bear, a flower bouquet and an 8-piece Base Cheesecake."
-    },
-    "cheesecakeBouquet": {
-      "name": "Base Cheesecake + Flower Bouquet",
-      "summary": "8-piece Base Cheesecake · flower bouquet",
-      "description": "A gift package with an 8-piece Base Cheesecake and a flower bouquet."
-    },
-    "cheesecakeBear": {
-      "name": "Base Cheesecake + Plush Teddy Bear",
-      "summary": "8-piece Base Cheesecake · 1 plush teddy bear",
-      "description": "A gift package with an 8-piece Base Cheesecake and 1 plush teddy bear."
-    },
-    "pinkStarBalloons": {
-      "name": "Pink Star Balloon Collection",
-      "summary": "Pink star balloon collection",
-      "description": "Pink Star Balloon Collection."
-    },
-    "chickBouquetBalloon": {
-      "name": "Chick, Flower Bouquet, Floating Balloon",
-      "summary": "Chick · flower bouquet · floating balloon",
-      "description": "A gift package with a chick, a flower bouquet and a floating balloon."
-    },
-    "chickBouquet": {
-      "name": "Chick + Flower Bouquet",
-      "summary": "1 plush chick · flower bouquet",
-      "description": "A gift package with 1 plush chick and a flower bouquet."
-    },
-    "redHeartBalloon": {
-      "name": "Red Heart Floating Balloon",
-      "summary": "Red heart-shaped floating balloon",
-      "description": "A red, heart-shaped floating balloon."
-    },
-    "blueHeartStarBalloons": {
-      "name": "Blue Heart - Star Floating Balloon Collection",
-      "summary": "1 blue heart floating balloon · 2 blue star floating balloons",
-      "description": "A collection with 1 blue heart floating balloon and 2 blue star floating balloons."
-    },
-    "rainbowBalloon": {
-      "name": "Rainbow Floating Balloon",
-      "summary": "Floating balloon with a rainbow and smiling clouds",
-      "description": "A floating balloon with a rainbow and smiling cloud design."
-    },
-    "catBalloons": {
-      "name": "Kitten Floating Balloon Collection",
-      "summary": "Floating balloon collection with crowned and winged kitten designs",
-      "description": "A floating balloon collection bringing together crowned and winged kitten designs."
-    },
-    "plushPanda": {
-      "name": "Plush Panda",
-      "summary": "Black and white plush panda toy",
-      "description": "A plush toy with a black and white panda design."
-    },
-    "plushKangarooBalloons": {
-      "name": "Plush Kangaroo, Floating Balloon Collection",
-      "summary": "Plush kangaroo · kitten and star floating balloons",
-      "description": "A gift collection combining a plush kangaroo with kitten and star floating balloons."
-    }
-  },
+  "Products": {},
   "Shop": {
     "addNamed": "{name} — Add to bag",
     "collection": "Collection",
@@ -365,7 +214,7 @@
     "gallery": "Product image {number}",
     "handmade": "Handcrafted details",
     "personalize": "Personal message card",
-    "inBox": "A pop-up paper scene and message card are included.",
+    "inBox": "Your personal note is included with the box.",
     "size": "Box size",
     "medium": "Medium",
     "large": "Large",
@@ -450,7 +299,7 @@
     "next": "Continue",
     "add": "Add your box to bag",
     "total": "Your box total",
-    "included": "Paper scene and message card included",
+    "included": "Personal note included",
     "required": "Choose at least one content item to continue.",
     "limit": "You can select up to {max} contents for this size.",
     "resize": "Remove extra contents before choosing a smaller box.",
@@ -586,7 +435,7 @@
     "metaDescription": "Discover Trésor: sweets, flowers and gift boxes with a personal touch. Thoughtful gifts for special moments in Adana.",
     "title": "More than a box. A feeling.",
     "intro": "Sometimes it is a heartfelt thank you. Sometimes, a quiet reminder that someone matters. Trésor brings these feelings together in a gift. With sweets, flowers and little surprises, we imagine more than a beautiful box: an experience that brings a smile the moment it opens.",
-    "imageAlt": "An open Trésor gift box arranged with flowers and sweets",
+    "imageAlt": "Trésor’s Votre Palais box, filled with colourful cakes",
     "storyTitle": "Our treasure is the moment you share.",
     "text": "Trésor means “treasure” in French. To us, it describes a memory rather than a possession. From the colour of the box and the balance of its flavours to the flowers and your personal note, every detail serves that idea. We want a gift to inspire curiosity before it opens, then reveal why it was chosen and who it was chosen for.",
     "tasteTitle": "A sweet discovery, chosen by you.",
@@ -607,7 +456,7 @@
     "title": "Every detail, taken care of.",
     "label": "Help and frequently asked questions",
     "q1": "What is a Trésor gift box?",
-    "a1": "A bespoke gift box combining handcrafted sweets, flowers and your personal message. When the lid opens, a folded paper scene rises to add another dimension to the gift.",
+    "a1": "A Trésor box is a bespoke gift that brings handcrafted sweets and your personal note together. When you open the lid of our cake boxes, a design made for that box greets you first, with colourful cakes lined up right below it. You can have any message you like printed in the note area inside the lid. Votre Palais is designed like a palace façade: your personal note is printed in the text area at the centre of the façade. If you wish, you can add your own photos to the windows on either side of the text and to the two windows at the bottom.",
     "q2": "Can I design my own box?",
     "a2": "Yes. Choose the occasion, colour, size and contents, then add a message of up to 120 characters. Your selections and price summary are carried into your bag.",
     "q3": "Can I place an order now?",
@@ -679,397 +528,6 @@
     "contact": "Contact",
     "empty": "No products have been added to this category yet.",
     "flowersAndDesserts": "Flowers & Desserts"
-  },
-  "Cheesecake": {
-    "flavors": {
-      "raspberry": {
-        "name": "Raspberry",
-        "description": "Raspberry filling, cream and raspberries"
-      },
-      "lemon": {
-        "name": "Lemon",
-        "description": "Lemon filling, cream and lemon pieces"
-      },
-      "chocolate": {
-        "name": "Chocolate",
-        "description": "Cream, chocolate and chocolate chunks"
-      },
-      "pistachio": {
-        "name": "Pistachio",
-        "description": "Pistachio cream and pistachios"
-      },
-      "lotus": {
-        "name": "Lotus Biscoff",
-        "description": "Lotus filling, Lotus cream and Lotus biscuits"
-      },
-      "oreo": {
-        "name": "Oreo",
-        "description": "Oreo-piece cream, chocolate and Oreo biscuits"
-      },
-      "saltedCaramel": {
-        "name": "Salted Caramel",
-        "description": "Caramel filling, cream and almond pieces"
-      },
-      "blueberry": {
-        "name": "Blueberry",
-        "description": "Blueberry cream and blueberries"
-      }
-    },
-    "flavorsTitle": "Flavours and ingredients",
-    "specs": "Product details",
-    "servings": "Serves",
-    "servingsValue": "6–8 people",
-    "boxSize": "Box dimensions",
-    "boxSizeValue": "28 × 29 × 6 cm",
-    "weight": "Weight",
-    "weightValue": "1400–1750 g",
-    "candleNote": "Candles are not included. You can find candle options at checkout.",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open.",
-    "slices": "Box contents",
-    "slicesValue": "One of each flavour, 8 triangular slices in total"
-  },
-  "WaffleTaco": {
-    "flavors": {
-      "classic": {
-        "name": "Classic",
-        "description": "Cream, fresh strawberries and banana"
-      },
-      "chocolateBanana": {
-        "name": "Chocolate – Banana",
-        "description": "Chocolate cream, banana and hazelnut pieces"
-      },
-      "lotusDream": {
-        "name": "Lotus Dream",
-        "description": "Lotus cream, Lotus filling and Lotus biscuits"
-      },
-      "pistachioDream": {
-        "name": "Pistachio Dream",
-        "description": "Pistachio cream and pistachio pieces"
-      },
-      "bounty": {
-        "name": "Bounty",
-        "description": "White chocolate cream, coconut and goldenberry"
-      },
-      "forestFruits": {
-        "name": "Forest Fruits",
-        "description": "White chocolate forest-fruit cream, strawberries, blackberries and raspberries"
-      },
-      "snickers": {
-        "name": "Snickers",
-        "description": "Caramel filling, chocolate cream and peanut pieces"
-      },
-      "appleCinnamon": {
-        "name": "Apple – Cinnamon",
-        "description": "Apple, cinnamon, walnuts, caramel sauce and cream"
-      }
-    },
-    "flavorsTitle": "Flavours and ingredients",
-    "servings": "Serves",
-    "servingsValue": "6–8 people",
-    "boxSize": "Box dimensions",
-    "boxSizeValue": "28 × 29 × 6 cm",
-    "weight": "Weight",
-    "weightValue": "1100–1350 g",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open.",
-    "pieces": "Box contents",
-    "piecesValue": "One of each flavour, 8 Waffle Tacos in total"
-  },
-  "SanSebastianMagnum": {
-    "flavors": {
-      "classicMilk": {
-        "name": "Classic Milk Chocolate",
-        "description": "Milk chocolate and finely chopped hazelnuts"
-      },
-      "darkOrange": {
-        "name": "Dark Chocolate & Orange",
-        "description": "Orange filling and dark chocolate"
-      },
-      "pistachio": {
-        "name": "Pistachio",
-        "description": "Pistachio paste, white chocolate and pistachios"
-      },
-      "lotus": {
-        "name": "Lotus",
-        "description": "Caramel chocolate"
-      },
-      "raspberry": {
-        "name": "Raspberry",
-        "description": "Raspberry filling and raspberry chocolate"
-      },
-      "snowWhite": {
-        "name": "Snow White",
-        "description": "White chocolate and coconut"
-      },
-      "lemon": {
-        "name": "Lemon",
-        "description": "Lemon filling, white chocolate and lemon zest"
-      },
-      "ruby": {
-        "name": "Ruby",
-        "description": "Strawberry filling, white chocolate and strawberry pieces"
-      }
-    },
-    "flavorsTitle": "Flavours and ingredients",
-    "pieces": "Box contents",
-    "piecesValue": "One of each flavour, 8 San Sebastian Magnums in total",
-    "boxSize": "Box dimensions",
-    "boxSizeValue": "28 × 29 × 6 cm",
-    "weight": "Weight",
-    "weightValue": "1800–2100 g",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "Anadolu": {
-    "flavors": {
-      "strawberryFraisier": {
-        "name": "Strawberry Fraisier",
-        "description": "Plain cream, fresh strawberries"
-      },
-      "lemonPoppy": {
-        "name": "Lemon & Poppy Seed",
-        "description": "Lemon and poppy seed cream, lemon pieces"
-      },
-      "lotus": {
-        "name": "Lotus",
-        "description": "Chocolate sponge, Lotus cream, Lotus biscuit"
-      },
-      "blackForest": {
-        "name": "Black Forest",
-        "description": "Chocolate sponge, cream, sour cherries"
-      },
-      "darkChocolate": {
-        "name": "Dark Chocolate",
-        "description": "Brownie cake, dark chocolate cream, chocolate pieces"
-      },
-      "pistachioDream": {
-        "name": "Pistachio Dream",
-        "description": "Plain sponge, pistachio cream, white chocolate and pistachio pieces"
-      },
-      "redVelvet": {
-        "name": "Red Velvet",
-        "description": "Velvet cake, raspberry cream, raspberries"
-      },
-      "classic": {
-        "name": "Classic",
-        "description": "Chocolate sponge, cream, chocolate"
-      }
-    },
-    "flavorsTitle": "Flavours and ingredients",
-    "boxSize": "Box dimensions",
-    "boxSizeValue": "28 × 29 × 6 cm",
-    "weight": "Weight",
-    "weightValue": "1400–1800 g",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "Tiramisu": {
-    "flavors": {
-      "classicItalian": {
-        "name": "Classic Italian"
-      },
-      "lotus": {
-        "name": "Lotus"
-      },
-      "pistachio": {
-        "name": "Pistachio"
-      },
-      "strawberry": {
-        "name": "Strawberry"
-      },
-      "lemon": {
-        "name": "Lemon"
-      },
-      "caramelWalnut": {
-        "name": "Caramel & Walnut"
-      }
-    },
-    "flavorsTitle": "Flavours",
-    "servings": "Servings",
-    "servingsValue": "Serves 8–10",
-    "boxSize": "Box dimensions",
-    "boxSizeValue": "28 × 29 × 6 cm",
-    "weight": "Weight",
-    "weightValue": "1600–1900 g",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "MagnoliaClassic": {
-    "servings": "Servings",
-    "servingsValue": "Serves 1–2",
-    "weight": "Weight",
-    "weightValue": "400–650 g",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "MagnoliaOreoChocolate": {
-    "servings": "Servings",
-    "servingsValue": "Serves 1–2",
-    "weight": "Weight",
-    "weightValue": "400–650 g",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "MagnoliaPistachioRaspberry": {
-    "servings": "Servings",
-    "servingsValue": "Serves 1–2",
-    "weight": "Weight",
-    "weightValue": "400–650 g",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "MagnoliaBanoffee": {
-    "servings": "Servings",
-    "servingsValue": "Serves 1–2",
-    "weight": "Weight",
-    "weightValue": "400–650 g",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "LaJoieBearCelebration": {
-    "theme": "Theme",
-    "themeValue": "La Joie – I Love You",
-    "packageSize": "Teddy bear dimensions",
-    "packageSizeValue": "50 × 50 × 80 cm",
-    "bear": "Plush teddy bear",
-    "bearValue": "1 piece",
-    "balloons": "Floating balloons",
-    "balloonsValue": "4 red heart floating balloons",
-    "anadolu": "Dessert box",
-    "anadoluValue": "8-piece La Joie Anadolu",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "MermaidTiramisuFlowersBalloon": {
-    "tiramisu": "Dessert",
-    "tiramisuValue": "6-piece Tiramisu",
-    "flowers": "Flowers",
-    "flowersValue": "The freshest seasonal flowers",
-    "balloon": "Balloon",
-    "balloonValue": "Heart-shaped floating balloon",
-    "seasonalNote": "Our flowers are sourced fresh daily and may differ from the image depending on the season. We send fresh seasonal flowers; colours and varieties may vary.",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "LaJoieGirlBirthday": {
-    "balloons": "Floating balloons",
-    "balloonsValue": "4 floating balloons",
-    "plush": "Plush toy",
-    "plushValue": "1 adorable plush toy",
-    "anadolu": "Dessert box",
-    "anadoluValue": "8-piece La Joie Anadolu",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "MagnoliaClassicHeartBalloon": {
-    "dessert": "Dessert",
-    "dessertValue": "Magnolia Vin Classic",
-    "balloon": "Balloon",
-    "balloonValue": "1 heart balloon",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "SanSebastianPandaFlowers": {
-    "balloon": "Balloon",
-    "balloonValue": "1 heart balloon",
-    "panda": "Plush toy",
-    "pandaValue": "1 plush panda toy",
-    "dessert": "Dessert box",
-    "dessertValue": "8-piece San Sebastian Magnum",
-    "flowers": "Flowers",
-    "flowersValue": "Flowers",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "SanSebastianBouquet": {
-    "dessert": "Dessert box",
-    "dessertValue": "8-piece San Sebastian Magnum",
-    "flowers": "Flowers",
-    "flowersValue": "Flower bouquet",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "CheesecakeBouquetBearBalloon": {
-    "balloon": "Balloon",
-    "balloonValue": "1 floating balloon",
-    "bear": "Plush toy",
-    "bearValue": "1 plush teddy bear",
-    "flowers": "Flowers",
-    "flowersValue": "Flower bouquet",
-    "dessert": "Dessert box",
-    "dessertValue": "8-piece Base Cheesecake",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "CheesecakeBouquet": {
-    "dessert": "Dessert box",
-    "dessertValue": "8-piece Base Cheesecake",
-    "flowers": "Flowers",
-    "flowersValue": "Flower bouquet",
-    "seasonalNote": "Our flowers are sourced fresh daily and may differ from the image depending on the season. We send fresh seasonal flowers; colours and varieties may vary.",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "CheesecakeBear": {
-    "dessert": "Dessert box",
-    "dessertValue": "8-piece Base Cheesecake",
-    "bear": "Plush toy",
-    "bearValue": "1 plush teddy bear",
-    "allergenNote": "Ingredients vary by flavour. Final allergen and cross-contact information will be added before sales open."
-  },
-  "PinkStarBalloons": {
-    "color": "Colour",
-    "colorValue": "Pink",
-    "shape": "Shape",
-    "shapeValue": "Star",
-    "allergenNote": "Balloon quantity, dimensions, material and usage details have not yet been specified.",
-    "careTitle": "Product information"
-  },
-  "ChickBouquetBalloon": {
-    "chick": "Chick",
-    "chickValue": "Chick",
-    "flowers": "Flowers",
-    "flowersValue": "Flower bouquet",
-    "balloon": "Balloon",
-    "balloonValue": "Floating balloon",
-    "seasonalNote": "Our flowers are sourced fresh daily and may differ from the image depending on the season. We send fresh seasonal flowers; colours and varieties may vary.",
-    "careTitle": "Product information",
-    "allergenNote": "The chick type, item quantities and dimensions have not yet been specified."
-  },
-  "ChickBouquet": {
-    "plush": "Plush toy",
-    "plushValue": "1 plush chick",
-    "flowers": "Flowers",
-    "flowersValue": "Flower bouquet",
-    "seasonalNote": "Our flowers are sourced fresh daily and may differ from the image depending on the season. We send fresh seasonal flowers; colours and varieties may vary.",
-    "careTitle": "Product information",
-    "allergenNote": "The plush chick dimensions and bouquet flower varieties have not yet been specified."
-  },
-  "RedHeartBalloon": {
-    "color": "Colour",
-    "colorValue": "Red",
-    "shape": "Shape",
-    "shapeValue": "Heart",
-    "careTitle": "Product information",
-    "allergenNote": "Balloon dimensions, material and usage details have not yet been specified."
-  },
-  "BlueHeartStarBalloons": {
-    "heart": "Heart balloon",
-    "heartValue": "1 blue heart floating balloon",
-    "stars": "Star balloons",
-    "starsValue": "2 blue star floating balloons",
-    "careTitle": "Product information",
-    "allergenNote": "Balloon dimensions, material and usage details have not yet been specified."
-  },
-  "RainbowBalloon": {
-    "design": "Design",
-    "designValue": "Rainbow and smiling clouds",
-    "careTitle": "Product information",
-    "allergenNote": "Balloon dimensions, material and usage details have not yet been specified."
-  },
-  "CatBalloons": {
-    "design": "Design",
-    "designValue": "Crowned and winged kittens",
-    "careTitle": "Product information",
-    "allergenNote": "Balloon dimensions, material and usage details have not yet been specified."
-  },
-  "PlushPanda": {
-    "design": "Design",
-    "designValue": "Panda",
-    "careTitle": "Product information",
-    "allergenNote": "Product dimensions, material and care details have not yet been specified."
-  },
-  "PlushKangarooBalloons": {
-    "plush": "Plush toy",
-    "plushValue": "Plush kangaroo",
-    "balloons": "Floating balloons",
-    "balloonsValue": "Kitten and star balloons",
-    "careTitle": "Product information",
-    "allergenNote": "Product dimensions, materials and care details have not yet been specified."
   },
   "Purchase": {
     "packageTitle": "Package",
@@ -3648,10 +3106,6 @@
         "intro": "Every Trésor gift box is made to become a story the moment it is opened. Handmade desserts, fresh flowers, balloons and plush toys round off every occasion, from a simple thank-you to a celebration no one forgets.[[if:builder]] Choose one of our ready-made boxes or design your own.[[/if]]",
         "sections": [
           {
-            "title": "Dessert boxes",
-            "body": "[[if:baseCheesecake,sanSebastianMagnum,waffleTaco,anadolu,tiramisu]]Boxes of eight, made for sharing: Base Cheesecake, San Sebastian Magnum, Waffle Taco, Anadolu and Tiramisu. Each box holds more than one flavour, so everyone finds a favourite.[[/if]]"
-          },
-          {
             "title": "A gift box instead of a gift basket",
             "body": "All the generosity of a gift basket, with the elegance of a carefully designed box. Flower sets, balloon celebration packs and boxes with a plush toy all arrive as one package."
           },
@@ -3695,7 +3149,7 @@
           },
           {
             "title": "A bouquet, or a gift box with flowers?",
-            "body": "For those who simply want to send flowers, there are our bouquets. For those who want to say a little more, there are sets that bring flowers and desserts together.[[if:sanSebastianBouquet,cheesecakeBouquet]] Bouquets that come with a box of eight San Sebastian Magnum or Base Cheesecake are the most popular choice for birthdays and anniversaries.[[/if]]"
+            "body": "For those who simply want to send flowers, there are our bouquets. For those who want to say a little more, there are sets that bring flowers and desserts together."
           },
           {
             "title": "The freshest flowers of the season",
@@ -3737,11 +3191,7 @@
         "sections": [
           {
             "title": "A sharing alternative to a birthday cake",
-            "body": "Instead of a classic cake, a box of desserts where everyone picks their own flavour:\n\n[[if:baseCheesecake]]- **Base Cheesecake:** 8 different flavours from raspberry to salted caramel, 8 triangular slices, serves 6–8.[[/if]]\n[[if:sanSebastianMagnum]]- **San Sebastian Magnum:** a box of eight.[[/if]]\n[[if:tiramisu]]- **Tiramisu:** 6 flavours, serves 8–10.[[/if]]\n[[if:waffleTaco]]- **Waffle Taco:** 8 varieties.[[/if]]\n\nAdd a candle on top and the party is ready."
-          },
-          {
-            "title": "Birthday gift sets",
-            "body": "[[if:sanSebastianBouquet]]- *For your partner:* San Sebastian with a bouquet, or one of the sets with heart balloons.[[/if]]\n[[if:cheesecakeBouquet]]- *For your mum:* Base Cheesecake with a bouquet.[[/if]]\n[[if:laJoieBirthday,chickBouquet]]- *For children:* the La Joie Birthday Pack (4 helium balloons, a plush toy and La Joie Anadolu, box of eight), or the Chick and Bouquet set.[[/if]]\n[[if:cheesecakeBouquetBearBalloon]]- *For a big celebration:* Base Cheesecake, a bouquet, a plush teddy bear and a helium balloon, all together.[[/if]]"
+            "body": "Instead of a classic cake, a box of desserts where everyone picks their own flavour. Add a candle on top and the party is ready."
           },
           {
             "title": "Adding flowers to a birthday",
@@ -3783,11 +3233,7 @@
           },
           {
             "title": "Flowers and desserts together",
-            "body": "If the one you love can resist neither desserts nor flowers, send both in the same gift.[[if:sanSebastianBouquet,cheesecakeBouquet]] Our bouquets with a box of San Sebastian or cheesecake are among the favourites on 14 February.[[/if]]"
-          },
-          {
-            "title": "Heart balloons and plush toys",
-            "body": "[[if:redHeartBalloon]]A red heart-shaped helium balloon or a cuddly plush toy turns your gift into a surprise.[[/if]]"
+            "body": "If the one you love can resist neither desserts nor flowers, send both in the same gift."
           },
           {
             "title": "Don't leave it too late for 14 February",
@@ -3820,14 +3266,6 @@
             "body": "Lilies speak of elegance, tulips of the joy of spring, pink roses of tenderness. May's favourite bouquets and flower sets are on our [Flowers](/koleksiyonlar/cicekler) page."
           },
           {
-            "title": "Flowers and desserts together",
-            "body": "[[if:cheesecakeBouquet,sanSebastianBouquet]]Base Cheesecake with a bouquet, or San Sebastian with a bouquet: a gift for the whole family to share that brings both colour and flavour to your mum's table.[[/if]]"
-          },
-          {
-            "title": "A box made for Mother's Day",
-            "body": "[[if:mother]]The \"İyi ki Varsın Canım Annem\" box holds six macarons, dried flowers and a paper scene of flowers that rises as the lid opens.[[/if]]"
-          },
-          {
             "title": "Don't forget your note",
             "body": "On Mother's Day, the thing kept longest is the note beside the gift. Write your message of up to 120 characters on the product page."
           },
@@ -3857,10 +3295,6 @@
         "h1": "Teachers' Day Gifts",
         "intro": "A heartfelt thank-you, on their own day, for the teachers who leave a mark. On 24 November, send your teacher or your child's teacher an elegant gift that shows you remember all their effort.",
         "sections": [
-          {
-            "title": "A thank-you box for teachers",
-            "body": "[[if:teacher]]When the lid of the \"İyi ki Varsınız Öğretmenim\" box opens, a scene of books, flowers and thanks comes to life. Inside are eight macarons and your message.[[/if]]"
-          },
           {
             "title": "Flowers for a teacher",
             "body": "Orchids and lilies are the most elegant way to say thank you. A simple bouquet or a dessert box with flowers makes a surprise to share in the staff room."
@@ -3893,7 +3327,7 @@
           },
           {
             "title": "New Year gift boxes",
-            "body": "Dessert boxes of eight, made for sharing, are the star of the New Year table and the office celebration.[[if:baseCheesecake,sanSebastianMagnum,tiramisu]] Base Cheesecake, San Sebastian Magnum and Tiramisu are ideal for a crowded table.[[/if]]"
+            "body": "Dessert boxes of eight, made for sharing, are the star of the New Year table and the office celebration."
           },
           {
             "title": "Corporate New Year gifts",
@@ -3915,7 +3349,7 @@
         "title": "Flower and Dessert Gift Boxes in Adana | Trésor",
         "description": "A fresh bouquet with handmade San Sebastian or cheesecake, in one gift. Order a dessert box with flowers in Adana.",
         "h1": "Flowers and Desserts, in One Gift",
-        "intro": "Some gifts are not quite enough on their own. A bouquet delights the eye, a handmade dessert delights the heart.[[if:sanSebastianBouquet,cheesecakeBouquet]] At Trésor we bring the two together: fresh bouquets arrive at your door with a box of eight San Sebastian or cheesecake, finished with a balloon or a plush toy if you like.[[/if]]",
+        "intro": "Some gifts are not quite enough on their own. A bouquet delights the eye, a handmade dessert delights the heart.",
         "sections": [
           {
             "title": "Flowers and pâtisserie instead of flowers and chocolates",
@@ -3923,7 +3357,7 @@
           },
           {
             "title": "Which set for whom?",
-            "body": "[[if:sanSebastianBouquet]]- *For your partner and anniversaries:* San Sebastian with a bouquet[[/if]]\n[[if:cheesecakeBouquetBearBalloon]]- *For birthdays:* Base Cheesecake with a bouquet, a plush teddy bear and a helium balloon[[/if]]\n[[if:chickBouquet]]- *For children and newborns:* the Chick and Bouquet set[[/if]]\n- *To say get well soon:* a simple bouquet and a dessert box"
+            "body": "To say get well soon, a simple bouquet and a dessert box are enough."
           },
           {
             "title": "A note on freshness",
@@ -4010,7 +3444,7 @@
           },
           {
             "title": "3. A dessert table to share",
-            "body": "Turn the gift into a moment you share.[[if:sanSebastianMagnum,baseCheesecake]] A box of eight San Sebastian or cheesecake turns an evening into a small celebration.[[/if]]"
+            "body": "Turn the gift into a moment you share."
           },
           {
             "title": "4. A handwritten letter",

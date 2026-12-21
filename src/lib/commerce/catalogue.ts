@@ -5,15 +5,14 @@ import {cache} from 'react';
 import {createClient} from '@supabase/supabase-js';
 import type {DeliveryArea} from '@/lib/delivery';
 import type {Database,Json} from '@/types/database';
-import {products as localProducts,occasions,type Product} from '@/lib/catalog';
+import {occasions,type Product} from '@/lib/catalog';
 import {isRecent} from '@/lib/merchandising';
 import {withDemoMerchandising} from '@/lib/merchandising-demo';
-import {withoutRetired} from '@/lib/commerce/retired';
 import {setAsProduct,setPartsTotal,setCartId,type ProductSet} from '@/lib/sets';
 const object=(v:Json|undefined|null):Record<string,Json|undefined> => v && typeof v==='object' && !Array.isArray(v)?v:{};
 export const storeCatalogue=cache(async()=>{
  const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
- if(!url||!key) return {products:withDemoMerchandising(withoutRetired(localProducts)),addons:[] as Product[],sets:[] as ProductSet[],areas:[] as DeliveryArea[],translations:[] as Database['public']['Tables']['store_product_translations']['Row'][]};
+ if(!url||!key) return {products:[] as Product[],addons:[] as Product[],sets:[] as ProductSet[],areas:[] as DeliveryArea[],translations:[] as Database['public']['Tables']['store_product_translations']['Row'][]};
  const client=createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,next:{revalidate:60,tags:['store-catalog']}})}});
  // Best-seller ranking is optional: if the merchandising migration is not applied yet, the shop simply shows no ranking.
  const ranking=client.rpc('store_bestsellers').then(result=>result.error?[]:result.data??[],()=>[]);
@@ -34,17 +33,17 @@ export const storeCatalogue=cache(async()=>{
  const slugEn=new Map(t.data.flatMap(row=>row.locale==='en'&&row.slug?[[row.product_id,row.slug] as const]:[]));
  const result:Product[]=p.data.map(row=>{
   const view=object(row.presentation), media=m.data.filter(x=>x.product_id===row.id).map(x=>x.path);
-  const details=object(view.details), old=localProducts.find(x=>x.id===row.id);
+  const details=object(view.details);
   const occasion=typeof view.occasion==='string' && occasions.includes(view.occasion as Product['occasion'] & string)?view.occasion as Product['occasion']:null;
-  return {id:row.id,slug:row.slug,slugEn:slugEn.get(row.id)??null,kind:row.kind==='standard'?'standard':row.kind==='addon'?'addon':'gift',price:row.price_cents,occasion,size:old?.size??null,
-   image:media[0]??(typeof view.image==='string'?view.image:null),gallery:media.length?media:(old?.gallery??[]),
+  return {id:row.id,slug:row.slug,slugEn:slugEn.get(row.id)??null,kind:row.kind==='standard'?'standard':row.kind==='addon'?'addon':'gift',price:row.price_cents,occasion,size:view.size==='small'||view.size==='medium'||view.size==='large'?view.size:null,
+   image:media[0]??(typeof view.image==='string'?view.image:null),gallery:media,
    galleryAspectRatio:typeof view.galleryAspectRatio==='string'?view.galleryAspectRatio:undefined,
    galleryFit:view.galleryFit==='backdrop'?'backdrop':undefined,
    categoryIds:c.data.filter(x=>x.product_id===row.id).map(x=>x.category_id),
    compareAtPrice:row.compare_at_price_cents??null,facts:readFacts(row.facts),flavors:readFlavors(row.flavors),bestsellerRank:rankOf.get(row.id)??null,createdAt:row.created_at,isNew:isRecent(row.created_at,now),
    details:typeof details.namespace==='string'?{namespace:details.namespace,specs:Array.isArray(details.specs)?details.specs.filter((x):x is string=>typeof x==='string'):[],flavors:Array.isArray(details.flavors)?details.flavors.filter((x):x is string=>typeof x==='string'):[],candleNote:details.candleNote===true,seasonalNote:details.seasonalNote===true}:undefined};
  });
- const all=withDemoMerchandising(withoutRetired(result));
+ const all=withDemoMerchandising(result);
  const products=all.filter(product=>product.kind!=='addon'),addons=all.filter(product=>product.kind==='addon');
  // A set is offered only while its main product and every add-on in it are on sale.
  const sets:ProductSet[]=s.map(row=>({id:row.id,productId:row.product_id,name:{tr:row.name_tr,en:row.name_en},price:row.price_cents,featured:row.featured,

@@ -60,7 +60,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   const p = await getTranslations('Products');
   const o = await getTranslations('Occasions');
   const n = await getTranslations('Nav');
-  const c = await getTranslations(product.details?.namespace ?? 'Cheesecake');
+  const c = await getTranslations(product.details?.namespace ?? 'ProductInfo');
   const recommendations = await recommendedProducts(product.id);
   const name = p.raw(`${product.id}.name`);
   const standard = product.kind === 'standard';
