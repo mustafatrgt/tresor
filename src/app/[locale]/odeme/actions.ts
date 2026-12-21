@@ -75,7 +75,7 @@ export async function createTestOrder(form:FormData) {
  if(error?.code==='TR004') return {error:t('methodUnavailable')};
  if(error?.code==='TR002') return {error:(await getTranslations('Purchase'))('addonsOnly')};
  if(error?.code==='TR005') return {error:t('codSignIn')};
- if(error?.code==='TR006') return {error:t('windowUnavailable')};
+ if(error?.code==='TR006') return {error:fulfillment==='pickup'?(await getTranslations('Pickup'))('windowUnavailable'):t('windowUnavailable')};
  if(error?.code==='TR007') return {error:(await getTranslations('Delivery'))('tooFar')};
  if(error?.code==='TR008') return {error:(await getTranslations('Delivery'))('pinRequired')};
  // A refused coupon is an answer, not an error, so the database can count wrong guesses.

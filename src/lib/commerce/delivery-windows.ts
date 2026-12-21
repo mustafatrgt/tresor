@@ -8,6 +8,19 @@ export const defaultWindows: DeliveryWindow[] = [{start: '12:00', end: '15:00'},
 export const defaultCutoff = 60;
 export const maxWindows = 6;
 
+/**
+ * Store pickup: the shop hands orders over between 10:00 and 18:00, so a customer picks the hour they will come.
+ * Same-day hours close with the same cut-off as delivery windows, which gives the kitchen time to prepare.
+ * The database repeats these hours (store_private.create_order).
+ */
+export const pickupOpen = '10:00';
+export const pickupClose = '18:00';
+const hour = (h: number) => `${String(h).padStart(2, '0')}:00`;
+export const pickupWindows: DeliveryWindow[] = Array.from({length: Number(pickupClose.slice(0, 2)) - Number(pickupOpen.slice(0, 2))}, (_, i) => {
+  const start = Number(pickupOpen.slice(0, 2)) + i;
+  return {start: hour(start), end: hour(start + 1)};
+});
+
 const time = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 

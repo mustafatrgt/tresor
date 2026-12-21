@@ -1461,7 +1461,17 @@
     "dateHint": "This is your preferred date, not confirmation that your order is ready.",
     "saved": "Your collection choice was updated.",
     "optionDelivery": "Deliver",
-    "optionPickup": "Collect"
+    "optionPickup": "Collect",
+    "window": "Collection time",
+    "windowClosed": "Closed for today",
+    "windowClosedNext": "Closed for today · {window} is still open",
+    "windowHintToday": "Our shop is open 10:00–18:00. You can still order to collect today between {window}. Last order time: {deadline}.",
+    "windowHintTomorrow": "Today's collection times are full. You can collect your order from tomorrow, at the time you choose between 10:00 and 18:00.",
+    "windowHint": "Our shop is open 10:00–18:00. Choose when you will collect your order; for same-day collection, order at least {minutes} minutes before your chosen time.",
+    "windowHintNone": "Our shop is open 10:00–18:00. Choose when you will collect your order.",
+    "windowRequired": "Please choose when you will come to the shop.",
+    "windowUnavailable": "The collection time you chose is no longer available. Please choose another time or date.",
+    "windowExpired": "The collection time you chose has closed for this date. Please choose an open time."
   },
   "Assurances": {
     "title": "Trésor delivery and packaging care",
@@ -2234,6 +2244,7 @@
       "refunded": "Refunded"
     },
     "window": "Delivery time",
+    "pickupWindow": "Collection time",
     "list": {
       "tiles": {
         "pending_payment": "Awaiting payment",
