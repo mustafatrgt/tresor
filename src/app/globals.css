@@ -1169,15 +1169,25 @@ legend { font-size: 13px; margin-bottom: 18px; }
 /* Sideways swipes on a card's photo turn its pages instead of being taken by the browser; vertical scrolling and pinch-zoom still work. */
 .card-gallery[data-count]:not([data-count='0']):not([data-count='1']) .card-gallery-link { touch-action:pan-y pinch-zoom; }
 .card-gallery-link:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:-5px; }
-.card-gallery .card-gallery-image { object-fit:cover; object-position:center; padding:0; opacity:0; transition:opacity .32s ease; pointer-events:none; }
-.card-gallery .card-gallery-cover,.card-gallery .card-gallery-image[data-active=true] { opacity:1; }
+.card-gallery .card-gallery-image { object-fit:cover; object-position:center; padding:0; pointer-events:none; }
+/* Each photo is a slide: with a mouse they cross-fade over the cover as the pointer sweeps the card; on touch screens they sit side by side,
+   follow the finger (--card-drag) and slide into place when it lifts. */
+.card-gallery-slide { position:absolute; inset:0; pointer-events:none; }
+@media(hover:hover) and (pointer:fine) {
+ .card-gallery-slide { opacity:0; transition:opacity .32s ease; }
+ .card-gallery-slide:first-child,.card-gallery-slide[data-active=true] { opacity:1; }
+}
+@media not ((hover:hover) and (pointer:fine)) {
+ .card-gallery-slide { translate:calc(var(--card-offset,0) * 100% + var(--card-drag,0px)) 0; transition:translate .36s cubic-bezier(.22,.61,.36,1); }
+ .card-gallery[data-dragging=true] .card-gallery-slide { transition:none; }
+}
 .card-gallery-dots { position:absolute; z-index:2; bottom:12px; left:50%; transform:translateX(-50%); display:flex; padding:0; opacity:.9; transition:opacity .3s; }
 .card-gallery-dots button { display:grid; place-items:center; width:16px; height:22px; padding:0; border:0; border-radius:4px; background:none; cursor:pointer; }
 .card-gallery-dots button>span { display:block; width:5px; height:5px; border-radius:50%; background:color-mix(in srgb,var(--color-cream) 55%,transparent); box-shadow:0 0 3px color-mix(in srgb,var(--color-bordo-deep) 55%,transparent); transition:background-color .35s,scale .35s; }
 .card-gallery-dots button[aria-pressed=true]>span { background:var(--color-cream); scale:1.2; }
 .card-gallery:hover .card-gallery-dots,.card-gallery-dots:focus-within { opacity:1; }
 .card-gallery-dots button:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:-3px; }
-@media(prefers-reduced-motion:reduce) { .card-gallery .card-gallery-image,.card-gallery-dots,.card-gallery-dots button>span { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .card-gallery-slide,.card-gallery-dots,.card-gallery-dots button>span { transition:none; } }
 
 .product-detail { max-width:1312px; margin-inline:auto; }
 @media(min-width:900px) { .product-detail { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(28px,4vw,56px); } }
