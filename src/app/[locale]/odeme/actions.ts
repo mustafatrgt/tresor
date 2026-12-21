@@ -66,7 +66,7 @@ export async function createTestOrder(form:FormData) {
  const input={...(payment?{payment}:{}),fulfillment,key:String(form.get('key')??''),locale:await getLocale(),items,coupon,
   email:user?.email??String(form.get('email')??'').trim(),expectedTotal:String(form.get('expectedTotal')??''),
   saveAddress:Boolean(fulfillment==='delivery'&&user&&form.get('saveAddress')),
-  address:{name:String(form.get('name')??'').trim(),phone:String(form.get('phone')??'').trim(),street,buildingNo:String(form.get('buildingNo')??'').trim(),floor:String(form.get('floor')??'').trim(),apartmentNo:String(form.get('apartmentNo')??'').trim(),city:String(form.get('city')??'').trim(),district:String(form.get('district')??'').trim(),date:String(form.get('date')??''),window:String(form.get('window')??''),neighborhood:String(form.get('neighborhood')??''),areaId:String(form.get('areaId')??''),hidePrice:Boolean(form.get('gift')),...(fulfillment==='delivery'&&lat!==null&&lng!==null?{lat,lng}:{})}};
+  address:{name:String(form.get('name')??'').trim(),phone:String(form.get('phone')??'').trim(),street,buildingNo:String(form.get('buildingNo')??'').trim(),floor:String(form.get('floor')??'').trim(),apartmentNo:String(form.get('apartmentNo')??'').trim(),city:String(form.get('city')??'').trim(),district:String(form.get('district')??'').trim(),date:String(form.get('date')??''),window:String(form.get('window')??''),arrival:fulfillment==='pickup'?String(form.get('arrival')??''):'',neighborhood:String(form.get('neighborhood')??''),areaId:String(form.get('areaId')??''),hidePrice:Boolean(form.get('gift')),...(fulfillment==='delivery'&&lat!==null&&lng!==null?{lat,lng}:{})}};
  const {data,error}=await client.rpc('store_create_test_order',{input});
  // The database limits orders per email per hour (PT429); tell the shopper instead of a generic error.
  if(error?.code==='PT429') return {error:t('tooManyOrders')};
@@ -75,7 +75,7 @@ export async function createTestOrder(form:FormData) {
  if(error?.code==='TR004') return {error:t('methodUnavailable')};
  if(error?.code==='TR002') return {error:(await getTranslations('Purchase'))('addonsOnly')};
  if(error?.code==='TR005') return {error:t('codSignIn')};
- if(error?.code==='TR006') return {error:t('windowUnavailable')};
+ if(error?.code==='TR006') return {error:fulfillment==='pickup'?(await getTranslations('Pickup'))('closedToday'):t('windowUnavailable')};
  if(error?.code==='TR007') return {error:(await getTranslations('Delivery'))('tooFar')};
  if(error?.code==='TR008') return {error:(await getTranslations('Delivery'))('pinRequired')};
  // A refused coupon is an answer, not an error, so the database can count wrong guesses.

@@ -143,7 +143,7 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
             <li><AdminIcon name={isPickup?'store':'delivery'}/><span><small>{t('method')}</small>{isPickup?pickup('pickup'):pickup('delivery')}</span></li>
             {source&&<li><AdminIcon name="flag"/><span><small>{d('source')}</small><Link href={`/panel/siparisler?source=${source.id}`}>{d('sourcePage',{name:source.name})}</Link></span></li>}
             <li><AdminIcon name="calendar"/><span><small>{t('date')}</small>{longDate||address.date||t('missing')}{relative&&<em className="od-relative">{relative}</em>}</span></li>
-            {address.window&&<li><AdminIcon name="clock"/><span><small>{t('window')}</small>{window?formatWindow(window):address.window}</span></li>}
+            {isPickup&&address.arrival&&<li><AdminIcon name="clock"/><span><small>{t('pickupArrival')}</small>{address.arrival}</span></li>}{address.window&&<li><AdminIcon name="clock"/><span><small>{t('window')}</small>{window?formatWindow(window):address.window}</span></li>}
             {!isPickup&&<li><AdminIcon name="pin"/><span><small>{d('address')}</small>
               <b className="od-address">{address.street||t('missing')}</b>
               {[address.buildingNo&&d('building',{value:address.buildingNo}),address.floor&&d('floor',{value:address.floor}),address.apartmentNo&&d('apartment',{value:address.apartmentNo})].filter(Boolean).join(' · ')}

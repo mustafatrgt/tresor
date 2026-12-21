@@ -1458,10 +1458,15 @@
     "scope": "This choice applies to all items in your bag. No delivery address is needed.",
     "change": "Change selection",
     "date": "Preferred collection date",
-    "dateHint": "This is your preferred date, not confirmation that your order is ready.",
+    "dateHint": "You can collect from our shop between 10:00 and 19:00. For same-day collection, the last order time is 18:00.",
     "saved": "Your collection choice was updated.",
     "optionDelivery": "Deliver",
-    "optionPickup": "Collect"
+    "optionPickup": "Collect",
+    "closedToday": "Today's orders closed at 18:00. You can collect your order from tomorrow, between 10:00 and 19:00.",
+    "arrival": "Approximate arrival time (optional)",
+    "arrivalNone": "I'd rather not say",
+    "arrivalHint": "It helps us plan; it is not an appointment.",
+    "readyNotice": "Every item is freshly prepared just for your order, so preparation may take longer at busy times. We will message you on WhatsApp as soon as your order is ready; you can then come by any time until 19:00."
   },
   "Assurances": {
     "title": "Trésor delivery and packaging care",
@@ -2234,6 +2239,7 @@
       "refunded": "Refunded"
     },
     "window": "Delivery time",
+    "pickupArrival": "Approximate arrival",
     "list": {
       "tiles": {
         "pending_payment": "Awaiting payment",

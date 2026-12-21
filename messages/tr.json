@@ -1458,10 +1458,15 @@
     "scope": "Bu seçim sepetinizdeki tüm ürünler için geçerlidir. Adres girmeden devam edebilirsiniz.",
     "change": "Seçimi düzenle",
     "date": "Tercih edilen teslim alma tarihi",
-    "dateHint": "Tercih ettiğiniz tarihtir; hazırlık onayı anlamına gelmez.",
+    "dateHint": "Mağazamızdan 10:00–19:00 arasında teslim alabilirsiniz. Aynı gün teslim için son sipariş saati 18:00'dir.",
     "saved": "Teslim alma seçiminiz güncellendi.",
     "optionDelivery": "Adrese teslim",
-    "optionPickup": "Mağazadan al"
+    "optionPickup": "Mağazadan al",
+    "closedToday": "Bugünkü siparişler 18:00'de kapandı. Siparişinizi en erken yarın, 10:00–19:00 arasında teslim alabilirsiniz.",
+    "arrival": "Yaklaşık geliş saatiniz (isteğe bağlı)",
+    "arrivalNone": "Belirtmek istemiyorum",
+    "arrivalHint": "Hazırlığı planlamamıza yardımcı olur; bir randevu değildir.",
+    "readyNotice": "Tüm ürünlerimiz siparişinize özel olarak, taze hazırlanır; yoğunluğa göre hazırlık süresi uzayabilir. Siparişiniz hazır olduğunda sizi WhatsApp üzerinden bilgilendireceğiz; mesajımızın ardından 19:00'a kadar dilediğiniz saatte gelebilirsiniz."
   },
   "Assurances": {
     "title": "Trésor teslimat ve paketleme özeni",
@@ -2234,6 +2239,7 @@
       "refunded": "İade edildi"
     },
     "window": "Teslimat saati",
+    "pickupArrival": "Yaklaşık geliş saati",
     "list": {
       "tiles": {
         "pending_payment": "Ödeme bekleyen",
