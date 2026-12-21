@@ -1166,6 +1166,8 @@ legend { font-size: 13px; margin-bottom: 18px; }
 /* Product previews: pointer position chooses a photo; dots work on touch and keyboard. */
 .card-gallery { position:relative; }
 .card-gallery-link { position:absolute; inset:0; display:block; }
+/* Sideways swipes on a card's photo turn its pages instead of being taken by the browser; vertical scrolling and pinch-zoom still work. */
+.card-gallery[data-count]:not([data-count='0']):not([data-count='1']) .card-gallery-link { touch-action:pan-y pinch-zoom; }
 .card-gallery-link:focus-visible { outline:2px solid var(--color-gold-deep); outline-offset:-5px; }
 .card-gallery .card-gallery-image { object-fit:cover; object-position:center; padding:0; opacity:0; transition:opacity .32s ease; pointer-events:none; }
 .card-gallery .card-gallery-cover,.card-gallery .card-gallery-image[data-active=true] { opacity:1; }
