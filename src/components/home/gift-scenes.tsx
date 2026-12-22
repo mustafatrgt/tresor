@@ -199,6 +199,8 @@ export function GiftScenes() {
     const dx = event.clientX - start.x, dy = event.clientY - start.y;
     if (start.axis === 'pending' && Math.hypot(dx, dy) > 8) {
       start.axis = Math.abs(dx) > Math.abs(dy) * 1.3 ? 'x' : 'y';
+      // Touch starts with implicit capture on the SVG child. Its lost-capture event
+      // bubbles when capture moves here; only loss on the stage ends the gesture.
       if (start.axis === 'x') event.currentTarget.setPointerCapture(event.pointerId);
     }
     if (start.axis === 'x') swiped.current = true;
@@ -231,7 +233,7 @@ export function GiftScenes() {
   }, [active, playing, visible, interacting]);
 
   return <div className="gift-scenes" ref={root} onPointerEnter={event => {if (event.pointerType === 'mouse') setPlaying(false);}} onPointerLeave={event => {if (event.pointerType === 'mouse') setPlaying(true);}} onFocus={() => setPlaying(false)} onBlur={() => setPlaying(true)}>
-    <div className="gift-scenes-stage" onPointerDown={startSwipe} onPointerMove={moveSwipe} onPointerUp={finishSwipe} onPointerCancel={cancelSwipe} onLostPointerCapture={cancelSwipe} onPointerLeave={event => {if (!event.currentTarget.hasPointerCapture(event.pointerId)) cancelSwipe();}} onDragStart={event => event.preventDefault()} onClickCapture={event => {if (swiped.current && event.detail !== 0) {event.preventDefault(); event.stopPropagation(); swiped.current = false;}}}>
+    <div className="gift-scenes-stage" onPointerDown={startSwipe} onPointerMove={moveSwipe} onPointerUp={finishSwipe} onPointerCancel={cancelSwipe} onLostPointerCapture={event => {if (event.target === event.currentTarget) cancelSwipe();}} onPointerLeave={event => {if (event.pointerType === 'mouse' && !event.currentTarget.hasPointerCapture(event.pointerId)) cancelSwipe();}} onDragStart={event => event.preventDefault()} onClickCapture={event => {if (swiped.current && event.detail !== 0) {event.preventDefault(); event.stopPropagation(); swiped.current = false;}}}>
       {scenes.map((scene, index) => <figure key={scene.id} className="gift-scene" data-active={index === active || undefined} data-visible={visible || undefined} aria-hidden={index !== active}>
         <svg viewBox="16 22 328 236" role="img" aria-label={t(`${scene.id}.alt`)} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{scene.art}</svg>
         <figcaption>
