@@ -61,6 +61,7 @@ export default async function PanelLayout({children, params}: LayoutProps<'/[loc
       <AdminNav permissions={session.permissions} owner={session.owner} admin={admin}/>
       <div className="admin-sidebar-foot">
         <CommandTrigger compact/>
+        <Link href="/panel/tasarim-onizleme" className="admin-store-link" data-tip={t('designPreview')}><AdminIcon name="photo"/><span>{t('designPreview')}</span></Link>
         <Link href="/panel/magazaya-git" className="admin-store-link" target="_blank" prefetch={false} data-tip={t('viewStore')}><AdminIcon name="store"/><span>{t('viewStore')}</span></Link>
         <div className="admin-user">
           <Link href="/panel/profil" className="admin-user-link" aria-label={t('profile')} data-tip={t('profile')}>

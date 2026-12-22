@@ -1130,7 +1130,8 @@
       "saved": "Yorum güncellendi.",
       "saveError": "Yorum güncellenemedi. Tekrar deneyin.",
       "listLabel": "Yorumlar"
-    }
+    },
+    "designPreview": "Tasarım önizlemesi"
   },
   "Admin": {
     "nameEnHint": "Boşsa Türkçe ad kullanılır",
@@ -3490,5 +3491,18 @@
     "denied": "Teslimat ayarlarını değiştirme yetkiniz yok.",
     "invalid": "Mesafeleri 0–200 km, km ücretini 0–1.000 TL arasında girin. En uzak teslimat ücretsiz mesafeden kısa olamaz.",
     "invalidLocation": "Konum okunamadı. “37.0412, 35.3121” biçiminde ya da Google Haritalar bağlantısı olarak girin."
+  },
+  "OccasionPreview": {
+    "section": "TRÉSOR ATELİER",
+    "title": "Özel günler · Tasarım önizlemesi",
+    "intro": "Bu örnek yalnızca yönetim panelinde görünür. Mağazadaki mevcut özel günler sayfası değişmedi.",
+    "desktop": "Bilgisayar",
+    "mobile": "Telefon",
+    "eyebrow": "HEDİYE ETME SANATI",
+    "heading": "Her özel ana, özenle.",
+    "lead": "Sevdiklerinize, hissettiklerinizi anlatan hediyeler.",
+    "discover": "Keşfet",
+    "choose": "Görünümü seç",
+    "top": "Başa dön"
   }
 }

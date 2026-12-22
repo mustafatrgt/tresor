@@ -1130,7 +1130,8 @@
       "saved": "Review updated.",
       "saveError": "The review could not be updated. Try again.",
       "listLabel": "Reviews"
-    }
+    },
+    "designPreview": "Design preview"
   },
   "Admin": {
     "nameEnHint": "Uses the Turkish name if left blank",
@@ -3490,5 +3491,18 @@
     "denied": "You don’t have permission to change delivery settings.",
     "invalid": "Enter distances between 0 and 200 km and a per-km fee between 0 and 1,000 TL. The furthest delivery can’t be shorter than the free distance.",
     "invalidLocation": "Couldn’t read the location. Enter it as “37.0412, 35.3121” or as a Google Maps link."
+  },
+  "OccasionPreview": {
+    "section": "TRÉSOR ATELIER",
+    "title": "Special days · Design preview",
+    "intro": "This sample is visible only in the management panel. The current storefront special days page is unchanged.",
+    "desktop": "Desktop",
+    "mobile": "Phone",
+    "eyebrow": "THE ART OF GIVING",
+    "heading": "For every cherished moment.",
+    "lead": "Thoughtful gifts that express how you feel.",
+    "discover": "Discover",
+    "choose": "Choose a view",
+    "top": "Back to top"
   }
 }
