@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useRef, useState, type ReactNode} from 'react';
+import {useEffect, useRef, useState, type PointerEvent, type ReactNode} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
 import {categoryHref} from '@/lib/collection-pages';
@@ -182,7 +182,36 @@ export function GiftScenes() {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [visible, setVisible] = useState(false);
+  const [interacting, setInteracting] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const swipe = useRef<{id: number; x: number; y: number; axis: 'pending' | 'x' | 'y'} | null>(null);
+  const swiped = useRef(false);
+
+  function startSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) { swipe.current = null; setInteracting(false); return; }
+    swiped.current = false;
+    swipe.current = {id: event.pointerId, x: event.clientX, y: event.clientY, axis: 'pending'};
+    setInteracting(true);
+  }
+  function moveSwipe(event: PointerEvent<HTMLDivElement>) {
+    const start = swipe.current;
+    if (!start || start.id !== event.pointerId) return;
+    const dx = event.clientX - start.x, dy = event.clientY - start.y;
+    if (start.axis === 'pending' && Math.hypot(dx, dy) > 8) {
+      start.axis = Math.abs(dx) > Math.abs(dy) * 1.3 ? 'x' : 'y';
+      if (start.axis === 'x') event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    if (start.axis === 'x') swiped.current = true;
+  }
+  function finishSwipe(event: PointerEvent<HTMLDivElement>) {
+    const start = swipe.current;
+    swipe.current = null;
+    setInteracting(false);
+    if (!start || start.id !== event.pointerId || start.axis !== 'x') return;
+    const dx = event.clientX - start.x;
+    if (Math.abs(dx) >= 40) setActive(index => (index + (dx < 0 ? 1 : -1) + scenes.length) % scenes.length);
+  }
+  function cancelSwipe() { swipe.current = null; setInteracting(false); }
 
   // Lines draw in only once the script runs: until then (and with reduced motion) every scene is fully drawn.
   useEffect(() => {
@@ -196,13 +225,13 @@ export function GiftScenes() {
   }, []);
 
   useEffect(() => {
-    if (!playing || !visible || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!playing || !visible || interacting || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setTimeout(() => setActive(index => (index + 1) % scenes.length), pause);
     return () => window.clearTimeout(timer);
-  }, [active, playing, visible]);
+  }, [active, playing, visible, interacting]);
 
-  return <div className="gift-scenes" ref={root} onPointerEnter={() => setPlaying(false)} onPointerLeave={() => setPlaying(true)} onFocus={() => setPlaying(false)} onBlur={() => setPlaying(true)}>
-    <div className="gift-scenes-stage">
+  return <div className="gift-scenes" ref={root} onPointerEnter={event => {if (event.pointerType === 'mouse') setPlaying(false);}} onPointerLeave={event => {if (event.pointerType === 'mouse') setPlaying(true);}} onFocus={() => setPlaying(false)} onBlur={() => setPlaying(true)}>
+    <div className="gift-scenes-stage" onPointerDown={startSwipe} onPointerMove={moveSwipe} onPointerUp={finishSwipe} onPointerCancel={cancelSwipe} onLostPointerCapture={cancelSwipe} onPointerLeave={event => {if (!event.currentTarget.hasPointerCapture(event.pointerId)) cancelSwipe();}} onDragStart={event => event.preventDefault()} onClickCapture={event => {if (swiped.current && event.detail !== 0) {event.preventDefault(); event.stopPropagation(); swiped.current = false;}}}>
       {scenes.map((scene, index) => <figure key={scene.id} className="gift-scene" data-active={index === active || undefined} data-visible={visible || undefined} aria-hidden={index !== active}>
         <svg viewBox="16 22 328 236" role="img" aria-label={t(`${scene.id}.alt`)} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{scene.art}</svg>
         <figcaption>
