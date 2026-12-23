@@ -29,8 +29,8 @@ function QuickView({productId,note,close}:{productId:string|null;note:boolean;cl
  useEffect(()=>{
   const element=dialog.current;if(!element)return;
   // showModal() would focus the first control, the close button, and ring it. Focus goes to the product's name
-  // instead, so a screen reader starts there, or to the message field when the card's invitation opened it.
-  if(productId&&!element.open){element.showModal();element.querySelector<HTMLElement>(note?'textarea':'#quick-view-title')?.focus();}else if(!productId&&element.open)element.close();
+  // instead, so a screen reader starts there without opening the mobile keyboard.
+  if(productId&&!element.open){element.showModal();element.querySelector<HTMLElement>('#quick-view-title')?.focus({preventScroll:true});}else if(!productId&&element.open)element.close();
  },[productId,note]);
  return <dialog ref={dialog} className="quick-view" aria-labelledby="quick-view-title" onClose={close} onClick={event=>{if(event.target===event.currentTarget)close();}}>
   {productId&&<QuickViewBody key={`${productId}${note}`} productId={productId} note={note} close={close}/>}
@@ -60,7 +60,7 @@ function QuickViewBody({productId,note,close}:{productId:string;note:boolean;clo
     <div className="gift-note">
      {writing||message?<label className="field">
       <span>{s('message')}</span>
-      <textarea id={noteId} rows={3} maxLength={120} value={message} autoFocus={writing&&!message} onChange={event=>setMessage(event.target.value)} aria-describedby={hintId}/>
+      <textarea id={noteId} rows={3} maxLength={120} value={message} onChange={event=>setMessage(event.target.value)} aria-describedby={hintId}/>
       <span className="field-hint" id={hintId}>{s('messageHint')} <span>{message.length}/120</span></span>
       <button type="button" className="gift-note-remove" onClick={()=>{setMessage('');setWriting(false);}}>{s('messageRemove')}</button>
      </label>:<button type="button" className="gift-note-toggle" onClick={()=>setWriting(true)}><Icon name="gift"/>{s('messageAdd')}<small>{s('messageHint')}</small></button>}

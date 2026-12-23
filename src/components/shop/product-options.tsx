@@ -66,15 +66,15 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
         <span className="addon-copy"><strong>{p.raw(`${addon.id}.name`)}</strong><small>+{money(addon.price ?? 0, locale)}</small></span>
       </label>)}</div>
     </fieldset>}
-    {kind==='palais' ? <PalaisPreview key={writing ? "writing" : "browsing"} message={message} writing={writing}/> : kind && <BoxPreview kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
     <div className="gift-note">
       {writing || message ? <label className="field">
         <span>{t('message')}</span>
-        <textarea id={noteId} rows={3} maxLength={120} value={message} autoFocus={writing && !message} onChange={e => setMessage(e.target.value)} aria-describedby="message-hint"/>
+        <textarea id={noteId} rows={3} maxLength={120} value={message} onChange={e => setMessage(e.target.value)} aria-describedby="message-hint"/>
         <span className="field-hint" id="message-hint">{t('messageHint')} <span>{message.length}/120</span></span>
         <button type="button" className="gift-note-remove" onClick={() => {setMessage(''); setWriting(false);}}>{t('messageRemove')}</button>
       </label> : <button type="button" className="gift-note-toggle" onClick={() => setWriting(true)}><Icon name="gift"/>{t('messageAdd')}<small>{t('messageHint')}</small></button>}
     </div>
+    {kind==='palais' ? <PalaisPreview key={writing ? "writing" : "browsing"} message={message} writing={writing}/> : kind && <BoxPreview kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
     <div className="purchase-row">
       <QuantityStepper value={quantity} onChange={setQuantity} size="lg"/>
       <button disabled={!ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
