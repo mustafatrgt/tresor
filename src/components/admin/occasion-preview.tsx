@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import {useState} from 'react';
 import {Link} from '@/i18n/navigation';
 import {Icon} from '@/components/ui';
@@ -10,21 +11,51 @@ type Labels = Record<'desktop' | 'mobile' | 'eyebrow' | 'heading' | 'lead' | 'di
 
 /** Small original line drawings, rendered as SVG rather than generated category images. */
 function Drawing({id}: {id: string}) {
-  const art = id === 'anneler-gunu' ? <><path d="M57 91 43 57M60 91V45M63 91l18-36M48 70c-15 0-19-12-19-12 13-1 19 12 19 12ZM70 72c15-2 20-14 20-14-14 0-20 14-20 14Z"/>{[[41,45],[60,30],[83,43]].map(([x,y]) => <g key={x}><path d={`M${x} ${y+9}c-16-3-16-17-7-14 0-12 14-12 14 0 9-3 9 11-7 14Z`}/></g>)}<path d="M51 85q9-5 18 0M60 85c-16-12-22 3-1 2-7 8-10 13-10 13M60 85c16-12 22 3 1 2 7 8 10 13 10 13"/></> : id === 'dostluk-gunu' ? <><path d="M22 55h31v11c0 21-31 21-31 0ZM53 59c20-5 19 20 0 13M15 87h47M72 55h26v11c0 20-26 20-26 0ZM98 59c17-5 16 19 0 13M68 87h37M32 43c-10-10 10-12 0-23M45 43c-10-10 10-12 0-23M82 43c-10-10 10-12 0-23"/></> : id === 'sevgiliye-ozel' ? <><path d="M60 70S23 48 30 28c5-15 24-13 30-1 6-12 25-14 30 1 7 20-30 42-30 42ZM60 70c-12 9 12 18 0 31M60 72c-23-15-27 8-1 2M60 72c23-15 27 8 1 2"/></> : id === 'kadinlar-gunu' ? <><path d="M45 99c2-31 22-49 32-78M53 70c-22-1-24-21-24-21 20 0 24 21 24 21ZM63 51c-16-8-13-26-13-26 17 5 13 26 13 26ZM60 59c22 0 32-19 32-19-23-2-32 19-32 19ZM47 84c23 3 33-13 33-13-23-6-33 13-33 13ZM76 26c-5-14 6-23 6-23 9 12-6 23-6 23Z"/></> : id === 'buyuklerimize-ozel' ? <><path d="M60 65s-23-14-23-26c0-14 17-17 23-6 6-11 23-8 23 6 0 12-23 26-23 26ZM12 88l21-18c4-4 10-2 15 0l12 5c7 4 4 12-3 10l-15-4M60 88l20-4 24-20c7-6 13 1 8 7L89 96l-29 8-30-5M25 77l-8-10M108 88l-21-18"/></> : <><path d="M29 47h62v48H29ZM24 35h72v13H24ZM60 35v60M60 35C29 36 27 12 40 15c10 2 20 20 20 20ZM60 35c31 1 33-23 20-20-10 2-20 20-20 20Z"/><path d="M40 103h40"/></>;
-  return <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{art}</svg>;
+  const motifs: Record<string, React.ReactNode> = {
+    'anneler-gunu': <>
+      <path d="M60 78V38M60 78 33 49M60 78 87 49M59 77Q38 76 23 61Q42 60 59 77M61 77Q82 76 97 61Q78 60 61 77"/>
+      {['translate(60 38)','translate(33 49) rotate(-35)','translate(87 49) rotate(35)'].map(pos => <g key={pos} transform={pos}>
+        <path d="M0 0Q-13-1-11-19Q1-15 3-4M0 0Q13-1 11-19Q4-17 0-11M-6-17 0-25 6-17"/>
+      </g>)}
+      <path d="M60 80C30 59 33 97 60 80C90 59 87 97 60 80M60 80Q59 92 47 101M60 80Q61 92 73 101"/>
+    </>,
+    'babalar-gunu': <>
+      <path d="M25 48H95V60H25ZM30 60V96H90V60M55 48V96M65 48V96M56 43C19 39 31 6 56 40M64 43C101 39 89 6 64 40M55 43Q40 32 37 35M65 43Q80 32 83 35"/>
+      <rect x="55" y="38" width="10" height="10" rx="3"/>
+    </>,
+    'kadinlar-gunu': <>
+      <path d="M35 101Q50 64 76 34M76 34Q68 22 88 11Q91 29 76 34"/>
+      {[[43,83],[54,63],[67,45]].map(([x,y]) => <g key={x} transform={`translate(${x} ${y})`}>
+        <path d="M0 0Q-20-6-16-27Q1-18 0 0M0 0Q11-13 30-8Q19 7 0 0M0 0l-10-17M0 0l19-5"/>
+      </g>)}
+    </>,
+    'dostluk-gunu': <>{[0,1].map(i => <g key={i} transform={i ? 'translate(120 0) scale(-1 1)' : undefined}>
+      <ellipse cx="37" cy="53" rx="18" ry="4"/>
+      <path d="M19 53Q20 79 37 79Q54 79 55 53M20 59C3 52 7 75 26 74M14 83Q37 91 60 83M36 42C24 31 47 30 36 18M37 72l-4-5 4-5 4 5Z"/>
+    </g>)}</>,
+    'buyuklerimize-ozel': <>
+      <path d="M60 62C14 30 47 12 60 31C73 12 106 30 60 62Z"/>
+      {[0,1].map(i => <g key={i} transform={i ? 'translate(120 0) scale(-1 1)' : undefined}>
+        <path d="M35 100V91L17 69V40C17 34 24 34 25 41L28 60M39 76 28 62C25 57 31 53 35 57L52 73Q56 77 56 84V100ZM35 93H56"/>
+      </g>)}
+    </>,
+    'sevgiliye-ozel': <path d="M60 70C-8 23 46 1 60 28C74 1 128 23 60 70ZM37 35Q37 26 45 25M60 70l-4 6h8ZM60 76C80 88 44 90 56 105M19 49l2 5 5 2-5 2-2 5-2-5-5-2 5-2ZM95 66v10M90 71h10"/>
+  };
+  return <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{motifs[id]}</svg>;
 }
 
-export function OccasionPreview({groups, labels}: {groups: Group[]; labels: Labels}) {
+export function OccasionPreview({groups, labels, storefront = false}: {storefront?: boolean; groups: Group[]; labels: Labels}) {
   const [mobile, setMobile] = useState(false);
+  const Heading = storefront ? "h1" : "h2";
   return <div className={styles.workspace}>
-    <div className={styles.toolbar} role="group" aria-label={labels.choose}>
+    {!storefront && <div className={styles.toolbar} role="group" aria-label={labels.choose}>
       <button type="button" aria-pressed={!mobile} onClick={() => setMobile(false)}>{labels.desktop}</button>
       <button type="button" aria-pressed={mobile} onClick={() => setMobile(true)}>{labels.mobile}</button>
-    </div>
+    </div>}
     <div className={styles.viewport} data-mobile={mobile || undefined}>
       <div className={styles.canvas}>
-        <header className={styles.brand}><span>TRÉSOR</span><small>L’ART D’OFFRIR</small></header>
-        <div className={styles.intro}><span>{labels.eyebrow}</span><h2>{labels.heading}</h2><p>{labels.lead}</p></div>
+        {!storefront && <header className={styles.brand}><Image src="/images/logo.svg" alt="Trésor — L’art d’offrir" width={700} height={215} className={styles.logo}/></header>}
+        <div className={styles.intro}><span>{labels.eyebrow}</span><Heading>{labels.heading}</Heading><p>{labels.lead}</p></div>
         <nav className={styles.index} aria-label={labels.choose}>{groups.map(group => <a key={group.key} href={`#preview-${group.key}`}>{group.title}</a>)}</nav>
         {groups.map((group, index) => <section key={group.key} id={`preview-${group.key}`} className={styles.section}>
           <header className={styles.sectionHead}><span aria-hidden="true">0{index + 1}</span><div><h3>{group.title}</h3><p>{group.lead}</p></div></header>
