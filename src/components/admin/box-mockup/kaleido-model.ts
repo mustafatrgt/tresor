@@ -86,17 +86,21 @@ export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
    * ground colour, plain; the desserts sit in its openings, on the box's floor.
    */
   const separator = new THREE.Group(); separator.visible = false; scene.add(separator);
+  const customTrays = prints.preview && prints.insert === 'kaleido';
+  const platform = new THREE.Group();
+  separator.add(platform);
+  if (customTrays) platform.scale.y = .55;
   const separatorJoints: Joint<'flap'>[] = [];
   let separatorOn = !!prints.separatorUrl;
-  if (prints.separatorUrl) build(separatorDieline(openings), separator, SEPARATOR_FRAME, separatorMaterials, separatorJoints);
+  if (prints.separatorUrl) build(separatorDieline(openings), platform, SEPARATOR_FRAME, separatorMaterials, separatorJoints);
 
   /*
    * The portion cups, one in each of the separator's openings, on the box's floor. They are placed in the separator's
    * frame, so they sit lower than it by its legs. Each turns to lie along its opening, and comes in folded.
    */
   const portionJoints: Joint<PortionKey>[] = [], cups: THREE.Group[] = [];
-  const cupFloor = -(SEPARATOR_MM.height - SEPARATOR_BOARD_MM + .1);
-  if (prints.separatorUrl && prints.portionUrl) for (const opening of openings) {
+  const cupFloor = customTrays ? -16 : -(SEPARATOR_MM.height - SEPARATOR_BOARD_MM + .1);
+  if (prints.separatorUrl && (prints.portionUrl || customTrays)) for (const opening of openings) {
     const [cu, cv] = centroid([...opening]);
     // A slice lies from the opening's tip to the middle of its wide end; any other cup along the first side.
     const [[au, av], [bu, bv]]: Point[] = aim === 'tip'
@@ -108,7 +112,7 @@ export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
     cup.rotation.y = Math.atan2(-(bv - av), bu - au);
     separator.add(cup); cups.push(cup);
     prints.preview?.cup(cup, cups.length - 1);
-    build(portion.dieline, cup, portionFrame(portion), portionMaterials, portionJoints);
+    if (!customTrays) build(portion.dieline, cup, portionFrame(portion), portionMaterials, portionJoints);
   }
   for (const j of portionJoints) turn(j, portion.folded[j.key]);
 
@@ -128,7 +132,7 @@ export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
     });
     // Standing on its legs on the box's floor (its inside face), a hair above it; falling in from well above the view.
     // A leg reaches from the crease, on the top face, a flap's length down.
-    separator.position.y = T + SEPARATOR_MM.height - SEPARATOR_BOARD_MM + .2 + placed.drop * 1100;
+    separator.position.y = T - cupFloor + .1 + placed.drop * 1100;
     const f = flipAt(t);
     root.rotation.z = Math.PI * (1 - f);
     root.position.y = T * (1 - f) + Math.sin(Math.PI * f) * (halfWidth + 12);

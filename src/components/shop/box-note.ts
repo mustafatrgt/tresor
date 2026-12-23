@@ -1,7 +1,7 @@
 import type * as T from 'three';
 
-// Coordinates are relative to the 2100px inside print shared by both boxes.
-export function createBoxNote(dolce:boolean){
+// Coordinates are relative to the 2100px inside print shared by the boxes.
+export function createBoxNote(dolce:boolean,kaleido=false){
  const width=dolce?458:470
 let paint=(_value:string)=>{void _value}
 function lid(tex:T.Texture){
@@ -12,7 +12,7 @@ function lid(tex:T.Texture){
  tex.image=canvas
  paint=(value:string)=>{
  ctx.putImageData(clean,800,1007)
- let lines:string[]=[],size=dolce?70:67
+ let lines:string[]=[],size=kaleido?66:dolce?70:67
 
  for(;size>=10;size--){
  ctx.font='italic '+size+'px Georgia,serif'
@@ -26,10 +26,12 @@ function lid(tex:T.Texture){
  }
  lines.push(line)
  }
- if(lines.length*size*1.15<=152)break
+ if(kaleido){
+  if(lines.length*size*1.2<=146 && (size<=40 || lines.length<=value.trim().split('\n').length))break
+ }else if(lines.length*size*1.15<=152)break
  }
  ctx.fillStyle=dolce?'#67132b':'#59182b';ctx.textAlign='center';ctx.textBaseline='middle'
- if(size>=10) lines.forEach((line,i)=>ctx.fillText(line,1050,(dolce?1092:1090)+(i-(lines.length-1)/2)*size*1.15,width))
+ if(size>=10) lines.forEach((line,i)=>ctx.fillText(line,1050,(dolce?1092:1090)+(i-(lines.length-1)/2)*size*(kaleido?1.2:1.15),width))
 
  tex.needsUpdate=true
  }

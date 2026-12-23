@@ -22,6 +22,7 @@ export type {Finish, Inside, Preset};
 export type BoxModel = 'kaleido' | 'palais' | 'palaisBag' | 'sharedBag';
 export type BoxScene = {
   setFold(t: number): void;
+  focusDesserts(view:'tray'|'detail'|'over'): void;
   focusNote(): void;
   preset(name: Preset): void;
   play(): void;
@@ -76,7 +77,8 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envMap = pmrem.fromScene(new RoomEnvironment(), .04).texture;
   scene.environment = envMap;
-  scene.environmentIntensity = .62;
+  const kaleidoShop = options.preview && options.insert === 'kaleido';
+  scene.environmentIntensity = kaleidoShop ? .42 : .62;
 
   const camera = new THREE.PerspectiveCamera(30, 1, 5, 20000);
   const controls = new OrbitControls(camera, canvas);
@@ -87,7 +89,8 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   key.castShadow = true;
   key.shadow.mapSize.set(4096, 4096);
   Object.assign(key.shadow.camera, {left: -760, right: 760, top: 760, bottom: -760, near: 200, far: 3200});
-  key.shadow.normalBias = 2; // thin board would otherwise shadow itself (acne)
+  if (kaleidoShop) Object.assign(key.shadow.camera, {left:-390,right:390,top:390,bottom:-390});
+  key.shadow.normalBias = kaleidoShop ? .22 : 2; // thin board would otherwise shadow itself (acne)
   key.target.position.set(0, 0, 150);
   const rim = new THREE.DirectionalLight(0xffeedd, .55);
   rim.position.set(700, 420, 900);
@@ -295,6 +298,13 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
       tween = null; applyFold(t);
       // Scrubbing keeps the box framed as well, from wherever the view looks now.
       const p = framed(camNow()); setCam(p.pos, p.target);
+    },
+    focusDesserts(view) {
+      const tray = view === 'tray';
+      const d = tray ? Math.max(360,460/camera.aspect) : Math.max(660,740/camera.aspect);
+      const pos:V3 = tray ? [-53+.27*d,39+.54*d,-29-.80*d] : view==='over' ? [0,60+d,-.08*d] : [-.17*d,41+.69*d,-.69*d];
+      tween={from:fold,to:.84,start:performance.now(),duration:750,follow:false,camera:true,
+        camFrom:camNow(),camTo:{pos,target:tray?[-53,39,-29]:[0,41,0]}};
     },
     focusNote() {
       const d = Math.max(390, 425 / camera.aspect);
