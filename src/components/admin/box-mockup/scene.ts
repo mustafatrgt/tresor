@@ -22,6 +22,7 @@ export type {Finish, Inside, Preset};
 export type BoxModel = 'kaleido' | 'palais' | 'palaisBag' | 'sharedBag';
 export type BoxScene = {
   setFold(t: number): void;
+  focusNote(): void;
   preset(name: Preset): void;
   play(): void;
   setInside(mode: Inside): void;
@@ -34,6 +35,7 @@ export type BoxScene = {
   dispose(): void;
 };
 type Options = {
+  preview?: KaleidoPrints['preview'];
   model: BoxModel;
   outsideUrl: string;
   /** Print of the inside, if the box is printed inside; without it the inside starts as white board. */
@@ -293,6 +295,11 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
       tween = null; applyFold(t);
       // Scrubbing keeps the box framed as well, from wherever the view looks now.
       const p = framed(camNow()); setCam(p.pos, p.target);
+    },
+    focusNote() {
+      const d = Math.max(390, 425 / camera.aspect);
+      tween = {from: fold, to: .84, start: performance.now(), duration: 720, follow: false, camera: true,
+        camFrom: camNow(), camTo: {pos: [0, 146 + .31*d, 204 - .95*d], target: [0,146,204]}};
     },
     preset(name) {
       const p = model.poses[name];

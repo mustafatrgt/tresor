@@ -1,3 +1,4 @@
+import fiestaStyles from '@/components/shop/fiesta.module.css';
 import {storeCatalogue} from '@/lib/commerce/catalogue';
 import {recommendedProducts} from '@/lib/commerce/recommendations';
 import {notFound} from 'next/navigation';
@@ -97,6 +98,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
   return <main id="main" className="container page-section" data-product-id={product.id}>
     <Breadcrumbs label={n('breadcrumb')} items={[{label: n('home'), href: '/'}, {label: t('collection'), href: '/koleksiyonlar'}, ...(standard ? [{label: t('standardProducts'), href: categoryHref('douceurs', locale)}] : []), {label: name}]}/>
     <div className="product-detail">
+      {product.id === "p_d708b2beb6654785936c5e14c58e220f" && <div id="fiesta-stage" className={fiestaStyles.stage}/>}
       <ProductGallery key={product.id} product={product}/>
       <div className="product-info">
         {/* "New", "Bestseller" and discount sit on the category line above the name, not between the name and price. */}

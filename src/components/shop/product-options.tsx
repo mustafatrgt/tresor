@@ -1,4 +1,5 @@
 'use client';
+import {FiestaPreview} from './fiesta-preview';
 import {useLocale, useTranslations} from 'next-intl';
 import {useId, useState, type ReactNode} from 'react';
 import Image from 'next/image';
@@ -62,6 +63,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
         <span className="addon-copy"><strong>{p.raw(`${addon.id}.name`)}</strong><small>+{money(addon.price ?? 0, locale)}</small></span>
       </label>)}</div>
     </fieldset>}
+    {product.id === "p_d708b2beb6654785936c5e14c58e220f" && <FiestaPreview key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
     <div className="gift-note">
       {writing || message ? <label className="field">
         <span>{t('message')}</span>

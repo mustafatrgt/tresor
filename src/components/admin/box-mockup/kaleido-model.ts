@@ -41,7 +41,7 @@ const PATH: [number, V3, V3][] = [
   [1, [470, 360, -640], [0, 22, 0]]
 ];
 
-export type KaleidoPrints = {outsideUrl: string; insideUrl?: string; separatorUrl?: string; portionUrl?: string; insert?: KaleidoInsert};
+export type KaleidoPrints = {outsideUrl: string; insideUrl?: string; separatorUrl?: string; portionUrl?: string; insert?: KaleidoInsert; preview?: {cup(group: THREE.Group, index: number): void; lid(texture: THREE.Texture): void}};
 
 export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
   const {openings, portion, aim} = KALEIDO_INSERTS[prints.insert ?? 'kaleido'];
@@ -57,6 +57,7 @@ export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
     // The inside print is drawn as seen from inside the box: mirrored left to right against the outside.
     tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = -1; tex.offset.x = 1;
   }).then(tex => {
+    if (tex) prints.preview?.lid(tex);
     insideTex = tex;
     if (insideMode === 'print') { inside.map = tex; inside.needsUpdate = true; }
   }) : Promise.resolve();
@@ -106,6 +107,7 @@ export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
     // Turn the cup's length (x) along that line.
     cup.rotation.y = Math.atan2(-(bv - av), bu - au);
     separator.add(cup); cups.push(cup);
+    prints.preview?.cup(cup, cups.length - 1);
     build(portion.dieline, cup, portionFrame(portion), portionMaterials, portionJoints);
   }
   for (const j of portionJoints) turn(j, portion.folded[j.key]);
@@ -137,9 +139,9 @@ export function kaleidoModel(kit: Kit, prints: KaleidoPrints): Model {
     ready: Promise.all([outsideReady, insideReady]),
     poses: {
       flat: {t: 0, pos: [0, 2300, -760], target: [0, 0, 40]},
-      open: {t: OPEN_T, pos: [700, 700, -1150], target: [0, 140, 40]},
+      open: {t: OPEN_T, pos: prints.preview ? [290, 975, -990] : [700, 700, -1150], target: [0, 140, 40]},
       closed: {t: 1, pos: [470, 360, -640], target: [0, 22, 0]},
-      top: {t: 1, pos: [0, 1150, -260], target: [0, 30, 0]}
+      top: {t: prints.preview ? OPEN_T : 1, pos: [0, 1150, -260], target: [0, 30, 0]}
     },
     pathPose: t => pathPose(PATH, t),
     shadowCentre: [0, .04, 180],
