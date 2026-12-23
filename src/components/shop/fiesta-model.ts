@@ -1,3 +1,4 @@
+import {createBoxNote} from './box-note';
 import * as T from 'three';
 const cuts=[
 [272,282,69,334,85,198,62,261],
@@ -52,38 +53,5 @@ const mesh=new T.Mesh(new T.ExtrudeGeometry(shape,{depth:hi-lo,bevelEnabled:fals
 mesh.rotation.x=-Math.PI/2;mesh.position.y=lo;cake.add(mesh);materials.push(mesh.material)
 }
 }
-let paint=(_value:string)=>{void _value}
-function lid(tex:T.Texture){
- const original=tex.image as HTMLImageElement,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')!
- canvas.width=2100;canvas.height=Math.round(2100*original.height/original.width)
- ctx.drawImage(original,0,0,canvas.width,canvas.height)
- const clean=ctx.getImageData(800,1007,500,170)
- tex.image=canvas
- paint=(value:string)=>{
- ctx.putImageData(clean,800,1007)
- let lines:string[]=[],size=67
-
- for(;size>=10;size--){
- ctx.font='italic '+size+'px Georgia,serif'
- lines=[]
- for(const para of value.trim().split('\n')){
- let line=''
- for(const word of para.split(/\s+/)){
- if(line&&ctx.measureText(line+' '+word).width>470){lines.push(line);line=''}
- if(line)line+=' '
- for(const ch of word){if(ctx.measureText(line+ch).width>470){lines.push(line);line=''}line+=ch}
- }
- lines.push(line)
- }
- if(lines.length*size*1.15<=152)break
- }
- ctx.fillStyle='#59182b';ctx.textAlign='center';ctx.textBaseline='middle'
- if(size>=10) lines.forEach((line,i)=>ctx.fillText(line,1050,1090+(i-(lines.length-1)/2)*size*1.15,470))
-
- tex.needsUpdate=true
- }
- paint(current)
-}
-let current=''
-return {cup,lid,write(value:string){current=value;paint(value)},show(visible:boolean){slices.forEach(slice=>slice.visible=visible)},dispose(){materials.forEach(m=>m.dispose());photo?.dispose()}}
+return {cup,...createBoxNote(false),show(visible:boolean){slices.forEach(slice=>slice.visible=visible)},dispose(){materials.forEach(m=>m.dispose());photo?.dispose()}}
 }
