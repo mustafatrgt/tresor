@@ -1,5 +1,6 @@
 'use client';
 import {boxKind} from '@/components/shop/box-kind';
+import {PalaisPreview} from './palais-preview';
 import {BoxPreview} from './fiesta-preview';
 import {useLocale, useTranslations} from 'next-intl';
 import {useId, useState, type ReactNode} from 'react';
@@ -22,6 +23,7 @@ type Props = {product: Product; sets?: readonly ProductSet[]; addons?: readonly 
 export function ProductOptions({product, sets = [], addons = [], initialSet = null, note}: Props) {
   const t = useTranslations('Shop'); const u = useTranslations('Purchase'); const p = useTranslations('Products'); const locale = useLocale();
   const {add, ready, bag} = useCart();
+  const kind=boxKind(product.id);
   const [message, setMessage] = useState(''); const [quantity, setQuantity] = useState(1); const [writing, setWriting] = useState(false); const noteId = useId();
   const [setId, setSetId] = useState<string | null>(sets.some(set => set.id === initialSet) ? initialSet : null);
   const [extras, setExtras] = useState<string[]>([]);
@@ -64,7 +66,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
         <span className="addon-copy"><strong>{p.raw(`${addon.id}.name`)}</strong><small>+{money(addon.price ?? 0, locale)}</small></span>
       </label>)}</div>
     </fieldset>}
-    {boxKind(product.id) && <BoxPreview kind={boxKind(product.id)!} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
+    {kind==='palais' ? <PalaisPreview key={writing ? "writing" : "browsing"} message={message} writing={writing}/> : kind && <BoxPreview kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
     <div className="gift-note">
       {writing || message ? <label className="field">
         <span>{t('message')}</span>

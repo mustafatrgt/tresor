@@ -7,7 +7,7 @@ import {ease} from '@/lib/packaging/kaleido-dieline';
 import {DEG, RIGHT, clamp01, lerp3, noiseTexture, type Finish, type Inside, type Kit, type Model, type Pose, type Preset, type V3} from './parts';
 import {kaleidoModel, type KaleidoPrints} from './kaleido-model';
 import type {KaleidoInsert} from '@/lib/packaging/kaleido-inserts';
-import {palaisModel} from './palais-model';
+import {palaisModel,type PalaisPrints} from './palais-model';
 import {BAG_LOGOS, bagModel} from './bag-model';
 import {PALAIS_BAG, SHARED_BAG, bagOf} from '@/lib/packaging/bag-dieline';
 
@@ -24,6 +24,7 @@ export type BoxScene = {
   setFold(t: number): void;
   focusDesserts(view:'tray'|'detail'|'over'): void;
   focusNote(): void;
+  palaisView(view:'front'|'rear'|'general'|'open'|'top'|number):void;
   preset(name: Preset): void;
   play(): void;
   setInside(mode: Inside): void;
@@ -36,6 +37,7 @@ export type BoxScene = {
   dispose(): void;
 };
 type Options = {
+  palaisPreview?: PalaisPrints['palaisPreview'];
   preview?: KaleidoPrints['preview'];
   model: BoxModel;
   outsideUrl: string;
@@ -90,7 +92,7 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   key.shadow.mapSize.set(4096, 4096);
   Object.assign(key.shadow.camera, {left: -760, right: 760, top: 760, bottom: -760, near: 200, far: 3200});
   if (kaleidoShop) Object.assign(key.shadow.camera, {left:-390,right:390,top:390,bottom:-390});
-  key.shadow.normalBias = kaleidoShop ? .22 : 2; // thin board would otherwise shadow itself (acne)
+  key.shadow.normalBias = kaleidoShop ? .22 : options.palaisPreview ? .24 : 2; // thin board would otherwise shadow itself (acne)
   key.target.position.set(0, 0, 150);
   const rim = new THREE.DirectionalLight(0xffeedd, .55);
   rim.position.set(700, 420, 900);
@@ -232,12 +234,14 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
   const up = new THREE.Vector3(0, 1, 0);
   function framed(p: Pose) {
     root.updateMatrixWorld(true);
-    bounds.setFromObject(root); bounds.getCenter(centre);
+    bounds.setFromObject(root);
+    if(options.palaisPreview) bounds.max.y=Math.max(285,bounds.max.y);
+    bounds.getCenter(centre);
     dir.set(...p.pos).sub(new THREE.Vector3(...p.target)).normalize();
     side.crossVectors(up, dir).normalize();
     if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
     upward.crossVectors(dir, side);
-    const tanV = Math.tan(camera.fov * DEG / 2) * .98, tanH = tanV * camera.aspect;
+    const tanV = Math.tan(camera.fov * DEG / 2) * (options.palaisPreview ? .93 : .98), tanH = tanV * camera.aspect;
     let distance = 0;
     for (let i = 0; i < 8; i++) {
       corner.set(i & 1 ? bounds.max.x : bounds.min.x, i & 2 ? bounds.max.y : bounds.min.y, i & 4 ? bounds.max.z : bounds.min.z).sub(centre);
@@ -306,7 +310,26 @@ export function createBoxScene(canvas: HTMLCanvasElement, options: Options): Box
       tween={from:fold,to:.84,start:performance.now(),duration:750,follow:false,camera:true,
         camFrom:camNow(),camTo:{pos,target:tray?[-53,39,-29]:[0,41,0]}};
     },
+    palaisView(view) {
+      if(typeof view==='number'){
+        const x=(view-2)*81.5,y=[82,164,246,164,82][view],d=Math.max(257,280/camera.aspect);
+        tween={from:fold,to:1,start:performance.now(),duration:760,follow:false,camera:true,camFrom:camNow(),
+          camTo:{pos:[x+(view<2?-.23:.23)*d,y+.56*d,-.80*d],target:[x,y,0]}};
+        return;
+      }
+      revealTo(view==='open'?1:0,1800);
+      const pos:V3=view==='general'?[370,427,-901]:view==='top'?[0,1000,-300]:[0,246,view==='front'?-950:950];
+      tween={from:fold,to:1,start:performance.now(),duration:600,follow:false,camera:true,camFrom:camNow(),
+        camTo:framed({pos,target:[0,135,0]})};
+    },
     focusNote() {
+      if(options.palaisPreview){
+        const d=Math.max(260,470/camera.aspect);
+        revealTo(1,1450);
+        tween={from:fold,to:1,start:performance.now(),duration:650,follow:false,camera:true,camFrom:camNow(),
+          camTo:{pos:[0,41,46+d],target:[0,41,44]}};
+        return;
+      }
       const d = Math.max(390, 425 / camera.aspect);
       tween = {from: fold, to: .84, start: performance.now(), duration: 720, follow: false, camera: true,
         camFrom: camNow(), camTo: {pos: [0, 146 + .31*d, 204 - .95*d], target: [0,146,204]}};

@@ -77,7 +77,10 @@ function cakeBoxGeometry() {
   return geo;
 }
 
-export type PalaisPrints = {outsideUrl: string; coverUrl?: string; cakeBoxUrl?: string};
+export type PalaisPrints = {palaisPreview?: {
+  dessert(box:THREE.Mesh,index:number,dimensions:typeof CAKE_BOX_MM):void;
+  bindMessage(texture:THREE.Texture):void;
+}; outsideUrl: string; coverUrl?: string; cakeBoxUrl?: string};
 
 export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
   const {scene, aniso, paper} = kit;
@@ -100,7 +103,7 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
     const foil = foilTexture(tex.image as HTMLImageElement, aniso); foils.push(foil.surface, foil.glow, foil.relief);
     for (const m of materials) { m.map = tex; applyFoil(m, foil); }
   };
-  const outsideReady = loadTexture(kit, prints.outsideUrl).then(tex => printWithFoil(tex, [outside]));
+  const outsideReady = loadTexture(kit, prints.outsideUrl).then(tex => { if(tex) prints.palaisPreview?.bindMessage(tex); printWithFoil(tex, [outside]); });
   const coverReady = prints.coverUrl ? loadTexture(kit, prints.coverUrl).then(tex => printWithFoil(tex, [coverOut, bannerOut])) : Promise.resolve();
   if (prints.cakeBoxUrl) loadTexture(kit, prints.cakeBoxUrl).then(tex => printWithFoil(tex, [cakePrint]));
 
@@ -146,6 +149,7 @@ export function palaisModel(kit: Kit, prints: PalaisPrints): Model {
     const sleeve = new THREE.Mesh(petGeo, petMaterial);
     sleeve.renderOrder = 2;
     box.add(sleeve, new THREE.LineSegments(petEdges, petLine), new THREE.LineSegments(tuck, petLine));
+    prints.palaisPreview?.dessert(box,i,CAKE_BOX_MM);
     cakes.add(box);
     return box;
   });
