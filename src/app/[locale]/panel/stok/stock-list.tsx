@@ -34,7 +34,7 @@ export function StockList({items,save}:{items:Item[];save:Save}){
     <AdminIcon name="alert"/>{tr?'Kritik stok':'Low stock'}<span>{items.filter(low).length}</span>
   </button>
  </div>
- <div className="pl-filters" role="search">
+ <div className={`pl-filters ${css.filters}`} role="search">
   <label className="pl-search"><span className="sr-only">{hint}</span><AdminIcon name="search"/><input type="search" placeholder={hint} value={query} onChange={e=>setQuery(e.target.value)}/></label>
   <label className="pl-select"><span>{heading}</span><select value={filter} onChange={e=>{setCritical(false);setFilter(Number(e.target.value));}}>
    <option value={-1}>{tr?'Tüm durumlar':'All statuses'}</option>{states.map((s,n)=><option key={s} value={n}>{s}</option>)}

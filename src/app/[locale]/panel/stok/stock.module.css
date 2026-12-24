@@ -40,3 +40,13 @@
  .grid :global(.admin-badge){grid-row:3;grid-column:1}
  .entry .grid button{grid-column:2;grid-row:2/4}
 }
+@media (min-width:601px) and (max-width:1366px){
+ .filters:global(.pl-filters){display:grid;grid-template-columns:minmax(0,1fr) minmax(146px,24%) minmax(146px,24%)}
+ .filters select,.filters input,.entry .grid button,.tabs button{min-height:44px}
+ .editor input,.editor select,.filters input,.filters select{font-size:16px}
+ .editor input,.editor select,.editor button{height:44px}
+}
+@container (min-width:540px) and (max-width:650px){
+ .editor{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px;padding-inline:14px}
+ .editor button{padding-inline:8px}
+}
