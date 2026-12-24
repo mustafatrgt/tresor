@@ -27,7 +27,7 @@ export function StockList({items,save}:{items:Item[];save:Save}){
  const heading=tr?'Durum':'Status',amount=tr?'Adet':'Quantity';
  return <>
  <div className="pl-toolbar">
-  <div className="admin-segments" role="group" aria-label={tr?'Stok grubu':'Stock group'}>
+  <div className={`admin-segments ${css.tabs}`} role="group" aria-label={tr?'Stok grubu':'Stock group'}>
    {[tr?'Tümü':'All',...groups].map((name,n)=><button key={name} aria-pressed={group===n-1} onClick={()=>setGroup(n-1)}>{name}<span>{n?items.filter(i=>i.group===n-1).length:items.length}</span></button>)}
   </div>
   <button className="pl-issues" aria-pressed={critical} onClick={()=>{setCritical(!critical);setFilter(-1);setGroup(-1);setQuery('');}}>

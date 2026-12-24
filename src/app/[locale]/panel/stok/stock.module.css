@@ -25,3 +25,18 @@
  .editor{padding:14px;gap:10px}
 }
 @media(max-width:600px){.log{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:600px){
+ .tabs:global(.admin-segments){width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tabs:global(.admin-segments) button{justify-content:space-between;padding:10px 8px;gap:4px;white-space:normal;text-align:left;min-height:44px}
+ .entry .grid button{min-height:44px}
+ .editor input,.editor select{font-size:16px}
+}
+@container (max-width:600px){
+ .table .grid :global(.pl-name) small{white-space:normal;overflow-wrap:anywhere}
+}
+@container (max-width:340px){
+ .table .grid :global(.pl-product){grid-column:1/-1}
+ .grid :global(.admin-num){justify-self:start}
+ .grid :global(.admin-badge){grid-row:3;grid-column:1}
+ .entry .grid button{grid-column:2;grid-row:2/4}
+}
