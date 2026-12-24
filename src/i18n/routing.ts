@@ -6,6 +6,9 @@ export const routing = defineRouting({
 
   // Varsayılan dil: Türkçe kök dizinde (/), İngilizce /en altında servis edilir.
   defaultLocale: 'tr',
+  // Dil yalnızca adresten belirlenir. Tarayıcı ve eski çerezler Türkçe bağlantıları değiştirmez.
+  localeDetection: false,
+  localeCookie: false,
 
   // 'as-needed' => /  (tr)  ve  /en  (en)
   // Simetrik URL istenirse 'always' yapın: /tr ve /en

@@ -9,13 +9,8 @@ import {collectionPageHref, findCollectionPage, legacyCollectionTarget} from '@/
 // Next.js 16'da `middleware` dosya kuralı `proxy` olarak yeniden adlandırıldı.
 // next-intl'in createMiddleware'i döndürdüğü fonksiyon aynı imzayı kullanır.
 const internationalize = createMiddleware(routing);
-// Panelin dili yalnızca adresten gelir. Mağazanın dil tercihini okuma veya değiştirme.
-const panelLocale = createMiddleware({...routing, localeDetection: false, localeCookie: false});
 export default async function proxy(request: NextRequest) {
  const path = request.nextUrl.pathname;
- if (/^\/(?:(?:tr|en)\/)?panel(?:\/|$)/.test(path)) {
-  return refreshStoreSession(request, panelLocale(request));
- }
  // In maintenance every shop page shows the maintenance notice; sign-in pages, the panel and staff previews stay open.
  if (!maintenanceExempt(path) && !request.cookies.has(PREVIEW_COOKIE) && await maintenanceOn()) {
   const locale = /^\/en(\/|$)/.test(path) ? 'en' : 'tr';
@@ -46,7 +41,6 @@ function movedCollection(request: NextRequest) {
   const page = findCollectionPage(kind, slug, locale);
   if (!page || page.slug[locale] === slug) return null;
   const url = request.nextUrl.clone();
-  // Keep explicit /tr so next-intl can update the language cookie.
   url.pathname = (prefix === 'tr' ? '/tr' : '') + getPathname({locale, href: collectionPageHref(page, locale)});
   return NextResponse.redirect(url, 308);
  }
