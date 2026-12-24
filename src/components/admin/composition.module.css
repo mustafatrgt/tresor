@@ -1,0 +1,13 @@
+.card{min-width:0;container-type:inline-size}
+.card .tabs{display:grid;grid-template-columns:1fr 1fr}
+.card .tabs button{justify-content:center;white-space:normal;min-height:42px;padding:6px}
+.card .tabs button:disabled{opacity:.55}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 88px auto;align-items:end;gap:12px}
+.line select,.line input{min-width:0;height:44px;text-overflow:ellipsis}
+.line button{width:44px;height:44px}
+@container (max-width:420px){
+ .line{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .line label:first-child{grid-column:1/-1}
+ .line+.line{border-top:1px solid var(--admin-line);padding-top:14px}
+ .card .line :is(input,select){font-size:16px}
+}

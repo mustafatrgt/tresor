@@ -89,6 +89,9 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
               <div className="od-item-body">
                 <h3>{item.name_snapshot}</h3>
                 <p>{t('quantity',{count:item.quantity})} · {money(item.unit_price_cents,locale)}</p>
+                {Array.isArray(config.components)&&<ul className="od-chips">{config.components.map((part,i)=>
+                  part&&typeof part==='object'&&!Array.isArray(part)&&typeof part.name==='string'&&typeof part.quantity==='number'
+                    ?<li key={i}>{item.quantity*part.quantity} × {part.name}</li>:null)}</ul>}
                 {box&&<ul className="od-chips">
                   <li><span>{b('occasion')}</span>{o(box.occasion)}</li><li><span>{b('color')}</span>{b(box.color)}</li><li><span>{b('size')}</span>{s(box.size)}</li><li><span>{b('contents')}</span>{box.contents.map(key=>b(key)).join(', ')}</li>
                 </ul>}

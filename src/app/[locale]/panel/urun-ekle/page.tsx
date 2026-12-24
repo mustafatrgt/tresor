@@ -10,7 +10,8 @@ export default async function NewProductPage({params}:{params:Promise<{locale:st
  if(!session) return redirect({href:'/panel',locale});
  if(!session.can('catalog.edit')) return <><AdminPageHeader title={t('title')}/><p className="notice" role="alert">{t('denied')}</p></>;
  const {data,error}=await session.client.from('store_categories').select('id,name').eq('active',true).order('position');
- if(error) return <><AdminPageHeader title={t('title')}/><p className="notice" role="alert">{t('loadError')}</p></>;
+ const options=await session.client.rpc('store_composition_options',{target:''});
+ if(error||!options.data) return <><AdminPageHeader title={t('title')}/><p className="notice" role="alert">{t('loadError')}</p></>;
  const categories=(data??[]).map(c=>{const names=c.name as Record<string,string>;return {id:c.id,name:names[locale]??names.tr??c.id};});
- return <><AdminPageHeader section={s('groupCatalog')} title={t('title')} intro={t('intro')} actions={<Link href="/panel/urunler" className="button button-outline">{s('products')}</Link>}/><ProductForm categories={categories}/></>;
+ return <><AdminPageHeader section={s('groupCatalog')} title={t('title')} intro={t('intro')} actions={<Link href="/panel/urunler" className="button button-outline">{s('products')}</Link>}/><ProductForm options={options.data} categories={categories}/></>;
 }

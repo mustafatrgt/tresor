@@ -1,4 +1,5 @@
 'use server';
+import {readComposition} from '@/lib/commerce/composition';
 import {getLocale, getTranslations} from 'next-intl/server';
 import {revalidatePath,updateTag} from 'next/cache';
 import {redirect} from '@/i18n/panel-navigation';
@@ -35,7 +36,10 @@ export async function updateProduct(_previous: {message:string;ok:boolean}, form
  const merch=form.get('merch')==='1',rawCompare=String(form.get('compareAt')??'').trim();
  if(merch&&rawCompare&&(!/^\d{1,7}(\.\d{1,2})?$/.test(rawCompare)||Math.round(Number(rawCompare)*100)<=cents))return {message:t('compareInvalid'),ok:false};
  const categories=[...new Set(form.getAll('categories').map(String))];
- const {error}=await session.client.rpc('store_update_product',{input:{id,price_cents:cents,status,categories,name,name_en:nameEn,sku,summary,summary_en:summaryEn,description,description_en:descriptionEn}});
+ const components=readComposition(form),kind=String(form.get('kind')??'');
+ if(!components)return {message:(await getTranslations('Composition'))('invalid'),ok:false};
+ const {error}=await session.client.rpc('store_save_composed_product',{creating:false,components,input:{id,kind,price_cents:cents,status,categories,name,name_en:nameEn,sku,summary,summary_en:summaryEn,description,description_en:descriptionEn}});
+ if(error?.code==='TR011')return {message:(await getTranslations('Composition'))('invalid'),ok:false};
  if(error) return {message:t(error.code==='23505'?'duplicateCode':'saveError'),ok:false};
  // English address (/en/product/<slug>); blank makes one from the English name. Absent means the form predates the field.
  const rawSlugEn=form.get('slugEn');
@@ -44,12 +48,6 @@ export async function updateProduct(_previous: {message:string;ok:boolean}, form
   if(!slugEn) return {message:t('invalid'),ok:false};
   const {error:slugError}=await session.client.from('store_product_translations').update({slug:slugEn}).eq('product_id',id).eq('locale','en');
   if(slugError) return {message:slugError.code==='23505'?(await getTranslations('ProductEditor'))('slugEnTaken'):t('saveError'),ok:false};
- }
- // Kind isn't part of the update RPC; an add-on is only sold alongside a main product.
- const kind=String(form.get('kind')??'');
- if(['standard','gift','addon'].includes(kind)){
-  const {error:kindError}=await session.client.from('store_products').update({kind}).eq('id',id);
-  if(kindError) return {message:t(kind==='addon'?'kindPending':'saveError'),ok:false};
  }
  if(merch){
   const {error:merchError}=await session.client.from('store_products').update({compare_at_price_cents:rawCompare?Math.round(Number(rawCompare)*100):null,bestseller_pinned:form.get('pinned')==='on'}).eq('id',id);

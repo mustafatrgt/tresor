@@ -1303,6 +1303,24 @@
     "statActive": "Devam eden",
     "statAddresses": "Kayıtlı adres"
   },
+  "Composition": {
+    "title": "Ürün yapısı",
+    "hint": "Ürünün kendi fiyatı ve fotoğrafları kullanılır. Kombinasyonlarda stok, seçtiğiniz içeriklerden de düşer.",
+    "single": "Bağımsız ürün",
+    "combo": "Kombinasyon",
+    "addon": "Ekstra için bağımsız ürün seçin.",
+    "minimum": "Önce en az iki bağımsız ürün ekleyin.",
+    "disconnect": "Kaydettiğinizde içerik bağlantıları kaldırılır. Önceki siparişler değişmez.",
+    "item": "Ürün",
+    "pick": "Ürün seçin",
+    "inactive": "Satışa kapalı",
+    "quantity": "Adet",
+    "remove": "İçeriği kaldır",
+    "add": "İçerik ekle",
+    "warning": "Satışa kapalı bir içerik var. Kombinasyon bu haliyle satın alınamaz.",
+    "packaging": "Adetleri bir kombinasyon için girin. Ana tatlının kutusu ve çantası otomatik düşer.",
+    "invalid": "İçerikleri kontrol edin. En az iki farklı bağımsız ürün seçin. Başka bir kombinasyonda kullanılan ürün kombinasyona çevrilemez."
+  },
   "ProductEditor": {
     "title": "Yeni ürün ekle",
     "intro": "Ürün kodu {sku}. Değişiklikler kaydettiğiniz anda mağazaya yansır.",

@@ -1,4 +1,6 @@
 'use client';
+import {CompositionFields} from './composition-fields';
+import type {CompositionOptions} from '@/lib/commerce/composition';
 import {useActionState, useRef, useState, useTransition} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
 import {suggestSku, updateProduct} from '@/app/[locale]/panel/actions';
@@ -35,8 +37,9 @@ const statuses = ['active', 'draft', 'archived'] as const, kinds = ['standard', 
  * The product page's main form: copy in two languages, price, status and organisation. Photos sit between these
  * cards (passed in as `gallery` and `flavors`) but save on their own, because they upload files.
  */
-export function ProductEditor({product, categories, gallery, flavors}: {product: EditableProduct; categories: {id: string; name: string}[]; gallery: React.ReactNode; flavors?: React.ReactNode}) {
+export function ProductEditor({product, categories, gallery, flavors, options}: {options:CompositionOptions; product: EditableProduct; categories: {id: string; name: string}[]; gallery: React.ReactNode; flavors?: React.ReactNode}) {
   const t = useTranslations('Admin'), e = useTranslations('ProductEditor'), f = useTranslations('ProductFacts'), locale = useLocale();
+  const [kind,setKind]=useState(product.kind);
   const [state, action] = useActionState(updateProduct, {message: '', ok: false});
   const [language, setLanguage] = useState<'tr' | 'en'>('tr'), [price, setPrice] = useState(String(product.price)), [compare, setCompare] = useState(product.compareAt ? String(product.compareAt) : '');
   const [sku, setSku] = useState(product.sku), [generating, startGenerating] = useTransition(), nameRef = useRef(product.copy.tr.name);
@@ -65,7 +68,8 @@ export function ProductEditor({product, categories, gallery, flavors}: {product:
         })}
       </section>
 
-      <section className="admin-card product-editor-card" id="photos" aria-labelledby="pe-photos">
+      <CompositionFields options={options} kind={kind}/>
+      <section className="admin-card product-editor-card" id="photos"  aria-labelledby="pe-photos">
         <Head id="pe-photos" icon="photo" title={e('photosTitle')} intro={e('photosIntro')}/>
         {gallery}
       </section>
@@ -114,7 +118,7 @@ export function ProductEditor({product, categories, gallery, flavors}: {product:
         <div className="pe-status" role="radiogroup" aria-labelledby="pe-status">
           {statuses.map(value => <label key={value} data-state={value}><input type="radio" name="status" value={value} checked={status === value} onChange={() => setStatus(value)}/><span className="pe-status-icon"><AdminIcon name={statusIcon[value]}/></span><span>{t(value)}</span><small>{e(`statusHint.${value}`)}</small></label>)}
         </div>
-        <label className="admin-field"><span>{t('kind')}</span><select name="kind" defaultValue={product.kind}>{kinds.map(kind => <option key={kind} value={kind}>{t(kind)}</option>)}</select></label>
+        <label className="admin-field"><span>{t('kind')}</span><select name="kind" value={kind} onChange={e=>setKind(e.target.value)}>{kinds.map(kind => <option key={kind} value={kind}>{t(kind)}</option>)}</select></label>
       </section>
 
       <section className="admin-card product-editor-card" aria-labelledby="pe-organise">

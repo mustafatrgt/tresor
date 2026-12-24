@@ -1,4 +1,5 @@
 'use server';
+import {readComposition} from '@/lib/commerce/composition';
 import {encodeProductPhoto} from '@/lib/admin/product-photo';
 import {randomUUID} from 'node:crypto';
 import {getLocale,getTranslations} from 'next-intl/server';
@@ -23,6 +24,8 @@ export async function createProduct(_state:CreateProductState,form:FormData):Pro
   const {data:taken}=await session.client.from('store_product_translations').select('product_id').eq('locale','en').eq('slug',slugEn).limit(1);
   if(taken?.length) return {error:t('slugEnTaken')};
  }
+ const components=readComposition(form);
+ if(!components)return {error:(await getTranslations('Composition'))('invalid')};
  const files=form.getAll('images').filter((value):value is File=>value instanceof File&&value.size>0);
  if(files.length>5||files.some(f=>f.size>10*1024*1024)||files.reduce((sum,f)=>sum+f.size,0)>20*1024*1024) return {error:t('imageLimit')};
  const categories=[...new Set(form.getAll('categories').map(String))];
@@ -42,14 +45,14 @@ export async function createProduct(_state:CreateProductState,form:FormData):Pro
   // Without a code typed in, the product gets a short one from its name (VOTREPALAIS000012).
   const generated=text('sku')?null:(await session.client.rpc('store_next_sku',{p_name:name})).data;
   const payload={id,slug,sku:text('sku')||generated||id,kind,status,price_cents:price,categories,media,presentation:{occasion:null,size:null,galleryAspectRatio:media[0]?`${media[0].width} / ${media[0].height}`:'4 / 5',galleryFit:'backdrop',details:{namespace:'StoreProduct_'+id,specs,flavors:[]}},tr:{name,summary:text('summary')||description.slice(0,240),description,details:detailsTr},en:{name:nameEn,summary:text('summaryEn')||text('summary')||descriptionEn.slice(0,240),description:descriptionEn,details:detailsEn}};
-  const {error}=await session.client.rpc('store_create_product',{input:payload});
+  const {error}=await session.client.rpc('store_save_composed_product',{input:payload,creating:true,components});
   if(error) throw error;
   if(Object.keys(parsedFacts.facts).length) await session.client.from('store_products').update({facts:parsedFacts.facts}).eq('id',id);
   if(slugEn) await session.client.from('store_product_translations').update({slug:slugEn}).eq('product_id',id).eq('locale','en');
  } catch(error) {
   if(paths.length) await session.client.storage.from('product-media').remove(paths);
   const code=typeof error==='object'&&error&&'code' in error?error.code:'';
-  return {error:code==='23505'?t('duplicate'):t('saveError')};
+  return {error:code==='TR011'?(await getTranslations('Composition'))('invalid'):code==='23505'?t('duplicate'):t('saveError')};
  }
  updateTag('store-catalog');revalidatePath('/','layout');
  // Straight to the new product's own page, where photos and details can be refined.

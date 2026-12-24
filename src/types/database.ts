@@ -991,6 +991,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      store_composition_options: { Args: {target:string}; Returns: {pid:string;sku:string;tr:string|null;en:string|null;available:boolean;units:number|null;sort_order:number|null}[] }
+      store_save_composed_product: { Args: {input:Json;creating:boolean;components:Json}; Returns: undefined }
       store_stock_panel: { Args: Record<string, never>; Returns: Json }
       store_stock_save: { Args: { item:string; mode:string; amount:number; warning:number; revision:number }; Returns: undefined }
       store_sold_out: { Args: Record<string, never>; Returns: string[] }

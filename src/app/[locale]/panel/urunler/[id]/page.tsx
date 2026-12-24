@@ -24,12 +24,13 @@ export default async function ProductEditPage({params, searchParams}: PageProps<
   const session = await staffSession();
   if (!session || !session.can('catalog.edit')) return redirect({href: '/panel/urunler', locale});
   const [t, s, e, x] = await Promise.all([getTranslations('Admin'), getTranslations('AdminShell'), getTranslations('ProductEditor'), getTranslations('ProductTrash')]);
-  const [productResult, categoryResult, settingsResult] = await Promise.all([
+  const [productResult, categoryResult, settingsResult,options] = await Promise.all([
     session.client.from('store_products').select('*,store_product_translations(*),store_product_categories(category_id),store_product_media(path,position)').eq('id', id).maybeSingle(),
     session.client.from('store_categories').select('id,name').order('position'),
-    session.client.from('store_settings').select('*').maybeSingle()
+    session.client.from('store_settings').select('*').maybeSingle(),
+    session.client.rpc('store_composition_options',{target:id})
   ]);
-  if (productResult.error || categoryResult.error) return <><AdminPageHeader title={s('products')}/><p className="notice" role="alert">{t('loadError')}</p></>;
+  if (productResult.error || categoryResult.error || !options.data) return <><AdminPageHeader title={s('products')}/><p className="notice" role="alert">{t('loadError')}</p></>;
   const product = productResult.data;
   if (!product) notFound();
 
@@ -57,7 +58,7 @@ export default async function ProductEditPage({params, searchParams}: PageProps<
       <form action={restoreProduct}><input type="hidden" name="id" value={product.id}/><button className="button button-outline"><AdminIcon name="refresh"/>{x('restore')}</button></form>
       <Link href={{pathname: '/panel/urunler', query: {status: 'trash', confirm: product.id}}} className="text-link">{x('purge')}</Link>
     </div>}
-    <ProductEditor
+    <ProductEditor options={options.data}
       product={{id: product.id, sku: product.sku, kind: product.kind, status: product.status, price: product.price_cents / 100,
         compareAt: merch && product.compare_at_price_cents ? product.compare_at_price_cents / 100 : null, pinned: merch ? product.bestseller_pinned ?? false : null,
         copy: {tr: copy('tr'), en: copy('en')}, slugEn, categories: product.store_product_categories.map(row => row.category_id),

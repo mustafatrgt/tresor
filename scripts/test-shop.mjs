@@ -11,7 +11,7 @@ for (const name of ['sets', 'catalog', 'cart', 'checkout','delivery','menu-categ
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
 writeFileSync(join(folder, 'product-input.js'), ts.transpileModule(readFileSync(new URL('../src/lib/commerce/product-input.ts', import.meta.url), 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
-for(const name of ['order-display','tracking','order-workflow','payment','product-flavors','product-facts','delivery-windows','bulk-pricing']) {
+for(const name of ['composition','order-display','tracking','order-workflow','payment','product-flavors','product-facts','delivery-windows','bulk-pricing']) {
  const code=readFileSync(new URL(`../src/lib/commerce/${name}.ts`,import.meta.url),'utf8');
  writeFileSync(join(folder,`${name}.js`),ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -389,4 +389,18 @@ test('bulk price changes round to whole lira, keep offers honest and never stack
  assert.equal(applyDiscount({price: 140000, compareAt: null}, 0), null);
  assert.deepEqual(removeDiscount({price: 112000, compareAt: 140000}), {price: 140000, compareAt: null});
  assert.deepEqual(removeDiscount({price: 112000, compareAt: 90000}), {price: 112000, compareAt: null});
+});
+
+test('Combination form keeps units paired and rejects duplicate, self and empty selections',()=>{
+ const {readComposition}=require(join(folder,'composition.js'));
+ const data=new FormData();
+ data.set('id','gift');data.set('kind','gift');data.set('structure','combo');
+ assert.equal(readComposition(data),null);
+ for(const id of ['fiesta','candle'])data.append('component',id);
+ data.append('units','1');data.append('units','2');
+ assert.deepEqual(readComposition(data),[{id:'fiesta',quantity:1},{id:'candle',quantity:2}]);
+ data.set('id','fiesta');assert.equal(readComposition(data),null);
+ data.set('id','gift');data.append('component','candle');data.append('units','1');
+ assert.equal(readComposition(data),null);
+ data.set('structure','single');assert.deepEqual(readComposition(data),[]);
 });

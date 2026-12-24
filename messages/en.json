@@ -1303,6 +1303,24 @@
     "statActive": "In progress",
     "statAddresses": "Saved addresses"
   },
+  "Composition": {
+    "title": "Product structure",
+    "hint": "This listing has its own price and photos. Combinations also use stock from each selected item.",
+    "single": "Standalone",
+    "combo": "Combination",
+    "addon": "Choose standalone for an extra.",
+    "minimum": "Add at least two standalone products first.",
+    "disconnect": "Saving removes the component links. Previous orders stay unchanged.",
+    "item": "Product",
+    "pick": "Select product",
+    "inactive": "Unavailable",
+    "quantity": "Quantity",
+    "remove": "Remove item",
+    "add": "Add item",
+    "warning": "An unavailable item prevents sale of this combination.",
+    "packaging": "Enter quantities per combination. Dessert packaging and bags are deducted automatically.",
+    "invalid": "Choose at least two different standalone items. A component of another combination cannot become a combination."
+  },
   "ProductEditor": {
     "title": "Add a new product",
     "intro": "Product code {sku}. Changes reach the shop as soon as you save.",
