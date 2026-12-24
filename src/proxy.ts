@@ -4,7 +4,7 @@ import {NextResponse, type NextRequest} from 'next/server';
 import {maintenanceExempt, maintenanceOn, PREVIEW_COOKIE} from '@/lib/maintenance';
 import {routing} from '@/i18n/routing';
 import {getPathname} from '@/i18n/navigation';
-import {collectionPageHref, legacyCollectionTarget} from '@/lib/collection-pages';
+import {collectionPageHref, findCollectionPage, legacyCollectionTarget} from '@/lib/collection-pages';
 
 // Next.js 16'da `middleware` dosya kuralı `proxy` olarak yeniden adlandırıldı.
 // next-intl'in createMiddleware'i döndürdüğü fonksiyon aynı imzayı kullanır.
@@ -32,6 +32,19 @@ export default async function proxy(request: NextRequest) {
  */
 function movedCollection(request: NextRequest) {
  const {pathname, searchParams} = request.nextUrl;
+ // Resolve previously shared mixed-language links before static page rendering.
+ const detail = /^\/(?:(en|tr)\/)?(koleksiyonlar|collections|ozel-gunler|occasions)\/([^/]+)\/?$/.exec(pathname);
+ if (detail) {
+  const [, prefix, section, slug] = detail;
+  const locale = prefix === 'en' ? 'en' : 'tr';
+  const kind = section === 'collections' || section === 'koleksiyonlar' ? 'collection' : 'occasion';
+  const page = findCollectionPage(kind, slug, locale);
+  if (!page || page.slug[locale] === slug) return null;
+  const url = request.nextUrl.clone();
+  // Keep explicit /tr so next-intl can update the language cookie.
+  url.pathname = (prefix === 'tr' ? '/tr' : '') + getPathname({locale, href: collectionPageHref(page, locale)});
+  return NextResponse.redirect(url, 308);
+ }
  const match = /^(?:\/(tr|en))?\/(?:koleksiyonlar|collections)\/?$/.exec(pathname);
  if (!match || (!searchParams.has('category') && !searchParams.has('occasion'))) return null;
  const locale = match[1] === 'en' || pathname.startsWith('/en') ? 'en' : 'tr';
