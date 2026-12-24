@@ -18,15 +18,18 @@ export const storeCatalogue=cache(async()=>{
  const ranking=client.rpc('store_bestsellers').then(result=>result.error?[]:result.data??[],()=>[]);
  // Sets are optional in the same way: before their migration the shop simply has none.
  const setRows=client.from('store_product_sets').select('id,product_id,name_tr,name_en,price_cents,featured,store_product_set_items(addon_id,quantity)').eq('active',true).order('position').order('created_at').then(result=>result.error?[]:result.data??[],()=>[]);
- const [p,t,c,m,a,r,s]=await Promise.all([
+ const availability=createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,next:{revalidate:15,tags:['store-catalog']}})}});
+ const [p,t,c,m,a,r,s,stock]=await Promise.all([
   client.from('store_products').select('*').eq('status','active').order('created_at'),
   client.from('store_product_translations').select('*'),
   client.from('store_product_categories').select('*'),
   client.from('store_product_media').select('*').order('position'),
   client.from('store_delivery_areas').select('id,city,district,neighborhood').eq('active',true).order('city').order('district').order('neighborhood'),
   ranking,
-  setRows
+  setRows,availability.rpc('store_sold_out')
  ]);
+ if(stock.error && stock.error.code!=='PGRST202') console.warn('Stock availability lookup failed',stock.error.code);
+ const unavailable=new Set(stock.data??[]);
  const rankOf=new Map(r.map(row=>[row.product_id,row.rank])),now=Date.now();
  if(p.error||t.error||c.error||m.error||a.error) throw new Error('Store catalogue is unavailable');
  // English addresses sit on the English copy (optional until 20261216120000_english_slugs.sql is applied).
@@ -35,7 +38,7 @@ export const storeCatalogue=cache(async()=>{
   const view=object(row.presentation), media=m.data.filter(x=>x.product_id===row.id).map(x=>x.path);
   const details=object(view.details);
   const occasion=typeof view.occasion==='string' && occasions.includes(view.occasion as Product['occasion'] & string)?view.occasion as Product['occasion']:null;
-  return {id:row.id,slug:row.slug,slugEn:slugEn.get(row.id)??null,kind:row.kind==='standard'?'standard':row.kind==='addon'?'addon':'gift',price:row.price_cents,occasion,size:view.size==='small'||view.size==='medium'||view.size==='large'?view.size:null,
+  return {soldOut:unavailable.has(row.id),id:row.id,slug:row.slug,slugEn:slugEn.get(row.id)??null,kind:row.kind==='standard'?'standard':row.kind==='addon'?'addon':'gift',price:row.price_cents,occasion,size:view.size==='small'||view.size==='medium'||view.size==='large'?view.size:null,
    image:media[0]??(typeof view.image==='string'?view.image:null),gallery:media,
    galleryAspectRatio:typeof view.galleryAspectRatio==='string'?view.galleryAspectRatio:undefined,
    galleryFit:view.galleryFit==='backdrop'?'backdrop':undefined,
@@ -46,7 +49,7 @@ export const storeCatalogue=cache(async()=>{
  const all=withDemoMerchandising(result);
  const products=all.filter(product=>product.kind!=='addon'),addons=all.filter(product=>product.kind==='addon');
  // A set is offered only while its main product and every add-on in it are on sale.
- const sets:ProductSet[]=s.map(row=>({id:row.id,productId:row.product_id,name:{tr:row.name_tr,en:row.name_en},price:row.price_cents,featured:row.featured,
+ const sets:ProductSet[]=s.map(row=>({soldOut:unavailable.has(setCartId(row.id)),id:row.id,productId:row.product_id,name:{tr:row.name_tr,en:row.name_en},price:row.price_cents,featured:row.featured,
   items:row.store_product_set_items.map(item=>({addonId:item.addon_id,quantity:item.quantity}))}))
   .filter(set=>set.items.length>0&&setPartsTotal(set,all)!==null&&products.some(product=>product.id===set.productId));
  return {products,addons,sets,translations:t.data,areas:a.data};

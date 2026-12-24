@@ -991,6 +991,9 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      store_stock_panel: { Args: Record<string, never>; Returns: Json }
+      store_stock_save: { Args: { item:string; mode:string; amount:number; warning:number; revision:number }; Returns: undefined }
+      store_sold_out: { Args: Record<string, never>; Returns: string[] }
       store_bestsellers: { Args: Record<string, never>; Returns: { product_id: string; rank: number }[] }
       store_change_order_status: { Args: { p_order: string; p_expected: string; p_status: string; p_note?: string }; Returns: undefined }
       store_track_order: { Args: { p_reference: string; p_code: string }; Returns: Json }

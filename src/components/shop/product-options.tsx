@@ -25,17 +25,19 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
   const {add, ready, bag} = useCart();
   const kind=boxKind(product.id);
   const [message, setMessage] = useState(''); const [quantity, setQuantity] = useState(1); const [writing, setWriting] = useState(false); const noteId = useId();
-  const [setId, setSetId] = useState<string | null>(sets.some(set => set.id === initialSet) ? initialSet : null);
+  const [setId, setSetId] = useState<string | null>(sets.some(set => !set.soldOut && set.id === initialSet) ? initialSet : null);
   const [extras, setExtras] = useState<string[]>([]);
   const chosen = sets.find(set => set.id === setId) ?? null;
   // Add-ons already inside the chosen set are not offered again.
-  const offered = addons.filter(addon => addon.price !== null && !chosen?.items.some(item => item.addonId === addon.id));
+  const offered = addons.filter(addon => !addon.soldOut && addon.price !== null && !chosen?.items.some(item => item.addonId === addon.id));
   const picked = offered.filter(addon => extras.includes(addon.id));
+  const unavailable = product.soldOut || chosen?.soldOut;
+  const soldLabel = locale==='tr'?'Geçici olarak tükendi':'Temporarily sold out';
   const unit = chosen ? chosen.price : product.price;
   const total = unit === null ? null : unit * quantity + picked.reduce((sum, addon) => sum + (addon.price ?? 0), 0);
   const toggle = (id: string) => setExtras(old => old.includes(id) ? old.filter(x => x !== id) : [...old, id]);
   const buy = () => {
-    if (unit === null) return;
+    if (unavailable || unit === null) return;
     add({productId: chosen ? setCartId(chosen.id) : product.id, quantity, message}, {product: product.id});
     for (const addon of picked) add({productId: addon.id, quantity: 1, message: ''}, {notify: false});
     setExtras([]);
@@ -51,8 +53,8 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
       {sets.map(set => {
         const saving = setSaving(set, bag);
         return <label className="package-option" key={set.id}>
-          <input type="radio" name={`package-${product.id}`} checked={chosen?.id === set.id} onChange={() => setSetId(set.id)}/>
-          <span className="package-copy"><strong>{p.raw(`${setCartId(set.id)}.name`)}</strong><small>{p.raw(`${setCartId(set.id)}.summary`)}</small></span>
+          <input type="radio" name={`package-${product.id}`} disabled={set.soldOut} checked={chosen?.id === set.id} onChange={() => setSetId(set.id)}/>
+          <span className="package-copy"><strong>{p.raw(`${setCartId(set.id)}.name`)}</strong><small>{set.soldOut ? soldLabel : p.raw(`${setCartId(set.id)}.summary`)}</small></span>
           <span className="package-price">{saving && <s>{money(saving.parts, locale)}</s>}{money(set.price, locale)}{saving && <em>{u('packageSaving', {percent: saving.percent})}</em>}</span>
         </label>;
       })}
@@ -77,7 +79,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
     {kind==='palais' ? <PalaisPreview key={writing ? "writing" : "browsing"} message={message} writing={writing}/> : kind && <BoxPreview kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
     <div className="purchase-row">
       <QuantityStepper value={quantity} onChange={setQuantity} size="lg"/>
-      <button disabled={!ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
+      <button disabled={unavailable || !ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{unavailable ? soldLabel : total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
     </div>
     {note}
     <DeliverySelector addressFields={false}/>

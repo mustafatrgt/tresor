@@ -85,6 +85,8 @@ try {
   })]);
   assert.equal((await one('select sales_live from public.store_settings')).sales_live,false);
   await assert.rejects(saveMode(true,false), error => error.code === '23514');
+  await db.query("select public.store_stock_save('p:redHeartBalloon','count',2,1,0)");
+  await assert.rejects(db.query("select public.store_stock_save('p:redHeartBalloon','count',9,1,0)"),e=>e.code==='TR010');
   await saveMode(false);
   const area = await one('select id,city,district,neighborhood from public.store_delivery_areas where active order by id limit 1');
   const today = (await one(`select ((now() at time zone 'Europe/Istanbul')::date + 1)::text d`)).d;
@@ -104,6 +106,7 @@ try {
   await assert.rejects(place(rehearsal), error => error.code === 'TR004');
   await assert.rejects(place(order()), error => error.code === 'TR005');
   await as('authenticated', {user: ids.customer});
+  await assert.rejects(db.query('select public.store_stock_panel()'), e=>e.code==='42501');
   const purchase=order();
   const placed=(await place(purchase)).rows[0].v;
   assert.match(placed.reference,/^#\d+$/);
@@ -118,12 +121,49 @@ try {
   const wired=(await place(order({payment:'transfer'}))).rows[0].v;
   assert.match(wired.reference,/^#\d+$/);
   assert.ok(wired.paymentDue);
+  assert.ok((await db.query('select public.store_sold_out() id')).rows.some(r=>r.id==='redHeartBalloon'));
+  await assert.rejects(place(order({payment:'transfer'})),e=>e.code==='TR009');
   await as('authenticated', {user:ids.owner, aal:'aal2'});
+  // Two packs consume two boxes, two shared bags and four units of the extra.
+  await db.exec('reset role');
+  await db.exec(`insert into public.store_products(id,slug,sku,kind,status,price_cents,presentation) values
+   ('stockMain','fiesta','STOCKMAIN','standard','active',10000,'{}'),
+   ('stockSecond','dolce','STOCKSECOND','standard','active',10000,'{}'),
+   ('stockExtra','stock-extra','STOCKEXTRA','addon','active',1000,'{}')`);
+  const set=(await one(`insert into public.store_product_sets(product_id,name_tr,name_en,price_cents,active)
+    values('stockMain','Deneme','Test',11000,true) returning id`)).id;
+  await db.query("insert into public.store_product_set_items values($1,'stockExtra',2)",[set]);
+  await as('authenticated',{user:ids.owner,aal:'aal2'});
+  const count=(k,q)=>db.query("select public.store_stock_save($1,'count',$2,1,0)",[k,q]);
+  await count('b:fiesta',4);
+  await count('b:ortak-canta',2);
+  await count('p:stockExtra',3);
+  const balances=async()=> (await one('select public.store_stock_panel() p')).p.rows;
+  const bundle=()=>order({payment:'transfer',items:[{productId:'stockMain',setId:set,quantity:2}],expectedTotal:22000});
+  await assert.rejects(place(bundle()),e=>e.code==='TR009');
+  assert.equal((await balances())['b:ortak-canta'].qty,2);
+  await db.query("select public.store_stock_save('p:stockExtra','add',1,1,1)");
+  const packs=bundle();
+  await place(packs);
+  const afterSale=await balances();
+  assert.equal(afterSale['b:fiesta'].qty,2);
+  assert.equal(afterSale['b:ortak-canta'].qty,0);
+  assert.equal(afterSale['p:stockExtra'].qty,0);
+  assert.ok((await db.query('select public.store_sold_out() id')).rows.some(r=>r.id==='stockSecond'));
+  await db.exec('reset role');
+  await db.query("update public.store_orders set status='cancelled' where idempotency_key=$1",[packs.key]);
+  await as('authenticated',{user:ids.owner,aal:'aal2'});
+  assert.equal((await balances())['p:stockExtra'].qty,4);
+  assert.equal((await balances())['b:ortak-canta'].qty,2);
+  assert.ok(!(await db.query('select public.store_sold_out() id')).rows.some(r=>r.id==='stockSecond'));
   await saveMode(false,false);
   await db.exec('reset role');
   const statusFor = input => one('select is_test,status,payment_status from public.store_orders where idempotency_key=$1',[input.key]);
   assert.deepEqual(await statusFor(rehearsal),{is_test:true,status:'draft',payment_status:'unpaid'});
   assert.deepEqual(await statusFor(purchase),{is_test:false,status:'pending_payment',payment_status:'unpaid'});
+  await db.query("update public.store_orders set status='cancelled' where idempotency_key=$1",[purchase.key]);
+  assert.equal((await one("select qty from store_private.stock where k='p:redHeartBalloon'")).qty,1);
+  console.log('Stock: test isolation, retry, shortage, stale edits and cancellation verified.');
   console.log('Card on delivery verified: guests are refused (TR005), signed-in customers can choose it.');
 
   // ---- Server key: direct API calls are refused once a key is set ------------------------------------------------

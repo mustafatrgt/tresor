@@ -3,6 +3,7 @@ import type {ProductFacts} from '@/lib/commerce/product-facts';
 export const occasions = ['teachers', 'mothers', 'valentines', 'birthday', 'anniversary', 'babalar-gunu', 'doktorlar-gunu', 'hemsireler-gunu', 'kadinlar-gunu', 'eczacilar-gunu', 'dis-hekimleri-gunu', 'muhendisler-gunu', 'avukatlar-gunu', 'polisler-gunu', 'veteriner-hekimler-gunu', 'yilbasi', 'ramazan-bayrami', 'kurban-bayrami', 'mezuniyet', 'soz-nisan', 'dugun-nikah', 'dostluk-gunu', 'buyuklerimize-ozel'] as const;
 export type Occasion = (typeof occasions)[number];
 export type Product = {
+  soldOut?: boolean;
   /** `addon`: plush toy, balloon, candle… sold only next to a main product, never listed on its own. */
   id: string; slug: string; kind: 'gift' | 'standard' | 'addon'; price: number | null;
   /** Address of the English page (/en/product/<slugEn>); without it the English page uses `slug`. */

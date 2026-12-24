@@ -6,6 +6,7 @@ import type {Product} from './catalog';
  * back into the main product plus the set id before the database prices it again.
  */
 export type ProductSet = {
+  soldOut?: boolean;
   id: string; productId: string; name: {tr: string; en: string}; price: number; featured: boolean;
   items: readonly {addonId: string; quantity: number}[];
 };
@@ -31,7 +32,7 @@ export function setPartsTotal(set: ProductSet, catalogue: readonly Product[]) {
 export function setAsProduct(set: ProductSet, catalogue: readonly Product[]): Product | null {
   const main = catalogue.find(p => p.id === set.productId), parts = setPartsTotal(set, catalogue);
   if (!main || parts === null) return null;
-  return {...main, id: setCartId(set.id), price: set.price, compareAtPrice: parts > set.price ? parts : null, bestsellerRank: null, isNew: false};
+  return {...main, soldOut: main.soldOut || set.soldOut, id: setCartId(set.id), price: set.price, compareAtPrice: parts > set.price ? parts : null, bestsellerRank: null, isNew: false};
 }
 
 export function setSaving(set: ProductSet, catalogue: readonly Product[]) {

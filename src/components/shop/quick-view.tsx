@@ -67,7 +67,7 @@ function QuickViewBody({productId,note,close}:{productId:string;note:boolean;clo
     </div>
     <div className="quick-view-buy">
      <QuantityStepper value={quantity} onChange={setQuantity} size="lg"/>
-     <button type="button" className="button purchase-button" disabled={!ready} onClick={()=>{add({productId:product.id,quantity,message});close();}}><Icon name="bag"/>{s('add')}<span className="purchase-total">{money(product.price!*quantity,locale)}</span></button>
+     <button type="button" className="button purchase-button" disabled={!ready||product.soldOut} onClick={()=>{add({productId:product.id,quantity,message});close();}}><Icon name="bag"/>{product.soldOut?(locale==='tr'?'Geçici olarak tükendi':'Temporarily sold out'):s('add')}<span className="purchase-total">{money(product.price!*quantity,locale)}</span></button>
     </div>
    </>}
    <div className="quick-view-links">{canBuy&&<FavoriteButton productId={product.id} name={name} withLabel/>}<Link href={productHref(product,locale)} className="text-link" onClick={close}>{t('details')}<Icon name="arrow" width={16} height={16}/></Link></div>

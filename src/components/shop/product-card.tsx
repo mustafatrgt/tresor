@@ -23,13 +23,14 @@ export function ProductCard({product, headingLevel = 'h3'}: {product: Product; h
       <StoaColumn side="end"/>
       <div className="product-card-media">
         <ProductCardGallery product={{slug:product.slug,slugEn:product.slugEn,image:product.image,gallery:product.gallery}} name={name}/>
-        {product.price !== null && <CardDeliveryBadge/>}
+        {!product.soldOut && product.price !== null && <CardDeliveryBadge/>}
       </div>
       <div className="product-card-body">
         <ProductBadges product={product} className="product-badges card-badges"/>
         <Heading className="product-card-name"><Link href={productHref(product, locale)}>{name}</Link></Heading>
         <span className="product-card-rule" aria-hidden="true"/>
         <PriceTag product={product} className="card-price"/>
+        {product.soldOut && <small>{locale==='tr'?'Geçici olarak tükendi':'Temporarily sold out'}</small>}
       </div>
     </div>
   </article>;

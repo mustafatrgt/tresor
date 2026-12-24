@@ -89,7 +89,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
     ...(product.image ? {image: [absoluteAsset(productImageUrl(product.image))]} : {}), sku: product.slug, brand: {'@type': 'Brand', name: 'Trésor'},
     ...(product.price !== null ? {offers: {'@type': 'Offer', url, price: (product.price / 100).toFixed(2), priceCurrency: 'TRY', itemCondition: 'https://schema.org/NewCondition',
       // While orders are paused in the panel nothing can be bought, so the listing must not claim stock.
-      availability: !hours.orders_open ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock'}} : {}),
+      availability: product.soldOut || !hours.orders_open ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock'}} : {}),
     ...(reviewCount > 0 ? {aggregateRating: {'@type': 'AggregateRating', ratingValue: Math.round(reviewAverage * 10) / 10, reviewCount, bestRating: 5, worstRating: 1}} : {})};
   // Flavours from the panel win; the boxes still described in code fall back to their message texts.
   const flavors = product.flavors?.length

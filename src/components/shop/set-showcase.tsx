@@ -8,7 +8,7 @@ import {Icon} from '@/components/ui';
 
 /** Home-page row of featured sets: a box with its add-ons for one lower price. */
 export async function SetShowcase({sets, bag}: {sets: readonly ProductSet[]; bag: readonly Product[]}) {
-  const featured = sets.filter(set => set.featured).slice(0, 6);
+  const featured = sets.filter(set => set.featured && !set.soldOut).slice(0, 6);
   if (!featured.length) return null;
   const t = await getTranslations('Sets'), p = await getTranslations('Products'), locale = await getLocale();
   return <section className="section container set-showcase" aria-labelledby="sets-title">

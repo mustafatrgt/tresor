@@ -49,7 +49,9 @@ export function CartProvider({children,catalogue,bag,live}: {live:boolean;childr
       return next;
     });
   }, []);
-  const add = (item: Omit<CartItem, 'key'>, options: AddOptions = {}) => {commit(old => {
+  const add = (item: Omit<CartItem, 'key'>, options: AddOptions = {}) => {
+    if (bag.some(p=>p.id===item.productId && p.soldOut)) return;
+    commit(old => {
     const key = JSON.stringify(item.occasion?[item.productId,item.message,null,item.occasion]:[item.productId,item.message,null]);
     const existing = old.find(i => i.key === key);
     return existing ? old.map(i => i.key === key ? {...i, quantity: Math.min(20, i.quantity + item.quantity)} : i) : [...old, {...item, key}];

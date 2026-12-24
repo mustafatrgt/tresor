@@ -1,6 +1,6 @@
 'use server';
 import {getLocale,getTranslations} from 'next-intl/server';
-import {revalidatePath} from 'next/cache';
+import {revalidatePath,updateTag} from 'next/cache';
 import {createStoreClient} from '@/lib/supabase/server';
 import {validStreet} from '@/lib/delivery';
 import type {Json} from '@/types/database';
@@ -77,10 +77,12 @@ export async function createTestOrder(form:FormData) {
  if(error?.code==='TR005') return {error:t('codSignIn')};
  if(error?.code==='TR006') return {error:fulfillment==='pickup'?(await getTranslations('Pickup'))('closedToday'):t('windowUnavailable')};
  if(error?.code==='TR007') return {error:(await getTranslations('Delivery'))('tooFar')};
+ if(error?.code==='TR009') return {error:input.locale==='tr'?'Sepetinizdeki ürünler için yeterli stok kalmadı. Sepetinizi kontrol edip adedi azaltın.':'Insufficient stock. Check your cart and reduce the quantity.'};
  if(error?.code==='TR008') return {error:(await getTranslations('Delivery'))('pinRequired')};
  // A refused coupon is an answer, not an error, so the database can count wrong guesses.
  if(!error&&data&&typeof data==='object'&&!Array.isArray(data)&&data.error==='coupon') return {error:await couponMessage(data.reason)};
  if(error||!data||typeof data!=='object'||Array.isArray(data)||typeof data.reference!=='string'||typeof data.total!=='number'||typeof data.trackingCode!=='string') return {error:t('saveError')};
+ if(payment)updateTag('store-catalog');
  // Keep the acceptance of the pre-contract form and the sales agreement with the order: when, and which revision.
  // The order already exists, so a failure here is logged rather than shown to the shopper.
  const consent=await client.rpc('store_record_legal_consent',{p_reference:data.reference,p_code:data.trackingCode,p_version:legalUpdated});
