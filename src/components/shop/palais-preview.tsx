@@ -73,7 +73,7 @@ export function PalaisPreview({message,writing}:{message:string;writing:boolean}
  }
  const open=view==='open'||view==='note';
  const flavors=tr?['Fıstık','Kakao','Çilek','Yaban mersini','Çikolata']:['Pistachio','Cocoa','Strawberry','Blueberry','Chocolate'];
- const box=visible?<div className={styles.box} data-palais={writing?"writing":"browse"}>
+ const box=visible?<div className={styles.box}>
  {failed?<p>{tr?'3D görünüm açılamadı. Notunu yine de ekleyebilirsin.':'3D unavailable. You can still add your note.'}</p>:<>
  <canvas ref={canvas} aria-label={tr?'Votre Palais kutusu':'Votre Palais box'}/>
  <div className={styles.controls}>
