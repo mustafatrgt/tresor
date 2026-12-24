@@ -4,6 +4,8 @@ import {redirect} from '@/i18n/panel-navigation';
 import {staffSession} from '@/lib/supabase/server';
 import {AdminPageHeader} from '@/components/admin/page-header';
 import {PACKAGING} from '@/lib/packaging/catalog';
+import {adminProductImage} from '@/lib/admin/product-image';
+import {StockList} from './stock-list';
 import css from './stock.module.css';
 
 export const dynamic='force-dynamic';
@@ -28,38 +30,20 @@ export default async function Inventory({params,searchParams}:{params:Promise<{l
  setRequestLocale(locale);
  const session=await staffSession();
  if(!session?.can('catalog.edit'))return redirect({href:'/panel',locale});
- const tr=locale==='tr',t=await getTranslations('Packaging');
+ const tr=locale==='tr',t=await getTranslations('Packaging'),shell=await getTranslations('AdminShell');
  const [panel,products]=await Promise.all([session.client.rpc('store_stock_panel'),session.client.from('store_products')
- .select('id,sku,kind,store_product_translations(locale,name)').is('deleted_at',null).neq('status','archived').order('sku')]);
- const title=<AdminPageHeader title={tr?'Stok yönetimi':'Inventory'} intro={tr?'Her kutu için bir ambalaj ve bir çanta kullanılır. Fiesta, Dolce ve Kaleido aynı çantayı paylaşır. Test siparişleri stoktan düşmez.':'Each box uses one package and one bag. Fiesta, Dolce and Kaleido share a bag. Test orders do not consume stock.'}/>;
+ .select('id,sku,kind,presentation,store_product_media(path,position),store_product_translations(locale,name)').is('deleted_at',null).neq('status','archived').order('sku')]);
+ const title=<AdminPageHeader section={shell('groupCatalog')} title={tr?'Stok yönetimi':'Inventory'} intro={tr?'Her kutu için bir ambalaj ve bir çanta kullanılır. Fiesta, Dolce ve Kaleido aynı çantayı paylaşır. Test siparişleri stoktan düşmez.':'Each box uses one package and one bag. Fiesta, Dolce and Kaleido share a bag. Test orders do not consume stock.'}/>;
  if(!panel.data||panel.error||products.error)return <>{title}<p className="notice" role="alert">{tr?'Stok bilgileri yüklenemedi. Veritabanı güncellemesini kontrol edin.':'Stock unavailable. Check the database migration.'}</p></>;
  const {rows,history}=panel.data as unknown as Panel;
- const items=[...PACKAGING.map(p=>({k:'b:'+p.slug,name:t(`items.${p.slug}.name`),group:0})),
- ...products.data.map(p=>({k:'p:'+p.id,name:p.store_product_translations.find(x=>x.locale===locale)?.name||p.sku,group:p.kind==='addon'?1:2}))];
- const labels=tr?['Ambalajlar','Ekstralar','Ana ürünler']:['Packaging','Extras','Main products'];
+ const items=[...PACKAGING.map(p=>({k:'b:'+p.slug,name:t(`items.${p.slug}.name`),sku:t(`items.${p.slug}.kind`),image:null,group:0})),
+ ...products.data.map(p=>({k:'p:'+p.id,name:p.store_product_translations.find(x=>x.locale===locale)?.name||p.sku,sku:p.sku,image:adminProductImage(p),group:p.kind==='addon'?1:2}))];
  const reasons:Record<string,string>=tr?{count:'Sayım',add:'Giriş',remove:'Çıkış',unlimited:'Sınırsız',sale:'Sipariş',cancel:'İptal'}:{count:'Count',add:'Receipt',remove:'Removal',unlimited:'Unlimited',sale:'Order',cancel:'Cancellation'};
  const alerts:Record<string,string>=tr?{saved:'Stok güncellendi.',short:'Çıkış adedi mevcut stoktan fazla.',stale:'Stok değişti. Güncel miktarı kontrol edip tekrar deneyin.',failed:'Kaydedilemedi. Değerleri kontrol edin.'}:{saved:'Stock updated.',short:'Insufficient stock.',stale:'Stock changed. Review and retry.',failed:'Check the values and retry.'};
  const {result}=await searchParams;
- const low=items.filter(({k})=>{const s=rows?.[k];return s?.tracked&&s.qty<=s.threshold;});
  return <>{title}
- {result&&Object.hasOwn(alerts,result)&&<p role="status" className="notice">{alerts[result]}</p>}
- {low.length>0&&<p className={css.alert}>{tr?'Kritik stok':'Low stock'} · {low.map(({k,name})=>name+' ('+rows?.[k].qty+')').join(' · ')}</p>}
- {labels.map((label,index)=><section key={label} className="admin-card">
- <header className="admin-card-head"><h2>{label}</h2></header>
- {!items.some(i=>i.group===index)&&<p className="admin-muted">{tr?'Henüz kayıt yok.':'No items yet.'}</p>}
- {items.filter(i=>i.group===index).map(({k,name})=>{
- const s=rows?.[k]??{tracked:false,qty:0,threshold:3,rev:0};
- return <details className={css.row} key={k+s.rev}>
- <summary><strong>{name}</strong><span data-low={s.tracked&&s.qty<=s.threshold}>{!s.tracked?reasons.unlimited:s.qty===0?(tr?'Tükendi':'Sold out'):s.qty+(tr?' adet':' units')}</span></summary>
- <form action={save}>
- <input type="hidden" name="item" value={k}/><input type="hidden" name="revision" value={s.rev}/>
- <label>{tr?'İşlem':'Action'}<select name="mode" defaultValue={s.tracked?'count':'unlimited'}>
- {['count','add','remove','unlimited'].map(v=><option key={v} value={v}>{reasons[v]}</option>)}</select></label>
- <label>{tr?'Adet':'Quantity'}<input type="number" name="amount" required min="0" max="1000000" defaultValue={s.qty}/></label>
- <label>{tr?'Uyarı eşiği':'Low stock at'}<input type="number" name="warning" required min="0" max="1000000" defaultValue={s.threshold}/></label>
- <button className="button">{tr?'Kaydet':'Save'}</button>
- <small>{tr?'Sayım toplam adedi belirler. Giriş ekler, çıkış düşer. Sınırsız modda adet değişmez.':'Count sets the total. Receipt adds, removal subtracts. Unlimited keeps the balance.'}</small>
- </form></details>})}</section>)}
+ {result&&Object.hasOwn(alerts,result)&&<p role="status" className={result==='saved'?'admin-flash':'notice'}>{alerts[result]}</p>}
+ <StockList items={items.map(i=>({...i,...(rows?.[i.k]??{tracked:false,qty:0,threshold:3,rev:0})}))} save={save}/>
  <section className="admin-card"><header className="admin-card-head"><h2>{tr?'Son 100 stok hareketi':'Last 100 stock movements'}</h2></header>
  {!history?.length&&<p className="admin-muted">{tr?'Henüz stok hareketi yok.':'No movements yet.'}</p>}
  {history?.map(h=><div className={css.log} key={h.seq}><time>{new Date(h.happened).toLocaleString(tr?'tr-TR':'en-GB',{timeZone:'Europe/Istanbul',dateStyle:'short',timeStyle:'short'})}</time>
