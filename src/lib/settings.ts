@@ -10,7 +10,7 @@ export type StoreSettings = Omit<Database['public']['Tables']['store_settings'][
 
 /** What the shop uses until an owner saves settings, or when the settings migration is not applied yet. */
 export const defaultSettings: StoreSettings = {
- maintenance:false,maintenance_title_tr:'',maintenance_title_en:'',maintenance_message_tr:'',maintenance_message_en:'',
+ sales_live:false,maintenance:false,maintenance_title_tr:'',maintenance_title_en:'',maintenance_message_tr:'',maintenance_message_en:'',
  orders_open:true,orders_closed_message_tr:'',orders_closed_message_en:'',announcement_tr:'',announcement_en:'',
  contact_phone:'',contact_email:'',whatsapp:'',instagram:'',address:'',updated_at:'',
  vat_rate:20,transfer_enabled:false,transfer_accounts:[],transfer_hours:24,transfer_note_tr:'',transfer_note_en:'',

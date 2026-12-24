@@ -119,7 +119,7 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
       </div>
 
       <aside className="od-side">
-        <OrderStatusForm key={order.status} order={order} may={{manage:session.can('orders.manage'),cancel:session.can('orders.cancel')}}/>
+        <OrderStatusForm key={order.status+order.payment_status} order={order} may={{manage:session.can('orders.manage'),cancel:session.can('orders.cancel')}}/>
         <OrderPayment id={order.id} method={method} paid={order.payment_status==='paid'} overdue={paymentOverdue(order)} due={when(order.payment_due_at)} paidAt={when(order.paid_at)} canConfirm={session.can('orders.cancel')} cancelled={order.status==='cancelled'}/>
 
         <section className="order-detail-card od-card" aria-labelledby="od-customer">

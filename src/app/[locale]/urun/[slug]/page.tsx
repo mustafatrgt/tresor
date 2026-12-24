@@ -156,7 +156,7 @@ export default async function ProductPage({params}: PageProps<'/[locale]/urun/[s
     <ProductFaq name={name} locale={locale} deadline={deadline} areas={areas} flavors={flavors.map(flavor => flavor.name)} allergens={facts.allergens} storage={storage}/>
     {recommendations.length > 0 && <section className="section"><div className="section-heading"><h2>{t('crossSellTitle')}</h2></div><ProductGrid className="related-grid">{recommendations.map(item => <ProductCard key={item.id} product={item}/>)}</ProductGrid></section>}
     <RecentlyViewed productId={product.id}/>
-    <p className="preview-note">{t('preview')}</p>
+    {!hours.sales_live&&<p className="preview-note">{t('preview')}</p>}
     {related.length > 0 && <section className="section"><div className="section-heading"><h2>{t('related')}</h2></div><ProductGrid className="related-grid">{related.map(p => <ProductCard key={p.id} product={p}/>)}</ProductGrid></section>}
     {siteUrl && <JsonLd data={productJsonLd}/>}
     <BreadcrumbJsonLd locale={locale} items={[{name: n('home'), page: '/'}, {name: t('collection'), page: '/koleksiyonlar'}, {name, page: code => productHref(product, code)}]}/>

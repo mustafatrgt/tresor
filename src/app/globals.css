@@ -4900,3 +4900,12 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .delivery-map-status[data-state=tooFar] { color:var(--color-cream); background:var(--color-bordo); }
 .dp-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:14px; max-width:620px; }
 .delivery-map-auto { margin:0; font-size:12px; line-height:1.5; color:var(--color-bordo-light); }
+
+/* Payment settings */
+.sales-modes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.sales-modes label,.sales-confirm {display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.sales-modes label {padding:18px;border:1px solid var(--hairline);border-radius:12px}
+.sales-modes label:has(:checked) {border-color:var(--color-gold-deep);background:color-mix(in srgb,var(--color-gold) 8%,transparent)}
+.sales-modes small {display:block;margin-top:5px;line-height:1.5}
+.sales-modes input,.sales-confirm input {accent-color:var(--color-bordo);width:17px;height:17px;margin-top:3px;flex:none}
+.sales-confirm {font-size:14px;line-height:1.5}

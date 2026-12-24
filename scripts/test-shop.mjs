@@ -6,36 +6,66 @@ import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 const folder = mkdtempSync(join(tmpdir(), 'tresor-tests-'));
-for (const name of ['catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures','password-recovery','product-lists','merchandising','consent','legal-pages']) {
+for (const name of ['sets', 'catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures','password-recovery','product-lists','merchandising','consent','legal-pages']) {
  const code = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), 'utf8');
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
 writeFileSync(join(folder, 'product-input.js'), ts.transpileModule(readFileSync(new URL('../src/lib/commerce/product-input.ts', import.meta.url), 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
-for(const name of ['order-display','tracking','order-workflow','payment','product-facts','delivery-windows','bulk-pricing']) {
+for(const name of ['order-display','tracking','order-workflow','payment','product-flavors','product-facts','delivery-windows','bulk-pricing']) {
  const code=readFileSync(new URL(`../src/lib/commerce/${name}.ts`,import.meta.url),'utf8');
  writeFileSync(join(folder,`${name}.js`),ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText);
 }
 const require = createRequire(import.meta.url);
-const {configPrice, validConfig} = require(join(folder, 'catalog.js'));
-const {parseCart, cartTotal, itemImage} = require(join(folder, 'cart.js'));
+const {occasions, validConfig} = require(join(folder, 'catalog.js'));
+const {parseCart, cartTotal, itemImage, couponDiscount} = require(join(folder, 'cart.js'));
 const {validPhone, localDate, testReceipt} = require(join(folder, 'checkout.js'));
 const config = {occasion: 'teachers', color: 'green', size: 'medium', contents: ['macarons', 'flowers'], message: 'Teşekkürler'};
 after(() => rmSync(folder, {recursive: true}));
-test('custom pricing uses integer cents and includes every selected content', () => {assert.equal(configPrice(config), 160000); assert.equal(cartTotal([{productId:'custom', config, quantity: 2}]), 320000);});
-test('invalid quantities and stale products never enter the restored bag', () => {
- const valid = {key:'one', productId:'teacher', quantity:2, message:''};
- const data = [valid, {...valid, quantity:-1}, {...valid, quantity:1.5}, {...valid, quantity:21}, {...valid, productId:'missing'}, {...valid, config}, {...valid, message:'x'.repeat(121)}];
- assert.deepEqual(parseCart(JSON.stringify(data)), [valid]);
- assert.deepEqual(parseCart('{broken'), []);
- assert.deepEqual(parseCart('{"not":"array"}'), []);
+// Catalogue snapshots in kuruş. Prices and add-ons here are test data, never written to the shop.
+const product = (id,price,kind='standard') => ({
+ id,slug:id,kind,price,image:id+'.webp',gallery:[],occasion:null,size:null
+});
+const mains = [product('fiesta',190000),product('dolce',209000),product('kaleido',194500),product('votre-palais',289000)];
+const catalogue = [...mains,product('flowers',45000,'addon'),product('plush',35000,'addon'),
+ product('balloon',41500,'addon'),product('candle',2500,'addon'),product('unpriced',null,'addon')];
+const line = (productId,quantity=1,message='') => ({key:productId,productId,quantity,message});
+const restore = (items,products=catalogue) => parseCart(JSON.stringify(items),products);
+const {setAsProduct,setIdOf,setPartsTotal,setSaving}=require(join(folder,'sets.js'));
+const giftSet = {id:'celebration',productId:'fiesta',price:300000,
+ items:['flowers','plush','balloon','candle'].map(addonId=>({addonId,quantity:1}))};
+
+test('Fiesta plus four extras uses the set price once and computes savings in kuruş',()=>{
+ assert.equal(setPartsTotal(giftSet,catalogue),314000);
+ assert.deepEqual(setSaving(giftSet,catalogue),{amount:14000,percent:4,parts:314000});
+ const set=setAsProduct(giftSet,catalogue);
+ assert.equal(set.id,'set:celebration');
+ assert.equal(setIdOf(set.id),'celebration');
+ assert.equal(set.compareAtPrice,314000);
+ const bag=[...catalogue,set];
+ const saved=[line(set.id,2,'İyi ki varsın!')];
+ assert.deepEqual(restore(saved,bag),saved);
+ assert.equal(cartTotal(restore(saved,bag),bag),600000);
+ assert.deepEqual(restore(saved),[]);
+});
+test('invalid quantities, missing products and obsolete box configurations cannot return to the bag',()=>{
+ const valid=line('fiesta',2);
+ const data=[valid,...[-1,0,1.5,21].map(q=>line('fiesta',q)),line('missing'),line('unpriced'),
+  {...valid,config},line('fiesta',1,'x'.repeat(121))];
+ assert.deepEqual(restore(data),[valid]);
+ assert.deepEqual(parseCart('{broken',catalogue),[]);
+ assert.deepEqual(parseCart('{"not":"array"}',catalogue),[]);
 });
 test('custom box capacity, duplicates and unknown selections are rejected', () => {
  assert.equal(validConfig(config), true);
  for (const invalid of [{...config, contents:[]}, {...config, contents:['macarons','macarons']}, {...config, contents:['missing']}, {...config, size:'small', contents:['macarons','flowers','rose']}, {...config, size:'missing'}, {...config, occasion:'missing'}]) assert.equal(validConfig(invalid), false);
 });
-test('saved custom bags are recalculated rather than trusting a stored price', () => {
- const item = {key:'custom', productId:'custom', quantity:1, message:'', config, price:1};
- const restored = parseCart(JSON.stringify([item])); assert.equal(cartTotal(restored), 160000);
+test('restored carts use updated prices and ignore prices from browser storage',()=>{
+ const saved=[{...line('dolce',2),price:1},{...line('custom'),config}];
+ const updated=[product('dolce',210050)];
+ const restored=restore(saved,updated);
+ assert.equal(restored.length,1);
+ assert.equal(cartTotal(restored,updated),420100);
+ assert.equal(cartTotal(restored,catalogue),418000);
 });
 test('checkout phone validation and test receipt cannot create payment claims', () => {
  assert.equal(validPhone('+90 555 000 00 00'), true); assert.equal(validPhone('abcdefghij'), false); assert.equal(validPhone('555'), false);
@@ -46,51 +76,45 @@ test('TR and EN have identical translation trees', () => {
  const keys = (data, prefix = '') => Object.entries(data).flatMap(([k,v]) => typeof v === 'object' ? keys(v, `${prefix}${k}.`) : `${prefix}${k}`).sort();
  assert.deepEqual(keys(JSON.parse(readFileSync(new URL('../messages/tr.json', import.meta.url)))), keys(JSON.parse(readFileSync(new URL('../messages/en.json', import.meta.url)))));
 });
-test('Base Cheesecake is one assorted box priced at 1945 TRY with eight distinct flavours', () => {
- const {getProduct, cheesecakeFlavors} = require(join(folder, 'catalog.js'));
- const cheesecake = getProduct('base-cheesecake');
- assert.equal(cheesecake.kind, 'standard');
- assert.equal(cheesecake.price, 194500);
- assert.equal(cheesecakeFlavors.length, 8);
- assert.equal(new Set(cheesecakeFlavors).size, 8);
- const item = {key:'cheesecake', productId:'baseCheesecake', quantity:2, message:''};
- assert.deepEqual(parseCart(JSON.stringify([item])), [item]);
- assert.equal(cartTotal([item]), 389000);
+test('all four main boxes keep their own prices, quantities and notes on reload',()=>{
+ const items=mains.map((p,i)=>line(p.id,i+1,'Hediye '+i));
+ const saved=restore(items);
+ assert.deepEqual(saved,items);
+ assert.deepEqual(saved.map(i=>cartTotal([i],catalogue)),[190000,418000,583500,1156000]);
+ assert.equal(cartTotal(saved,catalogue),2347500);
 });
-test('standard products keep their own flavour lists and specifications', () => {
- const {getProduct, waffleTacoFlavors} = require(join(folder, 'catalog.js'));
- const waffle = getProduct('waffle-taco');
- const cheesecake = getProduct('base-cheesecake');
- assert.equal(waffle.kind, 'standard');
- assert.equal(waffle.price, 224500);
- const waffleItem = {key:'waffle', productId:'waffleTaco', quantity:2, message:''};
- assert.deepEqual(parseCart(JSON.stringify([waffleItem])), [waffleItem]);
- assert.equal(cartTotal([waffleItem]), 449000);
- assert.equal(waffle.details.namespace, 'WaffleTaco');
- assert.equal(cheesecake.details.namespace, 'Cheesecake');
- assert.equal(waffleTacoFlavors.length, 8);
- assert.equal(new Set(waffleTacoFlavors).size, 8);
- const tr = JSON.parse(readFileSync(new URL('../messages/tr.json', import.meta.url)));
- assert.equal(tr.WaffleTaco.weightValue, '1100–1350 g');
- assert.equal(tr.Cheesecake.weightValue, '1400–1750 g');
- assert.match(tr.WaffleTaco.flavors.bounty.description, /altın çilek/);
+test('panel flavours keep translations, photos and allergens without leaking between boxes',()=>{
+ const {readFlavors,flavorName}=require(join(folder,'product-flavors.js'));
+ const image='showcase/flavors/cocoa.webp';
+ const a=readFlavors([{name:{tr:' Kakao ',en:'Cocoa'},note:{tr:'Bitter'},image,allergens:['milk','milk','unknown']},null,{name:{tr:''}}]);
+ const b=readFlavors([{name:{tr:'Çilek'},image:'invalid'}]);
+ assert.equal(a.length,1);
+ assert.equal(flavorName(a[0],'en'),'Cocoa');
+ assert.equal(flavorName(a[0],'tr'),'Kakao');
+ assert.equal(a[0].image,image);
+ assert.equal(a[0].note.tr,'Bitter');
+ assert.deepEqual(a[0].allergens,['milk']);
+ assert.equal(flavorName(b[0],'en'),'Çilek');
+ assert.equal(b[0].image,null);
+ assert.deepEqual(b[0].allergens,[]);
 });
-test('San Sebastian Magnum preserves its eight flavours, box price and own specifications', () => {
- const {getProduct, sanSebastianFlavors} = require(join(folder, 'catalog.js'));
- const product = getProduct('san-sebastian-magnum');
- assert.equal(product.price, 289000);
- assert.equal(product.details.namespace, 'SanSebastianMagnum');
- assert.equal(sanSebastianFlavors.length, 8);
- assert.equal(new Set(sanSebastianFlavors).size, 8);
- assert.equal(product.details.specs.includes('servings'), false);
- const item = {key:'san-sebastian', productId:'sanSebastianMagnum', quantity:2, message:''};
- assert.deepEqual(parseCart(JSON.stringify([item])), [item]);
- assert.equal(cartTotal([item]), 578000);
- const tr = JSON.parse(readFileSync(new URL('../messages/tr.json', import.meta.url)));
- assert.equal(tr.SanSebastianMagnum.weightValue, '1800–2100 g');
- assert.equal(tr.SanSebastianMagnum.flavors.lotus.description, 'Karamelli çikolata');
+test('sets require available parts and count repeated extras without false discounts',()=>{
+ for(const id of ['flowers','fiesta']){
+  assert.equal(setAsProduct(giftSet,catalogue.filter(p=>p.id!==id)),null);
+  assert.equal(setAsProduct(giftSet,catalogue.map(p=>p.id===id?{...p,price:null}:p)),null);
+ }
+ const set={...giftSet,price:195000,items:[{addonId:'candle',quantity:2}]};
+ assert.equal(setPartsTotal(set,catalogue),195000);
+ assert.equal(setSaving(set,catalogue),null);
+ assert.equal(setAsProduct(set,catalogue).compareAtPrice,null);
 });
-
+test('coupons respect minimums and cannot exceed the remaining total after pickup discount',()=>{
+ const coupon={kind:'percent',value:10,minimum:190000};
+ assert.equal(couponDiscount(coupon,189999),0);
+ assert.equal(couponDiscount(coupon,190000),19000);
+ assert.equal(couponDiscount({...coupon,kind:'fixed',value:200000},190000,10000),180000);
+ assert.equal(couponDiscount(null,190000),0);
+});
 test('database catalogue products keep their live prices and survive restored carts', () => {
  const product={id:'p_database',slug:'yeni-urun',kind:'gift',price:129950,image:null,gallery:[],occasion:null,size:null};
  const item={key:'db',productId:product.id,quantity:2,message:''};
@@ -105,12 +129,13 @@ test('product input accepts Turkish price notation and creates stable Turkish sl
  for(const input of ['-1','1.999','1e3','Infinity','']) assert.equal(productPrice(input),null);
 });
 
-test('missing product photos stay empty instead of being replaced by the brand logo',()=>{
- assert.equal(itemImage({productId:'magnoliaPistachioRaspberry'}),null);
- assert.equal(itemImage({productId:'redHeartBalloon'}),'red-heart-balloon.webp');
- assert.equal(itemImage({productId:'custom',config}),'box-teachers.webp');
+test('product and set images follow the current catalogue without a logo fallback',()=>{
+ const set=setAsProduct(giftSet,catalogue);
+ assert.equal(itemImage(line(set.id),[set]),'fiesta.webp');
+ assert.equal(itemImage(line('balloon'),catalogue),'balloon.webp');
+ assert.equal(itemImage(line('fiesta'),[{...mains[0],image:null}]),null);
+ assert.equal(itemImage(line('removed'),catalogue),null);
 });
-
 test('delivery selection restores only a currently enabled area and resets stale choices',()=>{
  const {deliverySelection}=require(join(folder,'delivery.js'));
  const areas=[{id:'one',city:'Adana',district:'Seyhan',neighborhood:'Alidede'}];
@@ -145,6 +170,13 @@ test('tracking credentials require both a reference and a random private code',(
 
 test('order action choices preserve payment gates and collection route',()=>{
  const {nextOrderStatuses}=require(join(folder,'order-workflow.js'));
+ const cod={payment_method:'cod',payment_status:'unpaid',status:'pending_payment',fulfillment_method:'delivery',is_test:false};
+ const staff={manage:true,cancel:false};
+ assert.deepEqual(nextOrderStatuses(cod,staff),['confirmed']);
+ assert.deepEqual(nextOrderStatuses({...cod,is_test:true},staff),[]);
+ assert.deepEqual(nextOrderStatuses({...cod,status:'preparing'},staff),['out_for_delivery']);
+ assert.deepEqual(nextOrderStatuses({...cod,status:'preparing',fulfillment_method:'pickup'},staff),[]);
+ assert.deepEqual(nextOrderStatuses({...cod,status:'out_for_delivery'},staff),[]);
  const base={status:'preparing',payment_status:'paid',is_test:false,fulfillment_method:'delivery'};
  assert.deepEqual(nextOrderStatuses(base,{manage:true,cancel:false}),['out_for_delivery']);
  assert.deepEqual(nextOrderStatuses({...base,fulfillment_method:'pickup'},{manage:true,cancel:false}),['delivered']);
@@ -167,34 +199,38 @@ test('special day navigation has unique, translated categories and valid banners
  for(const id of ['doktorlar-gunu','hemsireler-gunu','babalar-gunu']) assert.ok(specialDayCategories.some(category=>category.id===id));
 });
 
-test('every builder occasion validates, restores and has a translated label and banner',()=>{
- const {occasions,validConfig,configImage}=require(join(folder,'catalog.js'));
+test('every occasion survives cart restoration and has a translated label and banner',()=>{
  const {categoryPresentation}=require(join(folder,'category-presentation.js'));
+ const translations=['tr','en'].map(locale=>JSON.parse(readFileSync(new URL('../messages/'+locale+'.json',import.meta.url),'utf8')));
  assert.equal(occasions.length,23);
- for(const day of occasions){
-  const box={...config,occasion:day};assert.equal(validConfig(box),true);
-  assert.equal(parseCart(JSON.stringify([{key:day,productId:'custom',quantity:1,message:'',config:box}]))[0].config.occasion,day);
-  assert.ok(configImage(box));
-  for(const locale of ['tr','en']){const messages=JSON.parse(readFileSync(new URL(`../messages/${locale}.json`,import.meta.url),'utf8'));assert.ok(messages.Occasions[day]);const view=categoryPresentation('',day);assert.ok(view.theme);assert.ok(messages.CategoryHero.messages[view.copyKey]);}
+ for(const occasion of occasions){
+  const item={...line('fiesta',1,'Sevgilerle'),occasion};
+  assert.deepEqual(restore([item]),[item]);
+  const view=categoryPresentation('',occasion);
+  assert.ok(view.theme);
+  for(const messages of translations){
+   assert.ok(messages.Occasions[occasion]);
+   assert.ok(messages.CategoryHero.messages[view.copyKey]);
+  }
  }
 });
-
-test('product personalisation charges only live products and preserves occasion and note',()=>{
+test('personalisation preserves the occasion and the main gift note, charging each extra once',()=>{
  const {personalizationPlan}=require(join(folder,'personalization.js'));
- const {products}=require(join(folder,'catalog.js'));
- const catalogue=products.map(product=>product.id==='redHeartBalloon'?{...product,categoryIds:['ucan-balon']}:product);
- const plan=personalizationPlan(catalogue,'baseCheesecake',['redHeartBalloon'],'doktorlar-gunu','İyi ki varsınız');
- assert.equal(plan.total,194500+41500);assert.equal(plan.items.length,2);
- assert.equal(plan.items[0].message,'İyi ki varsınız');assert.equal(plan.items[1].message,'');
- const restored=parseCart(JSON.stringify(plan.items.map((item,index)=>({...item,key:String(index)}))),catalogue);
- assert.equal(restored.length,2);assert.equal(cartTotal(restored,catalogue),236000);assert.equal(restored[0].occasion,'doktorlar-gunu');
- assert.equal(personalizationPlan(catalogue,'baseCheesecake',[],'birthday','').total,194500);
- for(const extras of [['redHeartBalloon','redHeartBalloon'],['missing'],['teacher']])assert.equal(personalizationPlan(catalogue,'baseCheesecake',extras,'birthday',''),null);
- assert.equal(personalizationPlan(catalogue,'teacher',[],'birthday',''),null);
- assert.equal(personalizationPlan(catalogue,'baseCheesecake',[],'unknown',''),null);
- assert.equal(parseCart(JSON.stringify([{key:'x',productId:'baseCheesecake',quantity:1,message:'',occasion:'unknown'}]),catalogue).length,0);
+ const plan=(extras,day='doktorlar-gunu',message='İyi ki varsınız')=>personalizationPlan(catalogue,'kaleido',extras,day,message);
+ const result=plan(['balloon']);
+ assert.equal(result.total,236000);
+ assert.deepEqual(result.items.map(i=>i.message),['İyi ki varsınız','']);
+ const restored=restore(result.items.map((item,index)=>({...item,key:String(index)})));
+ assert.equal(restored.length,2);
+ assert.equal(cartTotal(restored,catalogue),236000);
+ assert.equal(restored[0].occasion,'doktorlar-gunu');
+ assert.equal(plan([],'birthday','x'.repeat(120)).total,194500);
+ assert.equal(plan([],'birthday','x'.repeat(121)),null);
+ for(const extras of [['balloon','balloon'],['missing'],['unpriced'],['dolce']])assert.equal(plan(extras),null);
+ assert.equal(personalizationPlan(catalogue,'missing',[],'birthday',''),null);
+ assert.equal(plan([],'unknown'),null);
+ assert.deepEqual(restore([{...line('kaleido'),occasion:'unknown'}]),[]);
 });
-
 test('mobile gallery single taps advance once and double taps zoom without changing photos',t=>{
  t.mock.timers.enable({apis:['setTimeout']});
  const {createGalleryGestures}=require(join(folder,'gallery-gestures.js'));

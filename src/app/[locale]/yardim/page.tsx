@@ -24,7 +24,7 @@ export default async function HelpPage({params}: PageProps<'/[locale]/yardim'>) 
   const deadline = sameDayDeadline(windows, cutoff), list = listFormat(locale);
 
   // Real payment methods are on once transfer (with an account) or card on delivery is enabled; until then checkout runs test orders.
-  const methods = [settings.transfer_enabled && bankAccounts(settings).length ? t('methodTransfer') : '', settings.cod_enabled ? t('methodCod') : ''].filter(Boolean);
+  const methods = !settings.sales_live ? [] : [settings.transfer_enabled && bankAccounts(settings).length ? t('methodTransfer') : '', settings.cod_enabled ? t('methodCod') : ''].filter(Boolean);
   const ordering = !settings.orders_open ? localized(settings, 'orders_closed_message', locale) || checkout('pausedMessage')
     : methods.length ? t('a3Live', {methods: list(methods)}) : t('a3');
 

@@ -16,7 +16,7 @@ export default async function PaymentSettingsPage({params}: PageProps<'/[locale]
   const t = await getTranslations('Payments');
   const {data, error} = await session.client.from('store_settings').select('*').maybeSingle();
   const header = <AdminPageHeader title={t('title')} intro={t('intro')}/>;
-  if (error || !data || !('vat_rate' in data)) return <>{header}<p className="notice" role="alert">{t('setup')}</p></>;
+  if (error || !data || typeof data.sales_live !== 'boolean') return <>{header}<p className="notice" role="alert">{t('setup')}</p></>;
   const settings = {...defaultSettings, ...data};
   return <>{header}<PaymentsForm settings={settings} accounts={bankAccounts(settings)}/></>;
 }

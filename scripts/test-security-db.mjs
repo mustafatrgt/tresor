@@ -36,7 +36,9 @@ try {
    alter default privileges in schema public grant all on sequences to anon,authenticated;
    alter default privileges in schema public grant all on functions to anon,authenticated;`);
   for (const file of readdirSync('supabase/migrations').filter(f => f.endsWith('.sql')).sort()) {
-    try { await db.exec(readFileSync(`supabase/migrations/${file}`, 'utf8')); }
+    // PGlite lacks pg_cron. Compile the retention function without scheduling it.
+    const sql = readFileSync(`supabase/migrations/${file}`, 'utf8');
+    try { await db.exec(file.endsWith('_security_log_retention.sql') ? sql.replace(/^(create extension if not exists pg_cron|select cron\.schedule).*$/gm, '') : sql); }
     catch (error) { throw new Error(`${file}: ${error.message}`); }
   }
   await db.exec(readFileSync('supabase/delivery-areas-seed.sql', 'utf8'));
@@ -76,20 +78,52 @@ try {
   console.log('Coupons verified: switched-off and future codes answer "unknown"; once-per-customer needs a signed-in account.');
 
   // ---- Orders: card on delivery for accounts only ---------------------------------------------------------------
-  await db.exec(`reset role; update public.store_settings set cod_enabled=true where id`);
+  await as('authenticated', {user: ids.owner, aal: 'aal2'});
+  const saveMode = (sales_live, cod_enabled = true) => db.query('select public.store_payment_settings_save($1::jsonb)', [JSON.stringify({
+    sales_live, cod_enabled, vat_rate:20, transfer_hours:24, transfer_enabled:false, transfer_accounts:[],
+    transfer_note_tr:'', transfer_note_en:'', cod_note_tr:'', cod_note_en:''
+  })]);
+  assert.equal((await one('select sales_live from public.store_settings')).sales_live,false);
+  await assert.rejects(saveMode(true,false), error => error.code === '23514');
+  await saveMode(false);
   const area = await one('select id,city,district,neighborhood from public.store_delivery_areas where active order by id limit 1');
-  const today = (await one(`select (now() at time zone 'Europe/Istanbul')::date::text d`)).d;
+  const today = (await one(`select ((now() at time zone 'Europe/Istanbul')::date + 1)::text d`)).d;
   const price = (await one(`select price_cents p from public.store_products where id='redHeartBalloon'`)).p;
   let n = 0;
   const order = (extra = {}) => ({key: `11111111-1111-4111-8111-${String(++n).padStart(12, '0')}`, locale: 'tr', email: `guest${n}@example.test`,
     expectedTotal: price, payment: 'cod', items: [{productId: 'redHeartBalloon', quantity: 1}],
-    address: {name: 'Test Alıcı', phone: '+90 555 000 00 00', street: '80. Sokak', city: area.city, district: area.district, neighborhood: area.neighborhood, areaId: area.id, date: today}, ...extra});
+    address: {window:'12:00-15:00', name: 'Test Alıcı', phone: '+90 555 000 00 00', street: '80. Sokak', city: area.city, district: area.district, neighborhood: area.neighborhood, areaId: area.id, date: today}, ...extra});
   const place = input => db.query('select public.store_create_test_order($1::jsonb) v', [JSON.stringify(input)]);
   await as('anon');
+  await assert.rejects(place(order()), error => error.code === 'TR004');
+  const rehearsal = order({payment:undefined});
+  assert.match((await place(rehearsal)).rows[0].v.reference,/^TEST-/);
+  await as('authenticated', {user:ids.owner, aal:'aal2'});
+  await saveMode(true);
+  await as('anon');
+  await assert.rejects(place(rehearsal), error => error.code === 'TR004');
   await assert.rejects(place(order()), error => error.code === 'TR005');
   await as('authenticated', {user: ids.customer});
-  assert.equal((await place(order())).rows[0].v.payment, 'cod');
-  await db.exec(`reset role; update public.store_settings set cod_enabled=false where id`);
+  const purchase=order();
+  const placed=(await place(purchase)).rows[0].v;
+  assert.match(placed.reference,/^#\d+$/);
+  assert.equal(placed.payment,'cod');
+  assert.equal((await place(purchase)).rows[0].v.reference,placed.reference);
+  await as('authenticated', {user:ids.owner, aal:'aal2'});
+  const transfer = {sales_live:true,cod_enabled:false, vat_rate:20, transfer_hours:24,transfer_enabled:true,
+    transfer_accounts:[{bank:'Example',holder:'Test Store',iban:'TR330006100519786457841326'}],
+    transfer_note_tr:'', transfer_note_en:'',cod_note_tr:'',cod_note_en:''};
+  await db.query('select public.store_payment_settings_save($1::jsonb)',[JSON.stringify(transfer)]);
+  await as('anon');
+  const wired=(await place(order({payment:'transfer'}))).rows[0].v;
+  assert.match(wired.reference,/^#\d+$/);
+  assert.ok(wired.paymentDue);
+  await as('authenticated', {user:ids.owner, aal:'aal2'});
+  await saveMode(false,false);
+  await db.exec('reset role');
+  const statusFor = input => one('select is_test,status,payment_status from public.store_orders where idempotency_key=$1',[input.key]);
+  assert.deepEqual(await statusFor(rehearsal),{is_test:true,status:'draft',payment_status:'unpaid'});
+  assert.deepEqual(await statusFor(purchase),{is_test:false,status:'pending_payment',payment_status:'unpaid'});
   console.log('Card on delivery verified: guests are refused (TR005), signed-in customers can choose it.');
 
   // ---- Server key: direct API calls are refused once a key is set ------------------------------------------------

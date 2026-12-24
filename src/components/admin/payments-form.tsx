@@ -24,6 +24,7 @@ function Head({id, icon, title, intro, badge}: {id: string; icon: AdminIconName;
 export function PaymentsForm({settings, accounts}: {settings: StoreSettings; accounts: BankAccount[]}) {
   const t = useTranslations('Payments'), locale = useLocale(), uid = useId();
   const [state, action] = useActionState(savePayments, idle);
+  const [live, setLive] = useState(settings.sales_live);
   const [vat, setVat] = useState(settings.vat_rate);
   const [transfer, setTransfer] = useState(settings.transfer_enabled), [cod, setCod] = useState(settings.cod_enabled);
   const [rows, setRows] = useState<Row[]>(() => (accounts.length ? accounts : [{bank: '', holder: '', iban: ''}]).map((row, i) => ({...row, iban: formatIban(row.iban), key: `${uid}-${i}`})));
@@ -34,6 +35,20 @@ export function PaymentsForm({settings, accounts}: {settings: StoreSettings; acc
   const active = [transfer && 'transfer', cod && 'cod'].filter(Boolean).length;
 
   return <form action={action} className="settings-form payments-form">
+    <section className="admin-card settings-card" aria-labelledby="pay-mode">
+      <Head id="pay-mode" icon="payments" title={t('modeTitle')} intro={t('modeHint')}
+        badge={<span className="settings-state" data-state={settings.sales_live ? 'open' : 'paused'}>{t('savedMode', {mode:t(settings.sales_live ? 'liveMode' : 'testMode')})}</span>}/>
+      <div className="sales-modes" role="radiogroup" aria-labelledby="pay-mode">
+        {(['test','live'] as const).map(mode => <label key={mode}>
+          <input type="radio" name="sales_mode" value={mode} checked={live === (mode === 'live')} onChange={()=>setLive(mode === 'live')}/>
+          <span><strong>{t(mode === 'live' ? 'liveMode' : 'testMode')}</strong>
+            <small>{t(mode === 'live' ? 'liveHint' : 'testHint')}</small></span>
+        </label>)}
+      </div>
+      {live && !active && <p className="admin-error" role="alert">{t('needMethod')}</p>}
+      {live && <label className="sales-confirm"><input type="checkbox" name="confirm_live" required/> {t('confirmLive')}</label>}
+    </section>
+
     <section className="admin-card settings-card" aria-labelledby="pay-vat">
       <Head id="pay-vat" icon="percent" title={t('vatTitle')} intro={t('vatIntro')}/>
       <div className="pay-vat">
@@ -107,7 +122,7 @@ export function PaymentsForm({settings, accounts}: {settings: StoreSettings; acc
     </section>
 
     <div className="settings-bar">
-      <p className="admin-muted">{active ? t('barLive') : t('barTest')}</p>
+      <p className="admin-muted">{live ? t('barLive') : t('barTest')}</p>
       {state.message && <p className={state.ok ? 'admin-ok' : 'admin-error'} role={state.ok ? 'status' : 'alert'}>{state.message}</p>}
       <AdminSubmit label={t('save')} pendingLabel={t('saving')}/>
     </div>

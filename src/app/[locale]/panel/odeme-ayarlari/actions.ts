@@ -22,7 +22,12 @@ export async function savePayments(_previous: SettingsState, form: FormData): Pr
   if (accounts.some(row => !validIban(row.iban))) return {ok: false, message: t('ibanInvalid')};
   const transfer = form.get('transfer_enabled') === 'on';
   if (transfer && !accounts.length) return {ok: false, message: t('accountRequired')};
-  const input: Record<string, unknown> = {vat_rate: vat, transfer_hours: hours, transfer_enabled: transfer, cod_enabled: form.get('cod_enabled') === 'on', transfer_accounts: accounts};
+  const mode = form.get('sales_mode');
+  if (mode !== 'test' && mode !== 'live') return {ok:false, message:t('failed')};
+  const live = mode === 'live';
+  if (live && !transfer && form.get('cod_enabled') !== 'on') return {ok:false, message:t('needMethod')};
+  if (live && form.get('confirm_live') !== 'on') return {ok:false, message:t('confirmLive')};
+  const input: Record<string, unknown> = {sales_live:live, vat_rate: vat, transfer_hours: hours, transfer_enabled: transfer, cod_enabled: form.get('cod_enabled') === 'on', transfer_accounts: accounts};
   for (const key of notes) input[key] = String(form.get(key) ?? '').trim();
   const {error} = await session.client.rpc('store_payment_settings_save', {p: input as never});
   if (error) return {ok: false, message: error.code === '23514' ? t('tooLong') : /bank/i.test(error.message) ? t('ibanInvalid') : t('failed')};

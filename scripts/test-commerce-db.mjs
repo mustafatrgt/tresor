@@ -1,3 +1,4 @@
+import ts from 'typescript';
 import {randomUUID} from 'node:crypto';
 import {PGlite} from '@electric-sql/pglite';
 import {readFileSync} from 'node:fs';
@@ -211,7 +212,14 @@ try {
  console.log('Special day category migration verified: repeatable, categories active, original themed products retained and no unrelated product assignments.');
  await db.exec(readFileSync('supabase/migrations/20261105154823_custom_box_special_occasions.sql','utf8'));
  const source=readFileSync('src/lib/catalog.ts','utf8');
- const builderDays=[...source.split('as const;')[0].matchAll(/'([^']+)'/g)].map(match=>match[1]);
+ const file=ts.createSourceFile('catalog.ts',source,ts.ScriptTarget.Latest);
+ const declaration=file.statements.filter(ts.isVariableStatement).flatMap(s=>s.declarationList.declarations)
+  .find(d=>ts.isIdentifier(d.name)&&d.name.text==='occasions');
+ const value=declaration?.initializer;
+ const array=value&&ts.isAsExpression(value)?value.expression:value;
+ assert.ok(array&&ts.isArrayLiteralExpression(array));
+ const builderDays=array.elements.map(item=>{assert.ok(ts.isStringLiteral(item));return item.text;});
+ assert.equal(new Set(builderDays).size,23);
  for(const occasion of builderDays){
   const box={occasion,color:'green',size:'medium',contents:['macarons'],message:''};const key=randomUUID();
   await switchRole('anon');
