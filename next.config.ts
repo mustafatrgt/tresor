@@ -1,6 +1,9 @@
 import type {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+// The Supabase host images are served from; the cloud project's host until NEXT_PUBLIC_SUPABASE_URL says otherwise.
+const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname : 'liccbqsjmdqftwftxmbf.supabase.co';
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Allow this computer's LAN address for same-Wi-Fi phone development only.
@@ -36,7 +39,8 @@ const nextConfig: NextConfig = {
   images: {
     // Ürün görselleri modern formatlarda servis edilsin
     formats: ['image/avif', 'image/webp'],
-    remotePatterns: [{protocol:'https',hostname:'liccbqsjmdqftwftxmbf.supabase.co',pathname:'/storage/v1/object/public/product-media/**'},{protocol:'https',hostname:'liccbqsjmdqftwftxmbf.supabase.co',pathname:'/storage/v1/object/public/avatars/**'}]
+    // Images come from the Supabase in NEXT_PUBLIC_SUPABASE_URL, so moving Supabase to another server needs no code change here.
+    remotePatterns: ['product-media', 'avatars'].map(bucket => ({protocol: 'https' as const, hostname: supabaseHost, pathname: `/storage/v1/object/public/${bucket}/**`}))
   }
 };
 
