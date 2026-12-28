@@ -1,4 +1,5 @@
 'use server';
+import {palaisFiles} from '@/lib/commerce/palais-files';
 import {getLocale,getTranslations} from 'next-intl/server';
 import {revalidatePath,updateTag} from 'next/cache';
 import {createStoreClient} from '@/lib/supabase/server';
@@ -67,7 +68,12 @@ export async function createTestOrder(form:FormData) {
   email:user?.email??String(form.get('email')??'').trim(),expectedTotal:String(form.get('expectedTotal')??''),
   saveAddress:Boolean(fulfillment==='delivery'&&user&&form.get('saveAddress')),
   address:{name:String(form.get('name')??'').trim(),phone:String(form.get('phone')??'').trim(),street,buildingNo:String(form.get('buildingNo')??'').trim(),floor:String(form.get('floor')??'').trim(),apartmentNo:String(form.get('apartmentNo')??'').trim(),city:String(form.get('city')??'').trim(),district:String(form.get('district')??'').trim(),date:String(form.get('date')??''),window:String(form.get('window')??''),arrival:fulfillment==='pickup'?String(form.get('arrival')??''):'',neighborhood:String(form.get('neighborhood')??''),areaId:String(form.get('areaId')??''),hidePrice:Boolean(form.get('gift')),...(fulfillment==='delivery'&&lat!==null&&lng!==null?{lat,lng}:{})}};
- const {data,error}=await client.rpc('store_create_test_order',{input});
+ let files;
+ try{files=await palaisFiles(items,form)}
+ catch{return {error:input.locale==='tr'?'Pencere fotoğrafları işlenemedi. Lütfen sepeti kontrol edin.':'Unable to process window photos. Please check your bag.'}}
+ const {data,error}=Object.keys(files).length
+  ?await client.rpc('store_palais_checkout',{input:{...input,palaisFiles:files}})
+  :await client.rpc('store_create_test_order',{input});
  // The database limits orders per email per hour (PT429); tell the shopper instead of a generic error.
  if(error?.code==='PT429') return {error:t('tooManyOrders')};
  if(error?.code==='TR001') return {error:await couponMessage(error.details)};

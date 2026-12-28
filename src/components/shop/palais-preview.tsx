@@ -8,7 +8,7 @@ import styles from './fiesta.module.css';
 
 type View=Parameters<BoxScene['palaisView']>[0]|'note';
 
-export function PalaisPreview({message,writing}:{message:string;writing:boolean}){
+export function PalaisPreview({message,writing,photos}:{message:string;writing:boolean;photos:import('@/lib/palais-photos').Photos}){
  const tr=useLocale()==='tr';
  const [visible,setVisible]=useState(writing);
  const [desktop,setDesktop]=useState<HTMLElement|null>(null);
@@ -22,6 +22,15 @@ export function PalaisPreview({message,writing}:{message:string;writing:boolean}
   setView('note');
   setSpin(false);
   setVisible(true);
+ }
+ const [wasWriting,setWasWriting]=useState(writing);
+ if(wasWriting!==writing){
+  setWasWriting(writing);
+  if(writing){setView('note');setVisible(true);setSpin(false)}
+ }
+ const [previous,setPrevious]=useState(photos);
+ if(previous!==photos){
+  setPrevious(photos);setSpin(false);setView('open');setVisible(true);
  }
  const canvas=useRef<HTMLCanvasElement>(null);
  const scene=useRef<BoxScene|null>(null);
@@ -50,6 +59,7 @@ export function PalaisPreview({message,writing}:{message:string;writing:boolean}
    model.current?.dispose();model.current=null;
   };
  },[visible,desktop]);
+ useEffect(()=>{if(ready)model.current?.setPhotos(photos)},[ready,photos]);
  useEffect(()=>{if(ready)model.current?.write(message)},[ready,message]);
  useEffect(()=>{if(ready)model.current?.covers(covers)},[ready,covers]);
  useEffect(()=>{if(ready)scene.current?.setSpin(spin)},[ready,spin]);

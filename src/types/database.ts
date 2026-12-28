@@ -1007,6 +1007,8 @@ export type Database = {
       store_moderate_review: { Args: { p_id: string; p_status: string }; Returns: undefined }
       store_update_product_media: { Args: { input: Json }; Returns: undefined }
       store_create_product: { Args: { input: Json }; Returns: string }
+      store_palais_checkout: { Args: { input: Json }; Returns: Json }
+      store_palais_photos: { Args: { target: string }; Returns: Json }
       store_create_test_order: { Args: { input: Json }; Returns: Json }
       store_check_coupon: { Args: { p_code: string; p_subtotal: number; p_email?: string | null }; Returns: Json }
       store_track: { Args: { p_kind: string; p_path: string; p_product: string | null; p_referrer: string | null; p_device: string | null; p_locale: string | null; p_ip: string | null; p_agent: string | null }; Returns: undefined }

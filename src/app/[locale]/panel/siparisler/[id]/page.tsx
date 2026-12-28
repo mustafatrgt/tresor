@@ -1,3 +1,4 @@
+import {PalaisPrints} from '@/components/admin/palais-prints';
 import {NoteProof} from '@/components/shop/note-proof';
 import {boxKind} from '@/components/shop/box-kind';
 import {OrderStatusForm} from '@/components/admin/order-status-form';
@@ -103,6 +104,7 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
               <strong className="od-item-total">{money(item.line_total_cents??0,locale)}</strong>
               {typeof config.message==='string'&&config.message.trim()&&
                 <NoteProof admin kind={boxKind(item.product_id??'')??'card'} message={config.message} snapshot={config.noteLayout}/>}
+              {typeof config.photoKey==='string'&&<PalaisPrints id={item.id}/>}
             </article>;})}</div>
           {order.gift_message&&<blockquote className="od-note od-gift"><AdminIcon name="chat"/><span><small>{d('giftMessage')}</small>{order.gift_message}</span></blockquote>}
           <dl className="od-totals">

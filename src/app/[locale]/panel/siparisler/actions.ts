@@ -26,3 +26,11 @@ export async function markOrderPaid(_previous:{message:string;ok:boolean},form:F
  revalidatePath('/[locale]/panel/siparisler/[id]','page');
  return {message:t('saved'),ok:true};
 }
+
+export async function getPalaisPrints(target:string){
+ const session=await staffSession();
+ if(!session?.can('orders.view'))return null;
+ const {data,error}=await session.client.rpc('store_palais_photos',{target});
+ if(error||!Array.isArray(data)||data.length!==4)return null;
+ return data.map(value=>typeof value==='string'&&/^\/9j\/[a-zA-Z0-9+/]+=*$/.test(value)?value:null);
+}

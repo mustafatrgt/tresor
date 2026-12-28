@@ -52,7 +52,7 @@ export function CartProvider({children,catalogue,bag,live}: {live:boolean;childr
   const add = (item: Omit<CartItem, 'key'>, options: AddOptions = {}) => {
     if (bag.some(p=>p.id===item.productId && p.soldOut)) return;
     commit(old => {
-    const key = JSON.stringify(item.occasion?[item.productId,item.message,null,item.occasion]:[item.productId,item.message,null]);
+    const key = item.photoKey ?? JSON.stringify(item.occasion?[item.productId,item.message,null,item.occasion]:[item.productId,item.message,null]);
     const existing = old.find(i => i.key === key);
     return existing ? old.map(i => i.key === key ? {...i, quantity: Math.min(20, i.quantity + item.quantity)} : i) : [...old, {...item, key}];
   });
@@ -60,6 +60,6 @@ export function CartProvider({children,catalogue,bag,live}: {live:boolean;childr
     trackEvent('cart', {product: options.product ?? (item.productId.startsWith('set:') ? undefined : item.productId)});
     if (options.notify !== false) notify({key: 'cart', title: toast('added'), detail: productText.raw(`${item.productId}.name`), action: {kind: 'bag'}});
   };
-  return <Context.Provider value={{live, catalogue, bag, coupon, setCoupon, items, ready, add, drawer, openDrawer: () => setDrawer('open'), closeDrawer: () => setDrawer('closed'), clear: () => commit(() => []), update: (key, quantity) => commit(old => old.map(i => i.key === key ? {...i, quantity: Math.min(20, Math.max(1, quantity))} : i)), remove: key => commit(old => old.filter(i => i.key !== key))}}>{children}{storageError && <p className="storage-note" role="status">{t('storageError')}</p>}</Context.Provider>;
+  return <Context.Provider value={{live, catalogue, bag, coupon, setCoupon, items, ready, add, drawer, openDrawer: () => setDrawer('open'), closeDrawer: () => setDrawer('closed'), clear: () => {for(const item of items)if(item.photoKey?.startsWith('palais-'))sessionStorage.removeItem(item.photoKey);commit(() => [])}, update: (key, quantity) => commit(old => old.map(i => i.key === key ? {...i, quantity: Math.min(20, Math.max(1, quantity))} : i)), remove: key => {if(key.startsWith('palais-'))sessionStorage.removeItem(key);commit(old => old.filter(i => i.key !== key))}}}>{children}{storageError && <p className="storage-note" role="status">{t('storageError')}</p>}</Context.Provider>;
 }
 export function useCart() { const value = useContext(Context); if (!value) throw new Error('CartProvider is required'); return value; }

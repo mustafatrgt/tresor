@@ -1,4 +1,5 @@
 import {drawLid,layoutNote,loadNoteFont} from '@/lib/note-layout';
+import {renderWindow,windows,windowSize,type Photos} from '@/lib/palais-photos';
 import * as T from 'three';
 
 export function createPalais(){
@@ -105,11 +106,30 @@ function dessert(box:T.Group|T.Mesh,i:number,dim:{width:number;depth:number;heig
  }
  }
 }
+let photos:Photos=[]
+let repaint=()=>{}
 let redraw=()=>{}
 function bindMessage(tex:T.Texture){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')!
  canvas.width=canvas.height=2700
  ctx.drawImage(tex.image as HTMLImageElement,0,0,2700,2700)
+ const base=ctx.getImageData(0,0,2700,865)
+ const bottom=ctx.getImageData(0,865,2700,300)
+ repaint=()=>{
+  ctx.putImageData(base,0,0)
+  ctx.putImageData(bottom,0,865)
+  ctx.save()
+  ctx.scale(2700/1638.34,2700/1637.84)
+  windows.forEach(([x,sill],i)=>{
+   const photo=photos[i];if(!photo)return
+   ctx.save()
+   ctx.translate(240.9+x,697.32-sill-windowSize)
+   renderWindow(ctx,photo,windowSize)
+   ctx.restore()
+  })
+  ctx.restore()
+  redraw()
+ }
  const color=ctx.getImageData(925,904,1,1).data
  tex.image=canvas
  redraw=()=>{
@@ -121,7 +141,7 @@ function bindMessage(tex:T.Texture){
  redraw()
 }
 
-return {dessert,bindMessage,
+return {dessert,bindMessage,setPhotos(next:Photos){photos=next;repaint()},
  write(value:string){message=value;redraw();void loadNoteFont(value).then(()=>redraw())},
  covers(on:boolean){sleeves.forEach(o=>o.visible=on)},
  dispose(){

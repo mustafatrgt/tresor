@@ -95,6 +95,14 @@ export function Checkout({customer,payment,hours}:{customer:CheckoutCustomer;pay
     const body=JSON.stringify([...data.entries()]);
     if(!attempt.current||attempt.current.body!==body) attempt.current={body,key:crypto.randomUUID()};
     data.set('key',attempt.current.key);
+    let photoBytes=0;
+    for(const {photoKey} of items){
+     if(!photoKey)continue;
+     const raw=sessionStorage.getItem(photoKey);
+     if(!raw){setError(locale==='tr'?'Fotoğraflara ulaşılamıyor. Sepete eklediğiniz sekmeye dönün veya kutuyu yeniden hazırlayın.':'Return to the original tab or add your photos again.');return;}
+     if((photoBytes+=raw.length)>3600000){setError(locale==='tr'?'Çok fazla fotoğraf var. Fotoğraflı kutuları ayrı siparişlere bölün.':'Split the photo boxes into separate orders.');return;}
+     data.set(photoKey,raw);
+    }
     const response=await createTestOrder(data);
     if(response.receipt) {setReceipt({...response.receipt,quantity:items.reduce((n,i)=>n+i.quantity,0)});clear();requestAnimationFrame(()=>result.current?.focus());}
     else setError(response.error??t('saveError'));

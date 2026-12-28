@@ -1,4 +1,6 @@
 'use client';
+import {PalaisPhotos} from './palais-photos';
+import {storeCrops,type Photos} from '@/lib/palais-photos';
 import {layoutNote,loadNoteFont} from '@/lib/note-layout';
 import {NoteProof} from './note-proof';
 import {boxKind} from '@/components/shop/box-kind';
@@ -38,10 +40,16 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
   const unit = chosen ? chosen.price : product.price;
   const total = unit === null ? null : unit * quantity + picked.reduce((sum, addon) => sum + (addon.price ?? 0), 0);
   const toggle = (id: string) => setExtras(old => old.includes(id) ? old.filter(x => x !== id) : [...old, id]);
+  const [photos,setPhotos]=useState<Photos>([null,null,null,null]);
+  const [busy,setBusy]=useState(false),[photoError,setPhotoError]=useState(false);
   const [saving,setAdding]=useState(false);
   const buy = async () => {
     if (unavailable || unit === null) return;
-    if(saving)return;
+    if(saving||busy)return;
+    let photoKey;
+    setPhotoError(false);
+    try{if(kind==='palais')photoKey=storeCrops(photos)}
+    catch{setPhotoError(true);return}
     let noteLayout;
     if(message.trim()){
       setAdding(true);
@@ -49,7 +57,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
       noteLayout=layoutNote(document.createElement('canvas').getContext('2d')!,kind??'card',message);
       setAdding(false);
     }
-    add({noteLayout,productId: chosen ? setCartId(chosen.id) : product.id, quantity, message}, {product: product.id});
+    add({photoKey,noteLayout,productId: chosen ? setCartId(chosen.id) : product.id, quantity, message}, {product: product.id});
     for (const addon of picked) add({productId: addon.id, quantity: 1, message: ''}, {notify: false});
     setExtras([]);
   };
@@ -79,6 +87,8 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
         <span className="addon-copy"><strong>{p.raw(`${addon.id}.name`)}</strong><small>+{money(addon.price ?? 0, locale)}</small></span>
       </label>)}</div>
     </fieldset>}
+    {kind==='palais'&&<PalaisPhotos photos={photos} change={setPhotos} busy={busy||saving} setBusy={setBusy}/>}
+    {photoError&&<p role="alert">{locale==='tr'?'Fotoğraf kaydedilemedi. Tarayıcıda yer açıp tekrar deneyin.':'Free up browser storage and try again.'}</p>}
     <div className="gift-note">
       {writing || message ? <label className="field">
         <span>{t('message')}</span>
@@ -88,10 +98,10 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
       </label> : <button type="button" className="gift-note-toggle" onClick={() => setWriting(true)}><Icon name="gift"/>{t('messageAdd')}<small>{t('messageHint')}</small></button>}
     </div>
     {message.trim()&&<NoteProof kind={kind??'card'} message={message}/>}
-    {kind==='palais' ? <PalaisPreview key={writing ? "writing" : "browsing"} message={message} writing={writing}/> : kind && <BoxPreview kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
+    {kind==='palais' ? <PalaisPreview photos={photos} message={message} writing={writing}/> : kind && <BoxPreview kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
     <div className="purchase-row">
       <QuantityStepper value={quantity} onChange={setQuantity} size="lg"/>
-      <button disabled={saving || unavailable || !ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{unavailable ? soldLabel : total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
+      <button disabled={busy || saving || unavailable || !ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{unavailable ? soldLabel : total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
     </div>
     {note}
     <DeliverySelector addressFields={false}/>
