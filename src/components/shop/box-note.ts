@@ -1,5 +1,5 @@
 import type * as T from 'three';
-import {drawNote,layoutNote,loadNoteFont} from '@/lib/note-layout';
+import {drawLid,layoutNote,loadNoteFont} from '@/lib/note-layout';
 
 export function createBoxNote(dolce:boolean,kaleido=false){
  const kind=kaleido?'kaleido':dolce?'dolce':'fiesta';
@@ -13,7 +13,7 @@ export function createBoxNote(dolce:boolean,kaleido=false){
   tex.image=canvas;
   paint=()=>{
    ctx.putImageData(clean,800,1007);
-   drawNote(ctx,layoutNote(ctx,kind,current),1050,dolce?1092:1090);
+   drawLid(ctx,layoutNote(ctx,kind,current),1050,dolce?1092:1090,dolce?458:470);
    tex.needsUpdate=true;
   };
   paint();

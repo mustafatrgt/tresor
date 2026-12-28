@@ -1,8 +1,10 @@
+// Two layout units per PDF point. Each field is inset 15 pt on either side.
+const label={width:2*(142*72/25.4-30),height:104,max:78,step:1.2};
 export const templates = {
-  fiesta: {width:470,height:152,max:67,ink:'#59182b',step:1.15},
-  dolce: {width:458,height:152,max:70,ink:'#67132b',step:1.15},
-  kaleido: {width:458,height:146,max:66,ink:'#67132b',step:1.2},
-  palais: {width:895,height:187,max:80,ink:'#68172d',step:1.2},
+  fiesta: {...label,ink:'#59182b'},
+  dolce: {...label,ink:'#67132b'},
+  kaleido: {...label,ink:'#67132b'},
+  palais: {...label,width:2*(200*72/25.4-30),ink:'#68172d'},
   card: {width:470,height:152,max:67,ink:'#59182b',step:1.15}
 };
 export type Template = keyof typeof templates;
@@ -55,4 +57,14 @@ export function savedNote(value:unknown,text:string):NoteLayout|null {
     !lines.every(line=>typeof line==='string'&&line.length<=120&&!line.includes('\n')))return null;
   const compact=(s:string)=>s.replace(/\s/g,'');
   return compact(lines.join(''))===compact(text)?{version,kind,size,lines}:null;
+}
+
+// The lid textures have their own pixel scales. Preserve the label aspect ratio.
+export function drawLid(ctx:CanvasRenderingContext2D,layout:NoteLayout,x:number,y:number,textureWidth:number){
+ const scale=textureWidth/templates[layout.kind].width;
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.scale(scale,scale);
+ drawNote(ctx,layout,0,0);
+ ctx.restore();
 }

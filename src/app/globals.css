@@ -4916,4 +4916,4 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .note-proof canvas { display: block; width: 100%; height: auto; background: #fff3db; border-radius: 6px; outline: 1px solid color-mix(in srgb, var(--color-gold) 42%, transparent); }
 .note-proof small { font-size: 12px; line-height: 1.5; }
 .note-proof .note-measure { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 13px; }
-.note-proof .note-measure input { width: 80px; border: 1px solid var(--admin-line); border-radius: 8px; padding: 8px; text-align: center; font-size: 16px; }
+.note-proof .note-measure select { max-width: 100%; border: 1px solid var(--admin-line); border-radius: 8px; padding: 8px; text-align: center; font-size: 16px; }

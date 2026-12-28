@@ -1,4 +1,4 @@
-import {drawNote,layoutNote,loadNoteFont} from '@/lib/note-layout';
+import {drawLid,layoutNote,loadNoteFont} from '@/lib/note-layout';
 import * as T from 'three';
 
 export function createPalais(){
@@ -115,7 +115,7 @@ function bindMessage(tex:T.Texture){
  redraw=()=>{
   ctx.fillStyle='rgb('+Array.from(color.slice(0,3)).join(',')+')'
   ctx.fillRect(882,865,936,201)
-  drawNote(ctx,layoutNote(ctx,'palais',message),1350,965)
+  drawLid(ctx,layoutNote(ctx,'palais',message),1350,965,895)
   tex.needsUpdate=true
  }
  redraw()
