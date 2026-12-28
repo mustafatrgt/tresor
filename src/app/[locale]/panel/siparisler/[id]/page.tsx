@@ -1,3 +1,4 @@
+import {PalaisBatch} from '@/components/admin/palais-batch';
 import {PalaisPrints} from '@/components/admin/palais-prints';
 import {NoteProof} from '@/components/shop/note-proof';
 import {boxKind} from '@/components/shop/box-kind';
@@ -34,7 +35,7 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
   const t=await getTranslations('OrderAdmin'),d=await getTranslations('OrderAdmin.view'),l=await getTranslations('OrderAdmin.list'),a=await getTranslations('Admin'),w=await getTranslations('OrderWorkflow'),pickup=await getTranslations('Pickup'),b=await getTranslations('Builder'),s=await getTranslations('Shop'),o=await getTranslations('Occasions');
   const [orderResult,itemResult,eventResult,sourceResult]=await Promise.all([
     session.client.from('store_orders').select('id,number,status,payment_status,subtotal_cents,discount_cents,delivery_cents,total_cents,email,delivery_address,fulfillment_method,is_test,created_at,gift_message,payment_method,payment_due_at,paid_at').eq('id',id).maybeSingle(),
-    session.client.from('store_order_items').select('id,product_id,name_snapshot,quantity,unit_price_cents,line_total_cents,configuration,vat_rate').eq('order_id',id),
+    session.client.from('store_order_items').select('id,product_id,name_snapshot,quantity,unit_price_cents,line_total_cents,configuration,vat_rate').eq('order_id',id).order('id'),
     session.client.from('store_order_events').select('id,status,note,created_at').eq('order_id',id).order('created_at'),
     // Read on its own so the page still opens before the order-source migration is applied.
     session.client.from('store_orders').select('source_occasion').eq('id',id).maybeSingle()]);
@@ -63,6 +64,11 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
   const whatsapp=address.phone?whatsappNumber(address.phone):null;
   const sourceId=sourceResult.data?.source_occasion;
   const source=validOrderSource(sourceId)?{id:sourceId,name:await categoryTitle(sourceId)}:null;
+  const palais=itemResult.data.flatMap(item=>{
+    if(boxKind(item.product_id??'')!=='palais')return [];
+    const c=item.configuration&&typeof item.configuration==='object'&&!Array.isArray(item.configuration)?item.configuration:{};
+    return [{id:item.id,quantity:item.quantity,message:typeof c.message==='string'?c.message:'',snapshot:c.noteLayout,photos:typeof c.photoKey==='string'}];
+  });
   const pieces=itemResult.data.reduce((sum,item)=>sum+item.quantity,0);
 
   return <>
@@ -85,11 +91,15 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
       <div className="od-main">
         <section className="order-detail-card od-card" aria-labelledby="od-items">
           <h2 id="od-items"><AdminIcon name="sets"/>{t('items')}<span className="od-count">{d('itemCount',{count:itemResult.data.length})}</span></h2>
+          <PalaisBatch items={palais}/>
           <div className="od-items">{itemResult.data.map(item=>{const config=item.configuration&&typeof item.configuration==='object'&&!Array.isArray(item.configuration)?item.configuration:{};
             const box=validConfig(config.box)?config.box:null;const occasion=typeof config.occasion==='string'&&occasions.includes(config.occasion as typeof occasions[number])?config.occasion:null;
+            const pos=palais.findIndex(entry=>entry.id===item.id);
+            const first=1+palais.slice(0,pos).reduce((sum,line)=>sum+line.quantity,0);
             return <article key={item.id}>
               <span className="od-item-icon" aria-hidden="true"><AdminIcon name={box?'sets':'products'}/>{item.quantity>1&&<b>{item.quantity}×</b>}</span>
               <div className="od-item-body">
+                {pos>=0&&<small>{locale==='tr'?'Kutu':'Box'} {first}{item.quantity>1?'–'+(first+item.quantity-1):''}</small>}
                 <h3>{item.name_snapshot}</h3>
                 <p>{t('quantity',{count:item.quantity})} · {money(item.unit_price_cents,locale)}</p>
                 {Array.isArray(config.components)&&<ul className="od-chips">{config.components.map((part,i)=>
@@ -103,8 +113,8 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
               </div>
               <strong className="od-item-total">{money(item.line_total_cents??0,locale)}</strong>
               {typeof config.message==='string'&&config.message.trim()&&
-                <NoteProof admin kind={boxKind(item.product_id??'')??'card'} message={config.message} snapshot={config.noteLayout}/>}
-              {typeof config.photoKey==='string'&&<PalaisPrints id={item.id}/>}
+                <NoteProof first={first} quantity={item.quantity} admin kind={boxKind(item.product_id??'')??'card'} message={config.message} snapshot={config.noteLayout}/>}
+              {typeof config.photoKey==='string'&&<PalaisPrints first={first} quantity={item.quantity} id={item.id}/>}
             </article>;})}</div>
           {order.gift_message&&<blockquote className="od-note od-gift"><AdminIcon name="chat"/><span><small>{d('giftMessage')}</small>{order.gift_message}</span></blockquote>}
           <dl className="od-totals">

@@ -1,19 +1,28 @@
 import {PDFDocument,grayscale} from 'pdf-lib';
 
 // PDF points, bottom-left origin. Labels are numbered left-to-right, then top-to-bottom.
-export async function noteSheet(palais:boolean,slot:number,png:string){
+export async function noteSheet(palais:boolean,slot:number,png:string,copies=1,first=1){
+ return noteRows(palais,slot,Array.from({length:copies},(_,i)=>({png,box:i+first})));
+}
+export async function noteRows(palais:boolean,slot:number,labels:{png:string;box:number}[]){
  const cols=palais?1:2, count=palais?6:8;
  if(!Number.isInteger(slot)||slot<1||slot>count)throw new RangeError('Invalid label');
  const doc=await PDFDocument.create();
- const page=doc.addPage(palais?[595.2756,841.8898]:[841.8898,595.2756]);
- const image=await doc.embedPng(png);
- const mm=72/25.4;
- const width=(palais?200:142)*mm,height=(palais?44:48)*mm;
- for(let i=0;i<count;i++){
-  const x=(palais?5:5.5+144*(i%cols))*mm;
-  const y=(palais?246.5-48*i:156-50*Math.floor(i/cols))*mm;
-  page.drawRectangle({x,y,width,height,borderWidth:0.35,borderColor:grayscale(.67)});
-  if(i===slot-1)page.drawImage(image,{x:x+15,y:y+(height-52)/2,width:width-30,height:52});
+ for(let offset=0;offset<labels.length+slot-1;offset+=count){
+  const page=doc.addPage(palais?[595.2756,841.8898]:[841.8898,595.2756]);
+
+  const mm=72/25.4;
+  const width=(palais?200:142)*mm,height=(palais?44:48)*mm;
+  for(let i=0;i<count;i++){
+   const x=(palais?5:5.5+144*(i%cols))*mm;
+   const y=(palais?246.5-48*i:156-50*Math.floor(i/cols))*mm;
+   page.drawRectangle({x,y,width,height,borderWidth:0.35,borderColor:grayscale(.67)});
+   const label=labels[offset+i-slot+1];
+   if(!label)continue;
+   const image=await doc.embedPng(label.png);
+   if(palais)page.drawText(String(label.box),{x:x+3,y:y-8,size:7});
+   page.drawImage(image,{x:x+15,y:y+(height-52)/2,width:width-30,height:52});
+  }
  }
  return doc.save();
 }

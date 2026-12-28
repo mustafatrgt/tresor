@@ -3,7 +3,7 @@ import {useState} from 'react';
 import {useLocale} from 'next-intl';
 import Image from 'next/image';
 import {getPalaisPrints} from '@/app/[locale]/panel/siparisler/actions';
-export function PalaisPrints({id}:{id:string}){
+export function PalaisPrints({id,first=1,quantity=1}:{id:string;first?:number;quantity?:number}){
  const tr=useLocale()==='tr';
  const [photos,setPhotos]=useState<(string|null)[]|null>(null);
  const [busy,setBusy]=useState(false),[error,setError]=useState(false);
@@ -17,7 +17,7 @@ export function PalaisPrints({id}:{id:string}){
     setPhotos(result);
    }else{
     const {palaisSheet}=await import('@/lib/palais-sheet');
-    const pdf=await palaisSheet(photos);
+    const pdf=await palaisSheet(photos,quantity,first);
     const link=document.createElement('a');
     link.href=URL.createObjectURL(new Blob([new Uint8Array(pdf)],{type:'application/pdf'}));
     link.download='Votre-Palais-'+id.slice(0,8)+'.pdf';link.click();

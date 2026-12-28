@@ -3,8 +3,8 @@ import {useEffect,useRef,useState} from 'react';
 import {useLocale} from 'next-intl';
 import {drawNote,layoutNote,loadNoteFont,savedNote,templates,type Template} from '@/lib/note-layout';
 
-type Props={kind:Template;message:string;admin?:boolean;snapshot?:unknown};
-export function NoteProof({kind,message,admin=false,snapshot}:Props){
+type Props={first?:number;quantity?:number;kind:Template;message:string;admin?:boolean;snapshot?:unknown};
+export function NoteProof({kind,message,admin=false,first=1,quantity=1,snapshot}:Props){
  const tr=useLocale()==='tr';
  const canvas=useRef<HTMLCanvasElement>(null);
  const [size,setSize]=useState(0);
@@ -21,7 +21,7 @@ export function NoteProof({kind,message,admin=false,snapshot}:Props){
   try{
    const png=canvas.current.toDataURL();
    const {noteSheet}=await import('@/lib/note-sheet');
-   const bytes=await noteSheet(palais,slot,png);
+   const bytes=await noteSheet(palais,slot,png,quantity,first);
    const link=document.createElement('a');
    link.href=URL.createObjectURL(new Blob([new Uint8Array(bytes)],{type:'application/pdf'}));
    link.download='Tresor-A4-'+count+'-'+slot+'.pdf';
