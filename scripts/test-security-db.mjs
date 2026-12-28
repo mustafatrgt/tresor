@@ -166,7 +166,8 @@ try {
   await assert.rejects(compose([{id:combo.id,quantity:1},parts[0]]),e=>e.code==='TR011');
   await as('anon');
   await assert.rejects(compose([]),e=>e.code==='42501');
-  const double=order({payment:'transfer',items:[{productId:combo.id,quantity:2}],expectedTotal:26000});
+  const noteLayout={version:1,kind:"card",size:52,lines:["İyi ki","varsın"]};
+  const double=order({payment:'transfer',items:[{productId:combo.id,quantity:2,message:'İyi ki varsın',noteLayout}],expectedTotal:26000});
   await place(double);
   const unavailable=async()=> (await db.query('select public.store_sold_out() id')).rows.some(r=>r.id===combo.id);
   assert.ok(await unavailable());
@@ -178,7 +179,8 @@ try {
   assert.equal(used['p:stockExtra'].qty,0);
   await compose([{id:'stockSecond',quantity:1},parts[1]]);
   await db.exec('reset role');
-  const snapshot=await one("select configuration->'components' parts from store_order_items i join store_orders o on i.order_id=o.id where o.idempotency_key=$1",[double.key]);
+  const snapshot=await one("select configuration->'noteLayout' proof, configuration->'components' parts from store_order_items i join store_orders o on i.order_id=o.id where o.idempotency_key=$1",[double.key]);
+  assert.deepEqual(snapshot.proof,noteLayout);
   assert.equal(snapshot.parts[0].id,'stockMain');
   await db.query("update public.store_orders set status='cancelled' where idempotency_key=$1",[double.key]);
   assert.ok(!await unavailable());

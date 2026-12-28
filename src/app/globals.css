@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource/lora/400-italic.css";
 
 /* --------------------------------------------------------------------------
    Trésor tasarım tokenleri
@@ -4909,3 +4910,10 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .sales-modes small {display:block;margin-top:5px;line-height:1.5}
 .sales-modes input,.sales-confirm input {accent-color:var(--color-bordo);width:17px;height:17px;margin-top:3px;flex:none}
 .sales-confirm {font-size:14px;line-height:1.5}
+
+.note-proof { grid-column: 1 / -1; display: grid; justify-items: center; gap: 9px; margin: 12px auto; width: min(100%, 540px); min-width: 0; color: var(--color-bordo-deep); text-align: center; }
+.note-proof figcaption { font: inherit; font-size: 13px; font-weight: 500; }
+.note-proof canvas { display: block; width: 100%; height: auto; background: #fff3db; border-radius: 6px; outline: 1px solid color-mix(in srgb, var(--color-gold) 42%, transparent); }
+.note-proof small { font-size: 12px; line-height: 1.5; }
+.note-proof .note-measure { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 13px; }
+.note-proof .note-measure input { width: 80px; border: 1px solid var(--admin-line); border-radius: 8px; padding: 8px; text-align: center; font-size: 16px; }

@@ -1,3 +1,4 @@
+import {drawNote,layoutNote,loadNoteFont} from '@/lib/note-layout';
 import * as T from 'three';
 
 export function createPalais(){
@@ -114,32 +115,14 @@ function bindMessage(tex:T.Texture){
  redraw=()=>{
   ctx.fillStyle='rgb('+Array.from(color.slice(0,3)).join(',')+')'
   ctx.fillRect(882,865,936,201)
-  const msg=message.trim().replace(/\n{3,}/g,'\n\n')
-  let size=80,lines:string[]=[]
-  for(;size>=10;size--){
-   ctx.font='italic '+size+'px Georgia,serif'
-   lines=[]
-   for(const para of msg.split('\n')){
-    let line=''
-    for(const word of para.split(/\s+/)){
-     if(line&&ctx.measureText(line+' '+word).width>895){lines.push(line);line=''}
-     if(line)line+=' '
-     for(const ch of word){if(ctx.measureText(line+ch).width>895){lines.push(line);line=''}line+=ch}
-    }
-    lines.push(line)
-   }
-   if(lines.length*size*1.2<=187)break
-  }
-  ctx.fillStyle='#68172d';ctx.textAlign='center';ctx.textBaseline='middle'
-  if(size>=10)lines.forEach((line,i)=>ctx.fillText(line,1350,965+(i-(lines.length-1)/2)*size*1.2,895))
-
+  drawNote(ctx,layoutNote(ctx,'palais',message),1350,965)
   tex.needsUpdate=true
  }
  redraw()
 }
 
 return {dessert,bindMessage,
- write(value:string){message=value;redraw()},
+ write(value:string){message=value;redraw();void loadNoteFont(value).then(()=>redraw())},
  covers(on:boolean){sleeves.forEach(o=>o.visible=on)},
  dispose(){
   textures.forEach(t=>t.dispose())

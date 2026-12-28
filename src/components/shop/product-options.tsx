@@ -1,4 +1,6 @@
 'use client';
+import {layoutNote,loadNoteFont} from '@/lib/note-layout';
+import {NoteProof} from './note-proof';
 import {boxKind} from '@/components/shop/box-kind';
 import {PalaisPreview} from './palais-preview';
 import {BoxPreview} from './fiesta-preview';
@@ -36,9 +38,18 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
   const unit = chosen ? chosen.price : product.price;
   const total = unit === null ? null : unit * quantity + picked.reduce((sum, addon) => sum + (addon.price ?? 0), 0);
   const toggle = (id: string) => setExtras(old => old.includes(id) ? old.filter(x => x !== id) : [...old, id]);
-  const buy = () => {
+  const [saving,setAdding]=useState(false);
+  const buy = async () => {
     if (unavailable || unit === null) return;
-    add({productId: chosen ? setCartId(chosen.id) : product.id, quantity, message}, {product: product.id});
+    if(saving)return;
+    let noteLayout;
+    if(message.trim()){
+      setAdding(true);
+      await loadNoteFont(message);
+      noteLayout=layoutNote(document.createElement('canvas').getContext('2d')!,kind??'card',message);
+      setAdding(false);
+    }
+    add({noteLayout,productId: chosen ? setCartId(chosen.id) : product.id, quantity, message}, {product: product.id});
     for (const addon of picked) add({productId: addon.id, quantity: 1, message: ''}, {notify: false});
     setExtras([]);
   };
@@ -76,10 +87,11 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
         <button type="button" className="gift-note-remove" onClick={() => {setMessage(''); setWriting(false);}}>{t('messageRemove')}</button>
       </label> : <button type="button" className="gift-note-toggle" onClick={() => setWriting(true)}><Icon name="gift"/>{t('messageAdd')}<small>{t('messageHint')}</small></button>}
     </div>
+    {message.trim()&&<NoteProof kind={kind??'card'} message={message}/>}
     {kind==='palais' ? <PalaisPreview key={writing ? "writing" : "browsing"} message={message} writing={writing}/> : kind && <BoxPreview kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
     <div className="purchase-row">
       <QuantityStepper value={quantity} onChange={setQuantity} size="lg"/>
-      <button disabled={unavailable || !ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{unavailable ? soldLabel : total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
+      <button disabled={saving || unavailable || !ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{unavailable ? soldLabel : total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
     </div>
     {note}
     <DeliverySelector addressFields={false}/>

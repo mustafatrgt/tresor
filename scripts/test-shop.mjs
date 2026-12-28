@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 const folder = mkdtempSync(join(tmpdir(), 'tresor-tests-'));
-for (const name of ['sets', 'catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures','password-recovery','product-lists','merchandising','consent','legal-pages']) {
+for (const name of ['note-layout','sets', 'catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures','password-recovery','product-lists','merchandising','consent','legal-pages']) {
  const code = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), 'utf8');
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -403,4 +403,22 @@ test('Combination form keeps units paired and rejects duplicate, self and empty 
  data.set('id','gift');data.append('component','candle');data.append('units','1');
  assert.equal(readComposition(data),null);
  data.set('structure','single');assert.deepEqual(readComposition(data),[]);
+});
+
+const {layoutNote,templates,savedNote,drawNote}=require(join(folder,'note-layout.js'));
+for(const kind of Object.keys(templates))test('Gift note layout: '+kind,()=>{
+ const calls=[];
+ const ctx={measureText(s){return {width:Array.from(s).length*parseFloat(this.font.split(' ')[1])*0.55}},fillText(...args){calls.push(args)}};
+ const short=layoutNote(ctx,kind,'İyi ki varsın');
+ const long=layoutNote(ctx,kind,'İyi ki varsın '.repeat(8));
+ assert.ok(short.size>long.size);
+ for(const text of ['İyi ki\nvarsın','Ş'.repeat(120),'Ö\n'.repeat(59),'İyi ki varsın '.repeat(8)]){
+  const result=layoutNote(ctx,kind,text);
+  assert.deepEqual(savedNote(JSON.parse(JSON.stringify(result)),text),result);
+  assert.equal(savedNote(result,'farklı'),null);
+  calls.length=0;
+  drawNote(ctx,result,500,100);
+  assert.ok(calls.every(([,x])=>x===500));
+  assert.ok(Math.abs(calls[0][2]+calls.at(-1)[2]-200)<0.001);
+ }
 });

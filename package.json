@@ -13,6 +13,7 @@
     "db:seed:generate": "node scripts/seed-commerce.mjs"
   },
   "dependencies": {
+    "@fontsource/lora": "^6.0.1",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.118.0",
     "leaflet": "^1.9.4",

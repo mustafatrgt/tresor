@@ -1,3 +1,5 @@
+import {NoteProof} from '@/components/shop/note-proof';
+import {boxKind} from '@/components/shop/box-kind';
 import {OrderStatusForm} from '@/components/admin/order-status-form';
 import {notFound} from 'next/navigation';
 import {getTranslations,setRequestLocale} from 'next-intl/server';
@@ -31,7 +33,7 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
   const t=await getTranslations('OrderAdmin'),d=await getTranslations('OrderAdmin.view'),l=await getTranslations('OrderAdmin.list'),a=await getTranslations('Admin'),w=await getTranslations('OrderWorkflow'),pickup=await getTranslations('Pickup'),b=await getTranslations('Builder'),s=await getTranslations('Shop'),o=await getTranslations('Occasions');
   const [orderResult,itemResult,eventResult,sourceResult]=await Promise.all([
     session.client.from('store_orders').select('id,number,status,payment_status,subtotal_cents,discount_cents,delivery_cents,total_cents,email,delivery_address,fulfillment_method,is_test,created_at,gift_message,payment_method,payment_due_at,paid_at').eq('id',id).maybeSingle(),
-    session.client.from('store_order_items').select('id,name_snapshot,quantity,unit_price_cents,line_total_cents,configuration,vat_rate').eq('order_id',id),
+    session.client.from('store_order_items').select('id,product_id,name_snapshot,quantity,unit_price_cents,line_total_cents,configuration,vat_rate').eq('order_id',id),
     session.client.from('store_order_events').select('id,status,note,created_at').eq('order_id',id).order('created_at'),
     // Read on its own so the page still opens before the order-source migration is applied.
     session.client.from('store_orders').select('source_occasion').eq('id',id).maybeSingle()]);
@@ -99,6 +101,8 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
                 {typeof config.message==='string'&&config.message&&<blockquote className="od-note"><AdminIcon name="note"/><span><small>{d('cardMessage')}</small>{config.message}</span></blockquote>}
               </div>
               <strong className="od-item-total">{money(item.line_total_cents??0,locale)}</strong>
+              {typeof config.message==='string'&&config.message.trim()&&
+                <NoteProof admin kind={boxKind(item.product_id??'')??'card'} message={config.message} snapshot={config.noteLayout}/>}
             </article>;})}</div>
           {order.gift_message&&<blockquote className="od-note od-gift"><AdminIcon name="chat"/><span><small>{d('giftMessage')}</small>{order.gift_message}</span></blockquote>}
           <dl className="od-totals">
