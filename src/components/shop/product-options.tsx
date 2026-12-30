@@ -125,7 +125,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
       </>}
     </fieldset>}
     {separate&&<strong aria-live="polite">{tr?(active+1)+'. kutuyu düzenliyorsunuz':'Editing box '+(active+1)}</strong>}
-    {kind==='palais'&&<PalaisPhotos photos={photos} key={active} change={photos=>edit({photos})} busy={busy||saving} setBusy={setBusy}/>}
+    {kind==='palais'&&<PalaisPhotos photos={photos} key={`photos-${active}`} change={photos=>edit({photos})} busy={busy||saving} setBusy={setBusy}/>}
     {photoError&&<p role="alert">{locale==='tr'?'Fotoğraf kaydedilemedi. Tarayıcıda yer açıp tekrar deneyin.':'Free up browser storage and try again.'}</p>}
     <div className="gift-note">
       {writing || message ? <label className="field">
@@ -136,7 +136,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
       </label> : <button type="button" className="gift-note-toggle" onClick={() => edit({writing:true})}><Icon name="gift"/>{t('messageAdd')}<small>{t('messageHint')}</small></button>}
     </div>
     {message.trim()&&<NoteProof kind={kind??'card'} message={message}/>}
-    {kind==='palais' ? <PalaisPreview inline={!!quick} key={active} photos={photos} message={message} writing={writing}/> : kind && <BoxPreview inline={!!quick} kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
+    {kind==='palais' ? <PalaisPreview inline={!!quick} key={`preview-${active}`} photos={photos} message={message} writing={writing}/> : kind && <BoxPreview inline={!!quick} kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
     <div className={quick?"quick-view-buy purchase-row":"purchase-row"}>
       {!kind&&<QuantityStepper value={quantity} onChange={setQuantity} size="lg"/>}
       <button disabled={busy || saving || unavailable || !ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{unavailable ? soldLabel : total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
