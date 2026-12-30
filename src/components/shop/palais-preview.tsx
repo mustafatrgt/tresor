@@ -8,7 +8,7 @@ import styles from './fiesta.module.css';
 
 type View=Parameters<BoxScene['palaisView']>[0]|'note';
 
-export function PalaisPreview({message,writing,photos}:{message:string;writing:boolean;photos:import('@/lib/palais-photos').Photos}){
+export function PalaisPreview({message,writing,photos,inline}:{inline?:boolean;message:string;writing:boolean;photos:import('@/lib/palais-photos').Photos}){
  const tr=useLocale()==='tr';
  const [visible,setVisible]=useState(writing);
  const [desktop,setDesktop]=useState<HTMLElement|null>(null);
@@ -38,9 +38,9 @@ export function PalaisPreview({message,writing,photos}:{message:string;writing:b
  const [ready,setReady]=useState(false);
  useEffect(()=>{
   const query=matchMedia('(min-width:900px)');
-  const sync=()=>setDesktop(query.matches?document.getElementById('box-stage'):null);
+  const sync=()=>setDesktop(query.matches&&!inline?document.getElementById('box-stage'):null);
   sync();query.addEventListener('change',sync);return ()=>query.removeEventListener('change',sync);
- },[]);
+ },[inline]);
  useEffect(()=>{
   if(!visible)return;
   let stopped=false;

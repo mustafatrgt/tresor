@@ -1,15 +1,14 @@
 'use client';
-import {createContext,useContext,useEffect,useId,useRef,useState} from 'react';
+import {createContext,useContext,useEffect,useRef,useState} from 'react';
 import {useLocale,useTranslations} from 'next-intl';
 import {Link,usePathname} from '@/i18n/navigation';
 import {productHref} from '@/lib/product-path';
-import {money} from '@/lib/catalog';
 import {Icon} from '@/components/ui';
 import {useCart} from './cart-provider';
 import {FavoriteButton} from './favorites-provider';
 import {ProductVisual} from './product-visual';
 import {PriceTag,ProductBadges} from './merch';
-import {QuantityStepper} from './quantity-stepper';
+import {ProductOptions} from './product-options';
 
 // One shared dialog for the whole page, opened from any product card. `note` opens it with the gift message
 // field ready to type in, for the card's "personal message" invitation.
@@ -30,18 +29,22 @@ function QuickView({productId,note,close}:{productId:string|null;note:boolean;cl
   const element=dialog.current;if(!element)return;
   // showModal() would focus the first control, the close button, and ring it. Focus goes to the product's name
   // instead, so a screen reader starts there without opening the mobile keyboard.
-  if(productId&&!element.open){element.showModal();element.querySelector<HTMLElement>('#quick-view-title')?.focus({preventScroll:true});}else if(!productId&&element.open)element.close();
+  if(productId&&!element.open){element.scrollTop=0;element.showModal();element.querySelector<HTMLElement>('#quick-view-title')?.focus({preventScroll:true});}else if(!productId&&element.open)element.close();
  },[productId,note]);
  return <dialog ref={dialog} className="quick-view" aria-labelledby="quick-view-title" onClose={close} onClick={event=>{if(event.target===event.currentTarget)close();}}>
   {productId&&<QuickViewBody key={`${productId}${note}`} productId={productId} note={note} close={close}/>}
  </dialog>;
 }
 
+export function QuickPersonalize({id,name}:{id:string;name:string}){
+ const open=useQuickView();
+ const label=useLocale()==='tr'?'Hızlı kişiselleştir':'Quick personalization';
+ return <button type="button" className="card-personalize" aria-haspopup="dialog" aria-label={label+' · '+name} onClick={()=>open(id)}>{label}</button>;
+}
+
 function QuickViewBody({productId,note,close}:{productId:string;note:boolean;close:()=>void}){
- const {catalogue,add,ready}=useCart();
- const t=useTranslations('QuickView'),s=useTranslations('Shop'),p=useTranslations('Products'),o=useTranslations('Occasions'),locale=useLocale();
- const [quantity,setQuantity]=useState(1);
- const [message,setMessage]=useState(''),[writing,setWriting]=useState(note),noteId=useId(),hintId=useId();
+ const {catalogue}=useCart();
+ const t=useTranslations('QuickView'),p=useTranslations('Products'),o=useTranslations('Occasions'),locale=useLocale();
  const product=catalogue.find(item=>item.id===productId);
  if(!product)return null;
  const name=p.raw(`${product.id}.name`) as string;
@@ -56,20 +59,7 @@ function QuickViewBody({productId,note,close}:{productId:string;note:boolean;clo
    <PriceTag product={product} className="price-tag quick-view-price"/>
    <p className="quick-view-summary">{p.raw(`${product.id}.summary`)}</p>
    <p className="quick-view-description">{p.raw(`${product.id}.description`)}</p>
-   {canBuy&&<>
-    <div className="gift-note">
-     {writing||message?<label className="field">
-      <span>{s('message')}</span>
-      <textarea id={noteId} rows={3} maxLength={120} value={message} onChange={event=>setMessage(event.target.value)} aria-describedby={hintId}/>
-      <span className="field-hint" id={hintId}>{s('messageHint')} <span>{message.length}/120</span></span>
-      <button type="button" className="gift-note-remove" onClick={()=>{setMessage('');setWriting(false);}}>{s('messageRemove')}</button>
-     </label>:<button type="button" className="gift-note-toggle" onClick={()=>setWriting(true)}><Icon name="gift"/>{s('messageAdd')}<small>{s('messageHint')}</small></button>}
-    </div>
-    <div className="quick-view-buy">
-     <QuantityStepper value={quantity} onChange={setQuantity} size="lg"/>
-     <button type="button" className="button purchase-button" disabled={!ready||product.soldOut} onClick={()=>{add({productId:product.id,quantity,message});close();}}><Icon name="bag"/>{product.soldOut?(locale==='tr'?'Geçici olarak tükendi':'Temporarily sold out'):s('add')}<span className="purchase-total">{money(product.price!*quantity,locale)}</span></button>
-    </div>
-   </>}
+   {canBuy&&<ProductOptions product={product} quick={{note,close}}/>}
    <div className="quick-view-links">{canBuy&&<FavoriteButton productId={product.id} name={name} withLabel/>}<Link href={productHref(product,locale)} className="text-link" onClick={close}>{t('details')}<Icon name="arrow" width={16} height={16}/></Link></div>
   </div>
  </div>;

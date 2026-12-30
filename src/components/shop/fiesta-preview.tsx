@@ -5,7 +5,7 @@ import {useLocale} from 'next-intl';
 import type {BoxScene} from '../admin/box-mockup/scene';
 import styles from './fiesta.module.css';
 
-export function BoxPreview({kind,message,writing}:{kind:"kaleido"|"dolce"|"fiesta";message:string;writing:boolean}){
+export function BoxPreview({kind,message,writing,inline}:{inline?:boolean;kind:"kaleido"|"dolce"|"fiesta";message:string;writing:boolean}){
  const tr=useLocale()==='tr';
  const [visible,setVisible]=useState(writing);
  const [desktop,setDesktop]=useState<HTMLElement|null>(null);
@@ -19,9 +19,9 @@ export function BoxPreview({kind,message,writing}:{kind:"kaleido"|"dolce"|"fiest
  const folder='/'+kind+'/';
  useEffect(()=>{
   const query=matchMedia('(min-width:900px)');
-  const sync=()=>setDesktop(query.matches?document.getElementById('box-stage'):null);
+  const sync=()=>setDesktop(query.matches&&!inline?document.getElementById('box-stage'):null);
   sync();query.addEventListener('change',sync);return ()=>query.removeEventListener('change',sync);
- },[]);
+ },[inline]);
  useEffect(()=>{if(kind!=='fiesta' && message!==latest.current && !zoom.current){
    zoom.current=true;scene.current?.focusNote();
   }

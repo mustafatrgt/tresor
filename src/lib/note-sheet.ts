@@ -1,4 +1,4 @@
-import {PDFDocument,grayscale} from 'pdf-lib';
+import {PDFDocument,grayscale,degrees} from 'pdf-lib';
 
 // PDF points, bottom-left origin. Labels are numbered left-to-right, then top-to-bottom.
 export async function noteSheet(palais:boolean,slot:number,png:string,copies=1,first=1){
@@ -20,7 +20,12 @@ export async function noteRows(palais:boolean,slot:number,labels:{png:string;box
    const label=labels[offset+i-slot+1];
    if(!label)continue;
    const image=await doc.embedPng(label.png);
+   // Keep the matching number off the label and clear of printer margins.
    if(palais)page.drawText(String(label.box),{x:x+3,y:y-8,size:7});
+   else page.drawText(String(label.box),{
+    x:i%2?x-4.9:x+width+4.9,y:i%2?y+height-5:y+5,
+    rotate:degrees(i%2?-90:90),size:6
+   });
    page.drawImage(image,{x:x+15,y:y+(height-52)/2,width:width-30,height:52});
   }
  }

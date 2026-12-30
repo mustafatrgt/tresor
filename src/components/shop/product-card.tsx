@@ -1,3 +1,5 @@
+import {QuickPersonalize} from './quick-view';
+import {boxKind} from './box-kind';
 import {ProductCardGallery} from './product-card-gallery';
 import {useLocale,useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
@@ -9,7 +11,7 @@ import {ArchOrnament,StoaColumn} from './arch-ornament';
 import {CardDeliveryBadge} from './same-day-countdown';
 /**
  * One bay of the arcade: the photo in an arched window, and its name and price on the podium under it; the
- * first and last card of a row also carry the row's end columns. Every product is personalised before it goes in the bag, so the card only leads to its page.
+ * first and last card of a row also carry the row's end columns. The image and name keep their product links.
  */
 export function ProductCard({product, headingLevel = 'h3'}: {product: Product; headingLevel?: 'h2' | 'h3'}) {
   const Heading = headingLevel;
@@ -30,6 +32,7 @@ export function ProductCard({product, headingLevel = 'h3'}: {product: Product; h
         <Heading className="product-card-name"><Link href={productHref(product, locale)}>{name}</Link></Heading>
         <span className="product-card-rule" aria-hidden="true"/>
         <PriceTag product={product} className="card-price"/>
+        {!product.soldOut && product.price!==null && boxKind(product.id) && <QuickPersonalize id={product.id} name={name}/>}
         {product.soldOut && <small>{locale==='tr'?'Geçici olarak tükendi':'Temporarily sold out'}</small>}
       </div>
     </div>

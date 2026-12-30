@@ -4927,3 +4927,7 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .box-personal button[aria-pressed] { padding:11px; border:1px solid var(--color-gold); border-radius:8px; font-size:13px }
 .box-personal button[aria-pressed=true] { background:var(--color-bordo); color:var(--color-cream) }
 .product-options .purchase-button:only-child { grid-column:1/-1; width:100% }
+.card-personalize { position:relative; z-index:2; margin-top:6px; padding:10px 4px; color:var(--color-bordo); font-size:clamp(11px,6cqw,14px); text-decoration:underline; text-decoration-color:var(--color-gold); text-underline-offset:5px; }
+.quick-view-info .product-options { grid-template-columns:minmax(0,1fr); padding-top:12px; }
+.quick-view-info .box-personal { padding:4px 0; }
+.quick-view-info .purchase-button { width:100%; }

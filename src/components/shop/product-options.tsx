@@ -16,7 +16,7 @@ import {DeliverySelector} from './delivery-selector';
 import {QuantityStepper} from './quantity-stepper';
 import {useCart} from './cart-provider';
 import {Icon} from '@/components/ui';
-type Props = {product: Product; sets?: readonly ProductSet[]; addons?: readonly Product[]; initialSet?: string | null;
+type Props = {quick?:{note:boolean;close:()=>void};product: Product; sets?: readonly ProductSet[]; addons?: readonly Product[]; initialSet?: string | null;
   /** Shown under the add-to-bag button (the same-day delivery note). */
   note?: ReactNode};
 
@@ -24,19 +24,20 @@ type Props = {product: Product; sets?: readonly ProductSet[]; addons?: readonly 
  * What goes in the bag, in the order a buyer decides it: package, add-ons, an optional gift note, then quantity and the button.
  * The delivery area check comes after the button and does not block it: the full address is asked in the bag and at checkout.
  */
-export function ProductOptions({product, sets = [], addons = [], initialSet = null, note}: Props) {
+export function ProductOptions({product, sets = [], addons = [], initialSet = null, note, quick}: Props) {
   const t = useTranslations('Shop'); const u = useTranslations('Purchase'); const p = useTranslations('Products'); const locale = useLocale();
   const {add, ready, bag} = useCart();
   const kind=boxKind(product.id);
   const [quantity,setQuantity]=useState(1);
   const noteId=useId();
+  const hintId=useId();
   const tr=locale==='tr';
   const [individual,setIndividual]=useState(false);
   const [index,setIndex]=useState(0);
   const separate=individual&&quantity>1&&!!kind;
   const active=separate?Math.min(index,quantity-1):0;
   const [drafts,setDrafts]=useState(()=>Array.from({length:20},()=>({
-    message:'',writing:false,photos:[null,null,null,null] as Photos
+    message:'',writing:quick?.note??false,photos:[null,null,null,null] as Photos
   })));
   const {message,writing,photos}=drafts[active];
   function edit(patch:Partial<typeof drafts[number]>){
@@ -82,6 +83,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
     lines.forEach((line,i)=>add(line,{product:product.id,notify:i===0}));
     for (const addon of picked) add({productId: addon.id, quantity: 1, message: ''}, {notify: false});
     setExtras([]);
+    quick?.close();
   };
   return <div className="product-options">
     {sets.length > 0 && <fieldset className="package-picker">
@@ -128,19 +130,19 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
     <div className="gift-note">
       {writing || message ? <label className="field">
         <span>{t('message')}</span>
-        <textarea id={noteId} rows={3} maxLength={120} value={message} onChange={e => edit({message:e.target.value})} aria-describedby="message-hint"/>
-        <span className="field-hint" id="message-hint">{t('messageHint')} <span>{message.length}/120</span></span>
+        <textarea id={noteId} rows={3} maxLength={120} value={message} onChange={e => edit({message:e.target.value})} aria-describedby={hintId}/>
+        <span className="field-hint" id={hintId}>{t('messageHint')} <span>{message.length}/120</span></span>
         <button type="button" className="gift-note-remove" onClick={() => {edit({message:'',writing:false});}}>{t('messageRemove')}</button>
       </label> : <button type="button" className="gift-note-toggle" onClick={() => edit({writing:true})}><Icon name="gift"/>{t('messageAdd')}<small>{t('messageHint')}</small></button>}
     </div>
     {message.trim()&&<NoteProof kind={kind??'card'} message={message}/>}
-    {kind==='palais' ? <PalaisPreview key={active} photos={photos} message={message} writing={writing}/> : kind && <BoxPreview kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
-    <div className="purchase-row">
+    {kind==='palais' ? <PalaisPreview inline={!!quick} key={active} photos={photos} message={message} writing={writing}/> : kind && <BoxPreview inline={!!quick} kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
+    <div className={quick?"quick-view-buy purchase-row":"purchase-row"}>
       {!kind&&<QuantityStepper value={quantity} onChange={setQuantity} size="lg"/>}
       <button disabled={busy || saving || unavailable || !ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{unavailable ? soldLabel : total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
     </div>
     {note}
-    <DeliverySelector addressFields={false}/>
+    {!quick&&<DeliverySelector addressFields={false}/>}
   </div>;
 }
 

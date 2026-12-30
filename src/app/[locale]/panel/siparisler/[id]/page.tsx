@@ -1,4 +1,4 @@
-import {PalaisBatch} from '@/components/admin/palais-batch';
+import {BoxBatch} from '@/components/admin/box-batch';
 import {PalaisPrints} from '@/components/admin/palais-prints';
 import {NoteProof} from '@/components/shop/note-proof';
 import {boxKind} from '@/components/shop/box-kind';
@@ -64,10 +64,12 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
   const whatsapp=address.phone?whatsappNumber(address.phone):null;
   const sourceId=sourceResult.data?.source_occasion;
   const source=validOrderSource(sourceId)?{id:sourceId,name:await categoryTitle(sourceId)}:null;
-  const palais=itemResult.data.flatMap(item=>{
-    if(boxKind(item.product_id??'')!=='palais')return [];
+  const boxes=itemResult.data.flatMap((item,index,items)=>{
+    const kind=boxKind(item.product_id??'');
+    if(!kind)return [];
+    const first=1+items.slice(0,index).reduce((sum,line)=>sum+(boxKind(line.product_id??"")?line.quantity:0),0);
     const c=item.configuration&&typeof item.configuration==='object'&&!Array.isArray(item.configuration)?item.configuration:{};
-    return [{id:item.id,quantity:item.quantity,message:typeof c.message==='string'?c.message:'',snapshot:c.noteLayout,photos:typeof c.photoKey==='string'}];
+    return [{kind,first,id:item.id,quantity:item.quantity,message:typeof c.message==='string'?c.message:'',snapshot:c.noteLayout,photos:kind==='palais'&&typeof c.photoKey==='string'} as const];
   });
   const pieces=itemResult.data.reduce((sum,item)=>sum+item.quantity,0);
 
@@ -91,15 +93,15 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
       <div className="od-main">
         <section className="order-detail-card od-card" aria-labelledby="od-items">
           <h2 id="od-items"><AdminIcon name="sets"/>{t('items')}<span className="od-count">{d('itemCount',{count:itemResult.data.length})}</span></h2>
-          <PalaisBatch items={palais}/>
+          <BoxBatch palais={false} items={boxes.filter(line=>line.kind!=='palais')}/>
+          <BoxBatch palais items={boxes.filter(line=>line.kind==='palais')}/>
           <div className="od-items">{itemResult.data.map(item=>{const config=item.configuration&&typeof item.configuration==='object'&&!Array.isArray(item.configuration)?item.configuration:{};
             const box=validConfig(config.box)?config.box:null;const occasion=typeof config.occasion==='string'&&occasions.includes(config.occasion as typeof occasions[number])?config.occasion:null;
-            const pos=palais.findIndex(entry=>entry.id===item.id);
-            const first=1+palais.slice(0,pos).reduce((sum,line)=>sum+line.quantity,0);
+            const first=boxes.find(entry=>entry.id===item.id)?.first;
             return <article key={item.id}>
               <span className="od-item-icon" aria-hidden="true"><AdminIcon name={box?'sets':'products'}/>{item.quantity>1&&<b>{item.quantity}×</b>}</span>
               <div className="od-item-body">
-                {pos>=0&&<small>{locale==='tr'?'Kutu':'Box'} {first}{item.quantity>1?'–'+(first+item.quantity-1):''}</small>}
+                {first!==undefined&&<small>{locale==='tr'?'Kutu':'Box'} {first}{item.quantity>1?'–'+(first+item.quantity-1):''}</small>}
                 <h3>{item.name_snapshot}</h3>
                 <p>{t('quantity',{count:item.quantity})} · {money(item.unit_price_cents,locale)}</p>
                 {Array.isArray(config.components)&&<ul className="od-chips">{config.components.map((part,i)=>
