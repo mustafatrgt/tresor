@@ -45,5 +45,17 @@ export function CartView() {
  const {items, ready, update, remove,bag:products} = useCart(); const locale = useLocale(); const t = useTranslations('Cart'); const p = useTranslations('Products');
  if (!ready) return <div className="cart-loading" role="status">{t('load')}</div>;
  if (!items.length) return <EmptyBag/>;
- return <><p className="muted">{t('item', {count: items.reduce((n, i) => n + i.quantity, 0)})} · {t('saved')}</p><div className="checkout-layout"><div><CartDeliveryAddress/><div className="cart-items">{items.map(item => {const product = products.find(p => p.id === item.productId); return <article className="cart-item" key={item.key}><Link href={product ? (product.kind === 'addon' ? '/sepet' : productHref(product, locale)) : '/koleksiyonlar'} className="cart-image" aria-label={p.raw(`${item.productId}.name`)}><CartThumbnail item={item} catalogue={products}/></Link><div className="cart-item-details"><h2><ItemName item={item}/></h2>{product?.soldOut&&<p role="alert">{locale==='tr'?'Geçici olarak tükendi. Devam etmek için sepetten çıkarın.':'Sold out. Remove to continue.'}</p>}<p><ItemDescription item={item}/></p>{remainingBoxes(item.productId,items,products)===0&&<BulkOrder remaining={0}/>}<CartEditor item={item}/>{item.photoKey&&<PhotoStatus photoKey={item.photoKey}/>}{item.message && <blockquote>“{item.message}”</blockquote>}<button type="button" className="remove-button" onClick={() => remove(item.key)}><Icon name="trash"/><span>{t('remove')}</span></button></div><div className="cart-item-actions"><strong className="cart-line-price"><Money cents={itemPrice(item,products) * item.quantity} locale={locale}/></strong><QuantityStepper max={remainingBoxes(item.productId,items,products,item.key)} value={item.quantity} onChange={quantity=>update(item.key,quantity)}/></div></article>;})}</div><Link href="/koleksiyonlar" className="text-link continue-link">← {t('continue')}</Link></div><OrderSummary/></div></>;
+ return <><p className="muted">{t('item', {count: items.reduce((n, i) => n + i.quantity, 0)})} · {t('saved')}</p><div className="checkout-layout"><div><CartDeliveryAddress/><div className="cart-items">{items.map(item => {const product = products.find(p => p.id === item.productId); return <article className="cart-item" key={item.key}><Link href={product ? (product.kind === 'addon' ? '/sepet' : productHref(product, locale)) : '/koleksiyonlar'} className="cart-image" aria-label={p.raw(`${item.productId}.name`)}><CartThumbnail item={item} catalogue={products}/></Link><div className="cart-item-details"><h2><ItemName item={item}/></h2>{product?.soldOut&&<p role="alert">{locale==='tr'?'Geçici olarak tükendi. Devam etmek için sepetten çıkarın.':'Sold out. Remove to continue.'}</p>}<p><ItemDescription item={item}/></p>
+  <strong className="cart-line-price"><Money cents={itemPrice(item,products) * item.quantity} locale={locale}/></strong>
+ </div>
+ <div className="cart-personalization">
+  {item.message && <blockquote>“{item.message}”</blockquote>}
+  {item.photoKey&&<PhotoStatus photoKey={item.photoKey}/>}
+  <CartEditor item={item}/>
+  {remainingBoxes(item.productId,items,products)===0&&<BulkOrder remaining={0}/>}
+ </div>
+ <div className="cart-item-actions">
+  <QuantityStepper max={remainingBoxes(item.productId,items,products,item.key)} value={item.quantity} onChange={quantity=>update(item.key,quantity)}/>
+  <button type="button" className="remove-button" onClick={() => remove(item.key)}><Icon name="trash"/><span>{t('remove')}</span></button>
+ </div></article>;})}</div><Link href="/koleksiyonlar" className="text-link continue-link">← {t('continue')}</Link></div><OrderSummary/></div></>;
 }
