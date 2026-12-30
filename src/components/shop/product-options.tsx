@@ -8,7 +8,7 @@ import {boxKind} from '@/components/shop/box-kind';
 import {PalaisPreview} from './palais-preview';
 import {BoxPreview} from './fiesta-preview';
 import {useLocale, useTranslations} from 'next-intl';
-import {useId, useState, type ReactNode} from 'react';
+import {useId, useRef, useState, type ReactNode} from 'react';
 import Image from 'next/image';
 import {useSearchParams} from 'next/navigation';
 import {money, productImageUrl, type Product} from '@/lib/catalog';
@@ -58,9 +58,16 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
 
   const [busy,setBusy]=useState(false),[photoError,setPhotoError]=useState(false);
   const [saving,setAdding]=useState(false);
-  const buy = async () => {
+  const confirmPhotos=useRef<HTMLDialogElement>(null);
+  const photoCounts=drafts.slice(0,separate?quantity:1).map(draft=>draft.photos.filter(Boolean).length);
+  const askAboutPhotos=kind==='palais'&&photoCounts.some(n=>n>0)&&photoCounts.some(n=>n<4);
+  const buy = async (confirmed=false) => {
     if (unavailable || unit === null) return;
     if(saving||busy)return;
+    if(askAboutPhotos&&!confirmed){
+      confirmPhotos.current?.showModal();
+      return;
+    }
     setAdding(true);
     setPhotoError(false);
     const keys:string[]=[];
@@ -140,8 +147,23 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
     {kind==='palais' ? <PalaisPreview inline={!!quick} key={`preview-${active}`} photos={photos} message={message} writing={writing}/> : kind && <BoxPreview inline={!!quick} kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
     <div className={quick?"quick-view-buy purchase-row":"purchase-row"}>
       {!kind&&<QuantityStepper value={quantity} onChange={setQuantity} size="lg"/>}
-      <button disabled={busy || saving || unavailable || !ready || total === null} className="button purchase-button" onClick={buy}><Icon name="bag"/>{unavailable ? soldLabel : total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
+      <button disabled={busy || saving || unavailable || !ready || total === null} className="button purchase-button" onClick={()=>void buy()}><Icon name="bag"/>{unavailable ? soldLabel : total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
     </div>
+    {askAboutPhotos&&<dialog ref={confirmPhotos} className="photo-confirm" aria-labelledby={noteId+'-confirm'}
+      onClose={event=>event.stopPropagation()} onCancel={event=>event.stopPropagation()}>
+      <h3 id={noteId+'-confirm'}>{tr?'Fotoğraf seçiminizi onaylıyor musunuz?':'Confirm your photos?'}</h3>
+      {photoCounts.map((count,i)=><p key={i}>
+        {separate?(tr?(i+1)+'. kutu · ':'Box '+(i+1)+' · '):quantity>1?(tr?'Her kutuda ':'Each box · '):''}
+        {tr?count+' fotoğraf':count+(count===1?' photo':' photos')}
+        {count<4&&(tr?' · '+(4-count)+' pencere fotoğrafsız kalacak':' · '+(4-count)+' unfilled '+(count===3?'window':'windows'))}
+      </p>)}
+      <button type="button" className="button" onClick={()=>{confirmPhotos.current?.close();void buy(true)}}>
+        {tr?'Onayla ve sepete ekle':'Confirm and add to bag'}
+      </button>
+      <button type="button" className="text-link" onClick={()=>confirmPhotos.current?.close()}>
+        {tr?'Fotoğrafları düzenle':'Edit photos'}
+      </button>
+    </dialog>}
     {note}
     {!quick&&<DeliverySelector addressFields={false}/>}
   </div>;

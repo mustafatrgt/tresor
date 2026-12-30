@@ -20,11 +20,15 @@ export function CartThumbnail({item,catalogue,compact=false}:{item:CartItem;cata
  return image?<Image src={productImageUrl(image)} alt="" fill sizes={compact?'64px':'(max-width: 600px) 100px, 140px'}/>:<span className="cart-photo-pending"><Icon name="gift"/><small className={compact?'sr-only':undefined}>{t('photoPending')}</small></span>;
 }
 export function PhotoStatus({photoKey}:{photoKey:string}){
- const {photoStatus}=useCart();
+ const {photoStatus,continueWithoutPhotos}=useCart();
  const tr=useLocale()==='tr';
  if(photoStatus[photoKey]===undefined)return <p role="status">{tr?'Fotoğraflar kontrol ediliyor…':'Checking photos…'}</p>;
- if(!photoStatus[photoKey])return <p role="alert">{tr?'Fotoğraflar bulunamadı. Kutuyu eklediğiniz sekme açıksa orada sayfayı yenileyin. Aksi halde bu ürünü kaldırıp fotoğrafları yeniden ekleyin.':'Photos unavailable. Refresh the original tab if still open, or remove this item and add it again with photos.'}</p>;
- return <p>{tr?'Pencere fotoğrafları eklendi':'Window photos added'}</p>;
+ const count=photoStatus[photoKey];
+ if(!count)return <div>
+   <p role="alert">{tr?'Fotoğraflar bulunamadı. İlk sekme açıksa orada sayfayı yenileyin. Fotoğrafsız devam etmek isterseniz hediye notunuz korunur.':'Photos unavailable. Refresh the original tab if open, or continue without photos and keep your gift note.'}</p>
+   <button className="text-link" type="button" onClick={()=>continueWithoutPhotos(photoKey)}>{tr?'Fotoğrafsız devam etmeyi onaylıyorum':'Confirm without photos'}</button>
+ </div>;
+ return <p>{tr?'Kutu başına '+count+' fotoğraf':count+(count===1?' photo':' photos')+' per box'}</p>;
 }
 export function ItemName({item}: {item: CartItem}) {const p = useTranslations('Products'); return p.raw(`${item.productId}.name`);}
 export function ItemDescription({item}: {item: CartItem}) {const {bag:products}=useCart();const o = useTranslations('Occasions'); const p = useTranslations('Products'); return products.some(product => product.id === item.productId) ? <>{item.occasion&&<>{o(item.occasion)} · </>}{p.raw(`${item.productId}.summary`)}</> : null;}

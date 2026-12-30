@@ -4931,3 +4931,8 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .quick-view-info .product-options { grid-template-columns:minmax(0,1fr); padding-top:12px; }
 .quick-view-info .box-personal { padding:4px 0; }
 .quick-view-info .purchase-button { width:100%; }
+.photo-confirm { margin:auto; width:min(420px,calc(100vw - 32px)); max-height:85dvh; overflow:auto; padding:clamp(20px,5vw,32px); text-align:center; background:var(--color-cream); color:var(--color-bordo-deep); border:1px solid var(--color-gold); border-radius:16px; }
+.photo-confirm::backdrop { background:rgba(46,21,32,.55); }
+.photo-confirm h3 { font:500 28px/1.15 var(--font-display); margin-bottom:18px; }
+.photo-confirm p { margin:8px 0; font-size:14px; line-height:1.55; }
+.photo-confirm .button { margin:18px auto 10px; width:100%; padding-inline:8px; }
