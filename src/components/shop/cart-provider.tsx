@@ -13,7 +13,8 @@ import {clearOrderSource, stampOrderSource} from '@/lib/order-source';
 type DrawerMode = 'closed' | 'open';
 type AddOptions = {notify?: boolean; product?: string};
 const COUPON_KEY = 'tresor-coupon-v1';
-const Context = createContext<{whatsapp?:string|null;overLimit:boolean;continueWithoutPhotos:(key:string)=>void;photoStatus:Record<string,number>;photosReady:boolean;live:boolean; catalogue: readonly Product[]; bag: readonly Product[]; coupon: AppliedCoupon | null; setCoupon: (coupon: AppliedCoupon | null) => void; items: CartItem[]; ready: boolean; add: (item: Omit<CartItem, 'key'>, options?: AddOptions) => void; drawer: DrawerMode; openDrawer: () => void; closeDrawer: () => void; update: (key: string, quantity: number) => void; remove: (key: string) => void; clear: () => void} | null>(null);
+type Personalization = Pick<CartItem,'message'|'noteLayout'|'photoKey'>;
+const Context = createContext<{personalize:(item:CartItem,changes:Personalization,one:boolean)=>void;whatsapp?:string|null;overLimit:boolean;continueWithoutPhotos:(key:string)=>void;photoStatus:Record<string,number>;photosReady:boolean;live:boolean; catalogue: readonly Product[]; bag: readonly Product[]; coupon: AppliedCoupon | null; setCoupon: (coupon: AppliedCoupon | null) => void; items: CartItem[]; ready: boolean; add: (item: Omit<CartItem, 'key'>, options?: AddOptions) => void; drawer: DrawerMode; openDrawer: () => void; closeDrawer: () => void; update: (key: string, quantity: number) => void; remove: (key: string) => void; clear: () => void} | null>(null);
 /** `catalogue` is what the shop lists; `bag` also holds add-ons and sets, which can be bought but are not listed. */
 export function CartProvider({children,catalogue,bag,live,whatsapp}: {whatsapp?:string|null;live:boolean;children: React.ReactNode;catalogue:readonly Product[];bag:readonly Product[]}) {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -90,6 +91,20 @@ export function CartProvider({children,catalogue,bag,live,whatsapp}: {whatsapp?:
     commit(old=>old.map(item=>item.photoKey===key?{...item,photoKey:undefined}:item));
     void removePhotos(key);
   };
-  return <Context.Provider value={{whatsapp,overLimit:exceedsLimit(items,bag),continueWithoutPhotos,photoStatus,photosReady,live, catalogue, bag, coupon, setCoupon, items, ready, add, drawer, openDrawer: () => setDrawer('open'), closeDrawer: () => setDrawer('closed'), clear: () => {for(const item of items)if(item.photoKey)void removePhotos(item.photoKey);commit(() => [])}, update: (key, quantity) => commit(old => old.map(i => i.key === key && (quantity<i.quantity||quantity<=remainingBoxes(i.productId,old,bag,key)) ? {...i, quantity: Math.min(20, Math.max(1, quantity))} : i)), remove: key => {if(key.startsWith('palais-'))void removePhotos(key);commit(old => old.filter(i => i.key !== key))}}}>{children}{storageError && <p className="storage-note" role="status">{t('storageError')}</p>}</Context.Provider>;
+  function personalize(item:CartItem, changes:Personalization, one:boolean){
+    // Read again after the async photo write so a stale editor cannot overwrite another tab.
+    const current=parseCart(localStorage.getItem(CART_KEY),bag);
+    const index=current.findIndex(row=>row.key===item.key);
+    if(index<0||JSON.stringify(current[index])!==JSON.stringify(item))throw Error('Cart changed');
+    const split=one&&item.quantity>1;
+    if(split&&current.length>=50)throw Error('Cart full');
+    const edited={...item,...changes,key:changes.photoKey??'edited-'+crypto.randomUUID(),quantity:split?1:item.quantity};
+    current.splice(index,1,edited);
+    if(split)current.splice(index+1,0,{...item,quantity:item.quantity-1});
+    localStorage.setItem(CART_KEY,JSON.stringify(current));
+    setItems(current);
+    if(item.photoKey&&!current.some(row=>row.photoKey===item.photoKey))void removePhotos(item.photoKey);
+  }
+  return <Context.Provider value={{personalize,whatsapp,overLimit:exceedsLimit(items,bag),continueWithoutPhotos,photoStatus,photosReady,live, catalogue, bag, coupon, setCoupon, items, ready, add, drawer, openDrawer: () => setDrawer('open'), closeDrawer: () => setDrawer('closed'), clear: () => {for(const item of items)if(item.photoKey)void removePhotos(item.photoKey);commit(() => [])}, update: (key, quantity) => commit(old => old.map(i => i.key === key && (quantity<i.quantity||quantity<=remainingBoxes(i.productId,old,bag,key)) ? {...i, quantity: Math.min(20, Math.max(1, quantity))} : i)), remove: key => {if(key.startsWith('palais-'))void removePhotos(key);commit(old => old.filter(i => i.key !== key))}}}>{children}{storageError && <p className="storage-note" role="status">{t('storageError')}</p>}</Context.Provider>;
 }
 export function useCart() { const value = useContext(Context); if (!value) throw new Error('CartProvider is required'); return value; }

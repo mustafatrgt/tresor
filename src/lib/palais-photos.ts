@@ -41,7 +41,7 @@ export async function checkoutCrops(raw:string){
  return JSON.stringify(photos);
 }
 
-export async function storeCrops(photos:Photos){
+export async function storeCrops(photos:Photos, originals?:Map<Crop,string>){
  if(!photos.some(Boolean))return;
  const key='palais-'+crypto.randomUUID();
  const canvas=document.createElement('canvas');
@@ -49,6 +49,8 @@ export async function storeCrops(photos:Photos){
  const ctx=canvas.getContext('2d')!;
  const data=photos.map(crop=>{
   if(!crop)return null;
+  const original=originals?.get(crop);
+  if(original)return original;
   ctx.fillStyle='white';ctx.fillRect(0,0,640,640);
   renderWindow(ctx,crop,640);
   return encodeCrop(canvas);

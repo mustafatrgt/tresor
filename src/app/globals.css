@@ -4936,3 +4936,10 @@ html:has(.menu-panel[data-open=true]) { overflow:hidden; }
 .photo-confirm h3 { font:500 28px/1.15 var(--font-display); margin-bottom:18px; }
 .photo-confirm p { margin:8px 0; font-size:14px; line-height:1.55; }
 .photo-confirm .button { margin:18px auto 10px; width:100%; padding-inline:8px; }
+
+.cart-edit-link { display:block; margin:8px 0; color:var(--color-bordo-deep); font-size:14px; text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--color-gold); padding-block:6px; }
+dialog.cart-editor { width:min(480px,calc(100vw - 24px)); overscroll-behavior:contain; }
+.cart-editor > label { display:block; text-align:left; font-size:14px; margin-block:16px; }
+.cart-editor > label :is(textarea,select) { display:block; width:100%; margin-top:6px; font-size:16px; padding:10px; border:1px solid var(--color-gold); border-radius:8px; }
+.cart-editor > label.cart-edit-confirm { display:flex; gap:10px; align-items:center; }
+.cart-edit-confirm input { width:18px; height:18px; flex:none; }

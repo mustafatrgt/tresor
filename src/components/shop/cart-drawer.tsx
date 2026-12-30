@@ -1,4 +1,5 @@
 'use client';
+import {CartEditor} from './cart-editor';
 import {BulkOrder} from './bulk-order';
 import {remainingBoxes} from '@/lib/box-limits';
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
@@ -77,7 +78,7 @@ export function CartDrawer({deadline}:{deadline:string|null}){
      <div className="cart-drawer-details">
       <div className="cart-drawer-line"><h3><Link href={href(item.productId)} onClick={closeDrawer}>{name}</Link></h3><strong key={item.quantity} className="drawer-price"><Money cents={itemPrice(item,catalogue)*item.quantity} locale={locale}/></strong></div>
       <p><ItemDescription item={item}/></p>
-      {remainingBoxes(item.productId,items,catalogue)===0&&<BulkOrder remaining={0}/>}{item.photoKey&&<PhotoStatus photoKey={item.photoKey}/>}
+      {remainingBoxes(item.productId,items,catalogue)===0&&<BulkOrder remaining={0}/>}<CartEditor item={item}/>{item.photoKey&&<PhotoStatus photoKey={item.photoKey}/>}
       {item.message&&<p className="drawer-note"><Icon name="gift"/><span>“{item.message}”</span></p>}
       <div className="cart-drawer-actions">
        <QuantityStepper max={remainingBoxes(item.productId,items,catalogue,item.key)} value={item.quantity} onChange={quantity=>update(item.key,quantity)}/>
