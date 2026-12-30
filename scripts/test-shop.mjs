@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 const folder = mkdtempSync(join(tmpdir(), 'tresor-tests-'));
-for (const name of ['note-layout','sets', 'catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures','password-recovery','product-lists','merchandising','consent','legal-pages']) {
+for (const name of ['box-limits','note-layout','sets', 'catalog', 'cart', 'checkout','delivery','menu-categories','category-presentation','personalization','gallery-gestures','password-recovery','product-lists','merchandising','consent','legal-pages']) {
  const code = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), 'utf8');
  writeFileSync(join(folder, `${name}.js`), ts.transpileModule(code, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText);
 }
@@ -436,4 +436,18 @@ test('Two fitting lid lines retain the one-line type size in previews and saved 
   }
   assert.ok(layoutNote(ctx,kind,'Bir\nİki\nÜç').size<first.size);
  }
+});
+
+test('Each main product has its own five boxes including sets and separate personalizations',()=>{
+ const {remainingBoxes,exceedsLimit}=require(join(folder,'box-limits.js'));
+ const set=setAsProduct(giftSet,catalogue);
+ const bag=[...catalogue,set];
+ const items=[line('fiesta',3),line(set.id,2),line('dolce',5),line('flowers',8)];
+ assert.equal(remainingBoxes('fiesta',items,bag),0);
+ assert.equal(remainingBoxes(set.id,items,bag,set.id),2);
+ assert.equal(remainingBoxes('kaleido',items,bag),5);
+ assert.equal(exceedsLimit(items,bag),false);
+ assert.equal(exceedsLimit([...items,{...line('fiesta',1,'Ece'),key:'personal'}],bag),true);
+ assert.equal(exceedsLimit([...items,line('votre-palais',5)],bag),false);
+ assert.equal(exceedsLimit([line('votre-palais',6)],bag),true);
 });

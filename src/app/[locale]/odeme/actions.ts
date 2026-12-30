@@ -1,4 +1,5 @@
 'use server';
+import {maxBoxes} from '@/lib/box-limits';
 import {palaisFiles} from '@/lib/commerce/palais-files';
 import {getLocale,getTranslations} from 'next-intl/server';
 import {revalidatePath,updateTag} from 'next/cache';
@@ -52,6 +53,18 @@ export async function createTestOrder(form:FormData) {
    mapped.push({...item,productId:set.productId,setId:set.id});
   }
   items=mapped;
+ }
+ if(Array.isArray(items)&&items.length){
+  const {products}=await storeCatalogue();
+  const counts=new Map<string,number>();
+  for(const item of items){
+   if(!item||typeof item!=='object'||Array.isArray(item)||typeof item.productId!=='string'||typeof item.quantity!=='number'||!Number.isInteger(item.quantity)||item.quantity<1)return {error:t('required')};
+   const id=item.productId;
+   if(!products.some(p=>p.id===id))continue;
+   const count=(counts.get(id)??0)+item.quantity;
+   if(count>maxBoxes)return {error:(await getLocale())==='tr'?'Her ana üründen en fazla 5 kutu sipariş edebilirsiniz. Toplu sipariş için WhatsApp’tan bize ulaşın.':'Up to 5 boxes per main product. Contact us on WhatsApp for bulk orders.'};
+   counts.set(id,count);
+  }
  }
  const fulfillment=String(form.get('fulfillment')??'delivery');
  if(!['delivery','pickup'].includes(fulfillment))return {error:t('saveError')};

@@ -1,4 +1,5 @@
 import 'server-only';
+import {maxCropChars} from '../box-limits';
 import type {Json} from '@/types/database';
 import {boxKind} from '@/components/shop/box-kind';
 
@@ -23,7 +24,14 @@ export async function palaisFiles(items:Json,form:FormData){
    const image=sharp(Buffer.from(photo,'base64'),{limitInputPixels:640*640});
    const meta=await image.metadata();
    if(meta.format!=='jpeg'||meta.width!==640||meta.height!==640)throw Error();
-   files[key].push((await image.jpeg({quality:92}).toBuffer()).toString('base64'));
+   // Re-encoding can enlarge a JPEG. Check the actual database payload as well.
+   let encoded='';
+   for(const quality of [92,86,80,74,66,55,42,30,20]){
+    encoded=(await image.clone().jpeg({quality}).toBuffer()).toString('base64');
+    if(encoded.length<=maxCropChars)break;
+   }
+   if(encoded.length>maxCropChars)throw Error();
+   files[key].push(encoded);
   }
  }
  return files;

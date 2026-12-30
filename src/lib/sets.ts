@@ -32,7 +32,7 @@ export function setPartsTotal(set: ProductSet, catalogue: readonly Product[]) {
 export function setAsProduct(set: ProductSet, catalogue: readonly Product[]): Product | null {
   const main = catalogue.find(p => p.id === set.productId), parts = setPartsTotal(set, catalogue);
   if (!main || parts === null) return null;
-  return {...main, soldOut: main.soldOut || set.soldOut, id: setCartId(set.id), price: set.price, compareAtPrice: parts > set.price ? parts : null, bestsellerRank: null, isNew: false};
+  return {...main, mainProductId:main.id, soldOut: main.soldOut || set.soldOut, id: setCartId(set.id), price: set.price, compareAtPrice: parts > set.price ? parts : null, bestsellerRank: null, isNew: false};
 }
 
 export function setSaving(set: ProductSet, catalogue: readonly Product[]) {

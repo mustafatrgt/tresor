@@ -1,6 +1,8 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
+import {BulkOrder} from './bulk-order';
+import {checkoutCrops} from '@/lib/palais-photos';
 import {readPhotos} from '@/lib/cart-photos';
 import {useCart} from './cart-provider';
 import {EmptyBag, OrderSummary} from './cart-view';
@@ -55,7 +57,7 @@ export function Checkout({customer,payment,hours}:{customer:CheckoutCustomer;pay
  const track=useTranslations('Tracking');
  const pickupText=useTranslations('Pickup');
  const delivery=useDelivery(),d=useTranslations('Delivery');
- const {photoStatus,photosReady,items, ready, clear,bag:catalogue,coupon} = useCart(); const t = useTranslations('Checkout'); const c = useTranslations('Cart'); const locale = useLocale();
+ const {overLimit,photoStatus,photosReady,items, ready, clear,bag:catalogue,coupon} = useCart(); const t = useTranslations('Checkout'); const c = useTranslations('Cart'); const locale = useLocale();
  const timed=!delivery.pickup&&hours.windows.length>0;
  // Store pickup has no slots: same-day orders are taken until 18:00, then pickup starts tomorrow.
  const firstDate=delivery.pickup?firstPickupDate(new Date(now)):timed?firstDeliveryDate(hours.windows,hours.cutoff,new Date(now)):localDate();
@@ -99,7 +101,8 @@ export function Checkout({customer,payment,hours}:{customer:CheckoutCustomer;pay
     let photoBytes=0;
     for(const {photoKey} of items){
      if(!photoKey)continue;
-     const raw=await readPhotos(photoKey);
+     const stored=await readPhotos(photoKey);
+     const raw=stored?await checkoutCrops(stored):null;
      if(!raw){setError(locale==='tr'?'Fotoğraflara ulaşılamıyor. Sepete dönüp fotoğrafları kontrol edin.':'Check the photos in your cart.');return;}
      if((photoBytes+=raw.length)>3600000){setError(locale==='tr'?'Çok fazla fotoğraf var. Fotoğraflı kutuları ayrı siparişlere bölün.':'Split the photo boxes into separate orders.');return;}
      data.set(photoKey,raw);
@@ -113,6 +116,7 @@ export function Checkout({customer,payment,hours}:{customer:CheckoutCustomer;pay
  if (!ready) return <p role="status">{c('load')}</p>;
  if (receipt) return <div className="receipt empty-state" ref={result} tabIndex={-1}><Icon name="gift"/><span className="eyebrow">{t(receipt.payment?'unavailableLive':'unavailable')}</span><h2>{t(receipt.payment?'successLive':'success')}</h2><p>{t(receipt.payment?'successTextLive':'successText')}</p><Divider/><dl><dt>{t(receipt.payment?'referenceLive':'reference')}</dt><dd>{receipt.reference}</dd>{receipt.trackingCode&&<><dt>{track('code')}</dt><dd className="tracking-receipt-code"><code>{receipt.trackingCode}</code></dd></>}<dt>{t(receipt.payment?'paidLive':'paid')}</dt><dd>{money(receipt.total, locale)}</dd>{receipt.payment&&<><dt>{t('methodLabel')}</dt><dd>{t(`method.${receipt.payment}`)}</dd></>}</dl>{receipt.payment==='transfer'&&payment.transfer&&<div className="receipt-transfer"><h3>{t('transferNext')}</h3><BankList accounts={payment.transfer.accounts} reference={receipt.reference} amount={money(receipt.total, locale)}/>{receipt.paymentDue&&<p className="field-hint">{t('transferDue',{date:new Intl.DateTimeFormat(locale==='tr'?'tr-TR':'en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Istanbul'}).format(new Date(receipt.paymentDue))})}</p>}</div>}<p>{track('keepCode')}</p><Link href="/siparis-takibi" className="button">{track('title')}</Link>{customer&&<Link href="/hesabim" className="text-link">{t('myOrders')}</Link>}<Link href="/koleksiyonlar" className="button">{t('again')}<Icon name="arrow"/></Link></div>;
  if (!items.length) return <EmptyBag/>;
+ if(overLimit)return <><BulkOrder remaining={0}/><Link href="/sepet" className="text-link">{t('back')}</Link></>;
  if(!photosReady){
   const missing=items.some(i=>i.photoKey&&photoStatus[i.photoKey]===0);
   return missing?<p role="alert">{locale==='tr'?'Kaydedilen fotoğraflar bulunamadı. Sepette fotoğrafsız devam etmeyi onaylayabilirsiniz.':'Photos are missing from your cart.'} <Link href="/sepet" className="text-link">{t('back')}</Link></p>:<p role="status">{c('load')}</p>;

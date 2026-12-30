@@ -1,4 +1,6 @@
 'use client';
+import {BulkOrder} from './bulk-order';
+import {remainingBoxes} from '@/lib/box-limits';
 import {removePhotos} from '@/lib/cart-photos';
 import {PalaisPhotos} from './palais-photos';
 import {storeCrops,type Photos} from '@/lib/palais-photos';
@@ -27,7 +29,8 @@ type Props = {quick?:{note:boolean;close:()=>void};product: Product; sets?: read
  */
 export function ProductOptions({product, sets = [], addons = [], initialSet = null, note, quick}: Props) {
   const t = useTranslations('Shop'); const u = useTranslations('Purchase'); const p = useTranslations('Products'); const locale = useLocale();
-  const {add, ready, bag} = useCart();
+  const {add, ready, bag,items} = useCart();
+  const remaining=remainingBoxes(product.id,items,bag);
   const kind=boxKind(product.id);
   const [quantity,setQuantity]=useState(1);
   const noteId=useId();
@@ -63,7 +66,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
   const askAboutPhotos=kind==='palais'&&photoCounts.some(n=>n>0)&&photoCounts.some(n=>n<4);
   const buy = async (confirmed=false) => {
     if (unavailable || unit === null) return;
-    if(saving||busy)return;
+    if(saving||busy||quantity>remaining)return;
     if(askAboutPhotos&&!confirmed){
       confirmPhotos.current?.showModal();
       return;
@@ -121,7 +124,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
     </fieldset>}
     {kind&&<fieldset className="box-personal" disabled={busy||saving}>
       <legend>{tr?'Kutu adedi':'Boxes'}</legend>
-      <QuantityStepper value={quantity} onChange={n=>{setQuantity(n);setIndex(i=>Math.min(i,n-1))}} size="lg"/>
+      <QuantityStepper max={remaining} value={quantity} onChange={n=>{setQuantity(n);setIndex(i=>Math.min(i,n-1))}} size="lg"/>
       {quantity>1&&<>
         <label><input type="checkbox" checked={individual} onChange={e=>{setIndividual(e.target.checked);setIndex(0)}}/>
           {kind==='palais'?(tr?'Her kutuya ayrı not ve fotoğraf ekle':'Use different notes and photos per box'):(tr?'Her kutuya ayrı not ekle':'Use different notes per box')}</label>
@@ -145,9 +148,10 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
     </div>
     {message.trim()&&<NoteProof kind={kind??'card'} message={message}/>}
     {kind==='palais' ? <PalaisPreview inline={!!quick} key={`preview-${active}`} photos={photos} message={message} writing={writing}/> : kind && <BoxPreview inline={!!quick} kind={kind} key={writing ? "writing" : "browsing"} message={message} writing={writing}/>}
+    {product.kind!=='addon'&&quantity>=remaining&&<BulkOrder remaining={remaining}/>}
     <div className={quick?"quick-view-buy purchase-row":"purchase-row"}>
-      {!kind&&<QuantityStepper value={quantity} onChange={setQuantity} size="lg"/>}
-      <button disabled={busy || saving || unavailable || !ready || total === null} className="button purchase-button" onClick={()=>void buy()}><Icon name="bag"/>{unavailable ? soldLabel : total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
+      {!kind&&<QuantityStepper max={remaining} value={quantity} onChange={setQuantity} size="lg"/>}
+      <button disabled={quantity>remaining || busy || saving || unavailable || !ready || total === null} className="button purchase-button" onClick={()=>void buy()}><Icon name="bag"/>{unavailable ? soldLabel : total === null ? t('pricePending') : <>{t('add')}<span className="purchase-total">{money(total, locale)}</span></>}</button>
     </div>
     {askAboutPhotos&&<dialog ref={confirmPhotos} className="photo-confirm" aria-labelledby={noteId+'-confirm'}
       onClose={event=>event.stopPropagation()} onCancel={event=>event.stopPropagation()}>
