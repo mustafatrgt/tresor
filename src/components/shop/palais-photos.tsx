@@ -47,6 +47,6 @@ export function PalaisPhotos({photos,change,busy,setBusy}:{photos:Photos;change:
    </label>)}
    <button type="button" className="text-link" onClick={()=>update(selected,null)}>{tr?'Fotoğrafı kaldır':'Remove photo'}</button>
   </fieldset>}
-  <p>{tr?'Siparişi bu sekmede tamamlayın. Yalnızca seçtiğiniz kadrajlar siparişle birlikte gönderilir.':'Complete checkout in this tab. Only cropped photos are sent with your order.'}</p>
+  <p>{tr?'Seçtiğiniz kadrajlar bu tarayıcıda 7 gün saklanır. Ürünü kaldırdığınızda veya siparişi tamamladığınızda silinir.':'Cropped photos are kept in this browser for 7 days and removed when you remove the item or complete the order.'}</p>
  </details>;
 }

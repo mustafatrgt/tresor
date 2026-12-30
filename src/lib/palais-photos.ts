@@ -1,3 +1,4 @@
+import {savePhotos} from './cart-photos';
 // Reading order on the unfolded print, coordinates in points from the lower left.
 export const windows=[[291.26,264.04],[715.05,264.04],[55.73,36.6],[950.57,36.6]] as const;
 export const windowSize=53*72/25.4;
@@ -15,7 +16,7 @@ export function renderWindow(ctx:CanvasRenderingContext2D,crop:Crop,size:number)
  ctx.drawImage(image,(size-width)*x/100,(size-height)*y/100,width,height);
  ctx.restore();
 }
-export function storeCrops(photos:Photos){
+export async function storeCrops(photos:Photos){
  if(!photos.some(Boolean))return;
  const key='palais-'+crypto.randomUUID();
  const canvas=document.createElement('canvas');
@@ -27,6 +28,6 @@ export function storeCrops(photos:Photos){
   renderWindow(ctx,crop,640);
   return canvas.toDataURL('image/jpeg',0.91).split(',')[1];
  });
- sessionStorage.setItem(key,JSON.stringify(data));
+ await savePhotos(key,JSON.stringify(data));
  return key;
 }

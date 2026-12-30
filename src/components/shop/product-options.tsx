@@ -1,4 +1,5 @@
 'use client';
+import {removePhotos} from '@/lib/cart-photos';
 import {PalaisPhotos} from './palais-photos';
 import {storeCrops,type Photos} from '@/lib/palais-photos';
 import {layoutNote,loadNoteFont} from '@/lib/note-layout';
@@ -66,7 +67,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
     const lines=[];
     try{
       for(const draft of drafts.slice(0,separate?quantity:1)){
-        const photoKey=kind==='palais'?storeCrops(draft.photos):undefined;
+        const photoKey=kind==='palais'?await storeCrops(draft.photos):undefined;
         if(photoKey)keys.push(photoKey);
         let noteLayout;
         if(draft.message.trim()){
@@ -77,7 +78,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
           quantity:separate?1:quantity,message:draft.message});
       }
     }catch{
-      for(const key of keys)sessionStorage.removeItem(key);
+      await Promise.all(keys.map(removePhotos));
       setPhotoError(true);return;
     }finally{setAdding(false)}
     lines.forEach((line,i)=>add(line,{product:product.id,notify:i===0}));

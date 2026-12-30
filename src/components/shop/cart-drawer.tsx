@@ -10,7 +10,7 @@ import {ShippingAmount} from './shipping-amount';
 import {Icon} from '@/components/ui';
 import {useCart} from './cart-provider';
 import {useDelivery} from './delivery-provider';
-import {CartThumbnail,ItemDescription,ItemName} from './cart-view';
+import {PhotoStatus,CartThumbnail,ItemDescription,ItemName} from './cart-view';
 import {FulfillmentChoice} from './fulfillment-choice';
 import {QuantityStepper} from './quantity-stepper';
 import {Money} from './merch';
@@ -36,7 +36,7 @@ function SameDayStrip({deadline}:{deadline:string}){
 
 /** Mini bag that slides in from the right; a native modal <dialog> handles focus, Escape and the backdrop. */
 export function CartDrawer({deadline}:{deadline:string|null}){
- const {items,ready,update,remove,bag:catalogue,coupon,drawer,closeDrawer}=useCart(),{pickup,discount:pickupAmount,fee}=useDelivery();
+ const {photosReady,items,ready,update,remove,bag:catalogue,coupon,drawer,closeDrawer}=useCart(),{pickup,discount:pickupAmount,fee}=useDelivery();
  const t=useTranslations('CartDrawer'),c=useTranslations('Cart'),pickupText=useTranslations('Pickup'),couponText=useTranslations('Coupon'),nav=useTranslations('Nav'),locale=useLocale(),pathname=usePathname();
  const dialog=useRef<HTMLDialogElement>(null);
  const [leaving,setLeaving]=useState<string[]>([]);
@@ -75,6 +75,7 @@ export function CartDrawer({deadline}:{deadline:string|null}){
      <div className="cart-drawer-details">
       <div className="cart-drawer-line"><h3><Link href={href(item.productId)} onClick={closeDrawer}>{name}</Link></h3><strong key={item.quantity} className="drawer-price"><Money cents={itemPrice(item,catalogue)*item.quantity} locale={locale}/></strong></div>
       <p><ItemDescription item={item}/></p>
+      {item.photoKey&&<PhotoStatus photoKey={item.photoKey}/>}
       {item.message&&<p className="drawer-note"><Icon name="gift"/><span>“{item.message}”</span></p>}
       <div className="cart-drawer-actions">
        <QuantityStepper value={item.quantity} onChange={quantity=>update(item.key,quantity)}/>
@@ -90,7 +91,7 @@ export function CartDrawer({deadline}:{deadline:string|null}){
       {couponCut>0&&coupon&&<div className="drawer-saving"><dt>{couponText('row',{code:coupon.code})}</dt><dd>−{money(couponCut,locale)}</dd></div>}
       <div className="cart-drawer-total"><dt>{pickup||couponCut?pickupText('total'):c('total')}</dt><dd key={total}><Money cents={total} locale={locale}/></dd></div>
      </dl>
-     <Link href="/odeme" className="button button-block" onClick={closeDrawer}><Icon name="lock"/><span>{c('checkout')}</span><Icon name="arrow"/></Link>
+     {photosReady&&<Link href="/odeme" className="button button-block" onClick={closeDrawer}><Icon name="lock"/><span>{c('checkout')}</span><Icon name="arrow"/></Link>}
      <div className="drawer-links"><Link href="/sepet" className="text-link" onClick={closeDrawer}>{t('viewCart')}</Link><button type="button" className="text-link" onClick={closeDrawer}>{t('continue')}</button></div>
      {!pickup&&<p className="drawer-assurance"><Icon name="scooter"/>{nav('tickerCourier')}</p>}
     </footer>

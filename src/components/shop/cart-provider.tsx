@@ -4,6 +4,7 @@ import {useTranslations} from 'next-intl';
 import {usePathname} from '@/i18n/navigation';
 import {useToast} from '@/components/ui/toast-provider';
 import type {Product} from '@/lib/catalog';
+import {readPhotos,removePhotos,purgeExpiredPhotos} from '@/lib/cart-photos';
 import {CART_KEY, parseCart} from '@/lib/cart';
 import type {AppliedCoupon, CartItem} from '@/types/shop';
 import {trackEvent} from '@/components/analytics-beacon';
@@ -11,7 +12,7 @@ import {clearOrderSource, stampOrderSource} from '@/lib/order-source';
 type DrawerMode = 'closed' | 'open';
 type AddOptions = {notify?: boolean; product?: string};
 const COUPON_KEY = 'tresor-coupon-v1';
-const Context = createContext<{live:boolean; catalogue: readonly Product[]; bag: readonly Product[]; coupon: AppliedCoupon | null; setCoupon: (coupon: AppliedCoupon | null) => void; items: CartItem[]; ready: boolean; add: (item: Omit<CartItem, 'key'>, options?: AddOptions) => void; drawer: DrawerMode; openDrawer: () => void; closeDrawer: () => void; update: (key: string, quantity: number) => void; remove: (key: string) => void; clear: () => void} | null>(null);
+const Context = createContext<{photoStatus:Record<string,boolean>;photosReady:boolean;live:boolean; catalogue: readonly Product[]; bag: readonly Product[]; coupon: AppliedCoupon | null; setCoupon: (coupon: AppliedCoupon | null) => void; items: CartItem[]; ready: boolean; add: (item: Omit<CartItem, 'key'>, options?: AddOptions) => void; drawer: DrawerMode; openDrawer: () => void; closeDrawer: () => void; update: (key: string, quantity: number) => void; remove: (key: string) => void; clear: () => void} | null>(null);
 /** `catalogue` is what the shop lists; `bag` also holds add-ons and sets, which can be bought but are not listed. */
 export function CartProvider({children,catalogue,bag,live}: {live:boolean;children: React.ReactNode;catalogue:readonly Product[];bag:readonly Product[]}) {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -37,6 +38,25 @@ export function CartProvider({children,catalogue,bag,live}: {live:boolean;childr
     window.addEventListener('storage', sync);
     return () => window.removeEventListener('storage', sync);
   }, [bag]);
+  const [photoStatus,setPhotoStatus]=useState<Record<string,boolean>>({});
+  const photoKeys=JSON.stringify(items.flatMap(item=>item.photoKey?[item.photoKey]:[]));
+  const photosReady=items.every(item=>!item.photoKey||photoStatus[item.photoKey]===true);
+  useEffect(()=>{void purgeExpiredPhotos()},[]);
+  useEffect(()=>{
+    const keys:string[]=JSON.parse(photoKeys);
+    if(!keys.length)return;
+    let revision=0;
+    const verify=async()=>{
+      const check=++revision;
+      const entries=await Promise.all(keys.map(async key=>[key,Boolean(await readPhotos(key))] as const));
+      if(revision===check)setPhotoStatus(Object.fromEntries(entries));
+    };
+    const migrated=(e:StorageEvent)=>{if(e.key==='tresor-photo-upgrade')void verify()};
+    void verify();
+    window.addEventListener('storage',migrated);
+    window.addEventListener('focus',verify);
+    return ()=>{revision++;window.removeEventListener('storage',migrated);window.removeEventListener('focus',verify)};
+  },[photoKeys]);
   const setCoupon = useCallback((next: AppliedCoupon | null) => {
     setCouponState(next);
     try { if (next) sessionStorage.setItem(COUPON_KEY, JSON.stringify(next)); else sessionStorage.removeItem(COUPON_KEY); } catch {}
@@ -60,6 +80,6 @@ export function CartProvider({children,catalogue,bag,live}: {live:boolean;childr
     trackEvent('cart', {product: options.product ?? (item.productId.startsWith('set:') ? undefined : item.productId)});
     if (options.notify !== false) notify({key: 'cart', title: toast('added'), detail: productText.raw(`${item.productId}.name`), action: {kind: 'bag'}});
   };
-  return <Context.Provider value={{live, catalogue, bag, coupon, setCoupon, items, ready, add, drawer, openDrawer: () => setDrawer('open'), closeDrawer: () => setDrawer('closed'), clear: () => {for(const item of items)if(item.photoKey?.startsWith('palais-'))sessionStorage.removeItem(item.photoKey);commit(() => [])}, update: (key, quantity) => commit(old => old.map(i => i.key === key ? {...i, quantity: Math.min(20, Math.max(1, quantity))} : i)), remove: key => {if(key.startsWith('palais-'))sessionStorage.removeItem(key);commit(old => old.filter(i => i.key !== key))}}}>{children}{storageError && <p className="storage-note" role="status">{t('storageError')}</p>}</Context.Provider>;
+  return <Context.Provider value={{photoStatus,photosReady,live, catalogue, bag, coupon, setCoupon, items, ready, add, drawer, openDrawer: () => setDrawer('open'), closeDrawer: () => setDrawer('closed'), clear: () => {for(const item of items)if(item.photoKey)void removePhotos(item.photoKey);commit(() => [])}, update: (key, quantity) => commit(old => old.map(i => i.key === key ? {...i, quantity: Math.min(20, Math.max(1, quantity))} : i)), remove: key => {if(key.startsWith('palais-'))void removePhotos(key);commit(old => old.filter(i => i.key !== key))}}}>{children}{storageError && <p className="storage-note" role="status">{t('storageError')}</p>}</Context.Provider>;
 }
 export function useCart() { const value = useContext(Context); if (!value) throw new Error('CartProvider is required'); return value; }
