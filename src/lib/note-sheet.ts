@@ -1,10 +1,13 @@
 import {PDFDocument,grayscale,degrees} from 'pdf-lib';
 
+import {templates} from './note-layout';
+
 // PDF points, bottom-left origin. Labels are numbered left-to-right, then top-to-bottom.
 export async function noteSheet(palais:boolean,slot:number,png:string,copies=1,first=1){
  return noteRows(palais,slot,Array.from({length:copies},(_,i)=>({png,box:i+first})));
 }
 export async function noteRows(palais:boolean,slot:number,labels:{png:string;box:number}[]){
+ const textHeight=templates[palais?'palais':'fiesta'].height/2;
  const cols=palais?1:2, count=palais?6:8;
  if(!Number.isInteger(slot)||slot<1||slot>count)throw new RangeError('Invalid label');
  const doc=await PDFDocument.create();
@@ -26,7 +29,7 @@ export async function noteRows(palais:boolean,slot:number,labels:{png:string;box
     x:i%2?x-4.9:x+width+4.9,y:i%2?y+height-5:y+5,
     rotate:degrees(i%2?-90:90),size:6
    });
-   page.drawImage(image,{x:x+15,y:y+(height-52)/2,width:width-30,height:52});
+   page.drawImage(image,{x:x+15,y:y+(height-textHeight)/2,width:width-30,height:textHeight});
   }
  }
  return doc.save();

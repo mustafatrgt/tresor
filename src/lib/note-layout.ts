@@ -1,5 +1,5 @@
 // Two layout units per PDF point. Each field is inset 15 pt on either side.
-const label={width:2*(142*72/25.4-30),height:104,max:78,step:1.2};
+const label={width:2*(142*72/25.4-30),height:180,max:78,step:1.2};
 export const templates = {
   fiesta: {...label,ink:'#59182b'},
   dolce: {...label,ink:'#67132b'},
@@ -14,6 +14,34 @@ export const loadNoteFont = (text:string) => document.fonts.load(noteFont(40),te
 export function layoutNote(ctx:CanvasRenderingContext2D,kind:Template,text:string):NoteLayout {
   const {width,height,max,step}=templates[kind];
   const paragraphs=text.trim().split('\n');
+  // Prefer a natural pause or balanced lines when the customer didn't insert a break.
+  if(kind!=='card'&&paragraphs.length===1){
+    const words=paragraphs[0].split(/\s+/);
+    const full=words.join(' ');
+    ctx.font=noteFont(max);
+    const limit=width-8;
+    const measure=(line:string)=>ctx.measureText(line).width;
+    const single=Math.min(max,Math.floor(max*limit/measure(full)));
+    if(single>=max*0.9&&measure(full)>0){
+      ctx.font=noteFont(single);
+      if(measure(full)<=limit)return {version:1,kind,size:single,lines:[full]};
+    }
+    const two=Math.floor(height/(step*2));
+    let best:NoteLayout|null=null;
+    let score=0;
+    for(let i=1;i<words.length;i++){
+      const lines=[words.slice(0,i).join(' '),words.slice(i).join(' ')];
+      ctx.font=noteFont(max);
+      const widest=Math.max(...lines.map(measure));
+      let size=Math.min(two,Math.floor(max*limit/widest));
+      if(size<two*0.8)continue;
+      ctx.font=noteFont(size);
+      while(size>1&&lines.some(line=>measure(line)>limit))ctx.font=noteFont(--size);
+      const rank=size+(i>0&&/[,.!?:;]$/.test(words[i-1])?two*0.1:0)-widest/limit;
+      if(rank>score){score=rank;best={version:1,kind,size,lines};}
+    }
+    if(best)return best;
+  }
   for(let size=max;size>=1;size--){
     if(paragraphs.length*step*size>height) continue;
     ctx.font=noteFont(size);
