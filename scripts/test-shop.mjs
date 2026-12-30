@@ -422,3 +422,18 @@ for(const kind of Object.keys(templates))test('Gift note layout: '+kind,()=>{
   assert.ok(Math.abs(calls[0][2]+calls.at(-1)[2]-200)<0.001);
  }
 });
+
+test('Two fitting lid lines retain the one-line type size in previews and saved orders',()=>{
+ const {layoutNote,savedNote}=require(join(folder,'note-layout.js'));
+ const ctx={font:'',measureText(text){return {width:text.length*Number(this.font.match(/(\d+)px/)[1])*0.5}}};
+ for(const kind of ['fiesta','dolce','kaleido','palais']){
+  const first=layoutNote(ctx,kind,'Canım annem,');
+  for(const text of ['Canım annem,\nİyi ki varsın!','İyi ki varsın Ece, nice mutlu yıllara']){
+   const layout=layoutNote(ctx,kind,text);
+   assert.equal(layout.lines.length,2);
+   assert.equal(layout.size,first.size);
+   assert.deepEqual(savedNote(layout,text),layout);
+  }
+  assert.ok(layoutNote(ctx,kind,'Bir\nİki\nÜç').size<first.size);
+ }
+});
