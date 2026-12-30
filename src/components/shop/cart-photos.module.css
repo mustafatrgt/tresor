@@ -1,0 +1,8 @@
+.windows { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; max-width:224px; margin-block:8px; }
+.windows button,.empty,.photo { display:block; width:100%; aspect-ratio:1; border-radius:50% 50% 5px 5px; }
+.windows button,.empty { padding:2px; border:1px solid var(--color-gold); }
+.empty { display:grid; place-items:center; border-style:dashed; color:var(--color-gold-deep); font-size:12px; }
+.photo { background:center/cover no-repeat; }
+.windows button:is(:hover,:focus-visible,[aria-pressed=true]) { outline:2px solid var(--color-bordo-deep); outline-offset:1px; }
+.viewer .windows { margin:18px auto; }
+.viewer div > .photo { max-width:48dvh; margin:auto; }
