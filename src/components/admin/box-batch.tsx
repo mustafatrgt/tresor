@@ -1,4 +1,5 @@
 'use client';
+import {NoteProof} from '@/components/shop/note-proof';
 import {LabelPosition} from './label-position';
 import styles from './label-position.module.css';
 import {useState} from 'react';
@@ -77,21 +78,38 @@ export function LabelSamples(){
  const tr=useLocale()==='tr';
  const [palais,setPalais]=useState(false);
  const [full,setFull]=useState(false);
- const messages=['İyi ki varsın, Ece!','Mutlu yıllar, Deniz!','Canım annem, her şey için teşekkürler.','Nice güzel yıllara!','Seni çok seviyorum.','Yeni işinde başarılar!','Geçmiş olsun, Ada.','Birlikte nice yıllara!'];
+ const [active,setActive]=useState(0);
+ const [messages,setMessages]=useState(['İyi ki varsın, Ece!','Mutlu yıllar, Deniz!','Canım annem, her şey için teşekkürler.','Nice güzel yıllara!','Seni çok seviyorum.','Yeni işinde başarılar!','Geçmiş olsun, Ada.','Birlikte nice yıllara!']);
  const kinds=['fiesta','dolce','kaleido'] as const;
  const items:Line[]=messages.slice(0,full?(palais?6:8):1).map((message,i)=>({
-  message,first:i+1,id:'demo-'+i,kind:palais?'palais':kinds[i%3],quantity:1,snapshot:null,photos:false
+  message:message.trim(),first:i+1,id:'demo-'+i,kind:palais?'palais':kinds[i%3],quantity:1,snapshot:null,photos:false
  }));
+ const index=active<items.length?active:0;
+ const missing=items.findIndex(item=>!item.message);
  return <details className={styles.sample} id="etiket-deneme">
   <summary>{tr?'Etiket baskı denemesi':'Test label printing'}</summary>
   <div className={styles.tabs}>
    <button type="button" aria-pressed={!palais} onClick={()=>setPalais(false)}>{tr?'Standart · 8':'Standard · 8'}</button>
-   <button type="button" aria-pressed={palais} onClick={()=>setPalais(true)}>Votre Palais · 6</button>
+   <button type="button" aria-pressed={palais} onClick={()=>{setPalais(true);if(active>=6)setActive(0)}}>Votre Palais · 6</button>
   </div>
   <div className={styles.tabs}>
-   <button type="button" aria-pressed={!full} onClick={()=>setFull(false)}>{tr?'Tek etiket':'Single label'}</button>
+   <button type="button" aria-pressed={!full} onClick={()=>{setFull(false);setActive(0)}}>{tr?'Tek etiket':'Single label'}</button>
    <button type="button" aria-pressed={full} onClick={()=>setFull(true)}>{tr?'Tüm sayfa':'Full sheet'}</button>
   </div>
-  <BoxBatch key={String(palais)+String(full)} items={items} palais={palais} sample/>
+  <div className={styles.editor}>
+   {full&&<label>{tr?'Düzenlenecek not':'Select a note'}
+    <select value={index} onChange={e=>setActive(Number(e.target.value))}>
+     {items.map((item,i)=><option key={i} value={i}>{i+1} · {item.message.slice(0,28)||(tr?'Boş':'Empty')}{item.message.length>28?'…':''}</option>)}
+    </select>
+   </label>}
+   <label>{tr?'Etiket yazısı':'Label text'} · {messages[index].length}/120
+    <textarea rows={3} maxLength={120} value={messages[index]} placeholder={tr?'Notunuzu buraya yazın':'Write your note here'}
+     onChange={e=>setMessages(messages.map((text,i)=>i===index?e.target.value:text))}/>
+   </label>
+   <small>{tr?'Bu deneme siparişleri değiştirmez.':'This test does not change orders.'}</small>
+   {items[index].message&&<NoteProof kind={items[index].kind} message={items[index].message}/>}
+  </div>
+  {missing>=0?<p role="status">{tr?full?(missing+1)+'. notu doldurun.':'PDF için bir not yazın.':full?'Fill in note '+(missing+1)+'.':'Enter a note to download.'}</p>:null}
+  <div hidden={missing>=0}><BoxBatch key={String(palais)+String(full)} items={items} palais={palais} sample/></div>
  </details>;
 }
