@@ -408,7 +408,19 @@ test('Combination form keeps units paired and rejects duplicate, self and empty 
 const {layoutNote,templates,savedNote,drawNote}=require(join(folder,'note-layout.js'));
 for(const kind of Object.keys(templates))test('Gift note layout: '+kind,()=>{
  const calls=[];
- const ctx={measureText(s){return {width:Array.from(s).length*parseFloat(this.font.split(' ')[1])*0.55}},fillText(...args){calls.push(args)}};
+ const ctx={
+  save(){},restore(){},translate(x,y){this.x=x;this.y=y},scale(s){this.scaleFactor=s},
+  measureText(s){
+   const size=parseFloat(this.font.split(' ')[1]),width=Array.from(s).length*size*0.55;
+   return {width,actualBoundingBoxLeft:2,actualBoundingBoxRight:width+1,
+    actualBoundingBoxAscent:size*(s.includes('İ')?0.9:0.7),actualBoundingBoxDescent:size*0.2};
+  },
+  fillText(s,x,y){
+   const m=this.measureText(s),scale=this.scaleFactor;
+   calls.push([s,this.x+scale*(x+(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2),
+    this.y+scale*(y-m.actualBoundingBoxAscent),this.y+scale*(y+m.actualBoundingBoxDescent)]);
+  }
+ };
  const short=layoutNote(ctx,kind,'İyi ki varsın');
  const long=layoutNote(ctx,kind,'İyi ki varsın '.repeat(8));
  assert.ok(short.size>long.size);
@@ -419,7 +431,7 @@ for(const kind of Object.keys(templates))test('Gift note layout: '+kind,()=>{
   calls.length=0;
   drawNote(ctx,result,500,100);
   assert.ok(calls.every(([,x])=>x===500));
-  assert.ok(Math.abs(calls[0][2]+calls.at(-1)[2]-200)<0.001);
+  assert.ok(Math.abs(calls[0][2]+calls.at(-1)[3]-200)<0.001);
  }
 });
 

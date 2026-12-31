@@ -69,9 +69,25 @@ export function drawNote(ctx:CanvasRenderingContext2D,layout:NoteLayout,x:number
   const {ink,width,step}=templates[kind];
   ctx.font=noteFont(size);
   ctx.fillStyle=ink;
-  ctx.textAlign='center';
-  ctx.textBaseline='middle';
-  lines.forEach((line,i)=>ctx.fillText(line,x,y+(i-(lines.length-1)/2)*size*step,width-8));
+  // Centre the visible ink, including Turkish accents and italic overhangs.
+  ctx.textAlign='left';
+  ctx.textBaseline='alphabetic';
+  const rows=lines.map((line,i)=>{
+    const m=ctx.measureText(line);
+    return {line,m,baseline:i*size*step};
+  }).filter(row=>row.line.trim());
+  if(!rows.length)return;
+  const top=Math.min(...rows.map(r=>r.baseline-r.m.actualBoundingBoxAscent));
+  const bottom=Math.max(...rows.map(r=>r.baseline+r.m.actualBoundingBoxDescent));
+  const widest=Math.max(...rows.map(r=>r.m.actualBoundingBoxLeft+r.m.actualBoundingBoxRight));
+  const scale=Math.min(1,(width-8)/widest,(templates[kind].height-2)/(bottom-top));
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(scale,scale);
+  for(const {line,m,baseline} of rows){
+    ctx.fillText(line,(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2,baseline-(top+bottom)/2);
+  }
+  ctx.restore();
 }
 
 export function savedNote(value:unknown,text:string):NoteLayout|null {
