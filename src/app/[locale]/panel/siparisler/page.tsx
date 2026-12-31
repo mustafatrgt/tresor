@@ -1,3 +1,4 @@
+import {PhotoSamples} from '@/components/admin/photo-samples';
 import {LabelSamples} from '@/components/admin/box-batch';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import Form from 'next/form';
@@ -107,6 +108,7 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
   return <>
     <AdminPageHeader section={s('groupSales')} title={t('title')} intro={t('intro')} actions={<RefreshOrders/>}/>
     <LabelSamples/>
+    <PhotoSamples/>
 
     <div className="ol-tiles">
       {tiles.map(tile => <Link key={tile.key} href={href({status: '', day: '', page: '', ...tile.href})} className={`ol-tile ol-tile-${tile.key}`} aria-current={(tile.key === 'today' ? day : status === tile.key) ? 'true' : undefined}>

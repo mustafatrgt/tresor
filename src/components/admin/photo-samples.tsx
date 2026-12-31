@@ -1,0 +1,114 @@
+'use client';
+import {useEffect, useRef, useState} from 'react';
+import {useLocale} from 'next-intl';
+import styles from './photo-samples.module.css';
+import {windowSize, type Crop} from '@/lib/palais-photos';
+
+const mm=72/25.4;
+const bleed=2*mm;
+const side=windowSize+2*bleed;
+const initial={zoom:100,x:50,y:50};
+
+function paint(canvas:HTMLCanvasElement,c:Crop){
+ const ctx=canvas.getContext('2d')!;
+ const w=c.image.naturalWidth,h=c.image.naturalHeight;
+ const size=Math.min(w,h)*100/c.zoom;
+ ctx.fillStyle='white';
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.drawImage(c.image,(w-size)*c.x/100,(h-size)*c.y/100,size,size,0,0,canvas.width,canvas.height);
+}
+
+function Preview({crop}:{crop:Crop}){
+ const ref=useRef<HTMLCanvasElement>(null);
+ useEffect(()=>{if(ref.current)paint(ref.current,crop)},[crop]);
+ return <div className={styles.arch}><canvas ref={ref} width={500} height={500} style={{width:side/windowSize*100+'%'}}/></div>;
+}
+
+async function download(photos:(Crop|null)[]){
+ const {PDFDocument,PrintScaling,grayscale}=await import('pdf-lib');
+ const doc=await PDFDocument.create();
+ doc.catalog.getOrCreateViewerPreferences().setPrintScaling(PrintScaling.None);
+ const page=doc.addPage([297*mm,210*mm]);
+ const canvas=document.createElement('canvas');
+ canvas.width=canvas.height=900;
+ const r=windowSize/2;
+ let column=0;
+ for(const [i,crop] of photos.entries()){
+  if(!crop)continue;
+  paint(canvas,crop);
+  const photo=await doc.embedJpg(canvas.toDataURL('image/jpeg',.96));
+  const x=(12+column++*60)*mm,y=page.getHeight()-12*mm-windowSize;
+  page.drawImage(photo,{x:x-bleed,y:y-bleed,width:side,height:side});
+  const path='M0 '+windowSize+' V'+r+' A'+r+' '+r+' 0 0 1 '+windowSize+' '+r+' V'+windowSize+' Z';
+  for(const [borderWidth,shade] of [[.65,1],[.3,.18]]){
+   page.drawSvgPath(path,{x,y:y+windowSize,borderWidth,borderColor:grayscale(shade)});
+  }
+  page.drawText(String(i+1),{x:x+r-2,y:y-6*mm,size:8});
+ }
+ const url=URL.createObjectURL(new Blob([new Uint8Array(await doc.save())],{type:'application/pdf'}));
+ const link=document.createElement('a');
+ link.href=url;link.download='Tresor-Votre-Palais-A4.pdf';
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+export function PhotoSamples({standalone=false}:{standalone?:boolean}){
+ const tr=useLocale()==='tr';
+ const [photos,setPhotos]=useState<(Crop|null)[]>([null,null,null,null]);
+ const [busy,setBusy]=useState(false);
+ const [error,setError]=useState('');
+ const count=photos.filter(Boolean).length;
+ async function add(files:File[],index?:number){
+  if(!files.length)return;
+  setError('');
+  if(index===undefined&&files.length>4-count){
+   setError(tr?'Bir kutuya en fazla 4 fotoğraf ekleyebilirsiniz.':'Up to 4 photos per box.');return;
+  }
+  setBusy(true);
+  try{
+   const next=photos.slice();
+   for(const file of files){
+    const image=new Image(),url=URL.createObjectURL(file);
+    try{
+     image.src=url;await image.decode();
+     next[index??next.indexOf(null)]={image,...initial};
+    }finally{URL.revokeObjectURL(url)}
+   }
+   setPhotos(next);
+  }catch{setError(tr?'Fotoğraf açılamadı. JPG, PNG veya WebP deneyin.':'Cannot read photo. Try JPG, PNG or WebP.')}
+  finally{setBusy(false)}
+ }
+ function picker(title:string,index?:number){
+  return <label className={styles.picker}>{title}<input type="file" aria-label={title} multiple={index===undefined} accept="image/jpeg,image/png,image/webp" onChange={e=>{
+   const files=Array.from(e.target.files??[]);e.target.value='';void add(files,index);
+  }}/></label>;
+ }
+ function replace(i:number,c:Crop|null){setPhotos(photos.map((item,j)=>i===j?c:item))}
+ return <details open={standalone||undefined} className={styles.sample} id="fotograf-deneme">
+  <summary>Votre Palais · {tr?'Fotoğraf baskı denemesi':'Photo print test'}</summary>
+  <fieldset disabled={busy}>
+   <p>{tr?'1–4 fotoğraf seçin. Fotoğraflar bu cihazda işlenir ve siparişlere kaydedilmez.':'Select 1–4 photos. Processing is local and does not change orders.'}</p>
+   {count<4&&picker(tr?'Fotoğraf seç':'Choose photos')}
+   <div className={styles.grid}>
+    {photos.map((c,i)=><section key={i}>
+     <strong>{i+1}. {tr?'pencere':'window'}</strong>
+     {c?<Preview crop={c}/>:<div className={styles.arch}>+</div>}
+     {picker(c?(tr?'Değiştir':'Replace'):(tr?'Ekle':'Add'),i)}
+     {c&&<>
+      {(['zoom','x','y'] as const).map((key,k)=><label key={key}>{(tr?['Yakınlaştır','Yatay','Dikey']:['Zoom','Horizontal','Vertical'])[k]} · {c[key]}%
+       <input type="range" min={k?0:100} max={k?100:300} value={c[key]} onChange={e=>replace(i,{...c,[key]:Number(e.target.value)})}/>
+      </label>)}
+      <button type="button" onClick={()=>replace(i,{...c,...initial})}>{tr?'Ortala':'Reset'}</button>
+      <button type="button" onClick={()=>replace(i,null)}>{tr?'Kaldır':'Remove'}</button>
+     </>}
+    </section>)}
+   </div>
+   <p>{tr?'A4 yatay · %100 ölçek · Sayfaya sığdırmayı kapatın. 53 × 53 mm kemerin çizgisinden kesin. Dıştaki 2 mm taşma payıdır.':'Landscape A4 · 100% · Disable fit to page. Cut along the 53 × 53 mm arch. Includes 2 mm bleed.'}</p>
+   <button type="button" className={styles.save} disabled={!count} onClick={async()=>{
+    setError('');setBusy(true);
+    try{await download(photos)}catch{setError(tr?'PDF hazırlanamadı. Tekrar deneyin.':'PDF failed. Try again.')}finally{setBusy(false)}
+   }}>{busy?'…':tr?'A4 PDF indir':'Download A4 PDF'} · {count}/4</button>
+   {error&&<p role="alert">{error}</p>}
+  </fieldset>
+ </details>;
+}
