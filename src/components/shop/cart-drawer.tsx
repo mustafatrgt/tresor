@@ -58,7 +58,7 @@ export function CartDrawer({deadline}:{deadline:string|null}){
  const count=items.reduce((n,i)=>n+i.quantity,0),subtotal=cartTotal(items,catalogue),discount=pickupDiscount(subtotal,pickup,pickupAmount),couponCut=couponDiscount(coupon,subtotal,discount);
  const total=payableTotal(subtotal,pickup,pickupAmount)-couponCut+fee;
  const href=(id:string)=>{const product=catalogue.find(p=>p.id===id);return product?(product.kind==='addon'?'/sepet':productHref(product,locale)):'/koleksiyonlar';};
- return <dialog ref={dialog} className="cart-drawer" aria-labelledby="cart-drawer-title" onClose={closeDrawer} onClick={event=>{if(event.target===event.currentTarget)closeDrawer();}}>
+ return <dialog ref={dialog} className="cart-drawer" aria-labelledby="cart-drawer-title" onClose={event=>{if(event.target===event.currentTarget)closeDrawer()}} onClick={event=>{if(event.target===event.currentTarget)closeDrawer();}}>
   <div className="cart-drawer-inner">
    <header className="cart-drawer-head">
     <h2 id="cart-drawer-title">{t('title')}{count>0&&<span key={count} className="drawer-count">{t('count',{count})}</span>}</h2>
