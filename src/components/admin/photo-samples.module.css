@@ -4,13 +4,13 @@
 .sample p{margin:14px auto;max-width:620px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,192px),1fr));gap:12px;margin:20px auto;max-width:990px}
 .grid section{background:#fffcf8;border:1px solid #dfceb4;padding:14px;border-radius:14px;min-width:0}
-.arch{display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:1;width:100%;max-width:195px;margin:12px auto;background:#f0e7d7;border-radius:50% 50% 0 0;font-size:30px;color:#a37b36}
+.arch,.empty{display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:1;width:100%;max-width:195px;margin:12px auto;background:#f0e7d7;border-radius:50% 50% 0 0;font-size:30px;color:#a37b36}
 .arch canvas{position:absolute;max-width:none;height:auto;left:50%;top:50%;transform:translate(-50%,-50%)}
 .sample button,.picker{display:inline-block;position:relative;border:1px solid #cfb78f;border-radius:10px;padding:10px;background:white;color:inherit;font:inherit;cursor:pointer;margin:2px}
 .picker{overflow:hidden;vertical-align:middle}
-.picker:focus-within{outline:2px solid #60263b}
-.picker input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
-.grid label:not(.picker){display:block;text-align:left;margin:8px auto}
+.empty:focus-within,.picker:focus-within{outline:2px solid #60263b}
+.picker input,.empty input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+.grid label:not(.picker):not(.empty){display:block;text-align:left;margin:8px auto}
 .grid input[type=range]{display:block;width:100%;height:28px;accent-color:#60263b;margin:0;padding:0;appearance:auto}
 .sample .save{background:#60263b;color:white;padding:14px 30px}
 .sample button:disabled{opacity:.55}

@@ -52,6 +52,24 @@ async function download(photos:(Crop|null)[]){
  setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 
+async function readPhoto(file:File){
+ async function decode(blob:Blob){
+  const image=new Image(),url=URL.createObjectURL(blob);
+  try{
+   image.src=url;
+   await image.decode();
+   return image;
+  }finally{URL.revokeObjectURL(url)}
+ }
+ if(file.type==='image/svg+xml'||/\.svgz?$/i.test(file.name))throw Error();
+ try{return await decode(file)}
+ catch{
+  const {heicTo,isHeic}=await import('heic-to/csp');
+  if(!await isHeic(file))throw Error();
+  return decode(await heicTo({blob:file,type:'image/jpeg',quality:.96}));
+ }
+}
+
 export function PhotoSamples({standalone=false}:{standalone?:boolean}){
  const tr=useLocale()==='tr';
  const [photos,setPhotos]=useState<(Crop|null)[]>([null,null,null,null]);
@@ -68,18 +86,14 @@ export function PhotoSamples({standalone=false}:{standalone?:boolean}){
   try{
    const next=photos.slice();
    for(const file of files){
-    const image=new Image(),url=URL.createObjectURL(file);
-    try{
-     image.src=url;await image.decode();
-     next[index??next.indexOf(null)]={image,...initial};
-    }finally{URL.revokeObjectURL(url)}
+    next[index??next.indexOf(null)]={image:await readPhoto(file),...initial};
    }
    setPhotos(next);
-  }catch{setError(tr?'Fotoğraf açılamadı. JPG, PNG veya WebP deneyin.':'Cannot read photo. Try JPG, PNG or WebP.')}
+  }catch{setError(tr?'Fotoğraf açılamadı. JPG, PNG, HEIC veya WebP deneyin.':'Cannot read photo. Try JPG, PNG, HEIC or WebP.')}
   finally{setBusy(false)}
  }
- function picker(title:string,index?:number){
-  return <label className={styles.picker}>{title}<input type="file" aria-label={title} multiple={index===undefined} accept="image/jpeg,image/png,image/webp" onChange={e=>{
+ function picker(title:string,index?:number,arch=false){
+  return <label className={arch?styles.empty:styles.picker}>{arch?'+':title}<input type="file" aria-label={title} multiple={index===undefined} onChange={e=>{
    const files=Array.from(e.target.files??[]);e.target.value='';void add(files,index);
   }}/></label>;
  }
@@ -89,10 +103,11 @@ export function PhotoSamples({standalone=false}:{standalone?:boolean}){
   <fieldset disabled={busy}>
    <p>{tr?'1–4 fotoğraf seçin. Fotoğraflar bu cihazda işlenir ve siparişlere kaydedilmez.':'Select 1–4 photos. Processing is local and does not change orders.'}</p>
    {count<4&&picker(tr?'Fotoğraf seç':'Choose photos')}
+   {error&&<p role="alert">{error}</p>}
    <div className={styles.grid}>
     {photos.map((c,i)=><section key={i}>
      <strong>{i+1}. {tr?'pencere':'window'}</strong>
-     {c?<Preview crop={c}/>:<div className={styles.arch}>+</div>}
+     {c?<Preview crop={c}/>:picker((i+1)+(tr?'. pencereye fotoğraf ekle':'. add photo'),i,true)}
      {picker(c?(tr?'Değiştir':'Replace'):(tr?'Ekle':'Add'),i)}
      {c&&<>
       {(['zoom','x','y'] as const).map((key,k)=><label key={key}>{(tr?['Yakınlaştır','Yatay','Dikey']:['Zoom','Horizontal','Vertical'])[k]} · {c[key]}%
@@ -108,7 +123,7 @@ export function PhotoSamples({standalone=false}:{standalone?:boolean}){
     setError('');setBusy(true);
     try{await download(photos)}catch{setError(tr?'PDF hazırlanamadı. Tekrar deneyin.':'PDF failed. Try again.')}finally{setBusy(false)}
    }}>{busy?'…':tr?'A4 PDF indir':'Download A4 PDF'} · {count}/4</button>
-   {error&&<p role="alert">{error}</p>}
+
   </fieldset>
  </details>;
 }
