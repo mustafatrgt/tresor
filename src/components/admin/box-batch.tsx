@@ -57,8 +57,10 @@ export function BoxBatch({items,palais}:{items:Line[];palais:boolean}){
  }
  return <section className="note-proof">
   <strong>{palais?'Votre Palais':Array.from(new Set(items.map(i=>i.kind[0].toUpperCase()+i.kind.slice(1)))).join(' · ')} · {count} {tr?'kutu':'boxes'}</strong>
-  <small>210 × 332 mm · {palais?6:8} {tr?'etiket':'labels'} · {!palais?(tr?'Notların yanındaki kutu numaralarını siparişle eşleştirin. %100 ölçekte yazdırın.':'Match label numbers to the order. Print at 100%.'):tr?'Fotoğraflarda ilk sayı kutuyu, ikinci sayı pencereyi gösterir. Notları aynı kutu numarasıyla eşleştirin. %100 ölçekte yazdırın.':'Match box / window numbers to the box number below each note. Print at 100%.'}</small>
-  {palais&&<small>{tr?'Etiket baskısında 29 mm boşluk olan kenar sayfanın üstüdür.':'For labels, the edge with a 29 mm margin is the top.'}</small>}
+  {items.some(i=>i.message.trim())&&<>
+   <small>210 × 332 mm · {palais?6:8} {tr?'etiket · %100 ölçekte yazdırın. Sayfaya sığdırmayı kapatın.':'labels · Print at 100% with fit to page off.'}</small>
+   {palais&&<small>{tr?'Çıktıda renkli şerit üstte kalmalı. Yukarıdan aşağıya kutu sırası':'Colour strip at the top. Box order from top to bottom'} · {items.filter(i=>i.message.trim()).flatMap(i=>Array.from({length:i.quantity},(_,n)=>i.first+n)).join(' → ')}</small>}
+  </>}
   {items.some(i=>i.photos)&&<button type="button" className="button" disabled={busy} onClick={()=>download(true)}>{tr?'Tüm fotoğraflar · A4 PDF':'All photos · A4 PDF'}</button>}
   {items.some(i=>i.message.trim())&&<button type="button" className="button" disabled={busy} onClick={()=>download(false)}>{tr?'Tüm notlar · 210 × 332 mm PDF':'All notes · 210 × 332 mm PDF'}</button>}
   {error&&<p role="alert">{tr?'PDF hazırlanamadı. Tekrar deneyin.':'Could not generate PDF. Try again.'}</p>}

@@ -9,6 +9,7 @@ export function NoteProof({kind,message,admin=false,first=1,quantity=1,snapshot}
  const canvas=useRef<HTMLCanvasElement>(null);
  const [size,setSize]=useState(0);
  const [slot,setSlot]=useState(1);
+ const [busy,setBusy]=useState(false);
  const [failed,setFailed]=useState(false);
  const saved=savedNote(snapshot,message);
  const template=saved?.kind??kind;
@@ -16,7 +17,8 @@ export function NoteProof({kind,message,admin=false,first=1,quantity=1,snapshot}
  const palais=template==='palais';
  const count=palais?6:8;
  async function download(){
-  if(!canvas.current)return;
+  if(!canvas.current||busy)return;
+  setBusy(true);
   setFailed(false);
   try{
    const png=canvas.current.toDataURL();
@@ -27,7 +29,7 @@ export function NoteProof({kind,message,admin=false,first=1,quantity=1,snapshot}
    link.download='Tresor-210x332-'+count+'-'+slot+'.pdf';
    link.click();
    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
-  }catch{setFailed(true)}
+  }catch{setFailed(true)}finally{setBusy(false)}
  }
  useEffect(()=>{
   let cancelled=false;
@@ -47,14 +49,14 @@ export function NoteProof({kind,message,admin=false,first=1,quantity=1,snapshot}
   <canvas ref={canvas} width={Math.round(width*6)} height={height*6} role="img" aria-label={message}/>
   {admin&&size>0&&template!=='card'&&<>
    <small>{tr?'Lora İtalik · Ortalı':'Lora Italic · Centered'} · {size/2} pt · 210 × 332 mm · {count} {tr?'etiket':'labels'}</small>
-  {palais&&<small>{tr?'Etiket baskısında 29 mm boşluk olan kenar sayfanın üstüdür.':'For labels, the edge with a 29 mm margin is the top.'}</small>}
+  {palais&&<small>{tr?'Baskı çıktısında renkli şerit üstte kalmalı.':'The colour strip should be at the top of the printed sheet.'}</small>}
    <label className="note-measure">
     {tr?'Etiket konumu':'Label position'}
-    <select value={slot} onChange={e=>setSlot(Number(e.target.value))}>
+    <select disabled={busy} value={slot} onChange={e=>setSlot(Number(e.target.value))}>
      {Array.from({length:count},(_,i)=><option key={i} value={i+1}>{i+1} · {tr?'Sıra':'Row'} {palais?i+1:1+Math.floor(i/4)} {!palais&&((tr?' · Sütun ':' · Column ')+(1+i%4))}</option>)}
     </select>
    </label>
-   <button type="button" className="button" onClick={download}>{tr?'Etiket PDF’sini indir':'Download label PDF'}</button>
+   <button type="button" className="button" disabled={busy} onClick={download}>{busy?(tr?'Hazırlanıyor…':'Preparing…'):tr?'Baskıya hazır PDF indir':'Download print-ready PDF'}</button>
    <small>{tr?'Gerçek boyutta (%100) yazdırın. Sayfaya sığdır seçeneğini kapatın.':'Print at actual size (100%). Disable fit to page.'}</small>
    {failed&&<small role="alert">{tr?'PDF oluşturulamadı. Tekrar deneyin.':'Could not generate PDF. Try again.'}</small>}
   </>}
