@@ -42,6 +42,7 @@ export default async function OrdersPage({params, searchParams}: {params: Promis
   const listQuery = (withSource: boolean) => {
   let list = session.client.from('store_orders')
     .select('id,number,status,payment_status,total_cents,email,delivery_address,fulfillment_method,is_test,created_at,payment_method,payment_due_at,store_order_items(name_snapshot,quantity)', {count: 'exact'})
+    .order('cart_position', {referencedTable:'store_order_items', ascending:true, nullsFirst:false}).order('id', {referencedTable:'store_order_items'})
     .order('created_at', {ascending: false}).order('id');
   if (status) list = list.eq('status', status);
   if (kind) list = list.eq('is_test', kind === 'test');

@@ -35,7 +35,8 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
   const t=await getTranslations('OrderAdmin'),d=await getTranslations('OrderAdmin.view'),l=await getTranslations('OrderAdmin.list'),a=await getTranslations('Admin'),w=await getTranslations('OrderWorkflow'),pickup=await getTranslations('Pickup'),b=await getTranslations('Builder'),s=await getTranslations('Shop'),o=await getTranslations('Occasions');
   const [orderResult,itemResult,eventResult,sourceResult]=await Promise.all([
     session.client.from('store_orders').select('id,number,status,payment_status,subtotal_cents,discount_cents,delivery_cents,total_cents,email,delivery_address,fulfillment_method,is_test,created_at,gift_message,payment_method,payment_due_at,paid_at').eq('id',id).maybeSingle(),
-    session.client.from('store_order_items').select('id,product_id,name_snapshot,quantity,unit_price_cents,line_total_cents,configuration,vat_rate').eq('order_id',id).order('id'),
+    session.client.from('store_order_items').select('id,product_id,name_snapshot,quantity,unit_price_cents,line_total_cents,configuration,vat_rate').eq('order_id',id)
+      .order('cart_position', {ascending:true, nullsFirst:false}).order('id'),
     session.client.from('store_order_events').select('id,status,note,created_at').eq('order_id',id).order('created_at'),
     // Read on its own so the page still opens before the order-source migration is applied.
     session.client.from('store_orders').select('source_occasion').eq('id',id).maybeSingle()]);

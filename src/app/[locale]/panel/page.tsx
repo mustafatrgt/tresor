@@ -66,10 +66,12 @@ export default async function AdminPage({params, searchParams}: PageProps<'/[loc
   const [analytics, productResult, recentResult, openResult, couponResult, planResult, settingsResult, reviewResult] = await Promise.all([
     seesSales ? loadAnalytics(session.client, days, tests, locale) : Promise.resolve(null),
     session.client.from('store_products').select('id,status,kind,price_cents,sku,presentation,store_product_translations(locale,name),store_product_media(path,position)').is('deleted_at', null).order('created_at', {ascending: false}),
-    session.client.from('store_orders').select('id,number,status,total_cents,created_at,is_test,fulfillment_method,email,delivery_address,store_order_items(name_snapshot,quantity)').order('created_at', {ascending: false}).limit(6),
+    session.client.from('store_orders').select('id,number,status,total_cents,created_at,is_test,fulfillment_method,email,delivery_address,store_order_items(name_snapshot,quantity)')
+      .order('cart_position', {referencedTable:'store_order_items', ascending:true, nullsFirst:false}).order('id', {referencedTable:'store_order_items'}).order('created_at', {ascending: false}).limit(6),
     session.client.from('store_orders').select('status,is_test,payment_method,payment_status,payment_due_at').in('status', [...openStatuses]).limit(1000),
     session.client.from('store_coupons').select('code,active,ends_at').eq('active', true).not('ends_at', 'is', null).lte('ends_at', weekAhead()),
     seesOrders ? session.client.from('store_orders').select('id,number,status,is_test,fulfillment_method,email,delivery_address,store_order_items(name_snapshot,quantity)')
+      .order('cart_position', {referencedTable:'store_order_items', ascending:true, nullsFirst:false}).order('id', {referencedTable:'store_order_items'})
       .in('delivery_address->>date', [todayKey, tomorrowKey]).not('status', 'in', '(cancelled,draft)').order('number').limit(300) : Promise.resolve(null),
     // select('*') keeps the page working before the delivery hours migration is applied.
     seesOrders ? session.client.from('store_settings').select('*').maybeSingle() : Promise.resolve(null),

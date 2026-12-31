@@ -502,6 +502,7 @@ export type Database = {
       }
       store_order_items: {
         Row: {
+          cart_position: number | null
           configuration: Json
           id: string
           line_total_cents: number | null
@@ -515,6 +516,7 @@ export type Database = {
           vat_rate: number | null
         }
         Insert: {
+          cart_position?: number | null
           configuration?: Json
           id?: string
           line_total_cents?: number | null
@@ -528,6 +530,7 @@ export type Database = {
           vat_rate?: number | null
         }
         Update: {
+          cart_position?: number | null
           configuration?: Json
           id?: string
           line_total_cents?: number | null
