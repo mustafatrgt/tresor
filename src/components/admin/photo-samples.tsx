@@ -76,6 +76,14 @@ export function PhotoSamples({standalone=false}:{standalone?:boolean}){
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
  const count=photos.filter(Boolean).length;
+ function drop(e:React.DragEvent,index?:number){
+  e.preventDefault();
+  e.stopPropagation();
+  if(busy)return;
+  const files=Array.from(e.dataTransfer.files);
+  if(!files.length){setError(tr?'Finder’dan fotoğraf dosyasını sürükleyin.':'Drag an image file from Finder.');return}
+  void add(files,files.length===1?index:undefined);
+ }
  async function add(files:File[],index?:number){
   if(!files.length)return;
   setError('');
@@ -100,12 +108,13 @@ export function PhotoSamples({standalone=false}:{standalone?:boolean}){
  function replace(i:number,c:Crop|null){setPhotos(photos.map((item,j)=>i===j?c:item))}
  return <details open={standalone||undefined} className={styles.sample} id="fotograf-deneme">
   <summary>Votre Palais · {tr?'Fotoğraf baskı denemesi':'Photo print test'}</summary>
-  <fieldset disabled={busy}>
+  <fieldset disabled={busy} onDragOver={e=>e.preventDefault()} onDrop={e=>drop(e)}>
    <p>{tr?'1–4 fotoğraf seçin. Fotoğraflar bu cihazda işlenir ve siparişlere kaydedilmez.':'Select 1–4 photos. Processing is local and does not change orders.'}</p>
+   <div className={styles.drop}>{busy?(tr?'Hazırlanıyor…':'Processing…'):tr?'Finder’dan fotoğrafları buraya veya tek bir fotoğrafı istediğiniz pencereye sürükleyin.':'Drop photos here or drag one onto a window.'}</div>
    {count<4&&picker(tr?'Fotoğraf seç':'Choose photos')}
    {error&&<p role="alert">{error}</p>}
    <div className={styles.grid}>
-    {photos.map((c,i)=><section key={i}>
+    {photos.map((c,i)=><section key={i} onDrop={e=>drop(e,i)}>
      <strong>{i+1}. {tr?'pencere':'window'}</strong>
      {c?<Preview crop={c}/>:picker((i+1)+(tr?'. pencereye fotoğraf ekle':'. add photo'),i,true)}
      {picker(c?(tr?'Değiştir':'Replace'):(tr?'Ekle':'Add'),i)}
