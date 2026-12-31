@@ -24,7 +24,7 @@ export function NoteProof({kind,message,admin=false,first=1,quantity=1,snapshot}
    const bytes=await noteSheet(palais,slot,png,quantity,first);
    const link=document.createElement('a');
    link.href=URL.createObjectURL(new Blob([new Uint8Array(bytes)],{type:'application/pdf'}));
-   link.download='Tresor-A4-'+count+'-'+slot+'.pdf';
+   link.download='Tresor-210x332-'+count+'-'+slot+'.pdf';
    link.click();
    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
   }catch{setFailed(true)}
@@ -46,14 +46,15 @@ export function NoteProof({kind,message,admin=false,first=1,quantity=1,snapshot}
   <figcaption>{admin?(saved?(tr?'Siparişte kaydedilen düzen':'Saved layout'):(tr?'Yeniden oluşturulan düzen':'Reconstructed layout')):(tr?'Not önizlemesi':'Note preview')}</figcaption>
   <canvas ref={canvas} width={Math.round(width*6)} height={height*6} role="img" aria-label={message}/>
   {admin&&size>0&&template!=='card'&&<>
-   <small>{tr?'Lora İtalik · Ortalı':'Lora Italic · Centered'} · {size/2} pt · A4 · {count} {tr?'etiket':'labels'}</small>
+   <small>{tr?'Lora İtalik · Ortalı':'Lora Italic · Centered'} · {size/2} pt · 210 × 332 mm · {count} {tr?'etiket':'labels'}</small>
+  {palais&&<small>{tr?'Etiket baskısında 29 mm boşluk olan kenar sayfanın üstüdür.':'For labels, the edge with a 29 mm margin is the top.'}</small>}
    <label className="note-measure">
     {tr?'Etiket konumu':'Label position'}
     <select value={slot} onChange={e=>setSlot(Number(e.target.value))}>
-     {Array.from({length:count},(_,i)=><option key={i} value={i+1}>{i+1} · {tr?'Sıra':'Row'} {palais?i+1:1+Math.floor(i/2)} {palais?'':i%2?(tr?'sağ':'right'):(tr?'sol':'left')}</option>)}
+     {Array.from({length:count},(_,i)=><option key={i} value={i+1}>{i+1} · {tr?'Sıra':'Row'} {palais?i+1:1+Math.floor(i/4)} {!palais&&((tr?' · Sütun ':' · Column ')+(1+i%4))}</option>)}
     </select>
    </label>
-   <button type="button" className="button" onClick={download}>{tr?'A4 PDF indir':'Download A4 PDF'}</button>
+   <button type="button" className="button" onClick={download}>{tr?'Etiket PDF’sini indir':'Download label PDF'}</button>
    <small>{tr?'Gerçek boyutta (%100) yazdırın. Sayfaya sığdır seçeneğini kapatın.':'Print at actual size (100%). Disable fit to page.'}</small>
    {failed&&<small role="alert">{tr?'PDF oluşturulamadı. Tekrar deneyin.':'Could not generate PDF. Try again.'}</small>}
   </>}

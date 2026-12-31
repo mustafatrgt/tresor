@@ -50,16 +50,17 @@ export function BoxBatch({items,palais}:{items:Line[];palais:boolean}){
      :await (await import('@/lib/note-sheet')).noteRows(palais,1,labels);
    const link=document.createElement('a');
    link.href=URL.createObjectURL(new Blob([new Uint8Array(bytes)],{type:'application/pdf'}));
-   link.download=(palais?'Palais-':'Tresor-')+items[0].id.slice(0,8)+(photos?'-photos':'-notes')+'.pdf';
+   link.download=(palais?'Palais-':'Tresor-')+items[0].id.slice(0,8)+(photos?'-photos':'-notes-210x332')+'.pdf';
    link.click();
    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
   }catch{setError(true)}finally{setBusy(false)}
  }
  return <section className="note-proof">
   <strong>{palais?'Votre Palais':Array.from(new Set(items.map(i=>i.kind[0].toUpperCase()+i.kind.slice(1)))).join(' · ')} · {count} {tr?'kutu':'boxes'}</strong>
-  <small>A4 · {palais?6:8} {tr?'etiket':'labels'} · {!palais?(tr?'Notların yanındaki kutu numaralarını siparişle eşleştirin. %100 ölçekte yazdırın.':'Match label numbers to the order. Print at 100%.'):tr?'Fotoğraflarda ilk sayı kutuyu, ikinci sayı pencereyi gösterir. Notları aynı kutu numarasıyla eşleştirin. %100 ölçekte yazdırın.':'Match box / window numbers to the box number below each note. Print at 100%.'}</small>
+  <small>210 × 332 mm · {palais?6:8} {tr?'etiket':'labels'} · {!palais?(tr?'Notların yanındaki kutu numaralarını siparişle eşleştirin. %100 ölçekte yazdırın.':'Match label numbers to the order. Print at 100%.'):tr?'Fotoğraflarda ilk sayı kutuyu, ikinci sayı pencereyi gösterir. Notları aynı kutu numarasıyla eşleştirin. %100 ölçekte yazdırın.':'Match box / window numbers to the box number below each note. Print at 100%.'}</small>
+  {palais&&<small>{tr?'Etiket baskısında 29 mm boşluk olan kenar sayfanın üstüdür.':'For labels, the edge with a 29 mm margin is the top.'}</small>}
   {items.some(i=>i.photos)&&<button type="button" className="button" disabled={busy} onClick={()=>download(true)}>{tr?'Tüm fotoğraflar · A4 PDF':'All photos · A4 PDF'}</button>}
-  {items.some(i=>i.message.trim())&&<button type="button" className="button" disabled={busy} onClick={()=>download(false)}>{tr?'Tüm notlar · A4 PDF':'All notes · A4 PDF'}</button>}
+  {items.some(i=>i.message.trim())&&<button type="button" className="button" disabled={busy} onClick={()=>download(false)}>{tr?'Tüm notlar · 210 × 332 mm PDF':'All notes · 210 × 332 mm PDF'}</button>}
   {error&&<p role="alert">{tr?'PDF hazırlanamadı. Tekrar deneyin.':'Could not generate PDF. Try again.'}</p>}
  </section>;
 }
