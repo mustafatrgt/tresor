@@ -4,8 +4,8 @@ import {useEffect,useRef,useState} from 'react';
 import {useLocale} from 'next-intl';
 import {drawNote,layoutNote,loadNoteFont,savedNote,templates,type Template} from '@/lib/note-layout';
 
-type Props={first?:number;quantity?:number;kind:Template;message:string;admin?:boolean;snapshot?:unknown};
-export function NoteProof({kind,message,admin=false,first=1,quantity=1,snapshot}:Props){
+type Props={first?:number;quantity?:number;kind:Template;message:string;admin?:boolean;snapshot?:unknown;staffEdit?:boolean};
+export function NoteProof({kind,message,admin=false,staffEdit=false,first=1,quantity=1,snapshot}:Props){
  const tr=useLocale()==='tr';
  const canvas=useRef<HTMLCanvasElement>(null);
  const [size,setSize]=useState(0);
@@ -46,7 +46,7 @@ export function NoteProof({kind,message,admin=false,first=1,quantity=1,snapshot}
   return ()=>{cancelled=true};
  },[kind,message,snapshot,width,height]);
  return <figure className="note-proof">
-  <figcaption>{admin?(saved?(tr?'Siparişte kaydedilen düzen':'Saved layout'):(tr?'Yeniden oluşturulan düzen':'Reconstructed layout')):(tr?'Not önizlemesi':'Note preview')}</figcaption>
+  <figcaption>{admin?staffEdit?(tr?'Güncel baskı önizlemesi':'Current print preview'):(saved?(tr?'Siparişte kaydedilen düzen':'Saved layout'):(tr?'Yeniden oluşturulan düzen':'Reconstructed layout')):(tr?'Not önizlemesi':'Note preview')}</figcaption>
   <canvas ref={canvas} width={Math.round(width*6)} height={height*6} role="img" aria-label={message}/>
   {admin&&size>0&&template!=='card'&&<>
    <small>{tr?'Lora İtalik · Ortalı':'Lora Italic · Centered'} · {size/2} pt · 210 × 332 mm · {count} {tr?'etiket':'labels'}</small>

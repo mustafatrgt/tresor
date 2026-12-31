@@ -1,3 +1,4 @@
+import {BoxNote} from '@/components/admin/box-note';
 import {BoxBatch} from '@/components/admin/box-batch';
 import {PalaisPrints} from '@/components/admin/palais-prints';
 import {NoteProof} from '@/components/shop/note-proof';
@@ -33,13 +34,14 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
   const {locale,id}=await params;setRequestLocale(locale);const session=await staffSession();if(!session?.can('orders.view')) return redirect({href:'/panel',locale});
   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) notFound();
   const t=await getTranslations('OrderAdmin'),d=await getTranslations('OrderAdmin.view'),l=await getTranslations('OrderAdmin.list'),a=await getTranslations('Admin'),w=await getTranslations('OrderWorkflow'),pickup=await getTranslations('Pickup'),b=await getTranslations('Builder'),s=await getTranslations('Shop'),o=await getTranslations('Occasions');
-  const [orderResult,itemResult,eventResult,sourceResult]=await Promise.all([
+  const [orderResult,itemResult,eventResult,sourceResult,notes]=await Promise.all([
     session.client.from('store_orders').select('id,number,status,payment_status,subtotal_cents,discount_cents,delivery_cents,total_cents,email,delivery_address,fulfillment_method,is_test,created_at,gift_message,payment_method,payment_due_at,paid_at').eq('id',id).maybeSingle(),
     session.client.from('store_order_items').select('id,product_id,name_snapshot,quantity,unit_price_cents,line_total_cents,configuration,vat_rate').eq('order_id',id)
       .order('cart_position', {ascending:true, nullsFirst:false}).order('id'),
     session.client.from('store_order_events').select('id,status,note,created_at').eq('order_id',id).order('created_at'),
     // Read on its own so the page still opens before the order-source migration is applied.
-    session.client.from('store_orders').select('source_occasion').eq('id',id).maybeSingle()]);
+    session.client.from('store_orders').select('source_occasion').eq('id',id).maybeSingle(),
+    session.client.rpc('store_box_note_history',{p_order:id})]);
   if(orderResult.error||itemResult.error||eventResult.error) return <><Link href="/panel/siparisler" className="text-link">← {t('title')}</Link><p className="notice" role="alert">{t('loadError')}</p></>;
   const order=orderResult.data;if(!order) notFound();
   const p=await getTranslations('OrderPayment'),when=(value:string|null)=>value?orderDate(value,locale):null;
@@ -70,7 +72,14 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
     if(!kind)return [];
     const first=1+items.slice(0,index).reduce((sum,line)=>sum+(boxKind(line.product_id??"")?line.quantity:0),0);
     const c=item.configuration&&typeof item.configuration==='object'&&!Array.isArray(item.configuration)?item.configuration:{};
-    return [{kind,first,id:item.id,quantity:item.quantity,message:typeof c.message==='string'?c.message:'',snapshot:c.noteLayout,photos:kind==='palais'&&typeof c.photoKey==='string'} as const];
+    const original=typeof c.message==='string'?c.message:'';
+    return Array.from({length:item.quantity},(_,index)=>{
+      const copy=index+1;
+      const history=(notes.data??[]).filter(h=>h.item_id===item.id&&h.copy_no===copy);
+      return {kind,first:first+index,id:item.id,copy,quantity:1,original,history,
+        message:history[0]?.message??original,snapshot:history.length?undefined:c.noteLayout,
+        photos:kind==='palais'&&typeof c.photoKey==='string'} as const;
+    });
   });
   const pieces=itemResult.data.reduce((sum,item)=>sum+item.quantity,0);
 
@@ -94,11 +103,14 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
       <div className="od-main">
         <section className="order-detail-card od-card" aria-labelledby="od-items">
           <h2 id="od-items"><AdminIcon name="sets"/>{t('items')}<span className="od-count">{d('itemCount',{count:itemResult.data.length})}</span></h2>
+          {notes.error?<p role="alert">{locale==='tr'?'Not geçmişi yüklenemedi. Eski notların basılmasını önlemek için not baskısı durduruldu. Sayfayı yenileyin.':'Note history unavailable. Refresh before printing notes.'}</p>:<>
           <BoxBatch palais={false} items={boxes.filter(line=>line.kind!=='palais')}/>
           <BoxBatch palais items={boxes.filter(line=>line.kind==='palais')}/>
+          </>}
           <div className="od-items">{itemResult.data.map(item=>{const config=item.configuration&&typeof item.configuration==='object'&&!Array.isArray(item.configuration)?item.configuration:{};
             const box=validConfig(config.box)?config.box:null;const occasion=typeof config.occasion==='string'&&occasions.includes(config.occasion as typeof occasions[number])?config.occasion:null;
-            const first=boxes.find(entry=>entry.id===item.id)?.first;
+            const copies=boxes.filter(entry=>entry.id===item.id);
+            const first=copies[0]?.first;
             return <article key={item.id}>
               <span className="od-item-icon" aria-hidden="true"><AdminIcon name={box?'sets':'products'}/>{item.quantity>1&&<b>{item.quantity}×</b>}</span>
               <div className="od-item-body">
@@ -112,11 +124,14 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
                   <li><span>{b('occasion')}</span>{o(box.occasion)}</li><li><span>{b('color')}</span>{b(box.color)}</li><li><span>{b('size')}</span>{s(box.size)}</li><li><span>{b('contents')}</span>{box.contents.map(key=>b(key)).join(', ')}</li>
                 </ul>}
                 {occasion&&<ul className="od-chips"><li><span>{b('occasion')}</span>{o(occasion)}</li></ul>}
-                {typeof config.message==='string'&&config.message&&<blockquote className="od-note"><AdminIcon name="note"/><span><small>{d('cardMessage')}</small>{config.message}</span></blockquote>}
+                {!copies.length&&typeof config.message==='string'&&config.message&&<blockquote className="od-note"><AdminIcon name="note"/><span><small>{d('cardMessage')}</small>{config.message}</span></blockquote>}
               </div>
               <strong className="od-item-total">{money(item.line_total_cents??0,locale)}</strong>
-              {typeof config.message==='string'&&config.message.trim()&&
+              {!copies.length&&typeof config.message==='string'&&config.message.trim()&&
                 <NoteProof first={first} quantity={item.quantity} admin kind={boxKind(item.product_id??'')??'card'} message={config.message} snapshot={config.noteLayout}/>}
+              {!notes.error&&copies.map(line=><BoxNote key={line.copy} order={id} item={item.id} copy={line.copy}
+                number={line.first} kind={line.kind} original={line.original} snapshot={line.snapshot} history={line.history}
+                editable={session.can('orders.manage')&&!['delivered','cancelled'].includes(order.status)}/>)}
               {typeof config.photoKey==='string'&&<PalaisPrints first={first} quantity={item.quantity} id={item.id}/>}
             </article>;})}</div>
           {order.gift_message&&<blockquote className="od-note od-gift"><AdminIcon name="chat"/><span><small>{d('giftMessage')}</small>{order.gift_message}</span></blockquote>}

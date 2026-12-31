@@ -35,12 +35,14 @@ export function BoxBatch({items,palais,sample=false}:{items:Line[];palais:boolea
   setBusy(true);setError(false);
   try{
    const rows=[],labels=[];
+   const photoCache=new Map<string,(string|null)[]>();
 
    for(const item of items){
     const first=item.first;
     if(photos&&item.photos){
-     const images=await getPalaisPrints(item.id);
+     const images=photoCache.get(item.id)??await getPalaisPrints(item.id);
      if(!images?.some(Boolean))throw Error();
+     photoCache.set(item.id,images);
      for(let n=0;n<item.quantity;n++)rows.push({images,box:first+n});
     }
     if(!photos&&item.message.trim()){

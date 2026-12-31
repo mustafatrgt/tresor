@@ -1011,6 +1011,8 @@ export type Database = {
       store_update_product_media: { Args: { input: Json }; Returns: undefined }
       store_create_product: { Args: { input: Json }; Returns: string }
       store_palais_checkout: { Args: { input: Json }; Returns: Json }
+      store_box_note_history: { Args: {p_order:string}; Returns: {item_id:string;copy_no:number;revision:number;message:string;edited_at:string}[] }
+      store_save_box_note: { Args: {p_order:string;p_item:string;p_copy:number;p_expected:number;p_message:string}; Returns: number }
       store_palais_photos: { Args: { target: string }; Returns: Json }
       store_create_test_order: { Args: { input: Json }; Returns: Json }
       store_check_coupon: { Args: { p_code: string; p_subtotal: number; p_email?: string | null }; Returns: Json }

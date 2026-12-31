@@ -34,3 +34,15 @@ export async function getPalaisPrints(target:string){
  if(error||!Array.isArray(data)||data.length!==4)return null;
  return data.map(value=>typeof value==='string'&&/^\/9j\/[a-zA-Z0-9+/]+=*$/.test(value)?value:null);
 }
+
+export async function saveBoxNote(order:string,item:string,copy:number,revision:number,text:string){
+ const session=await staffSession();
+ if(!session?.can('orders.manage')||!session.can('orders.view'))return 'denied';
+ if(typeof text!=='string'||!text.trim()||text.length>120)return 'invalid';
+ const {error}=await session.client.rpc('store_save_box_note',{
+  p_order:order,p_item:item,p_copy:copy,p_expected:revision,p_message:text.trim()
+ });
+ if(error)return error.code==='40001'?'stale':error.code==='22023'?'closed':'error';
+ revalidatePath('/[locale]/panel/siparisler/[id]','page');
+ return 'saved';
+}
