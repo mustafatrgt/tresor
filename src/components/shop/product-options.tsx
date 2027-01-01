@@ -31,7 +31,7 @@ export function ProductOptions({product, sets = [], addons = [], initialSet = nu
   const t = useTranslations('Shop'); const u = useTranslations('Purchase'); const p = useTranslations('Products'); const locale = useLocale();
   const {add, ready, bag,items} = useCart();
   const remaining=remainingBoxes(product.id,items,bag);
-  const kind=boxKind(product.id);
+  const kind=boxKind(product.mainProductId??product.id);
   const [quantity,setQuantity]=useState(1);
   const noteId=useId();
   const hintId=useId();

@@ -67,13 +67,19 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
   const whatsapp=address.phone?whatsappNumber(address.phone):null;
   const sourceId=sourceResult.data?.source_occasion;
   const source=validOrderSource(sourceId)?{id:sourceId,name:await categoryTitle(sourceId)}:null;
-  const boxes=itemResult.data.flatMap((item,index,items)=>{
-    const kind=boxKind(item.product_id??'');
+  const printItems=itemResult.data.map(item=>{
+    const config=item.configuration&&typeof item.configuration==='object'&&!Array.isArray(item.configuration)?item.configuration:{};
+    const kind=boxKind(typeof config.dessertId==='string'?config.dessertId:item.product_id??'');
+    const boxCount=item.quantity*(typeof config.dessertUnits==='number'?config.dessertUnits:1);
+    return {...item,kind,boxCount} as const;
+  });
+  const boxes=printItems.flatMap((item,index,items)=>{
+    const kind=item.kind;
     if(!kind)return [];
-    const first=1+items.slice(0,index).reduce((sum,line)=>sum+(boxKind(line.product_id??"")?line.quantity:0),0);
+    const first=1+items.slice(0,index).reduce((sum,line)=>sum+(line.kind?line.boxCount:0),0);
     const c=item.configuration&&typeof item.configuration==='object'&&!Array.isArray(item.configuration)?item.configuration:{};
     const original=typeof c.message==='string'?c.message:'';
-    return Array.from({length:item.quantity},(_,index)=>{
+    return Array.from({length:item.boxCount},(_,index)=>{
       const copy=index+1;
       const history=(notes.data??[]).filter(h=>h.item_id===item.id&&h.copy_no===copy);
       return {kind,first:first+index,id:item.id,copy,quantity:1,original,history,
@@ -107,7 +113,7 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
           <BoxBatch palais={false} items={boxes.filter(line=>line.kind!=='palais')}/>
           <BoxBatch palais items={boxes.filter(line=>line.kind==='palais')}/>
           </>}
-          <div className="od-items">{itemResult.data.map(item=>{const config=item.configuration&&typeof item.configuration==='object'&&!Array.isArray(item.configuration)?item.configuration:{};
+          <div className="od-items">{printItems.map(item=>{const config=item.configuration&&typeof item.configuration==='object'&&!Array.isArray(item.configuration)?item.configuration:{};
             const box=validConfig(config.box)?config.box:null;const occasion=typeof config.occasion==='string'&&occasions.includes(config.occasion as typeof occasions[number])?config.occasion:null;
             const copies=boxes.filter(entry=>entry.id===item.id);
             const first=copies[0]?.first;
@@ -128,11 +134,11 @@ export default async function OrderDetail({params}:{params:Promise<{locale:strin
               </div>
               <strong className="od-item-total">{money(item.line_total_cents??0,locale)}</strong>
               {!copies.length&&typeof config.message==='string'&&config.message.trim()&&
-                <NoteProof first={first} quantity={item.quantity} admin kind={boxKind(item.product_id??'')??'card'} message={config.message} snapshot={config.noteLayout}/>}
+                <NoteProof first={first} quantity={item.boxCount} admin kind={item.kind??'card'} message={config.message} snapshot={config.noteLayout}/>}
               {!notes.error&&copies.map(line=><BoxNote key={line.copy} order={id} item={item.id} copy={line.copy}
                 number={line.first} kind={line.kind} original={line.original} snapshot={line.snapshot} history={line.history}
                 editable={session.can('orders.manage')&&!['delivered','cancelled'].includes(order.status)}/>)}
-              {typeof config.photoKey==='string'&&<PalaisPrints first={first} quantity={item.quantity} id={item.id}/>}
+              {typeof config.photoKey==='string'&&<PalaisPrints first={first} quantity={item.boxCount} id={item.id}/>}
             </article>;})}</div>
           {order.gift_message&&<blockquote className="od-note od-gift"><AdminIcon name="chat"/><span><small>{d('giftMessage')}</small>{order.gift_message}</span></blockquote>}
           <dl className="od-totals">

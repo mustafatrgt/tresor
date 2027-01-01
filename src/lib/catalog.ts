@@ -4,6 +4,7 @@ export const occasions = ['teachers', 'mothers', 'valentines', 'birthday', 'anni
 export type Occasion = (typeof occasions)[number];
 export type Product = {
   mainProductId?:string;
+  dessertCounts?:Record<string,number>;
   soldOut?: boolean;
   /** `addon`: plush toy, balloon, candle… sold only next to a main product, never listed on its own. */
   id: string; slug: string; kind: 'gift' | 'standard' | 'addon'; price: number | null;

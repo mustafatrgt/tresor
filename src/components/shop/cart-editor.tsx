@@ -18,7 +18,7 @@ export function CartEditor({item}:{item:CartItem}){
  const product=bag.find(p=>p.id===item.productId);
  if(!product||product.kind==='addon')return null;
  const kind=boxKind(product.mainProductId??product.id);
- const photos=boxKind(product.id)==='palais';
+ const photos=kind==='palais';
  return <>
   <button type="button" className="cart-edit-link" onClick={()=>setDraft(item)}>
    {photos?(tr?'Notu ve fotoğrafları düzenle':'Edit note and photos'):(tr?'Hediye notunu düzenle':'Edit gift note')}

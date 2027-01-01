@@ -1,5 +1,5 @@
 'use server';
-import {maxBoxes} from '@/lib/box-limits';
+import {exceedsLimit} from '@/lib/box-limits';
 import {palaisFiles} from '@/lib/commerce/palais-files';
 import {getLocale,getTranslations} from 'next-intl/server';
 import {revalidatePath,updateTag} from 'next/cache';
@@ -54,17 +54,16 @@ export async function createTestOrder(form:FormData) {
   }
   items=mapped;
  }
+ const limitError=async()=>{return {error:(await getLocale())==='tr'?'Her ana üründen en fazla 5 kutu sipariş edebilirsiniz. Toplu sipariş için WhatsApp’tan bize ulaşın.':'Up to 5 boxes per main product. Contact us on WhatsApp for bulk orders.'};};
+ const {products}=await storeCatalogue();
  if(Array.isArray(items)&&items.length){
-  const {products}=await storeCatalogue();
-  const counts=new Map<string,number>();
+  const lines:{productId:string;quantity:number}[]=[];
   for(const item of items){
    if(!item||typeof item!=='object'||Array.isArray(item)||typeof item.productId!=='string'||typeof item.quantity!=='number'||!Number.isInteger(item.quantity)||item.quantity<1)return {error:t('required')};
-   const id=item.productId;
-   if(!products.some(p=>p.id===id))continue;
-   const count=(counts.get(id)??0)+item.quantity;
-   if(count>maxBoxes)return {error:(await getLocale())==='tr'?'Her ana üründen en fazla 5 kutu sipariş edebilirsiniz. Toplu sipariş için WhatsApp’tan bize ulaşın.':'Up to 5 boxes per main product. Contact us on WhatsApp for bulk orders.'};
-   counts.set(id,count);
+   if(!products.some(p=>p.id===item.productId))continue;
+   lines.push({productId:item.productId,quantity:item.quantity});
   }
+  if(exceedsLimit(lines,products))return limitError();
  }
  const fulfillment=String(form.get('fulfillment')??'delivery');
  if(!['delivery','pickup'].includes(fulfillment))return {error:t('saveError')};
@@ -82,12 +81,13 @@ export async function createTestOrder(form:FormData) {
   saveAddress:Boolean(fulfillment==='delivery'&&user&&form.get('saveAddress')),
   address:{name:String(form.get('name')??'').trim(),phone:String(form.get('phone')??'').trim(),street,buildingNo:String(form.get('buildingNo')??'').trim(),floor:String(form.get('floor')??'').trim(),apartmentNo:String(form.get('apartmentNo')??'').trim(),city:String(form.get('city')??'').trim(),district:String(form.get('district')??'').trim(),date:String(form.get('date')??''),window:String(form.get('window')??''),arrival:fulfillment==='pickup'?String(form.get('arrival')??''):'',neighborhood:String(form.get('neighborhood')??''),areaId:String(form.get('areaId')??''),hidePrice:Boolean(form.get('gift')),...(fulfillment==='delivery'&&lat!==null&&lng!==null?{lat,lng}:{})}};
  let files;
- try{files=await palaisFiles(items,form)}
+ try{files=await palaisFiles(items,form,products)}
  catch{return {error:input.locale==='tr'?'Pencere fotoğrafları işlenemedi. Lütfen sepeti kontrol edin.':'Unable to process window photos. Please check your bag.'}}
  const {data,error}=Object.keys(files).length
   ?await client.rpc('store_palais_checkout',{input:{...input,palaisFiles:files}})
   :await client.rpc('store_create_test_order',{input});
  // The database limits orders per email per hour (PT429); tell the shopper instead of a generic error.
+ if(error?.code==='TR012')return limitError();
  if(error?.code==='PT429') return {error:t('tooManyOrders')};
  if(error?.code==='TR001') return {error:await couponMessage(error.details)};
  if(error?.code==='TR003') return {error:t('pausedMessage')};

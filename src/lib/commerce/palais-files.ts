@@ -3,14 +3,14 @@ import {maxCropChars} from '../box-limits';
 import type {Json} from '@/types/database';
 import {boxKind} from '@/components/shop/box-kind';
 
-export async function palaisFiles(items:Json,form:FormData){
+export async function palaisFiles(items:Json,form:FormData,products:readonly {id:string;mainProductId?:string}[]){
  const files:Record<string,(string|null)[]>={};
  let bytes=0;
  if(!Array.isArray(items))return files;
  for(const line of items){
   if(!line||typeof line!=='object'||Array.isArray(line)||!('photoKey' in line))continue;
   const key=line.photoKey;
-  if(typeof line.productId!=='string'||boxKind(line.productId)!=='palais'||typeof key!=='string'||
+  if(typeof line.productId!=='string'||boxKind(products.find(p=>p.id===line.productId)?.mainProductId??line.productId)!=='palais'||typeof key!=='string'||
      !/^palais-[0-9a-f-]{36}$/.test(key)||files[key])throw Error();
   const raw=form.get(key);
   if(typeof raw!=='string'||(bytes+=raw.length)>3600000)throw Error();

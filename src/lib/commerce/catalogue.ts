@@ -19,16 +19,25 @@ export const storeCatalogue=cache(async()=>{
  // Sets are optional in the same way: before their migration the shop simply has none.
  const setRows=client.from('store_product_sets').select('id,product_id,name_tr,name_en,price_cents,featured,store_product_set_items(addon_id,quantity)').eq('active',true).order('position').order('created_at').then(result=>result.error?[]:result.data??[],()=>[]);
  const availability=createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,next:{revalidate:15,tags:['store-catalog']}})}});
- const [p,t,c,m,a,r,s,stock]=await Promise.all([
+ const [p,t,c,m,a,r,s,stock,bundles]=await Promise.all([
   client.from('store_products').select('*').eq('status','active').order('created_at'),
   client.from('store_product_translations').select('*'),
   client.from('store_product_categories').select('*'),
   client.from('store_product_media').select('*').order('position'),
   client.from('store_delivery_areas').select('id,city,district,neighborhood').eq('active',true).order('city').order('district').order('neighborhood'),
   ranking,
-  setRows,availability.rpc('store_sold_out')
+  setRows,availability.rpc('store_sold_out'),client.rpc('store_bundle_boxes')
  ]);
  if(stock.error && stock.error.code!=='PGRST202') console.warn('Stock availability lookup failed',stock.error.code);
+ if(bundles.error)console.warn('Bundle catalogue unavailable',bundles.error.code);
+ const compositions=new Map((bundles.data??[]).map(({pid,boxes})=>{
+  const dessertCounts:Record<string,number>={};
+  for(const [id,n] of Object.entries(object(boxes))){
+   if(typeof n==='number'&&Number.isInteger(n)&&n>0)dessertCounts[id]=n;
+  }
+  const ids=Object.keys(dessertCounts);
+  return [pid,ids.length?{dessertCounts,mainProductId:ids.length===1?ids[0]:undefined}:{}] as const;
+ }));
  const unavailable=new Set(stock.data??[]);
  const rankOf=new Map(r.map(row=>[row.product_id,row.rank])),now=Date.now();
  if(p.error||t.error||c.error||m.error||a.error) throw new Error('Store catalogue is unavailable');
@@ -38,7 +47,7 @@ export const storeCatalogue=cache(async()=>{
   const view=object(row.presentation), media=m.data.filter(x=>x.product_id===row.id).map(x=>x.path);
   const details=object(view.details);
   const occasion=typeof view.occasion==='string' && occasions.includes(view.occasion as Product['occasion'] & string)?view.occasion as Product['occasion']:null;
-  return {soldOut:unavailable.has(row.id),id:row.id,slug:row.slug,slugEn:slugEn.get(row.id)??null,kind:row.kind==='standard'?'standard':row.kind==='addon'?'addon':'gift',price:row.price_cents,occasion,size:view.size==='small'||view.size==='medium'||view.size==='large'?view.size:null,
+  return {...compositions.get(row.id),soldOut:unavailable.has(row.id),id:row.id,slug:row.slug,slugEn:slugEn.get(row.id)??null,kind:row.kind==='standard'?'standard':row.kind==='addon'?'addon':'gift',price:row.price_cents,occasion,size:view.size==='small'||view.size==='medium'||view.size==='large'?view.size:null,
    image:media[0]??(typeof view.image==='string'?view.image:null),gallery:media,
    galleryAspectRatio:typeof view.galleryAspectRatio==='string'?view.galleryAspectRatio:undefined,
    galleryFit:view.galleryFit==='backdrop'?'backdrop':undefined,

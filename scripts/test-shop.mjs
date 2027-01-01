@@ -463,3 +463,16 @@ test('Each main product has its own five boxes including sets and separate perso
  assert.equal(exceedsLimit([...items,line('votre-palais',5)],bag),false);
  assert.equal(exceedsLimit([line('votre-palais',6)],bag),true);
 });
+
+test('Packages share each dessert allowance by units, independent of the package price',()=>{
+ const {remainingBoxes,exceedsLimit}=require(join(folder,'box-limits.js'));
+ const bag=[product('fiesta',200000),product('dolce',210000),
+  {...product('joy',350000),mainProductId:'fiesta',dessertCounts:{fiesta:1}},
+  {...product('pair',380000),mainProductId:'fiesta',dessertCounts:{fiesta:2}},
+  {...product('mixed',410000),dessertCounts:{dolce:1,fiesta:1}}];
+ const items=[{productId:'fiesta',quantity:2},{productId:'joy',quantity:1}];
+ assert.equal(remainingBoxes('pair',items,bag),1);
+ assert.equal(remainingBoxes('dolce',items,bag),5);
+ assert.equal(exceedsLimit([...items,{productId:'pair',quantity:1}],bag),false);
+ assert.equal(exceedsLimit([...items,{productId:'pair',quantity:1},{productId:'mixed',quantity:1}],bag),true);
+});

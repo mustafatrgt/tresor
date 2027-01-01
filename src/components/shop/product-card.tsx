@@ -32,7 +32,7 @@ export function ProductCard({product, headingLevel = 'h3'}: {product: Product; h
         <Heading className="product-card-name"><Link href={productHref(product, locale)}>{name}</Link></Heading>
         <span className="product-card-rule" aria-hidden="true"/>
         <PriceTag product={product} className="card-price"/>
-        {!product.soldOut && product.price!==null && boxKind(product.id) && <QuickPersonalize id={product.id} name={name}/>}
+        {!product.soldOut && product.price!==null && boxKind(product.mainProductId??product.id) && <QuickPersonalize id={product.id} name={name}/>}
         {product.soldOut && <small>{locale==='tr'?'Geçici olarak tükendi':'Temporarily sold out'}</small>}
       </div>
     </div>
