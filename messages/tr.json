@@ -1305,9 +1305,9 @@
   },
   "Composition": {
     "title": "Ürün yapısı",
-    "hint": "Ürünün kendi fiyatı ve fotoğrafları kullanılır. Kombinasyonlarda stok, seçtiğiniz içeriklerden de düşer.",
+    "hint": "Ürünün kendi fiyatı ve fotoğrafları kullanılır. Paket satıldığında seçtiğiniz ürünlerin stokları da azalır.",
     "single": "Bağımsız ürün",
-    "combo": "Kombinasyon",
+    "combo": "Paket ürün",
     "addon": "Ekstra için bağımsız ürün seçin.",
     "minimum": "Önce en az iki bağımsız ürün ekleyin.",
     "disconnect": "Kaydettiğinizde içerik bağlantıları kaldırılır. Önceki siparişler değişmez.",
@@ -1317,9 +1317,9 @@
     "quantity": "Adet",
     "remove": "İçeriği kaldır",
     "add": "İçerik ekle",
-    "warning": "Satışa kapalı bir içerik var. Kombinasyon bu haliyle satın alınamaz.",
-    "packaging": "Adetleri bir kombinasyon için girin. Ana tatlının kutusu ve çantası otomatik düşer.",
-    "invalid": "İçerikleri kontrol edin. En az iki farklı bağımsız ürün seçin. Başka bir kombinasyonda kullanılan ürün kombinasyona çevrilemez."
+    "warning": "Satışa kapalı bir içerik var. Paket bu haliyle satın alınamaz.",
+    "packaging": "Adetleri bir paket için girin. Ana tatlının kutusu ve çantası otomatik düşer.",
+    "invalid": "İçerikleri kontrol edin. En az iki farklı bağımsız ürün seçin. Başka bir pakette kullanılan ürün, paket ürüne dönüştürülemez."
   },
   "ProductEditor": {
     "title": "Yeni ürün ekle",
