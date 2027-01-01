@@ -24,20 +24,39 @@ function Preview({crop}:{crop:Crop}){
  return <div className={styles.arch}><canvas ref={ref} width={500} height={500} style={{width:side/windowSize*100+'%'}}/></div>;
 }
 
-async function download(photos:(Crop|null)[]){
+const papers=[
+ {name:'A4',width:297,height:210,cols:4},
+ {name:'A5',width:148,height:210,cols:2},
+ {name:'13×18 cm',width:130,height:180,cols:2},
+ {name:'5×7 in',width:127,height:177.8,cols:2},
+ {name:'10×15 cm',width:100,height:150,cols:1},
+ {name:'4×6 in',width:101.6,height:152.4,cols:1}
+];
+type Paper=typeof papers[number];
+function pageCount(count:number,paper:Paper){
+ return Math.ceil(count/(paper.cols===1?2:4));
+}
+
+async function download(photos:(Crop|null)[],paper:Paper){
  const {PDFDocument,PrintScaling,grayscale}=await import('pdf-lib');
  const doc=await PDFDocument.create();
  doc.catalog.getOrCreateViewerPreferences().setPrintScaling(PrintScaling.None);
- const page=doc.addPage([297*mm,210*mm]);
+ const pages=Array.from({length:pageCount(photos.filter(Boolean).length,paper)},
+  ()=>doc.addPage([paper.width*mm,paper.height*mm]));
+ const left=paper.cols===4?10:(paper.width-57-(paper.cols-1)*60)/2;
  const canvas=document.createElement('canvas');
  canvas.width=canvas.height=900;
  const r=windowSize/2;
- let column=0;
+ let position=0;
  for(const [i,crop] of photos.entries()){
   if(!crop)continue;
   paint(canvas,crop);
   const photo=await doc.embedJpg(canvas.toDataURL('image/jpeg',.96));
-  const x=(12+column++*60)*mm,y=page.getHeight()-12*mm-windowSize;
+  const page=pages[paper.cols===1?Math.floor(position/2):0];
+  const row=Math.floor(position/paper.cols)%2;
+  const x=(left+2+position%paper.cols*60)*mm;
+  const y=page.getHeight()-(12+row*64)*mm-windowSize;
+  position++;
   page.drawImage(photo,{x:x-bleed,y:y-bleed,width:side,height:side});
   const path='M0 '+windowSize+' V'+r+' A'+r+' '+r+' 0 0 1 '+windowSize+' '+r+' V'+windowSize+' Z';
   for(const [borderWidth,shade] of [[.65,1],[.3,.18]]){
@@ -47,7 +66,7 @@ async function download(photos:(Crop|null)[]){
  }
  const url=URL.createObjectURL(new Blob([new Uint8Array(await doc.save())],{type:'application/pdf'}));
  const link=document.createElement('a');
- link.href=url;link.download='Tresor-Votre-Palais-A4.pdf';
+ link.href=url;link.download='Tresor-Votre-Palais-'+paper.name.replace(/ /g,'')+'.pdf';
  document.body.append(link);link.click();link.remove();
  setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
@@ -76,6 +95,8 @@ export function PhotoSamples({standalone=false}:{standalone?:boolean}){
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
  const count=photos.filter(Boolean).length;
+ const [paper,setPaper]=useState(papers[0]);
+ const total=pageCount(count,paper);
  function drop(e:React.DragEvent,index?:number){
   e.preventDefault();
   e.stopPropagation();
@@ -127,11 +148,19 @@ export function PhotoSamples({standalone=false}:{standalone?:boolean}){
      </>}
     </section>)}
    </div>
-   <p>{tr?'A4 yatay · %100 ölçek · Sayfaya sığdırmayı kapatın. 53 × 53 mm kemerin çizgisinden kesin. Dıştaki 2 mm taşma payıdır.':'Landscape A4 · 100% · Disable fit to page. Cut along the 53 × 53 mm arch. Includes 2 mm bleed.'}</p>
+   <label className={styles.paper}>{tr?'Kâğıt boyutu':'Paper size'}
+    <select value={paper.name} onChange={e=>setPaper(papers[e.target.selectedIndex])}>
+     {papers.map(p=><option key={p.name} value={p.name}>{p.name} · {p.width} × {p.height} mm</option>)}
+    </select>
+   </label>
+   <p aria-live="polite">{paper.width>paper.height?(tr?'Yatay':'Landscape'):(tr?'Dikey':'Portrait')} · {total} {tr?'sayfa':'page(s)'} · {tr?'%100 ölçek':'100% scale'}
+    {total>1&&<strong> · {tr?'İki yaprak yükleyin.':'Load two sheets.'}</strong>}
+   </p>
+   <p>{tr?'Yazıcıda aynı ölçüyü seçin. Sayfaya sığdırmayı kapatın. 53 × 53 mm kemerin çizgisinden kesin. Dıştaki 2 mm taşma payıdır.':'Match the printer size and disable fit to page. Cut along the 53 × 53 mm arch. Includes 2 mm bleed.'}</p>
    <button type="button" className={styles.save} disabled={!count} onClick={async()=>{
     setError('');setBusy(true);
-    try{await download(photos)}catch{setError(tr?'PDF hazırlanamadı. Tekrar deneyin.':'PDF failed. Try again.')}finally{setBusy(false)}
-   }}>{busy?'…':tr?'A4 PDF indir':'Download A4 PDF'} · {count}/4</button>
+    try{await download(photos,paper)}catch{setError(tr?'PDF hazırlanamadı. Tekrar deneyin.':'PDF failed. Try again.')}finally{setBusy(false)}
+   }}>{busy?'…':tr?paper.name+' PDF indir':'Download '+paper.name+' PDF'} · {count}/4</button>
 
   </fieldset>
  </details>;

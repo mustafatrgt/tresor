@@ -15,3 +15,5 @@
 .sample .save{background:#60263b;color:white;padding:14px 30px}
 .sample button:disabled{opacity:.55}
 .drop{max-width:620px;margin:12px auto;padding:16px;border:2px dashed #b78b49;border-radius:12px;background:#fffcf8}
+.paper{display:block;max-width:340px;margin:16px auto;font-weight:500}
+.paper select{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #cfb78f;border-radius:10px;background:white;color:inherit;font-size:16px}
